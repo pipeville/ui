@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Brand, ButtonLink, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu,
+  AppSwitcher, Brand, ButtonLink, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu,
   IApps, IGroups, IList, ILogout, IPlus, IUser, IUsers,
 } from '@pipeville/ui';
 
@@ -16,7 +16,7 @@ export default function Example() {
   const current = NAV.find((n) => n.key === page)!;
   return (
     <SidebarShell
-      brand={<Brand tag="id" small caret={false} />}
+      brand={<Brand tag="id" small href="/docs/sidebar-shell" logo={<AppSwitcher current="id" />} />}
       nav={
         <>
           {NAV.map((n) => (

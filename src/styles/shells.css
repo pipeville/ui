@@ -109,3 +109,15 @@ button.nav { border: 0; background: none; cursor: pointer; width: 100%; text-ali
 .side-user-btn .who { min-width: 0; flex: 1; display: flex; flex-direction: column; font-size: var(--text-sm); color: var(--text); }
 .side-user-btn .who > :first-child { font-weight: var(--weight-medium); }
 .side-user-meta { font-size: var(--text-xs); color: var(--muted); }
+
+/* App switcher (AppSwitcher, in Brand's logo slot) */
+.menu-pop-start { right: auto; left: 0; }
+.app-switcher-btn { display: inline-flex; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; cursor: pointer; transition: opacity 0.25s ease, box-shadow 0.25s ease; }
+.app-switcher-btn:hover { opacity: 0.8; }
+.app-switcher-btn[aria-expanded='true'] { box-shadow: 0 0 0 3px var(--surface-3); }
+.app-switcher .menu-pop { width: auto; min-width: 0; padding: 6px; }
+.app-grid { display: grid; gap: 2px; }
+.menu-pop a.app-cell { flex-direction: column; justify-content: flex-start; gap: 6px; width: 84px; padding: 10px 4px 8px; text-align: center; }
+.app-cell-tile { width: 36px; height: 36px; border-radius: var(--r-lg); }
+.app-cell-name { font-size: var(--text-2xs); color: var(--muted); line-height: 1.2; }
+.menu-pop a.app-cell:hover .app-cell-name, .app-cell[aria-current='page'] .app-cell-name { color: var(--text); }

@@ -55,3 +55,5 @@ export const IRefresh = (p: IconProps) => <Svg {...p}><path d="M20 11a8 8 0 00-1
 export const IExternal = (p: IconProps) => <Svg {...p}><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" /></Svg>;
 export const IInbox = (p: IconProps) => <Svg {...p}><path d="M3 13l3-8h12l3 8" /><path d="M3 13v6h18v-6h-5.5a3.5 3.5 0 01-7 0H3z" /></Svg>;
 export const IEdit = (p: IconProps) => <Svg {...p}><path d="M4 20h4L19 9l-4-4L4 16v4z" /></Svg>;
+export const IServer = (p: IconProps) => <Svg {...p}><rect x="3.5" y="4" width="17" height="7" rx="2" /><rect x="3.5" y="13" width="17" height="7" rx="2" /><path d="M7.5 7.5h.01" /><path d="M7.5 16.5h.01" /></Svg>;
+export const IPulse = (p: IconProps) => <Svg {...p}><path d="M3 12h4l2.5-6 5 12 2.5-6h4" /></Svg>;

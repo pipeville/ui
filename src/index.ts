@@ -32,3 +32,5 @@ export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/Ce
 export { Menu, MenuItem, MenuSeparator, MenuThemeSwitch } from './components/Menu';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell';
 export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell';
+export { AppSwitcher } from './components/AppSwitcher';
+export { pipevilleApps, type PipevilleApp } from './apps';
