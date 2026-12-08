@@ -33,8 +33,8 @@ export function AuthCard({ wide, center, className, children }: { wide?: boolean
 /** Whole-page loading state. */
 export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="auth" style={{ justifyContent: 'center' }} aria-busy="true">
-      <span style={{ color: 'var(--muted)', display: 'inline-flex', gap: 10, alignItems: 'center', fontSize: 13 }}>
+    <div className="auth justify-center" aria-busy="true">
+      <span className="loading-line">
         <Spinner label="Loading" /> {label}
       </span>
     </div>
@@ -44,8 +44,8 @@ export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
 /** Card-sized loading placeholder that keeps the layout stable. */
 export function CardLoader({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="auth-card" aria-busy="true" style={{ alignItems: 'center', padding: '48px 28px', color: 'var(--muted)' }}>
-      <span style={{ display: 'inline-flex', gap: 10, alignItems: 'center', fontSize: 13 }}><Spinner label={label} />{label}</span>
+    <div className="auth-card card-loader" aria-busy="true">
+      <span className="loading-line"><Spinner label={label} />{label}</span>
     </div>
   );
 }

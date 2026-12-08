@@ -28,7 +28,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
   return (
     <div className="digits" role="group" aria-label={label} aria-invalid={invalid || undefined}>
       {digits.map((d, i) => (
-        <span key={i} style={{ display: 'contents' }}>
+        <span key={i} className="contents">
           {i === split && length > 4 && <span className="sep" aria-hidden="true" />}
           <input
             ref={(el) => { refs.current[i] = el; }}

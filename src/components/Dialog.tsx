@@ -37,7 +37,7 @@ export function Dialog({ title, description, children, footer, onClose, wide, la
       <div className={`dialog${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={labelledBy ?? tid} ref={ref} tabIndex={-1}>
         <div className="dialog-head">
           <h2 id={tid}>{title}</h2>
-          {description && <p className="mut" style={{ fontSize: 14, lineHeight: 1.5 }}>{description}</p>}
+          {description && <p className="dialog-desc">{description}</p>}
         </div>
         {children && <div className="dialog-body">{children}</div>}
         {footer && <div className="dialog-foot">{footer}</div>}
@@ -68,7 +68,7 @@ export function ConfirmDialog({ title, description, confirmLabel, cancelLabel = 
       </>}>
       {children}
       {password && (
-        <form onSubmit={submit} style={{ display: 'contents' }}>
+        <form onSubmit={submit} className="contents">
           <Field label={passwordLabel} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} required />
         </form>
       )}

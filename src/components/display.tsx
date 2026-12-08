@@ -8,13 +8,13 @@ export function Card({ as: Tag = 'div', lg, danger, className, ...rest }: HTMLAt
 
 export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad';
 
-export function Pill({ tone = 'off', dot, children }: { tone?: PillTone; dot?: boolean; children: ReactNode }) {
-  return <span className={`pill pill-${tone}`}>{dot && <span className="dot" />}{children}</span>;
+export function Pill({ tone = 'off', dot, className, children }: { tone?: PillTone; dot?: boolean; className?: string; children: ReactNode }) {
+  return <span className={cx('pill', `pill-${tone}`, className)}>{dot && <span className="dot" />}{children}</span>;
 }
 
 /** Round initials avatar. */
-export function Avatar({ initials, size, dark }: { initials: string; size?: 'sm' | 'lg'; dark?: boolean }) {
-  return <span className={cx('av', dark && 'dark', size)} aria-hidden="true">{initials}</span>;
+export function Avatar({ initials, size, dark, className }: { initials: string; size?: 'sm' | 'lg'; dark?: boolean; className?: string }) {
+  return <span className={cx('av', dark && 'dark', size, className)} aria-hidden="true">{initials}</span>;
 }
 
 /** Two-letter initials from a name, falling back to the local part of an email address. */

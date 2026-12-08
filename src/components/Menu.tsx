@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { IMonitor, IMoon, ISun } from '../icons';
+import { IMonitor, IMore, IMoon, ISun } from '../icons';
+import { IconButton } from './Button';
 import { cx, UILink } from '../provider';
 import { useTheme, type Theme } from '../theme';
 
@@ -48,13 +49,27 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   );
 }
 
-/** Menu entry: a link when `href` is set, otherwise a button. */
-export function MenuItem({ href, icon, onClick, children }: { href?: string; icon?: ReactNode; onClick?: () => void; children: ReactNode }) {
+/** Menu entry: a link when `href` is set, otherwise a button. `danger` draws a destructive action in red. */
+export function MenuItem({ href, icon, onClick, danger, children }: { href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean; children: ReactNode }) {
   const close = useContext(MenuCtx);
   const handle = () => { close(); onClick?.(); };
+  const className = danger ? 'danger' : undefined;
   return href
-    ? <UILink href={href} role="menuitem" onClick={handle}>{icon}{children}</UILink>
-    : <button type="button" role="menuitem" onClick={handle}>{icon}{children}</button>;
+    ? <UILink href={href} role="menuitem" className={className} onClick={handle}>{icon}{children}</UILink>
+    : <button type="button" role="menuitem" className={className} onClick={handle}>{icon}{children}</button>;
+}
+
+/** A "More" (⋯) icon button that opens a Menu of row actions. Clicks inside don't reach a clickable parent row. */
+export function ActionMenu({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="contents" onClick={(e) => e.stopPropagation()}>
+      <Menu label={label} trigger={(open) => (
+        <IconButton label={label} title={label} aria-haspopup="menu" aria-expanded={open}><IMore size={16} /></IconButton>
+      )}>
+        {children}
+      </Menu>
+    </div>
+  );
 }
 
 export const MenuSeparator = () => <div className="sep" role="separator" />;

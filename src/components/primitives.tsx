@@ -113,3 +113,6 @@ export const PickList = ({ children }: { children: ReactNode }) => <div classNam
 export function PickItem(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   return <button type="button" {...props} />;
 }
+
+/** A key on the keyboard, for shortcut hints: <Kbd>⌘</Kbd><Kbd>K</Kbd>. */
+export const Kbd = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;

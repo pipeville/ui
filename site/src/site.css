@@ -188,3 +188,7 @@ p code, td code, li code { background: var(--surface-3); border-radius: var(--r-
   .sb-stage { padding: 24px 16px; }
   .sb-pager { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Example stages for popovers (room to open) and the empty chart */
+.popover-demo { width: 100%; min-height: 240px; }
+.chart-demo-empty { height: 120px; }

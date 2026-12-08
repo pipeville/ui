@@ -37,7 +37,7 @@ export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Sear
       <div className="mobile-bar">
         <IconButton label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>
         {brand}
-        {onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span style={{ width: 28 }} />}
+        {onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="icon-slot" />}
       </div>
       {open && <div className="side-scrim" onClick={() => setOpen(false)} />}
       <nav aria-label={label} className={`side${open ? ' open' : ''}`}>
@@ -47,7 +47,7 @@ export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Sear
         </div>
         {onSearch && (
           <button type="button" className="side-search" onClick={onSearch}>
-            <ISearch size={14} /><span>{searchLabel}</span>{hint && <span className="mono" style={{ fontSize: 11 }}>{hint}</span>}
+            <ISearch size={14} /><span>{searchLabel}</span>{hint && <span className="mono text-2xs">{hint}</span>}
           </button>
         )}
         <div className="navs">{nav}</div>
@@ -77,7 +77,7 @@ export function SidebarUser({ initials, name, meta, actions }: { initials: strin
       <Avatar initials={initials} dark />
       <div className="who">
         <div className="trunc">{name}</div>
-        {meta && <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>{meta}</div>}
+        {meta && <div className="mono text-2xs muted">{meta}</div>}
       </div>
       {actions}
     </>

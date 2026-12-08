@@ -123,8 +123,8 @@ function AppAuthShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** The Pipeville ID mark on an ink button: starts the sign-in at the app's server. */
-function SignInButton({ href, children, variant = 'primary' }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' }) {
+/** The Pipeville ID mark on a block button: starts the sign-in at the app's server (a full page load). */
+export function SignInButton({ href, children, variant = 'primary' }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' }) {
   return (
     <a className={buttonClass({ variant, block: true })} href={href}>
       <svg className="idp-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">

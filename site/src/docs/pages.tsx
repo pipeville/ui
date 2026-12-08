@@ -194,10 +194,16 @@ export const PAGES: DocPage[] = [
       ['message', 'string', '—', ''],
       ['kind', "'ok' | 'err'", "'ok'", 'Errors are red and announced with role="alert".'],
     ] }] },
-  { slug: 'spinner', title: 'Spinner', group: 'Feedback', imports: ['Spinner'],
-    summary: 'A small spinner that inherits the text colour. Buttons show one when busy.',
-    examples: [{ id: 'feedback/Spinners', title: 'Spinners' }],
-    props: [{ name: 'Spinner', rows: [['label', 'string', '—', 'When set, the spinner is announced as a status with this name.']] }] },
+  { slug: 'spinner', title: 'Spinner & Loading', group: 'Feedback', imports: ['Spinner', 'Loading'],
+    summary: 'A small spinner that inherits the text colour. Buttons show one when busy. Loading is a spinner with a label, padded to stand in for a page or a card’s content.',
+    examples: [
+      { id: 'feedback/Spinners', title: 'Spinners' },
+      { id: 'feedback/Loadings', title: 'Loading', description: 'In the shell’s content area, and inside a Card. For a whole screen before the shell exists, use FullPageLoader.' },
+    ],
+    props: [
+      { name: 'Spinner', rows: [['label', 'string', '—', 'When set, the spinner is announced as a status with this name.']] },
+      { name: 'Loading', rows: [['label', 'string', "'Loading…'", ''], ['className', 'string', '—', '']] },
+    ] },
   { slug: 'skeleton', title: 'Skeleton', group: 'Feedback', imports: ['Skeleton', 'SkeletonRows'],
     summary: 'Placeholders that keep the layout stable while data loads.',
     examples: [
@@ -293,6 +299,25 @@ export const PAGES: DocPage[] = [
       { name: 'MenuThemeSwitch', rows: [['label', 'string', "'Theme'", 'Row label and group name.']] },
     ] },
 
+  { slug: 'popover', title: 'Popover', group: 'Overlays', imports: ['Popover', 'PopoverItem', 'PopoverSeparator', 'usePopover'],
+    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover, which closes it on outside click or Escape.',
+    examples: [
+      { id: 'overlay/PopoverPicker', title: 'Picker', description: '`active` marks the current choice. Put `anchor` on a `relative` wrapper around the trigger and the Popover.' },
+      { id: 'overlay/PopoverForm', title: 'Form', description: 'With `onSubmit` the panel is a padded form. `align="end"` lines it up with the trigger’s right edge.' },
+    ],
+    props: [
+      { name: 'Popover', rows: [
+        ['open', 'boolean', '—', 'Required. Renders nothing when false.'],
+        ['align', "'start' | 'end'", "'start'", 'Which edge lines up with the trigger.'],
+        ['onSubmit', '(e: FormEvent) => void', '—', 'Makes the panel a <form>, 280px wide, in a padded column.'],
+        ['padded', 'boolean', 'false', 'The same layout without a <form>, e.g. one input that applies on change.'],
+        ['label', 'string', '—', 'Accessible name.'],
+        ['className', 'string', '—', 'E.g. a width.'], children,
+      ] },
+      { name: 'PopoverItem', rows: [['onClick', '() => void', '—', 'Required.'], ['active', 'boolean', 'false', 'The current choice.'], ['className', 'string', '—', ''], children] },
+      { name: 'usePopover()', rows: [['open', 'boolean', '', ''], ['setOpen', 'Dispatch<SetStateAction<boolean>>', '', ''], ['anchor', 'ref callback', '', 'Clicks outside this element close the popover.']] },
+    ] },
+
   // ---------- Display ----------
   { slug: 'card', title: 'Card', group: 'Display', imports: ['Card', 'SectionHeader'],
     summary: 'The bordered surface everything sits on. Compose it with SectionHeader and the row classes.',
@@ -369,12 +394,59 @@ export const PAGES: DocPage[] = [
     notes: <>The shells no longer show a theme button. Put <code>MenuThemeSwitch</code> in the user menu instead (see <a href="#/docs/menu">Menu</a>). Call <code>applyTheme(getTheme())</code> before the first render to avoid a flash of the wrong theme.</> },
 
   // ---------- Lists & tables ----------
-  { slug: 'table', title: 'Table', group: 'Lists & tables', imports: ['Table', 'TableHead', 'TableRow', 'TableCell'],
-    summary: 'A data table built from CSS grid rows in a bordered frame that scrolls sideways on small screens. Set the columns once on the Table.',
-    examples: [{ id: 'data/TableBasic', title: 'Table', description: 'Any element with role="cell" works as a cell, e.g. a ChipList.' }],
+  { slug: 'stats', title: 'Stat & StatGrid', group: 'Data & charts', imports: ['Stat', 'StatGrid'],
+    summary: 'Figures with a label: KPI strips, summary tiles, a value with a change under it.',
+    examples: [{ id: 'data/Stats', title: 'Cards and a joined strip', description: '`variant="cards"` gives each figure its own tile; the default joins them in one box with dividers. Put units in <small>.' }],
     props: [
-      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['className', 'string', '—', ''], children] },
-      { name: 'TableHead', rows: [['columns', 'ReactNode[]', '—', 'Required. One header per column; use an sr-only span for icon columns.'], ['style', 'CSSProperties', '—', '']] },
+      { name: 'StatGrid', rows: [['variant', "'joined' | 'cards'", "'joined'", ''], ['columns', 'number', '4', 'Two columns on narrow screens.'], ['bare', 'boolean', 'false', 'Joined, without the outer border: inside a Card.'], ['className', 'string', '—', ''], children] },
+      { name: 'Stat', rows: [
+        ['label', 'ReactNode', '—', 'Required.'], ['value', 'ReactNode', '—', 'Required.'], ['icon', 'ReactNode', '—', 'Right of the label.'],
+        ['sub', 'ReactNode', '—', 'Line under the value, e.g. a change.'], ['foot', 'ReactNode', '—', 'Faint last line, e.g. when it was measured.'],
+        ['tone', "'bad' | 'none'", '—', 'bad: something is wrong. none: no reading yet (ghost value).'],
+        ['size', "'sm' | 'md' | 'lg'", "'md'", 'Value size: 22, 26 or 32px.'], ['span', 'number', '—', 'Grid columns to span.'], ['className', 'string', '—', ''],
+      ] },
+    ] },
+  { slug: 'status-dot', title: 'StatusDot', group: 'Data & charts', imports: ['StatusDot'],
+    summary: 'A status light. `live` adds a soft ping for something being watched right now; it stops under reduced motion.',
+    examples: [{ id: 'data/StatusDots', title: 'Tones and sizes' }],
+    props: [{ name: 'StatusDot', rows: [
+      ['tone', "'ok' | 'bad' | 'warn' | 'off' | 'accent'", "'off'", ''], ['live', 'boolean', 'false', 'Pinging.'], ['size', "'sm' | 'lg'", '—', '6px or 12px; 8px by default.'],
+      ['label', 'string', '—', 'Give it when the dot is the only sign of the status; otherwise it is hidden from assistive tech.'], ['className', 'string', '—', ''],
+    ] }] },
+  { slug: 'charts', title: 'Chart pieces', group: 'Data & charts', imports: ['ChartTooltip', 'ChartLegend', 'ChartEmpty', 'Sparkline', 'chartStyle', 'niceMax'],
+    summary: 'The parts every chart shares, so recharts and hand-drawn SVG charts look the same. Series colours are tokens: --chart-1, --chart-2, --chart-bad and their -fill / -active variants, plus --ramp-0…5 for heatmaps.',
+    examples: [{ id: 'data/ChartPieces', title: 'Legend, tooltips, sparkline, empty state' }],
+    props: [
+      { name: 'ChartTooltip', rows: [
+        ['title', 'ReactNode', '—', ''], ['rows', '{ label, value, color }[]', '[]', 'One line per series, with a swatch.'], ['note', 'ReactNode', '—', 'Muted last line.'], ['error', 'ReactNode', '—', 'Red last line.'],
+        ['at', '{ x: number; above?: boolean }', '—', 'Positions it over a custom chart: x is a fraction of the width. Leave it out as recharts `content`.'],
+      ] },
+      { name: 'ChartLegend', rows: [['items', '{ label, color }[]', '—', 'Required.'], ['className', 'string', '—', '']] },
+      { name: 'ChartEmpty', rows: [['children', 'ReactNode', "'No data in this range.'", '']] },
+      { name: 'Sparkline', rows: [['values', 'number[]', '—', 'Required.'], ['label', 'string', '—', 'Accessible name.'], ['width', 'number', '120', ''], ['height', 'number', '28', ''], ['color', 'string', "'var(--chart-1)'", ''], ['fill', 'string', "'var(--chart-1-fill)'", '']] },
+      { name: 'chartStyle', rows: [['tick, grid, axis, cursor, dotRing', 'object', '', 'Spread into recharts props: <XAxis tick={chartStyle.tick} />.']] },
+      { name: 'niceMax(v)', rows: [['v', 'number', '', 'Returns a round axis maximum at or above v.']] },
+    ] },
+  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useHotkey', 'useNow', 'usePopover', 'downloadCsv', 'modKey'],
+    summary: 'Small helpers every app needed its own copy of.',
+    props: [
+      { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },
+      { name: 'useNow(ms?)', rows: [['ms', 'number', '10000', 'Re-renders on this interval and returns Date.now(); for “3 min ago” labels.']] },
+      { name: 'usePopover()', rows: [['returns', '{ open, setOpen, anchor }', '', 'See Popover.']] },
+      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Values are quoted when needed.']] },
+      { name: 'modKey() / isMac()', rows: [['', '', '', "'⌘' on Apple platforms, 'Ctrl' elsewhere; for shortcut hints."]] },
+    ] },
+
+  { slug: 'table', title: 'Table', group: 'Lists & tables', imports: ['Table', 'TableHead', 'TableRow', 'TableLinkRow', 'TableCell'],
+    summary: 'A data table built from CSS grid rows in a bordered frame that scrolls sideways on small screens. Set the columns once on the Table.',
+    examples: [
+      { id: 'data/TableBasic', title: 'Table', description: 'Any element with role="cell" works as a cell, e.g. a ChipList.' },
+      { id: 'data/TableInCard', title: 'Inside a Card, with link rows', description: '`bare` drops the frame so the Card’s border is the only one. TableLinkRow makes the whole row a link; `align` right-aligns a header over a numeric column.' },
+    ],
+    props: [
+      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['bare', 'boolean', 'false', 'No border, radius or background: for a table inside a Card.'], ['className', 'string', '—', ''], children] },
+      { name: 'TableHead', rows: [['columns', 'ReactNode[]', '—', 'Required. One header per column; use an sr-only span for icon columns.'], ['align', "Record<number, 'start' | 'end' | 'center'>", '—', "By column index, e.g. { 3: 'end' }."], ['className', 'string', '—', ''], ['style', 'CSSProperties', '—', '']] },
+      { name: 'TableLinkRow', rows: [['href', 'string', '—', 'Required. Goes through UIProvider’s link.'], ['dim', 'boolean', 'false', ''], ['title', 'string', '—', ''], ['className', 'string', '—', ''], children] },
       { name: 'TableRow', rows: [['dim', 'boolean', 'false', 'Greyed out (disabled users, expired invites).'], ['…rest', 'HTMLAttributes', '—', 'E.g. key, style.']] },
       { name: 'TableCell', rows: [['…rest', 'HTMLAttributes', '—', 'A <span role="cell">.']] },
     ] },
@@ -474,4 +546,4 @@ export const PAGES: DocPage[] = [
     ] },
 ];
 
-export const GROUP_ORDER = ['Overview', 'Foundations', 'Buttons', 'Forms', 'Feedback', 'Overlays', 'Display', 'Lists & tables', 'View headers', 'App shells'];
+export const GROUP_ORDER = ['Overview', 'Foundations', 'Buttons', 'Forms', 'Feedback', 'Overlays', 'Display', 'Data & charts', 'Lists & tables', 'View headers', 'App shells'];

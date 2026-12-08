@@ -4,10 +4,10 @@ import { cx, UILink } from '../provider';
 import { Spinner } from './feedback';
 import { useToast } from './Toast';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'xs';
 
-const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'btn', secondary: 'btn2', danger: 'btn-danger', ghost: 'btn-ghost' };
+const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'btn', secondary: 'btn2', danger: 'btn-danger', ghost: 'btn-ghost', link: 'btn-ghost btn-link' };
 
 /** Class list for button-looking elements, e.g. a router link styled as a button. */
 export function buttonClass({ variant = 'primary', size, block, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; className?: string } = {}) {

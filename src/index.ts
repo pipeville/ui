@@ -4,22 +4,28 @@
 export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig } from './provider';
 export { getTheme, applyTheme, useTheme, type Theme } from './theme';
 export * from './icons';
+export { useHotkey, useNow, usePopover, isMac, modKey, downloadCsv } from './hooks';
 
 // Buttons
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button';
 
 // UI kit
-export { Spinner, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback';
+export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback';
 export { Field, Switch, Checkbox, type FieldProps } from './components/form';
 export { Dialog, ConfirmDialog } from './components/Dialog';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast';
 export { Brand, ThemeToggle } from './components/Brand';
 export { Card, Pill, Avatar, initials, type PillTone } from './components/display';
 export {
-  Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, SettingRow, PickList, PickItem,
+  Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, SettingRow, PickList, PickItem, Kbd,
   type IconTileTone,
 } from './components/primitives';
-export { Table, TableHead, TableRow, TableCell } from './components/Table';
+export { Table, TableHead, TableRow, TableLinkRow, TableCell, type ColumnAlign } from './components/Table';
+export { Popover, PopoverItem, PopoverSeparator } from './components/Popover';
+export {
+  Stat, StatGrid, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
+  type DotTone, type ChartTooltipRow,
+} from './components/data';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl';
 export { DigitsInput, CodeInput } from './components/CodeInput';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette';
@@ -29,9 +35,9 @@ export { PageHeader, PageTitle, CardHeader, SectionHeader } from './components/h
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell';
-export { Menu, MenuItem, MenuSeparator, MenuThemeSwitch } from './components/Menu';
+export { Menu, MenuItem, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell';
 export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell';
 export { AppSwitcher } from './components/AppSwitcher';
 export { pipevilleApps, externalApps, findApp, type PipevilleApp } from './apps';
-export { AppShell, AppSignIn, AppSignedOut, AppNotFound, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell';
+export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell';
