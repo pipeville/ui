@@ -57,3 +57,4 @@ export const IInbox = (p: IconProps) => <Svg {...p}><path d="M3 13l3-8h12l3 8" /
 export const IEdit = (p: IconProps) => <Svg {...p}><path d="M4 20h4L19 9l-4-4L4 16v4z" /></Svg>;
 export const IServer = (p: IconProps) => <Svg {...p}><rect x="3.5" y="4" width="17" height="7" rx="2" /><rect x="3.5" y="13" width="17" height="7" rx="2" /><path d="M7.5 7.5h.01" /><path d="M7.5 16.5h.01" /></Svg>;
 export const IPulse = (p: IconProps) => <Svg {...p}><path d="M3 12h4l2.5-6 5 12 2.5-6h4" /></Svg>;
+export const IDeploy = (p: IconProps) => <Svg {...p}><path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9.5a4 4 0 01-.5 8.5" /><path d="M12 12v8" /><path d="M9 15l3-3 3 3" /></Svg>;

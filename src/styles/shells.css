@@ -120,4 +120,7 @@ button.nav { border: 0; background: none; cursor: pointer; width: 100%; text-ali
 .menu-pop a.app-cell { flex-direction: column; justify-content: flex-start; gap: 6px; width: 84px; padding: 10px 4px 8px; text-align: center; }
 .app-cell-tile { width: 36px; height: 36px; border-radius: var(--r-lg); }
 .app-cell-name { font-size: var(--text-2xs); color: var(--muted); line-height: 1.2; }
-.menu-pop a.app-cell:hover .app-cell-name, .app-cell[aria-current='page'] .app-cell-name { color: var(--text); }
+.app-grid-label { padding: 2px 8px 2px; font-size: var(--text-2xs); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.app-cell-external .app-cell-tile { position: relative; }
+.app-cell-ext { position: absolute; top: -3px; right: -3px; padding: 2px; border-radius: 50%; background: var(--surface); color: var(--muted); box-sizing: content-box; }
+.menu-pop a.app-cell:hover .app-cell-name,.app-cell[aria-current='page'] .app-cell-name { color: var(--text); }

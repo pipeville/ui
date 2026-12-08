@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { IChart, IPulse, IServer, IShield, type IconProps } from './icons';
+import { IChart, IDeploy, IPulse, IServer, IShield, type IconProps } from './icons';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {
@@ -21,6 +21,14 @@ export const pipevilleApps: PipevilleApp[] = [
   { id: 'monitoring', name: 'Monitoring', tag: 'monitor', description: 'VPS, services and collection runs', url: 'https://monitoring.pipeville.dev/', Icon: IServer },
   { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Site traffic, events and leads', url: 'https://analytics.pipeville.dev/', Icon: IChart },
   { id: 'uptime', name: 'Uptime', tag: 'uptime', description: 'Endpoint checks and incidents', url: 'https://uptime.pipeville.dev/', Icon: IPulse },
+];
+
+/**
+ * Tools outside the suite that the app menu links to, in their own section below the apps. They are not
+ * Pipeville apps (no shared sign-in, no `current`) and open in a new tab.
+ */
+export const externalApps: PipevilleApp[] = [
+  { id: 'deploy', name: 'Deploy', tag: 'deploy', description: 'Deployments, containers and servers', url: 'https://deploy.pipeville.dev/', Icon: IDeploy },
 ];
 
 /** The app with this id, if it is one of `pipevilleApps`. */

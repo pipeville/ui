@@ -276,7 +276,7 @@ export const PAGES: DocPage[] = [
     examples: [
       { id: 'overlay/Menu', title: 'UserMenu', description: 'Account links, sign out and a theme switch. Picking a theme keeps the menu open.' },
       { id: 'overlay/SidebarMenu', title: 'SidebarUserMenu', description: 'Fills the sidebar footer and opens above itself, as wide as the sidebar. Pass it as SidebarShell’s `footer`.' },
-      { id: 'overlay/AppSwitcher', title: 'AppSwitcher', description: 'The logo mark opens a grid of every Pipeville app; the wordmark still links home. Pass it as Brand’s `logo` with `current` set to your app’s id; the list is `pipevilleApps`.' },
+      { id: 'overlay/AppSwitcher', title: 'AppSwitcher', description: 'The logo mark opens a grid of every Pipeville app; the wordmark still links home. Pass it as Brand’s `logo` with `current` set to your app’s id; the list is `pipevilleApps`. Tools outside the suite (`externalApps`, e.g. Deploy) follow under an External heading and open in a new tab.' },
       { id: 'overlay/CustomMenu', title: 'Menu with your own trigger', description: 'The trigger must carry `aria-haspopup`: clicks on that element toggle the menu.' },
     ],
     props: [
