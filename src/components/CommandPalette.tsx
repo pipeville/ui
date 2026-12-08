@@ -39,7 +39,6 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
     return items.filter((h) => h.label.toLowerCase().includes(t) || (h.sub ?? '').toLowerCase().includes(t)).slice(0, limit);
   }, [q, items, limit, initialLimit]);
   useEffect(() => { input.current?.focus(); }, []);
-  useEffect(() => { setSel(0); }, [q]);
   useEffect(() => { list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }); }, [sel]);
   const go = () => list.current?.querySelector<HTMLAnchorElement>('[aria-selected="true"]')?.click();
   return (
@@ -47,7 +46,7 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
       <div className="dialog wide palette" role="dialog" aria-modal="true" aria-label={label}>
         <div className="palette-head">
           <ISearch size={16} />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={label}
+          <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder={placeholder} aria-label={label}
             role="combobox" aria-expanded="true" aria-controls="pv-palette-list"
             onKeyDown={(e) => {
               if (e.key === 'Escape') onClose();

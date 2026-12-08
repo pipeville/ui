@@ -1,8 +1,6 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["vite/client"],
-    "noUnusedLocals": true,
     "paths": { "@pipeville/ui": ["../src/index.ts"] }
   },
   "include": ["src", "../src"]

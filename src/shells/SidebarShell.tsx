@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { IconButton } from '../components/Button';
 import { Avatar } from '../components/display';
 import { Menu } from '../components/Menu';
@@ -28,7 +28,9 @@ export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Sear
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  useEffect(() => { setOpen(false); }, [closeKey]);
+  // Close the drawer when the page changes (adjusting state during render, not in an effect).
+  const [lastKey, setLastKey] = useState(closeKey);
+  if (closeKey !== lastKey) { setLastKey(closeKey); setOpen(false); }
   const hint = searchHint === undefined ? (isMac() ? '⌘K' : 'Ctrl K') : searchHint;
   return (
     <div className="admin">

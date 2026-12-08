@@ -16,6 +16,7 @@ export default defineConfig({
       { find: /^@pipeville\/ui\/fonts\.css$/, replacement: r('../src/styles/fonts.css') },
     ],
   },
-  server: { fs: { allow: [r('..')] } },
+  server: { port: 2830, strictPort: true, fs: { allow: [r('..')] } },
+  preview: { port: 2830, strictPort: true },
   build: { outDir: r('dist'), emptyOutDir: true },
 });

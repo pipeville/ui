@@ -58,7 +58,7 @@ kit. Every example is a real module in `site/src/examples/` and the docs show it
 `site/src/views/` are pages from Pipeville ID rebuilt with mock data.
 
 ```sh
-npm run site:dev      # http://localhost:5173
+npm run site:dev      # http://localhost:2830
 npm run site:build    # site/dist
 ```
 

@@ -13,9 +13,11 @@ export default function UserDetail() {
   const [dlg, setDlg] = useState<null | 'reset' | 'disable' | 'addGroup' | 'admin' | 'delete'>(null);
   const close = () => setDlg(null);
   const apps = appsOfUser({ ...u, groups });
+  /* eslint-disable react-hooks/purity -- demo data, relative to when the page renders */
   const sessions = [
     { id: 'a', agent: 'Chrome on Windows', ip: '178.43.9.201', last: new Date(Date.now() - 3 * 86_400_000), since: new Date(Date.now() - 9 * 86_400_000) },
   ];
+  /* eslint-enable react-hooks/purity */
 
   return (
     <AdminShell active="/admin/users">

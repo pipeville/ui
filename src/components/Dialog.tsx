@@ -11,7 +11,7 @@ export function Dialog({ title, description, children, footer, onClose, wide, la
   const ref = useRef<HTMLDivElement>(null);
   const tid = useId();
   const close = useRef(onClose);
-  close.current = onClose;
+  useEffect(() => { close.current = onClose; });
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     const el = ref.current;

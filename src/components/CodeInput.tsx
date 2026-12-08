@@ -14,7 +14,9 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
   const split = Math.ceil(length / 2);
   const digits = Array.from({ length }, (_, i) => value[i] ?? '');
 
-  useEffect(() => { if (autoFocus) refs.current[Math.min(value.length, last)]?.focus(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [autoFocus]);
+  // Focus once on mount (where typing would continue); later value changes move focus themselves.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (autoFocus) refs.current[Math.min(value.length, last)]?.focus(); }, [autoFocus]);
 
   const set = (next: string, focusAt?: number) => {
     const clean = next.replace(/\D/g, '').slice(0, length);

@@ -5,6 +5,8 @@ import { ToastProvider } from './components/Toast';
 export type LinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>;
 
 export interface UIConfig {
+  /** The Pipeville app this is (`pipevilleApps` id): AppShell, the sign-in screens and useTitle read it. */
+  app?: string;
   /** Renders every link the kit draws (brand, nav items, menu items, ButtonLink). Default: plain <a>. */
   link: LinkComponent;
   /** Turns a thrown value into a user-facing message (ErrorAlert, LoadError). */
@@ -23,11 +25,11 @@ const UICtx = createContext<UIConfig>({ link: PlainLink, errorMessage: defaultEr
 
 export const useUI = () => useContext(UICtx);
 
-/** Root provider: wires the app's router link and error formatting into the kit, and hosts toasts. */
-export function UIProvider({ link, errorMessage, children }: Partial<UIConfig> & { children: ReactNode }) {
+/** Root provider: names the app and wires its router link and error formatting into the kit; hosts toasts. */
+export function UIProvider({ app, link, errorMessage, children }: Partial<UIConfig> & { children: ReactNode }) {
   const value = useMemo<UIConfig>(
-    () => ({ link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage }),
-    [link, errorMessage],
+    () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage }),
+    [app, link, errorMessage],
   );
   return (
     <UICtx.Provider value={value}>
