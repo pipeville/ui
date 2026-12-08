@@ -5,7 +5,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/szydlovski/pipeville-ui.git"
+    "url": "git+https://github.com/szydlovski/pipeville-suite.git",
+    "directory": "packages/ui"
   },
   "type": "module",
   "sideEffects": [
