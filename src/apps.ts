@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { IBuilding, IChart, IDeploy, IPulse, IServer, IShield, type IconProps } from './icons';
+import { IBell, IBuilding, IChart, IDeploy, IPulse, IServer, IShield, type IconProps } from './icons';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {
@@ -30,6 +30,7 @@ export const pipevilleApps: PipevilleApp[] = [
  */
 export const externalApps: PipevilleApp[] = [
   { id: 'deploy', name: 'Deploy', tag: 'deploy', description: 'Deployments, containers and servers', url: 'https://deploy.pipeville.dev/', Icon: IDeploy },
+  { id: 'notify', name: 'Notify', tag: 'notify', description: 'Push notifications and topics', url: 'https://notify.pipeville.dev/', Icon: IBell },
 ];
 
 /** The app with this id, if it is one of `pipevilleApps`. */
