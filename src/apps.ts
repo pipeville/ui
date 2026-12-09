@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { IBell, IBuilding, IChart, IDeploy, IPulse, IServer, IShield, type IconProps } from './icons';
+import { IBell, IBuilding, IChart, IDeploy, ILogs, IPulse, IServer, IShield, type IconProps } from './icons';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {
@@ -20,6 +20,7 @@ export const pipevilleApps: PipevilleApp[] = [
   { id: 'id', name: 'Pipeville ID', tag: 'id', description: 'Accounts, groups and app access', url: 'https://id.pipeville.dev/', Icon: IShield },
   { id: 'monitoring', name: 'Monitoring', tag: 'monitor', description: 'VPS, services and collection runs', url: 'https://monitoring.pipeville.dev/', Icon: IServer },
   { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Site traffic, events and leads', url: 'https://analytics.pipeville.dev/', Icon: IChart },
+  { id: 'logs', name: 'Logs', tag: 'logs', description: 'App and container logs, by project', url: 'https://logs.pipeville.dev/', Icon: ILogs },
   { id: 'uptime', name: 'Uptime', tag: 'uptime', description: 'Endpoint checks and incidents', url: 'https://uptime.pipeville.dev/', Icon: IPulse },
   { id: 'crm', name: 'CRM', tag: 'crm', description: 'Clients, their projects and people', url: 'https://crm.pipeville.dev/', Icon: IBuilding },
 ];

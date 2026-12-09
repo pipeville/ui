@@ -92,3 +92,4 @@ export const IRoute = (p: IconProps) => <Svg {...p}><circle cx="5" cy="6" r="2" 
 export const ICohort = (p: IconProps) => <Svg {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="2" /><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17" /></Svg>;
 export const ITag = (p: IconProps) => <Svg {...p}><path d="M20 12l-8 8-9-9V3h8z" /><circle cx="7.5" cy="7.5" r="1.5" /></Svg>;
 export const IPulseOff = (p: IconProps) => <Svg strokeWidth={2} {...p}><path d="M3 12h4l2-5 3 10 2-5h7" /><path d="M2 2l20 20" strokeWidth={1.6} /></Svg>;
+export const ILogs = (p: IconProps) => <Svg {...p}><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 9l2.5 2.5L7 14" /><path d="M12 14h5" /></Svg>;
