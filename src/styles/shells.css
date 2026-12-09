@@ -71,6 +71,13 @@
 .col-main { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .col-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .foot-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+/* Wide variant (docs): a roomier sidebar whose long, grouped list scrolls on its own, with denser entries. */
+.admin-wide .side { width: 280px; padding: 20px 16px; }
+.admin-wide .side .navs { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -8px; padding: 0 8px 8px; gap: 1px; }
+.admin-wide .nav { height: 30px; font-size: 13.5px; }
+.admin-wide .nav-label { margin: 16px 0 4px; }
+.admin-wide .navs > .nav-label:first-child { margin-top: 2px; }
+
 .mobile-bar { display: none; }
 @media (max-width: 900px) {
   .admin { flex-direction: column; }

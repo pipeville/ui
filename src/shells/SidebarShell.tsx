@@ -10,8 +10,9 @@ const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(n
 /**
  * App shell with a left sidebar (collapses to a drawer under 900px) and a main content column.
  * `closeKey` closes the mobile drawer whenever it changes; pass the current pathname.
+ * `wide`: the docs variant, a wider sidebar with denser entries for long, grouped navigation.
  */
-export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', children }: {
+export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, children }: {
   brand: ReactNode;
   /** Sidebar navigation: NavItem / NavLabel elements. */
   nav: ReactNode;
@@ -25,6 +26,8 @@ export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Sear
   closeKey?: unknown;
   /** Accessible name of the sidebar <nav>. */
   label?: string;
+  /** Wider sidebar with denser entries (documentation, long grouped lists). */
+  wide?: boolean;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -33,7 +36,7 @@ export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Sear
   if (closeKey !== lastKey) { setLastKey(closeKey); setOpen(false); }
   const hint = searchHint === undefined ? (isMac() ? '⌘K' : 'Ctrl K') : searchHint;
   return (
-    <div className="admin">
+    <div className={`admin${wide ? ' admin-wide' : ''}`}>
       <div className="mobile-bar">
         <IconButton label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>
         {brand}

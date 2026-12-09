@@ -1,7 +1,0 @@
-{
-  "extends": "../../../tsconfig.base.json",
-  "compilerOptions": {
-    "paths": { "@pipeville/ui": ["../src/index.ts"] }
-  },
-  "include": ["src", "../src"]
-}

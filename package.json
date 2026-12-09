@@ -37,9 +37,6 @@
     "dev": "node scripts/dev.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
-    "site:dev": "vite --config site/vite.config.ts",
-    "site:build": "tsc -p site/tsconfig.json --noEmit && vite build --config site/vite.config.ts",
-    "site:preview": "vite preview --config site/vite.config.ts",
     "lint": "eslint ."
   },
   "dependencies": {
