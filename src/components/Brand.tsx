@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
+import type { PipevilleApp } from '../apps';
 import { IMonitor, IMoon, ISun, Logo } from '../icons';
-import { UILink } from '../provider';
+import { cx, UILink } from '../provider';
 import { useTheme, type Theme } from '../theme';
 
 /**
  * The Pipeville wordmark: logo, name and an optional product tag ("id", "dash"…). Fades softly on hover when it is a link.
- * `logo` replaces the mark, usually with <AppSwitcher/>; then only the name and tag link to `href`.
+ * `logo` replaces the mark; then only the name and tag link to `href`. Inside an app's sidebar, use AppBrand.
  */
 export function Brand({ name = 'Pipeville', tag, small, href, caret = false, label, logo }: {
   name?: string; tag?: string; small?: boolean; href?: string; caret?: boolean; label?: string; logo?: ReactNode;
@@ -33,6 +34,48 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = false, lab
   return href
     ? <UILink href={href} className={cls} aria-label={`${full} home`}>{inner}</UILink>
     : <div className={cls} aria-label={full}>{inner}</div>;
+}
+
+/** "Pipeville ID" → "ID": an app's name without the suite's. */
+export const shortAppName = (name: string) => name.replace(/^Pipeville /, '');
+
+/** An app's icon on its coloured tile (white icon). Without a colour (tools outside the suite) the tile is plain. */
+export function AppTile({ app, size = 16, className, children }: {
+  app: Pick<PipevilleApp, 'Icon' | 'color'>;
+  /** Icon size in px. */
+  size?: number;
+  className?: string;
+  /** Drawn over the tile, e.g. a corner badge. */
+  children?: ReactNode;
+}) {
+  const { Icon, color } = app;
+  return (
+    <span className={cx('app-tile', !color && 'app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
+      <Icon size={size} strokeWidth={size < 18 ? 2 : 1.8} />
+      {children}
+    </span>
+  );
+}
+
+/**
+ * The top of an app's sidebar: the app's coloured tile, its name, and "Pipeville" under it. A home link when
+ * `href` is set. AppShell renders it; apps built on SidebarShell pass it as `brand`.
+ */
+export function AppBrand({ app, href }: { app: PipevilleApp; href?: string }) {
+  const name = shortAppName(app.name);
+  const full = `Pipeville ${name}`;
+  const inner = (
+    <>
+      <AppTile app={app} />
+      <span className="app-brand-words">
+        <span className="app-brand-name">{name}</span>
+        <span className="app-brand-suite">Pipeville</span>
+      </span>
+    </>
+  );
+  return href
+    ? <UILink href={href} className="app-brand" aria-label={`${full} home`}>{inner}</UILink>
+    : <div className="app-brand" aria-label={full}>{inner}</div>;
 }
 
 /** Standalone icon button that cycles system → light → dark and remembers the choice (see theme.ts). */

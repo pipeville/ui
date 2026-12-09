@@ -14,8 +14,8 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   trigger: (open: boolean) => ReactNode;
   /** Top of the popover, e.g. name and email. */
   header?: ReactNode;
-  /** bottom-end: below, right-aligned (top bars). bottom-start: below, left-aligned. top-stretch: above, full width of the trigger (sidebar footers). */
-  placement?: 'bottom-end' | 'bottom-start' | 'top-stretch';
+  /** bottom-end: below, right-aligned (top bars). bottom-start: below, left-aligned. top-stretch: above, full width of the trigger (sidebar footers). top-start: above, left-aligned, as wide as its content. */
+  placement?: 'bottom-end' | 'bottom-start' | 'top-stretch' | 'top-start';
   className?: string;
   label?: string;
   children: ReactNode;
@@ -40,7 +40,7 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
     }}>
       {trigger(open)}
       {open && (
-        <div className={cx('menu-pop', placement === 'top-stretch' && 'menu-pop-up', placement === 'bottom-start' && 'menu-pop-start')} role="menu" aria-label={label}>
+        <div className={cx('menu-pop', placement === 'top-stretch' && 'menu-pop-up', placement === 'bottom-start' && 'menu-pop-start', placement === 'top-start' && 'menu-pop-up-start')} role="menu" aria-label={label}>
           {header && <div className="who">{header}</div>}
           <MenuCtx.Provider value={() => setOpen(false)}>{children}</MenuCtx.Provider>
         </div>

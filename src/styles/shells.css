@@ -121,17 +121,32 @@ button.nav { border: 0; background: none; cursor: pointer; width: 100%; text-ali
 .side-user-btn .who > :first-child { font-weight: var(--weight-medium); }
 .side-user-meta { font-size: var(--text-xs); color: var(--muted); }
 
-/* App switcher (AppSwitcher, in Brand's logo slot) */
-.menu-pop-start { right: auto; left: 0; }
-.app-switcher-btn { display: inline-flex; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; cursor: pointer; transition: opacity 0.25s ease, box-shadow 0.25s ease; }
-.app-switcher-btn:hover { opacity: 0.8; }
-.app-switcher-btn[aria-expanded='true'] { box-shadow: 0 0 0 3px var(--surface-3); }
-.app-switcher .menu-pop { width: auto; min-width: 0; padding: 6px; }
-.app-grid { display: grid; gap: 2px; }
-.menu-pop a.app-cell { flex-direction: column; justify-content: flex-start; gap: 6px; width: 84px; padding: 10px 4px 8px; text-align: center; }
+/* Sidebar bottom: the Apps menu (AppSwitcher) right above the footer, both under one rule. */
+.side-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.side-bottom .side-foot { margin-top: 0; border-top: 0; padding: 4px 6px 0; }
+.side-bottom .side-foot:has(.side-user) { padding: 0; }
+
+/* App header (AppBrand) and app tiles (AppTile) */
+.app-brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 4px; color: var(--text); transition: opacity 0.25s ease; }
+a.app-brand:hover { color: var(--text); text-decoration: none; opacity: 0.75; }
+.app-brand-words { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.app-brand-name { font-size: var(--text-md); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
+.app-brand-suite { font-size: 11.5px; color: var(--faint); }
+.app-tile { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: var(--r-md); background: var(--primary-bg); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(17, 17, 19, 0.14); }
+.app-tile-plain { background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 1px var(--border); }
+
+/* App switcher (AppSwitcher, SidebarShell's `apps`) */
+.menu-pop-up-start { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; }
+.app-switcher { width: 100%; }
+.app-switcher-icon { width: 30px; height: 30px; flex: none; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--border); color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; }
+.app-switcher-label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text); }
+.app-switcher .menu-pop { width: 252px; min-width: 0; padding: 6px; }
+.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.menu-pop a.app-cell { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 9px 2px 7px; border-radius: var(--r-md); text-align: center; }
+.menu-pop a.app-cell[aria-current='page'] { background: var(--accent-tint); }
 .app-cell-tile { width: 36px; height: 36px; border-radius: var(--r-lg); }
-.app-cell-name { font-size: var(--text-2xs); color: var(--muted); line-height: 1.2; }
-.app-grid-label { padding: 2px 8px 2px; font-size: var(--text-2xs); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
-.app-cell-external .app-cell-tile { position: relative; }
-.app-cell-ext { position: absolute; top: -3px; right: -3px; padding: 2px; border-radius: 50%; background: var(--surface); color: var(--muted); box-sizing: content-box; }
-.menu-pop a.app-cell:hover .app-cell-name,.app-cell[aria-current='page'] .app-cell-name { color: var(--text); }
+.app-cell-name { font-size: 11.5px; line-height: 1.2; color: var(--text-2); font-weight: var(--weight-medium); }
+.menu-pop a.app-cell:hover .app-cell-name, .app-cell[aria-current='page'] .app-cell-name { color: var(--text); }
+.app-cell[aria-current='page'] .app-cell-name { font-weight: var(--weight-semibold); }
+.app-cell-ext { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--border); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .app-brand { transition: none; } }

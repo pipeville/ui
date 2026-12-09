@@ -14,7 +14,7 @@ export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRow
 export { Field, Switch, Checkbox, type FieldProps } from './components/form';
 export { Dialog, ConfirmDialog } from './components/Dialog';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast';
-export { Brand, ThemeToggle } from './components/Brand';
+export { AppBrand, AppTile, Brand, shortAppName, ThemeToggle } from './components/Brand';
 export { Card, Pill, Avatar, initials, type PillTone } from './components/display';
 export {
   Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, SettingRow, PickList, PickItem, Kbd,

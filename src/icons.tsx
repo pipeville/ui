@@ -60,6 +60,8 @@ export const IPulse = (p: IconProps) => <Svg {...p}><path d="M3 12h4l2.5-6 5 12 
 export const IDeploy = (p: IconProps) => <Svg {...p}><path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9.5a4 4 0 01-.5 8.5" /><path d="M12 12v8" /><path d="M9 15l3-3 3 3" /></Svg>;
 
 // Navigation and actions
+/** Nine dots: the app menu (AppSwitcher). */
+export const IDots = (p: IconProps) => <Svg strokeWidth={3} {...p}><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" /></Svg>;
 export const IGrid = (p: IconProps) => <Svg {...p}><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></Svg>;
 export const IBell = (p: IconProps) => <Svg {...p}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></Svg>;
 export const ISettings = (p: IconProps) => <Svg {...p}><circle cx="12" cy="12" r="3" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" /></Svg>;

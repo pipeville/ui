@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { findApp, type PipevilleApp } from '../apps';
 import { AppSwitcher } from '../components/AppSwitcher';
-import { Brand } from '../components/Brand';
+import { AppBrand, Brand } from '../components/Brand';
 import { buttonClass } from '../components/Button';
 import { initials } from '../components/display';
 import { CardHeader } from '../components/headers';
@@ -35,7 +35,7 @@ export interface AppShellUser {
 }
 
 /**
- * The signed-in chrome every Pipeville app uses: SidebarShell with the brand and app switcher, the app's
+ * The signed-in chrome every Pipeville app uses: SidebarShell with the app's name on top, the Apps menu above the account, the app's
  * navigation, ⌘K search, and the account menu (Pipeville ID account, sign out, theme). Apps pass their
  * nav items and, optionally, a palette; everything else is the same in every app.
  */
@@ -89,7 +89,8 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
     <>
       <SidebarShell
         label={label ?? app.name}
-        brand={<Brand tag={app.tag} small href={home} label={app.fullName} logo={<AppSwitcher current={app.id} />} />}
+        brand={<AppBrand app={app} href={home} />}
+        apps={<AppSwitcher current={app.id} />}
         nav={nav}
         onSearch={search ? () => setOpen(true) : undefined}
         searchLabel={search?.label}

@@ -13,22 +13,24 @@ export interface PipevilleApp {
   /** Where the app opens. Apps are separate sites: links are full page loads, sign-in carries over through Pipeville ID. */
   url: string;
   Icon: ComponentType<IconProps>;
+  /** The app's colour: its tile in the app menu and the sidebar header (a white icon on top). Tools outside the suite have none. */
+  color?: string;
 }
 
 /** Every Pipeville app, in menu order. */
 export const pipevilleApps: PipevilleApp[] = [
-  { id: 'id', name: 'Pipeville ID', tag: 'id', description: 'Accounts, groups and app access', url: 'https://id.pipeville.dev/', Icon: IShield },
-  { id: 'monitoring', name: 'Monitoring', tag: 'monitor', description: 'VPS, services and collection runs', url: 'https://monitoring.pipeville.dev/', Icon: IServer },
-  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Site traffic, events and leads', url: 'https://analytics.pipeville.dev/', Icon: IChart },
-  { id: 'logs', name: 'Logs', tag: 'logs', description: 'App and container logs, by project', url: 'https://logs.pipeville.dev/', Icon: ILogs },
-  { id: 'uptime', name: 'Uptime', tag: 'uptime', description: 'Endpoint checks and incidents', url: 'https://uptime.pipeville.dev/', Icon: IPulse },
-  { id: 'crm', name: 'CRM', tag: 'crm', description: 'Clients, their projects and people', url: 'https://crm.pipeville.dev/', Icon: IBuilding },
-  { id: 'trail', name: 'Trail', tag: 'trail', description: 'Audit log: who changed what, and when', url: 'https://trail.pipeville.dev/', Icon: IRoute },
-  { id: 'docs', name: 'Docs', tag: 'docs', description: 'How the suite and its servers work', url: 'https://docs.pipeville.dev/', Icon: IBook },
+  { id: 'id', name: 'Pipeville ID', tag: 'id', description: 'Accounts, groups and app access', url: 'https://id.pipeville.dev/', Icon: IShield, color: 'var(--app-id)' },
+  { id: 'monitoring', name: 'Monitoring', tag: 'monitor', description: 'VPS, services and collection runs', url: 'https://monitoring.pipeville.dev/', Icon: IServer, color: 'var(--app-monitoring)' },
+  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Site traffic, events and leads', url: 'https://analytics.pipeville.dev/', Icon: IChart, color: 'var(--app-analytics)' },
+  { id: 'logs', name: 'Logs', tag: 'logs', description: 'App and container logs, by project', url: 'https://logs.pipeville.dev/', Icon: ILogs, color: 'var(--app-logs)' },
+  { id: 'uptime', name: 'Uptime', tag: 'uptime', description: 'Endpoint checks and incidents', url: 'https://uptime.pipeville.dev/', Icon: IPulse, color: 'var(--app-uptime)' },
+  { id: 'crm', name: 'CRM', tag: 'crm', description: 'Clients, their projects and people', url: 'https://crm.pipeville.dev/', Icon: IBuilding, color: 'var(--app-crm)' },
+  { id: 'trail', name: 'Trail', tag: 'trail', description: 'Audit log: who changed what, and when', url: 'https://trail.pipeville.dev/', Icon: IRoute, color: 'var(--app-trail)' },
+  { id: 'docs', name: 'Docs', tag: 'docs', description: 'How the suite and its servers work', url: 'https://docs.pipeville.dev/', Icon: IBook, color: 'var(--app-docs)' },
 ];
 
 /**
- * Tools outside the suite that the app menu links to, in their own section below the apps. They are not
+ * Tools outside the suite that the app menu links to, after the apps. They are not
  * Pipeville apps (no shared sign-in, no `current`) and open in a new tab.
  */
 export const externalApps: PipevilleApp[] = [

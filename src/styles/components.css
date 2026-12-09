@@ -4,7 +4,7 @@
 .brand, .brand-words { transition: opacity 0.25s ease; }
 a.brand:hover, a.brand-words:hover { color: var(--text); text-decoration: none; opacity: 0.65; }
 .brand-words { display: flex; align-items: center; gap: 8px; color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .brand, .brand-words, .app-switcher-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .brand, .brand-words { transition: none; } }
 .brand-name { font-size: var(--text-md); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
 .brand-tag { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); border: 1px solid var(--border-strong); border-radius: var(--r-xs); padding: 0 5px; line-height: 18px; }
 .brand-sm .brand-name { font-size: var(--text-base); }

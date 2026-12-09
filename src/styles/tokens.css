@@ -90,6 +90,15 @@
   --ramp-3: #5C7BEA;
   --ramp-4: #2B4FE0;
   --ramp-5: #1C3BB8;
+  /* App colours: each app's tile in the app menu (AppSwitcher) and the sidebar header (AppBrand), under a white icon. */
+  --app-id: #2B4FE0;
+  --app-monitoring: #0F766E;
+  --app-analytics: #6D4AE0;
+  --app-logs: #334155;
+  --app-uptime: #1F7A4D;
+  --app-crm: #B4235A;
+  --app-trail: #0369A1;
+  --app-docs: #C2570C;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -148,6 +157,14 @@
     --ramp-3: #4A62C4;
     --ramp-4: #7D95FF;
     --ramp-5: #B0BEFF;
+    --app-id: #4A68F0;
+    --app-monitoring: #138A80;
+    --app-analytics: #7C5CF0;
+    --app-logs: #475569;
+    --app-uptime: #23905A;
+    --app-crm: #C42E66;
+    --app-trail: #0A7DBE;
+    --app-docs: #D2661A;
   }
 }
 
@@ -206,4 +223,12 @@
   --ramp-3: #4A62C4;
   --ramp-4: #7D95FF;
   --ramp-5: #B0BEFF;
+  --app-id: #4A68F0;
+  --app-monitoring: #138A80;
+  --app-analytics: #7C5CF0;
+  --app-logs: #475569;
+  --app-uptime: #23905A;
+  --app-crm: #C42E66;
+  --app-trail: #0A7DBE;
+  --app-docs: #D2661A;
 }

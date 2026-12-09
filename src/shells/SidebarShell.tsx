@@ -12,11 +12,13 @@ const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(n
  * `closeKey` closes the mobile drawer whenever it changes; pass the current pathname.
  * `wide`: the docs variant, a wider sidebar with denser entries for long, grouped navigation.
  */
-export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, children }: {
+export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, children }: {
   brand: ReactNode;
   /** Sidebar navigation: NavItem / NavLabel elements. */
   nav: ReactNode;
-  /** Bottom of the sidebar, e.g. <SidebarUser/>. */
+  /** The app menu, <AppSwitcher/>: a full-width button at the bottom, right above the footer. */
+  apps?: ReactNode;
+  /** Bottom of the sidebar, e.g. <SidebarUserMenu/>. */
   footer?: ReactNode;
   /** Shows a search button (sidebar + mobile bar) that calls this. */
   onSearch?: () => void;
@@ -54,7 +56,12 @@ export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Sear
           </button>
         )}
         <div className="navs">{nav}</div>
-        {footer && <div className="side-foot">{footer}</div>}
+        {(apps || footer) && (
+          <div className="side-bottom">
+            {apps}
+            {footer && <div className="side-foot">{footer}</div>}
+          </div>
+        )}
       </nav>
       <main className="main" id="main">{children}</main>
     </div>

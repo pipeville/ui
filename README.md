@@ -33,7 +33,7 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 
 | Area | Exports |
 | --- | --- |
-| Shells | `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUser`, `SidebarUserMenu` · `AppSwitcher`, `pipevilleApps` · `TopBarShell`, `TopBar`, `UserMenu`, `MenuItem`, `MenuSeparator` · `CenteredShell`, `AuthCard`, `FullPageLoader`, `CardLoader` |
+| Shells | `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUser`, `SidebarUserMenu` · `AppBrand`, `AppSwitcher`, `AppTile`, `pipevilleApps` · `TopBarShell`, `TopBar`, `UserMenu`, `MenuItem`, `MenuSeparator` · `CenteredShell`, `AuthCard`, `FullPageLoader`, `CardLoader` |
 | View headers | `PageHeader` (sidebar views: crumbs, title, description, actions) · `PageTitle` (top-bar pages) · `CardHeader` (centered cards) · `SectionHeader` (card sections, with count + actions) |
 | Buttons | `Button` (primary / secondary / danger / ghost, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` · `buttonClass()` |
 | UI kit | `Field`, `Switch`, `Checkbox` · `Alert`, `ErrorAlert`, `InlineError`, `Spinner`, `Skeleton`, `SkeletonRows`, `Empty`, `LoadError` · `Dialog`, `ConfirmDialog` · `useToast` · `Card`, `Pill`, `Avatar`, `initials()` · `Brand`, `ThemeToggle` · icons (`I*`, `Logo`) |
