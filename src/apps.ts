@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { IBell, IBook, IBuilding, IChart, IDeploy, ILogs, IPulse, IRoute, IServer, IShield, type IconProps } from './icons';
+import { IBell, IBook, IBuilding, IChart, IDeploy, IRoute, IShield, type IconProps } from './icons';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {
@@ -20,10 +20,7 @@ export interface PipevilleApp {
 /** Every Pipeville app, in menu order. */
 export const pipevilleApps: PipevilleApp[] = [
   { id: 'id', name: 'Pipeville ID', tag: 'id', description: 'Accounts, groups and app access', url: 'https://id.pipeville.dev/', Icon: IShield, color: 'var(--app-id)' },
-  { id: 'monitoring', name: 'Monitoring', tag: 'monitor', description: 'VPS, services and collection runs', url: 'https://monitoring.pipeville.dev/', Icon: IServer, color: 'var(--app-monitoring)' },
-  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Site traffic, events and funnels', url: 'https://analytics.pipeville.dev/', Icon: IChart, color: 'var(--app-analytics)' },
-  { id: 'logs', name: 'Logs', tag: 'logs', description: 'App and container logs, by project', url: 'https://logs.pipeville.dev/', Icon: ILogs, color: 'var(--app-logs)' },
-  { id: 'uptime', name: 'Uptime', tag: 'uptime', description: 'Endpoint checks and incidents', url: 'https://uptime.pipeville.dev/', Icon: IPulse, color: 'var(--app-uptime)' },
+  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Sites, servers, logs and uptime', url: 'https://analytics.pipeville.dev/', Icon: IChart, color: 'var(--app-analytics)' },
   { id: 'crm', name: 'CRM', tag: 'crm', description: 'Clients, their projects and people', url: 'https://crm.pipeville.dev/', Icon: IBuilding, color: 'var(--app-crm)' },
   { id: 'trail', name: 'Trail', tag: 'trail', description: 'Audit log: who changed what, and when', url: 'https://trail.pipeville.dev/', Icon: IRoute, color: 'var(--app-trail)' },
   { id: 'docs', name: 'Docs', tag: 'docs', description: 'How the suite and its servers work', url: 'https://docs.pipeville.dev/', Icon: IBook, color: 'var(--app-docs)' },
