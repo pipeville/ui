@@ -29,9 +29,8 @@ export function useTitle(title?: string | null) {
 
 export interface AppShellUser {
   name?: string | null;
+  /** Shown under the name in the account menu, the same in every app. */
   email?: string | null;
-  /** Second line under the name. Default: the email. */
-  meta?: ReactNode;
 }
 
 /**
@@ -96,7 +95,7 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
         searchLabel={search?.label}
         closeKey={pathname}
         footer={(
-          <SidebarUserMenu initials={initials(user.name, user.email ?? undefined)} name={user.name || user.email || 'Signed in'} meta={user.meta ?? user.email ?? undefined}>
+          <SidebarUserMenu initials={initials(user.name, user.email ?? undefined)} name={user.name || user.email || 'Signed in'} meta={user.email ?? undefined}>
             {(accountHref ?? id) && <MenuItem href={accountHref ?? `${id!.url}account`} icon={<IUser size={15} />}>Your account</MenuItem>}
             {menu}
             {onSignOut && <MenuItem icon={<ILogout size={15} />} onClick={signOut}>Sign out</MenuItem>}
