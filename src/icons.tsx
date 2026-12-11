@@ -96,3 +96,5 @@ export const ITag = (p: IconProps) => <Svg {...p}><path d="M20 12l-8 8-9-9V3h8z"
 export const IPulseOff = (p: IconProps) => <Svg strokeWidth={2} {...p}><path d="M3 12h4l2-5 3 10 2-5h7" /><path d="M2 2l20 20" strokeWidth={1.6} /></Svg>;
 export const IBook = (p: IconProps) => <Svg {...p}><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z" /><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19v-3" /><path d="M9 7.5h6" /></Svg>;
 export const ILogs = (p: IconProps) => <Svg {...p}><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 9l2.5 2.5L7 14" /><path d="M12 14h5" /></Svg>;
+export const IGlobe = (p: IconProps) => <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" /></Svg>;
+export const ICloud = (p: IconProps) => <Svg {...p}><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.4 9.1 4.75 4.75 0 0 0 7 18.5z" /></Svg>;
