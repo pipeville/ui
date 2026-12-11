@@ -1,6 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { cx, UILink } from '../provider';
-import { textClass, type TextStyle } from './text';
+import { textClass, type TextSize, type TextStyle } from './text';
 
 /**
  * Grid-based data table in a bordered, horizontally scrolling frame. `columns` is a CSS
@@ -33,9 +33,12 @@ export function TableHead({ columns, align, className, style }: { columns: React
   );
 }
 
-/** Body row. `dim` greys it out (disabled users, expired invites); `onClick` makes the whole row clickable. */
-export function TableRow({ dim, className, ...rest }: HTMLAttributes<HTMLDivElement> & { dim?: boolean }) {
-  return <div role="row" className={cx('tr', dim && 'dim', rest.onClick && 'click', className)} {...rest} />;
+/**
+ * Body row. `dim` greys it out (disabled users, expired invites); `onClick` makes the whole row clickable;
+ * `size` sets the text size of every cell (a dense log row in `xs`).
+ */
+export function TableRow({ dim, size, className, ...rest }: HTMLAttributes<HTMLDivElement> & { dim?: boolean; size?: TextSize }) {
+  return <div role="row" className={cx('tr', dim && 'dim', size && `text-${size}`, rest.onClick && 'click', className)} {...rest} />;
 }
 
 /** Body row that is a link to a detail page: the whole row navigates, and keeps the text colour. */
@@ -47,6 +50,6 @@ export function TableLinkRow({ href, dim, className, title, children }: { href: 
  * One cell. Takes the Text style props for its content (`tone="muted"`, `mono`, `size="sm"`, `align="end"`);
  * `numeric` lines digits up in a column. `truncate` cuts long content with an ellipsis instead of widening the column.
  */
-export function TableCell({ size, tone, weight, mono, truncate, align, nowrap, numeric, className, ...rest }: HTMLAttributes<HTMLSpanElement> & Omit<TextStyle, 'block' | 'grow'> & { numeric?: boolean }) {
-  return <span role="cell" className={cx(textClass({ size, tone, weight, mono, truncate, align, nowrap }), truncate && 'min-0', numeric && 'num', className)} {...rest} />;
+export function TableCell({ size, tone, weight, mono, truncate, align, nowrap, numeric, breakAnywhere, className, ...rest }: HTMLAttributes<HTMLSpanElement> & Omit<TextStyle, 'block' | 'grow'>) {
+  return <span role="cell" className={cx(textClass({ size, tone, weight, mono, truncate, align, nowrap, numeric, breakAnywhere }), truncate && 'min-0', className)} {...rest} />;
 }

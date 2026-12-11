@@ -40,8 +40,13 @@ export function InlineError({ children }: { children: ReactNode }) {
   return <p className="inline-error" role="alert"><IAlert size={16} /><span>{children}</span></p>;
 }
 
-export function Skeleton({ w = '100%', h = 14, round, className, style }: { w?: number | string; h?: number; round?: boolean; className?: string; style?: CSSProperties }) {
-  return <span className={cx('skel', round && 'skeleton-avatar', className)} style={{ width: w, height: h, ...style }} aria-hidden="true" />;
+export function Skeleton({ w = '100%', h = 14, round, card, className, style }: {
+  w?: number | string; h?: number; round?: boolean;
+  /** A card's corner radius, for a placeholder in place of a whole card. */
+  card?: boolean;
+  className?: string; style?: CSSProperties;
+}) {
+  return <span className={cx('skel', round && 'skeleton-avatar', card && 'skel-card', className)} style={{ width: w, height: h, ...style }} aria-hidden="true" />;
 }
 
 /** Placeholder list rows (avatar + two lines) while a list loads. */
@@ -61,11 +66,15 @@ export function SkeletonRows({ rows = 4, pad = '12px 18px' }: { rows?: number; p
   );
 }
 
-export function Empty({ icon, title, children, action }: { icon?: ReactNode; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
+/**
+ * Placeholder for a list or card with nothing in it: a bold `title` and a muted line under it, or only the
+ * muted line (`<Empty>Nothing collected yet.</Empty>`). `icon` and `action` dress it up for a whole page.
+ */
+export function Empty({ icon, title, children, action }: { icon?: ReactNode; title?: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="empty">
       {icon && <span className="empty-icon">{icon}</span>}
-      <b>{title}</b>
+      {title && <b>{title}</b>}
       {children && <span>{children}</span>}
       {action && <div className="mt-8">{action}</div>}
     </div>

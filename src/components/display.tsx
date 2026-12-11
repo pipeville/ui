@@ -37,25 +37,36 @@ export function Card({ as: Tag = 'div', lg, danger, padded, subtle, elevated, wi
   );
 }
 
-/** Padded block inside a bare Card, for a form or prose between section rows. */
-export function CardBody({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx('card-body', className)} {...rest} />;
+/** Padded block inside a bare Card, for a form or prose between section rows. `compact` pads 16px (a chart, a loading placeholder). */
+export function CardBody({ compact, className, ...rest }: HTMLAttributes<HTMLDivElement> & { compact?: boolean }) {
+  return <div className={cx('card-body', compact && 'compact', className)} {...rest} />;
 }
 
 /**
  * One row of a bare Card: a flex row with a divider above it. `lg` is the roomier account-page row,
  * `foot` the grey closing row for a summary or a quiet action. `justify="between"` for label + value.
  */
-export function CardRow({ lg, foot, justify, align, wrap, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
-  lg?: boolean; foot?: boolean; justify?: 'between' | 'end'; align?: 'start' | 'baseline'; wrap?: boolean;
+export function CardRow({ lg, compact, foot, justify, align, wrap, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
+  lg?: boolean;
+  /** Tighter 8px 16px row with a 10px gap: a bar of controls (a property picker) under a chart. */
+  compact?: boolean;
+  foot?: boolean; justify?: 'between' | 'end'; align?: 'start' | 'baseline'; wrap?: boolean;
 }) {
   return (
     <div
-      className={cx('row', lg && 'lg', foot && 'foot', justify === 'between' ? 'justify-between' : justify === 'end' ? 'justify-end' : undefined,
+      className={cx('row', lg && 'lg', compact && 'compact', foot && 'foot', justify === 'between' ? 'justify-between' : justify === 'end' ? 'justify-end' : undefined,
         align === 'start' ? 'items-start' : align === 'baseline' ? 'items-baseline' : undefined, wrap && 'wrap', className)}
       {...rest}
     />
   );
+}
+
+/**
+ * The small faint closing line of a report card: a source credit, "Newest 50 of 1,204", a note on the
+ * chart above. Children sit at both ends (put an empty span first to push a lone item right).
+ */
+export function CardFoot({ as: Tag = 'div', className, ...rest }: HTMLAttributes<HTMLElement> & { as?: 'div' | 'p' }) {
+  return <Tag className={cx('card-foot', className)} {...rest} />;
 }
 
 export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad';
@@ -127,4 +138,13 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
   );
   const cls = cx('identity', `identity-${size}`, grow && 'grow', className);
   return href ? <UILink href={href} className={cx(cls, 'identity-link')}>{body}</UILink> : <span className={cls}>{body}</span>;
+}
+
+/**
+ * Preformatted monospace text in a sunken box: a snippet to copy, a request body, raw JSON. Long lines
+ * wrap unless `nowrap` (then the box scrolls sideways, for code that must stay on one line); `scroll`
+ * caps the height and scrolls the rest.
+ */
+export function CodeBlock({ nowrap, scroll, className, ...rest }: HTMLAttributes<HTMLPreElement> & { nowrap?: boolean; scroll?: boolean }) {
+  return <pre className={cx('code-block', nowrap && 'code-nowrap', scroll && 'code-scroll', className)} {...rest} />;
 }

@@ -3,8 +3,7 @@ import { cx } from '../provider';
 
 /**
  * A floating panel under a trigger, for content a Menu can't hold: forms, pickers, custom items.
- * Pair it with `usePopover()`: put `anchor` on a `relative` wrapper holding the trigger and the
- * Popover, toggle with `setOpen`. Outside clicks and Escape close it. Give `onSubmit` to make the
+ * Pair it with `usePopover()`: wrap the trigger and the Popover in a PopoverAnchor given `anchor`, toggle with `setOpen`. Outside clicks and Escape close it. Give `onSubmit` to make the
  * panel a padded form (inputs and buttons in a column); `padded` gives a plain panel the same layout.
  */
 export function Popover({ open, align = 'start', onSubmit, padded, label, className, children }: {
@@ -23,6 +22,14 @@ export function Popover({ open, align = 'start', onSubmit, padded, label, classN
   return onSubmit
     ? <form className={cls} aria-label={label} onSubmit={onSubmit}>{children}</form>
     : <div className={cls} role="dialog" aria-label={label}>{children}</div>;
+}
+
+/**
+ * The wrapper a Popover positions against: holds its trigger and the Popover, and takes `anchor` from
+ * `usePopover()` so clicks inside don't close it.
+ */
+export function PopoverAnchor({ anchor, className, children }: { anchor: (el: HTMLElement | null) => void; className?: string; children: ReactNode }) {
+  return <div ref={anchor} className={cx('relative', className)}>{children}</div>;
 }
 
 /** A row in a Popover list. `active` marks the current choice. */

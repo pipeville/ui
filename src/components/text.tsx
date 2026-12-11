@@ -26,17 +26,21 @@ export type TextProps = HTMLAttributes<HTMLElement> & {
   grow?: boolean;
   /** Keep on one line without cutting it (a date, a count next to a truncated name). */
   nowrap?: boolean;
+  /** Tabular digits, so numbers line up in a column or don't jitter as they change. */
+  numeric?: boolean;
+  /** Let a long unbroken string (a URL, a path, an ID) wrap anywhere instead of overflowing. */
+  breakAnywhere?: boolean;
   htmlFor?: string;
 };
 
-export type TextStyle = Pick<TextProps, 'size' | 'tone' | 'weight' | 'mono' | 'truncate' | 'align' | 'block' | 'grow' | 'nowrap'>;
+export type TextStyle = Pick<TextProps, 'size' | 'tone' | 'weight' | 'mono' | 'truncate' | 'align' | 'block' | 'grow' | 'nowrap' | 'numeric' | 'breakAnywhere'>;
 
 /** @internal Class list for the Text style props (Text, TextLink, TableCell). */
-export function textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap }: TextStyle) {
+export function textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere }: TextStyle) {
   return cx(
     size && `text-${size}`, tone && toneClass[tone], weight && (weight === 'regular' ? 'regular' : weight),
     mono && 'mono', truncate && 'trunc', align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : undefined,
-    block && 'block', grow && 'grow', nowrap && 'nowrap',
+    block && 'block', grow && 'grow', nowrap && 'nowrap', numeric && 'num', breakAnywhere && 'break-all',
   );
 }
 
@@ -44,16 +48,16 @@ export function textClass({ size, tone, weight, mono, truncate, align, block, gr
  * Any run of UI text on the type scale: `<Text tone="muted" size="sm">` for secondary text,
  * `<Text weight="medium" truncate>` for a name in a row. Renders a span unless `as` says otherwise.
  */
-export function Text({ as: Tag = 'span', size, tone, weight, mono, truncate, align, block, grow, nowrap, className, ...rest }: TextProps) {
-  return <Tag className={cx(textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap }), className)} {...rest} />;
+export function Text({ as: Tag = 'span', size, tone, weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere, className, ...rest }: TextProps) {
+  return <Tag className={cx(textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere }), className)} {...rest} />;
 }
 
 /**
  * A link that reads as text: body colour, accent on hover. For a name or title in a row that opens its
  * page (an app in a group, a site in a list). Takes the same style props as Text; navigates with the app's link.
  */
-export function TextLink({ size, tone, weight, mono, truncate, align, block, grow, nowrap, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & TextStyle & { href: string }) {
-  return <UILink className={cx(textClass({ size, tone: tone ?? 'default', weight, mono, truncate, align, block, grow, nowrap }), className)} {...rest} />;
+export function TextLink({ size, tone, weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & TextStyle & { href: string }) {
+  return <UILink className={cx(textClass({ size, tone: tone ?? 'default', weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere }), className)} {...rest} />;
 }
 
 /**

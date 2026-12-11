@@ -74,6 +74,9 @@ export function ActionMenu({ label, children }: { label: string; children: React
 
 export const MenuSeparator = () => <div className="sep" role="separator" />;
 
+/** A small uppercase heading over a group of MenuItems ("Service", "Source"), or a quiet note in a Menu ("No saved views yet"). */
+export const MenuLabel = ({ children }: { children: ReactNode }) => <div className="menu-label" role="presentation">{children}</div>;
+
 const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
   { value: 'system', label: 'System', Icon: IMonitor },
   { value: 'light', label: 'Light', Icon: ISun },

@@ -19,13 +19,13 @@ export { Field, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Tex
 export { Dialog, ConfirmDialog } from './components/Dialog';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast';
 export { AppBrand, AppTile, Brand, shortAppName, ThemeToggle } from './components/Brand';
-export { Card, CardBody, CardRow, Identity, AppLogo, Pill, Avatar, initials, type CardProps, type PillTone } from './components/display';
+export { Card, CardBody, CardRow, CardFoot, Identity, AppLogo, Pill, Avatar, CodeBlock, initials, type CardProps, type PillTone } from './components/display';
 export {
   Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, RowTitle, SettingRow, PickList, PickItem, Kbd,
   type IconTileTone,
 } from './components/primitives';
 export { Table, TableHead, TableRow, TableLinkRow, TableCell, type ColumnAlign } from './components/Table';
-export { Popover, PopoverItem, PopoverSeparator } from './components/Popover';
+export { Popover, PopoverAnchor, PopoverItem, PopoverSeparator } from './components/Popover';
 export {
   Stat, StatGrid, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
   type DotTone, type ChartTooltipRow,
@@ -39,7 +39,7 @@ export { Breadcrumbs, PageHeader, PageTitle, CardHeader, SectionHeader, type Cru
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell';
-export { Menu, MenuItem, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu';
+export { Menu, MenuItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell';
 export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell';
 export { AppSwitcher } from './components/AppSwitcher';

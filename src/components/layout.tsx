@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, ElementType, FormHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
 import { cx } from '../provider';
 
 /** Spacing steps, in pixels. They match the `gap-*` utility classes. */
@@ -9,7 +9,7 @@ export type FlexJustify = 'start' | 'center' | 'end' | 'between';
 const alignClass: Record<FlexAlign, string> = { start: 'items-start', center: 'items-center', end: 'items-end', baseline: 'items-baseline', stretch: 'items-stretch' };
 const justifyClass: Record<FlexJustify, string | undefined> = { start: undefined, center: 'justify-center', end: 'justify-end', between: 'justify-between' };
 
-type FlexProps = HTMLAttributes<HTMLElement> & {
+type FlexProps = HTMLAttributes<HTMLElement> & Pick<FormHTMLAttributes<HTMLFormElement>, 'noValidate'> & {
   gap?: Gap;
   align?: FlexAlign;
   justify?: FlexJustify;
@@ -17,21 +17,26 @@ type FlexProps = HTMLAttributes<HTMLElement> & {
   wrap?: boolean;
   /** Take the free space in a parent row (flex: 1, min-width: 0). */
   grow?: boolean;
-  as?: 'div' | 'span' | 'section' | 'ul' | 'ol' | 'li' | 'header' | 'footer' | 'nav';
+  /** Let it shrink below its content in a parent row (min-width: 0), so long text inside can truncate. */
+  shrink?: boolean;
+  ref?: Ref<HTMLElement>;
+  as?: 'div' | 'span' | 'section' | 'ul' | 'ol' | 'li' | 'header' | 'footer' | 'nav' | 'form';
 };
 
-function flexClass(dir: 'row' | 'col', { gap, align, justify, wrap, grow }: Pick<FlexProps, 'gap' | 'align' | 'justify' | 'wrap' | 'grow'>) {
-  return cx(dir === 'col' ? 'flex col' : 'flex', `gap-${gap}`, align && alignClass[align], justify && justifyClass[justify], wrap && 'wrap', grow && 'grow');
+function flexClass(dir: 'row' | 'col', { gap, align, justify, wrap, grow, shrink }: Pick<FlexProps, 'gap' | 'align' | 'justify' | 'wrap' | 'grow' | 'shrink'>) {
+  return cx(dir === 'col' ? 'flex col' : 'flex', `gap-${gap}`, align && alignClass[align], justify && justifyClass[justify], wrap && 'wrap', grow && 'grow', shrink && 'min-0');
 }
 
 /** Vertical flex column: children one under another with an even gap (default 12px). */
-export function Stack({ gap = 12, align, justify, wrap, grow, as: Tag = 'div', className, ...rest }: FlexProps) {
-  return <Tag className={cx(flexClass('col', { gap, align, justify, wrap, grow }), className)} {...rest} />;
+export function Stack({ gap = 12, align, justify, wrap, grow, shrink, as = 'div', className, ...rest }: FlexProps) {
+  const Tag = as as ElementType;
+  return <Tag className={cx(flexClass('col', { gap, align, justify, wrap, grow, shrink }), className)} {...rest} />;
 }
 
 /** Horizontal flex row, vertically centered, with an even gap (default 8px). */
-export function Row({ gap = 8, align = 'center', justify, wrap, grow, as: Tag = 'div', className, ...rest }: FlexProps) {
-  return <Tag className={cx(flexClass('row', { gap, align, justify, wrap, grow }), className)} {...rest} />;
+export function Row({ gap = 8, align = 'center', justify, wrap, grow, shrink, as = 'div', className, ...rest }: FlexProps) {
+  const Tag = as as ElementType;
+  return <Tag className={cx(flexClass('row', { gap, align, justify, wrap, grow, shrink }), className)} {...rest} />;
 }
 
 /** Empty element that takes the free space in a Row or Toolbar, pushing what follows to the end. */
