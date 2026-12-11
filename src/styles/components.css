@@ -405,3 +405,12 @@ a.identity-link:hover .identity-name { text-decoration: underline; text-underlin
 .search-hinted { position: relative; }
 .search-hinted input { padding-right: 34px; }
 .search-hint { position: absolute; right: 8px; top: 7px; }
+
+/* SearchInput icon */
+.search-icon { position: relative; display: block; }
+.search-icon > svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+.search-icon input { padding-left: 33px; }
+
+/* ExternalLink */
+.ext-link { display: inline-flex; align-items: center; gap: 4px; }
+.ext-link-lead { gap: 8px; }

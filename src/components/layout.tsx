@@ -72,8 +72,8 @@ export function Column({ side, className, ...rest }: HTMLAttributes<HTMLDivEleme
 /**
  * The row of controls above a list or table: filters on the left; a SearchInput inside moves to the
  * right end (and to its own full-width line on phones). Put a Spacer before anything else that
- * should sit at the end.
+ * should sit at the end. `gap` tightens it (default 12px) when it holds many controls.
  */
-export function Toolbar({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('toolbar', className)}>{children}</div>;
+export function Toolbar({ gap, className, children }: { gap?: Gap; className?: string; children: ReactNode }) {
+  return <div className={cx('toolbar', gap !== undefined && `gap-${gap}`, className)}>{children}</div>;
 }

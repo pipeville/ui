@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import { IExternal } from '../icons';
 import { cx, UILink } from '../provider';
 
 export type TextSize = '2xs' | 'xs' | 'sm' | 'base' | 'md';
@@ -58,6 +59,19 @@ export function Text({ as: Tag = 'span', size, tone, weight, mono, truncate, ali
  */
 export function TextLink({ size, tone, weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & TextStyle & { href: string }) {
   return <UILink className={cx(textClass({ size, tone: tone ?? 'default', weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere }), className)} {...rest} />;
+}
+
+/**
+ * A link to another site, in a new tab, with the external-link icon after the text (or before it with
+ * `iconFirst`, for a list of destinations). Accent coloured like any link.
+ */
+export function ExternalLink({ iconFirst, className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; iconFirst?: boolean }) {
+  const icon = <IExternal size={iconFirst ? 14 : 13} aria-hidden="true" />;
+  return (
+    <a target="_blank" rel="noreferrer noopener" className={cx('ext-link', iconFirst && 'ext-link-lead', className)} {...rest}>
+      {iconFirst && icon}{children}{!iconFirst && icon}
+    </a>
+  );
 }
 
 /**

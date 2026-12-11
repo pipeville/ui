@@ -11,7 +11,7 @@ export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonPro
 
 // Layout and text
 export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, type Gap, type FlexAlign, type FlexJustify } from './components/layout';
-export { Text, TextLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text';
+export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text';
 
 // UI kit
 export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback';

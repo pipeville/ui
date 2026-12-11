@@ -1,4 +1,5 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { ISearch } from '../icons';
 import { cx } from '../provider';
 
 export type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -88,17 +89,20 @@ export function Fieldset({ legend, hint, className, children }: { legend: ReactN
 /**
  * The filter box of a list: a small search input with a visually hidden label. In a Toolbar it sits
  * at the right end. `onChange` gets the text. `shortcut` shows a key hint inside it while it's empty
- * (`<Kbd>/</Kbd>`); wire the key itself with useHotkey and `ref`.
+ * (`<Kbd>/</Kbd>`); wire the key itself with useHotkey and `ref`. `icon` puts a magnifier in front.
  */
-export function SearchInput({ label, value, onChange, shortcut, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'> & {
+export function SearchInput({ label, value, onChange, shortcut, icon, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'> & {
   /** Accessible name (not shown). */
   label: string; value: string; onChange: (value: string) => void;
   shortcut?: ReactNode;
+  /** A search icon inside the box, on the left. */
+  icon?: boolean;
   ref?: Ref<HTMLInputElement>;
 }) {
   return (
-    <label className={cx('search', shortcut ? 'search-hinted' : undefined, className)}>
+    <label className={cx('search', icon ? 'search-icon' : undefined, shortcut ? 'search-hinted' : undefined, className)}>
       <span className="sr-only">{label}</span>
+      {icon && <ISearch size={15} aria-hidden="true" />}
       <input className="in sm" type="search" value={value} onChange={(e) => onChange(e.target.value)} {...rest} />
       {shortcut && !value && <span className="search-hint" aria-hidden="true">{shortcut}</span>}
     </label>
