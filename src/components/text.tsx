@@ -1,19 +1,19 @@
-import type { HTMLAttributes } from 'react';
-import { cx } from '../provider';
+import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import { cx, UILink } from '../provider';
 
 export type TextSize = '2xs' | 'xs' | 'sm' | 'base' | 'md';
 export type TextTone = 'default' | 'secondary' | 'muted' | 'faint' | 'ok' | 'warn' | 'bad' | 'accent';
 export type TextWeight = 'regular' | 'medium' | 'semibold';
 
 const toneClass: Record<TextTone, string | undefined> = {
-  default: undefined, secondary: 'text-2', muted: 'muted', faint: 'faint', ok: 'ok-text', warn: 'warn-text', bad: 'bad-text', accent: 'accent-text',
+  default: 'text', secondary: 'text-2', muted: 'muted', faint: 'faint', ok: 'ok-text', warn: 'warn-text', bad: 'bad-text', accent: 'accent-text',
 };
 
 export type TextProps = HTMLAttributes<HTMLElement> & {
   as?: 'span' | 'p' | 'div' | 'label' | 'strong' | 'small';
   /** Type scale step. Omit to inherit. */
   size?: TextSize;
-  /** Colour. `muted` for secondary UI text, `faint` for meta. Omit to inherit. */
+  /** Colour. `default` is the body text colour (e.g. an email inside muted text), `muted` secondary UI text, `faint` meta. Omit to inherit. */
   tone?: TextTone;
   weight?: TextWeight;
   mono?: boolean;
@@ -22,24 +22,46 @@ export type TextProps = HTMLAttributes<HTMLElement> & {
   align?: 'start' | 'center' | 'end';
   /** display: block (for a span on its own line). */
   block?: boolean;
+  /** Take the free space in a Row (flex: 1, min-width: 0), e.g. the description between a chip and a button. */
+  grow?: boolean;
+  /** Keep on one line without cutting it (a date, a count next to a truncated name). */
+  nowrap?: boolean;
   htmlFor?: string;
 };
+
+export type TextStyle = Pick<TextProps, 'size' | 'tone' | 'weight' | 'mono' | 'truncate' | 'align' | 'block' | 'grow' | 'nowrap'>;
+
+/** @internal Class list for the Text style props (Text, TextLink, TableCell). */
+export function textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap }: TextStyle) {
+  return cx(
+    size && `text-${size}`, tone && toneClass[tone], weight && (weight === 'regular' ? 'regular' : weight),
+    mono && 'mono', truncate && 'trunc', align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : undefined,
+    block && 'block', grow && 'grow', nowrap && 'nowrap',
+  );
+}
 
 /**
  * Any run of UI text on the type scale: `<Text tone="muted" size="sm">` for secondary text,
  * `<Text weight="medium" truncate>` for a name in a row. Renders a span unless `as` says otherwise.
  */
-export function Text({ as: Tag = 'span', size, tone, weight, mono, truncate, align, block, className, ...rest }: TextProps) {
-  return (
-    <Tag
-      className={cx(
-        size && `text-${size}`, tone && toneClass[tone], weight && (weight === 'regular' ? 'regular' : weight),
-        mono && 'mono', truncate && 'trunc', align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : undefined,
-        block && 'block', className,
-      )}
-      {...rest}
-    />
-  );
+export function Text({ as: Tag = 'span', size, tone, weight, mono, truncate, align, block, grow, nowrap, className, ...rest }: TextProps) {
+  return <Tag className={cx(textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap }), className)} {...rest} />;
+}
+
+/**
+ * A link that reads as text: body colour, accent on hover. For a name or title in a row that opens its
+ * page (an app in a group, a site in a list). Takes the same style props as Text; navigates with the app's link.
+ */
+export function TextLink({ size, tone, weight, mono, truncate, align, block, grow, nowrap, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & TextStyle & { href: string }) {
+  return <UILink className={cx(textClass({ size, tone: tone ?? 'default', weight, mono, truncate, align, block, grow, nowrap }), className)} {...rest} />;
+}
+
+/**
+ * An icon in one of the text tones, as a box without a line height, so it centres in a Row or an
+ * OptionButton: `<Glyph tone="ok"><ICheck size={14} /></Glyph>`.
+ */
+export function Glyph({ tone, className, children }: { tone?: TextTone; className?: string; children: ReactNode }) {
+  return <span className={cx('glyph', tone && toneClass[tone], className)} aria-hidden="true">{children}</span>;
 }
 
 /** Small faint monospace line for facts about a view: "12 users · 3 groups", "ref 8f2c41d0", a build version. */

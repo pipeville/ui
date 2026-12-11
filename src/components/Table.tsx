@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { cx, UILink } from '../provider';
+import { textClass, type TextStyle } from './text';
 
 /**
  * Grid-based data table in a bordered, horizontally scrolling frame. `columns` is a CSS
@@ -42,6 +43,10 @@ export function TableLinkRow({ href, dim, className, title, children }: { href: 
   return <UILink href={href} role="row" title={title} className={cx('tr click link', dim && 'dim', className)}>{children}</UILink>;
 }
 
-export function TableCell({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
-  return <span role="cell" className={className} {...rest} />;
+/**
+ * One cell. Takes the Text style props for its content (`tone="muted"`, `mono`, `size="sm"`, `align="end"`);
+ * `numeric` lines digits up in a column. `truncate` cuts long content with an ellipsis instead of widening the column.
+ */
+export function TableCell({ size, tone, weight, mono, truncate, align, nowrap, numeric, className, ...rest }: HTMLAttributes<HTMLSpanElement> & Omit<TextStyle, 'block' | 'grow'> & { numeric?: boolean }) {
+  return <span role="cell" className={cx(textClass({ size, tone, weight, mono, truncate, align, nowrap }), truncate && 'min-0', numeric && 'num', className)} {...rest} />;
 }

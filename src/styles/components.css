@@ -104,6 +104,7 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .av.lg { width: 48px; height: 48px; font-size: 16px; }
 .av.sm { width: 24px; height: 24px; font-size: 10px; }
 .app-ini { width: 36px; height: 36px; border-radius: 9px; background: var(--surface-3); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: var(--text-base); font-weight: var(--weight-semibold); flex: none; overflow: hidden; }
+.app-ini-lg { width: 40px; height: 40px; border-radius: 10px; }
 .app-ini img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Cards / rows ---------- */
@@ -136,6 +137,9 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .skeleton-avatar { border-radius: var(--r-pill); flex: none; }
 .dialog-desc { color: var(--muted); font-size: var(--text-base); line-height: 1.5; }
 .fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px; }
+.disclosure > summary { cursor: pointer; font-size: var(--text-sm); color: var(--muted); }
+.disclosure > summary:hover { color: var(--text); }
+.disclosure-body { margin-top: 12px; }
 .fieldset > legend { padding: 0; margin-bottom: 6px; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text); }
 .loading-line { display: inline-flex; align-items: center; gap: 10px; font-size: var(--text-sm); color: var(--muted); }
 .card-loader { align-items: center; padding: 48px 28px; }
@@ -203,6 +207,7 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 
 /* ---------- Icon tiles / small decorations ---------- */
 .context-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--muted); background: var(--surface-3); border-radius: var(--r-pill); padding: 3px 10px; }
+.flex:not(.col) > .context-pill { align-self: auto; }
 .round-icon { width: 48px; height: 48px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
 .round-icon.ok { background: var(--ok-soft); color: var(--ok); }
 .square-icon { width: 44px; height: 44px; border-radius: var(--r-xl); display: flex; align-items: center; justify-content: center; }
@@ -351,11 +356,15 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 /* ---------- Card options (Card padded / elevated / width / center) ---------- */
 .card-pad { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
 .card-pad-lg { gap: 20px; padding: 28px; }
+.card-pad-sm { gap: 12px; padding: 18px; }
+.card-subtle { background: var(--surface-2); }
 .card-elevated { box-shadow: var(--shadow-card); }
 .card-w-sm { width: 100%; max-width: 392px; }
 .card-w-md { width: 100%; max-width: 408px; }
 .card-w-lg { width: 100%; max-width: 640px; }
+.card-w-xl { width: 100%; max-width: 720px; }
 .card-center { align-items: center; text-align: center; }
+.card-center > .flex.col { align-self: stretch; }
 @media (max-width: 640px) { .card-pad-lg { padding: 22px 18px; } }
 
 /* ---------- Identity (avatar + name + detail) ---------- */

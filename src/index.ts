@@ -11,15 +11,15 @@ export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonPro
 
 // Layout and text
 export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, type Gap, type FlexAlign, type FlexJustify } from './components/layout';
-export { Text, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text';
+export { Text, TextLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text';
 
 // UI kit
 export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback';
-export { Field, Switch, Checkbox, Fieldset, SearchInput, Select, Textarea, type FieldProps, type FieldControlProps, type SelectOption } from './components/form';
+export { Field, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input, type FieldProps, type FieldControlProps, type SelectOption } from './components/form';
 export { Dialog, ConfirmDialog } from './components/Dialog';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast';
 export { AppBrand, AppTile, Brand, shortAppName, ThemeToggle } from './components/Brand';
-export { Card, CardBody, CardRow, Identity, Pill, Avatar, initials, type CardProps, type PillTone } from './components/display';
+export { Card, CardBody, CardRow, Identity, AppLogo, Pill, Avatar, initials, type CardProps, type PillTone } from './components/display';
 export {
   Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, RowTitle, SettingRow, PickList, PickItem, Kbd,
   type IconTileTone,
@@ -35,7 +35,7 @@ export { DigitsInput, CodeInput } from './components/CodeInput';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette';
 
 // View headers
-export { PageHeader, PageTitle, CardHeader, SectionHeader, type Crumb } from './components/headers';
+export { Breadcrumbs, PageHeader, PageTitle, CardHeader, SectionHeader, type Crumb } from './components/headers';
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell';

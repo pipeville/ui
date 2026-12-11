@@ -3,22 +3,28 @@ import { cx, UILink } from '../provider';
 
 export interface Crumb { label: ReactNode; href?: string }
 
+/** Breadcrumb trail: links back up the hierarchy, then the current page. PageHeader renders one from `crumbs`; use it alone for loading and error states. */
+export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  return (
+    <nav className="crumbs" aria-label="Breadcrumb">
+      {items.map((c, i) => (
+        <Fragment key={i}>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {c.href ? <UILink href={c.href}>{c.label}</UILink> : <span>{c.label}</span>}
+        </Fragment>
+      ))}
+    </nav>
+  );
+}
+
 /**
  * Header of a view inside the sidebar shell: optional breadcrumbs, title, description and actions.
  * `crumbs` takes a list of `{ label, href }` (slashes go in between) or your own nodes.
  */
 export function PageHeader({ title, description, actions, crumbs }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; crumbs?: Crumb[] | ReactNode }) {
-  const trail = Array.isArray(crumbs)
-    ? (crumbs as Crumb[]).map((c, i) => (
-      <Fragment key={i}>
-        {i > 0 && <span aria-hidden="true">/</span>}
-        {c.href ? <UILink href={c.href}>{c.label}</UILink> : <span>{c.label}</span>}
-      </Fragment>
-    ))
-    : crumbs;
   return (
     <>
-      {crumbs && <nav className="crumbs" aria-label="Breadcrumb">{trail}</nav>}
+      {Array.isArray(crumbs) ? <Breadcrumbs items={crumbs as Crumb[]} /> : crumbs && <nav className="crumbs" aria-label="Breadcrumb">{crumbs}</nav>}
       <div className="page-head">
         <div>
           <h1>{title}</h1>

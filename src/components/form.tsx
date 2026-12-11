@@ -51,12 +51,26 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
   );
 }
 
-export function Checkbox({ children, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { children: ReactNode }) {
+export function Checkbox({ children, description, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+  children: ReactNode;
+  /** Muted line under the label that explains the option. */
+  description?: ReactNode;
+}) {
   return (
     <label className={cx('check', className)}>
       <input type="checkbox" {...rest} />
-      {children}
+      {description ? <span>{children} <span className="mut block">{description}</span></span> : children}
     </label>
+  );
+}
+
+/** Collapsed extra content behind a muted summary line ("Advanced", "Raw JSON"). Native <details>, so it works without JS. */
+export function Disclosure({ summary, open, className, children }: { summary: ReactNode; open?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <details className={cx('disclosure', className)} open={open}>
+      <summary>{summary}</summary>
+      <div className="disclosure-body">{children}</div>
+    </details>
   );
 }
 
@@ -104,6 +118,14 @@ export function Select<T extends string>({ options, value, onChange, label, size
   );
   if (!label) return select;
   return <label className="select-inline">{label}{select}</label>;
+}
+
+/**
+ * A bare text input in the kit's style, for a Field `control` that adds something under the input (a strength
+ * meter) or an input outside a form row. Most inputs should be a Field.
+ */
+export function Input({ size, mono, invalid, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & { size?: 'sm' | 'md'; mono?: boolean; invalid?: boolean }) {
+  return <input className={cx('in', size, mono && 'mono', className)} aria-invalid={invalid || rest['aria-invalid'] || undefined} {...rest} />;
 }
 
 /** Multi-line text input in the kit's input style. `mono` for keys, JSON and other machine text. */

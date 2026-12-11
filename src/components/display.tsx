@@ -2,20 +2,23 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cx, UILink } from '../provider';
 
 export type CardProps = HTMLAttributes<HTMLElement> & {
-  as?: 'div' | 'section' | 'article';
+  as?: 'div' | 'section' | 'article' | 'form';
   /** Larger corner radius (account pages, centered cards). */
   lg?: boolean;
   /** Danger-zone styling: red border and section title. */
   danger?: boolean;
   /**
-   * Pads the card and stacks its children: `true` 20px 24px with a 16px gap, `'lg'` 28px with a 20px gap
-   * (the sign-in card). Leave it off for a card made of SectionHeader + CardRow / Table rows, which pad themselves.
+   * Pads the card and stacks its children: `true` 20px 24px with a 16px gap, `'sm'` 18px with a 12px gap (an
+   * inline form above a list), `'lg'` 28px with a 20px gap (the sign-in card). Leave it off for a card made of
+   * SectionHeader + CardRow / Table rows, which pad themselves.
    */
-  padded?: boolean | 'lg';
+  padded?: boolean | 'sm' | 'lg';
+  /** Grey background instead of the surface colour: a form panel that sits above a list. */
+  subtle?: boolean;
   /** Soft drop shadow, for a card that stands alone on the page background. */
   elevated?: boolean;
-  /** Caps the width and fills up to it: sm 392px, md 408px, lg 640px. */
-  width?: 'sm' | 'md' | 'lg';
+  /** Caps the width and fills up to it: sm 392px, md 408px, lg 640px, xl 720px. */
+  width?: 'sm' | 'md' | 'lg' | 'xl';
   /** Centers children and text (confirmation and problem cards). */
   center?: boolean;
 };
@@ -24,10 +27,10 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
  * Bordered surface: the one card component. Bare, it holds section headers and rows; `padded`,
  * `elevated`, `width` and `center` turn it into a standalone card (AuthCard is the sign-in preset).
  */
-export function Card({ as: Tag = 'div', lg, danger, padded, elevated, width, center, className, ...rest }: CardProps) {
+export function Card({ as: Tag = 'div', lg, danger, padded, subtle, elevated, width, center, className, ...rest }: CardProps) {
   return (
     <Tag
-      className={cx('card', lg && 'lg', danger && 'danger-card', padded && (padded === 'lg' ? 'card-pad card-pad-lg' : 'card-pad'),
+      className={cx('card', lg && 'lg', danger && 'danger-card', padded && cx('card-pad', padded !== true && `card-pad-${padded}`), subtle && 'card-subtle',
         elevated && 'card-elevated', width && `card-w-${width}`, center && 'card-center', className)}
       {...rest}
     />
@@ -66,6 +69,20 @@ export function Avatar({ initials, size, dark, className }: { initials: string; 
   return <span className={cx('av', dark && 'dark', size, className)} aria-hidden="true">{initials}</span>;
 }
 
+/**
+ * The mark of a third-party app (an OIDC client, a client's site): its logo when there is one, else one or
+ * two letters from its name on a grey tile. md is 36px (lists, cards), lg 40px (the sign-in banner).
+ */
+export function AppLogo({ name, src, size = 'md', className }: { name: string; src?: string | null; size?: 'md' | 'lg'; className?: string }) {
+  const words = name.trim().split(/\s+/);
+  const letters = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0, 1).toUpperCase();
+  return (
+    <span className={cx('app-ini', size === 'lg' && 'app-ini-lg', className)} aria-hidden="true">
+      {src ? <img src={src} alt="" referrerPolicy="no-referrer" /> : letters}
+    </span>
+  );
+}
+
 /** Two-letter initials from a name, falling back to the local part of an email address. */
 export function initials(name: string | null | undefined, email?: string) {
   const src = (name || '').trim() || (email || '').split('@')[0];
@@ -79,7 +96,7 @@ export function initials(name: string | null | undefined, email?: string) {
  * A person: initials avatar, name, and a muted second line (usually the email). Links the whole block
  * with `href`. Use it in table cells, member lists and "continue as" panels.
  */
-export function Identity({ name, detail, initials: ini, email, avatar = 'default', size = 'md', suffix, href, className }: {
+export function Identity({ name, detail, initials: ini, email, avatar = 'default', size = 'md', suffix, href, grow, className }: {
   name: ReactNode;
   /** Second line: email, role, last seen. */
   detail?: ReactNode;
@@ -94,6 +111,8 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
   /** Muted text after the name, e.g. "· you". */
   suffix?: ReactNode;
   href?: string;
+  /** Take the free space in a row. */
+  grow?: boolean;
   className?: string;
 }) {
   const letters = ini ?? initials(typeof name === 'string' ? name : null, email);
@@ -106,6 +125,6 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
       </span>
     </>
   );
-  const cls = cx('identity', `identity-${size}`, className);
+  const cls = cx('identity', `identity-${size}`, grow && 'grow', className);
   return href ? <UILink href={href} className={cx(cls, 'identity-link')}>{body}</UILink> : <span className={cls}>{body}</span>;
 }

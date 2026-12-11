@@ -29,22 +29,24 @@ export function ChipList({ empty, className, children, ...rest }: HTMLAttributes
  * Label + value row inside a Card. `inline` (default): label left, value right-aligned.
  * `grid`: fixed label column with a monospace value, for technical details (IDs, URIs).
  */
-export function KeyValue({ label, layout = 'inline', plain, className, children, ...rest }: Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export function KeyValue({ label, layout = 'inline', plain, align, className, children, ...rest }: Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   label: ReactNode;
   layout?: 'inline' | 'grid';
   /** grid only: don't wrap the value in the monospace style (chips, prose). */
   plain?: boolean;
+  /** `center` when the value is a control (a switch, a button) rather than text. */
+  align?: 'center';
   children: ReactNode;
 }) {
   if (layout === 'grid') {
     return (
-      <div className={cx('kv-grid', className)} {...rest}>
+      <div className={cx('kv-grid', align && 'items-center', className)} {...rest}>
         <span className="k">{label}</span>
         {plain ? <span className="min-0">{children}</span> : <span className="v">{children}</span>}
       </div>
     );
   }
-  return <div className={cx('kv', className)} {...rest}><span className="mut">{label}</span><span>{children}</span></div>;
+  return <div className={cx('kv', align && 'items-center', className)} {...rest}><span className="mut">{label}</span><span>{children}</span></div>;
 }
 
 /** Tinted inset block for a few facts (sign-in context, invite details). */
