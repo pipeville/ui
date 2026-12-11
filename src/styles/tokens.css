@@ -97,7 +97,7 @@
   --app-logs: #334155;
   --app-uptime: #1F7A4D;
   --app-crm: #B4235A;
-  --app-trail: #0369A1;
+  --app-admin: #2B4FE0;
   --app-docs: #C2570C;
 }
 
@@ -163,7 +163,7 @@
     --app-logs: #475569;
     --app-uptime: #23905A;
     --app-crm: #C42E66;
-    --app-trail: #0A7DBE;
+    --app-admin: #4A68F0;
     --app-docs: #D2661A;
   }
 }
@@ -229,6 +229,6 @@
   --app-logs: #475569;
   --app-uptime: #23905A;
   --app-crm: #C42E66;
-  --app-trail: #0A7DBE;
+  --app-admin: #4A68F0;
   --app-docs: #D2661A;
 }

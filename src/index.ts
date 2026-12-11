@@ -43,5 +43,5 @@ export { Menu, MenuItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu }
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell';
 export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell';
 export { AppSwitcher } from './components/AppSwitcher';
-export { pipevilleApps, externalApps, findApp, type PipevilleApp } from './apps';
+export { pipevilleApps, externalApps, identityApp, findApp, type PipevilleApp } from './apps';
 export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell';

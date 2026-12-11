@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { IBell, IBook, IBuilding, IChart, IDeploy, IRoute, IShield, type IconProps } from './icons';
+import { IBell, IBook, IBuilding, IChart, IDeploy, IShield, type IconProps } from './icons';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {
@@ -19,12 +19,20 @@ export interface PipevilleApp {
 
 /** Every Pipeville app, in menu order. */
 export const pipevilleApps: PipevilleApp[] = [
-  { id: 'id', name: 'Pipeville ID', tag: 'id', description: 'Accounts, groups and app access', url: 'https://id.pipeville.dev/', Icon: IShield, color: 'var(--app-id)' },
-  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Sites, servers, logs and uptime', url: 'https://analytics.pipeville.dev/', Icon: IChart, color: 'var(--app-analytics)' },
+  { id: 'admin', name: 'Admin', tag: 'admin', description: 'Users, groups, app access and the audit log', url: 'https://admin.pipeville.dev/', Icon: IShield, color: 'var(--app-admin)' },
   { id: 'crm', name: 'CRM', tag: 'crm', description: 'Clients, their projects and people', url: 'https://crm.pipeville.dev/', Icon: IBuilding, color: 'var(--app-crm)' },
-  { id: 'trail', name: 'Trail', tag: 'trail', description: 'Audit log: who changed what, and when', url: 'https://trail.pipeville.dev/', Icon: IRoute, color: 'var(--app-trail)' },
+  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Sites, servers, logs and uptime', url: 'https://analytics.pipeville.dev/', Icon: IChart, color: 'var(--app-analytics)' },
   { id: 'docs', name: 'Docs', tag: 'docs', description: 'How the suite and its servers work', url: 'https://docs.pipeville.dev/', Icon: IBook, color: 'var(--app-docs)' },
 ];
+
+/**
+ * Pipeville ID: the sign-in every app goes through (sign-in, invitations, two-step verification,
+ * password reset) and each person's own account. Not in the app menu; AppShell's "Your account"
+ * links to it, and its own pages pass `app="id"`.
+ */
+export const identityApp: PipevilleApp = {
+  id: 'id', name: 'Pipeville ID', tag: 'id', description: 'Sign-in and your account', url: 'https://id.pipeville.dev/', Icon: IShield, color: 'var(--app-id)',
+};
 
 /**
  * Tools outside the suite that the app menu links to, after the apps. They are not
@@ -35,5 +43,5 @@ export const externalApps: PipevilleApp[] = [
   { id: 'notify', name: 'Notify', tag: 'notify', description: 'Push notifications and topics', url: 'https://notify.pipeville.dev/', Icon: IBell },
 ];
 
-/** The app with this id, if it is one of `pipevilleApps`. */
-export const findApp = (id: string | undefined) => pipevilleApps.find((a) => a.id === id);
+/** The app with this id: one of `pipevilleApps`, or `identityApp`. */
+export const findApp = (id: string | undefined) => (id === identityApp.id ? identityApp : pipevilleApps.find((a) => a.id === id));
