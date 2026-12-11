@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Card } from '../components/display';
 import { Spinner } from '../components/feedback';
 import { cx } from '../provider';
 
@@ -25,9 +26,16 @@ export function CenteredShell({ brand, tools, top, footer, children }: {
   );
 }
 
-/** The card used inside CenteredShell. */
+/**
+ * The card used inside CenteredShell: a Card preset (`lg padded="lg" elevated width="sm"`), 392px wide,
+ * or 408px with `wide`. `center` centers its content for confirmation and problem cards.
+ */
 export function AuthCard({ wide, center, className, children }: { wide?: boolean; center?: boolean; className?: string; children: ReactNode }) {
-  return <div className={cx('auth-card', wide && 'wide', center && 'center', className)}>{children}</div>;
+  return (
+    <Card lg padded="lg" elevated width={wide ? 'md' : 'sm'} center={center} className={cx('auth-card', wide && 'wide', center && 'center', className)}>
+      {children}
+    </Card>
+  );
 }
 
 /** Whole-page loading state. */

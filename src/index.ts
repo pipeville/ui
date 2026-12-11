@@ -4,20 +4,24 @@
 export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig } from './provider';
 export { getTheme, applyTheme, useTheme, type Theme } from './theme';
 export * from './icons';
-export { useHotkey, useNow, usePopover, isMac, modKey, downloadCsv } from './hooks';
+export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action } from './hooks';
 
 // Buttons
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button';
 
+// Layout and text
+export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, type Gap, type FlexAlign, type FlexJustify } from './components/layout';
+export { Text, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text';
+
 // UI kit
 export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback';
-export { Field, Switch, Checkbox, type FieldProps } from './components/form';
+export { Field, Switch, Checkbox, Fieldset, SearchInput, Select, Textarea, type FieldProps, type FieldControlProps, type SelectOption } from './components/form';
 export { Dialog, ConfirmDialog } from './components/Dialog';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast';
 export { AppBrand, AppTile, Brand, shortAppName, ThemeToggle } from './components/Brand';
-export { Card, Pill, Avatar, initials, type PillTone } from './components/display';
+export { Card, CardBody, CardRow, Identity, Pill, Avatar, initials, type CardProps, type PillTone } from './components/display';
 export {
-  Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, SettingRow, PickList, PickItem, Kbd,
+  Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, RowTitle, SettingRow, PickList, PickItem, Kbd,
   type IconTileTone,
 } from './components/primitives';
 export { Table, TableHead, TableRow, TableLinkRow, TableCell, type ColumnAlign } from './components/Table';
@@ -31,7 +35,7 @@ export { DigitsInput, CodeInput } from './components/CodeInput';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette';
 
 // View headers
-export { PageHeader, PageTitle, CardHeader, SectionHeader } from './components/headers';
+export { PageHeader, PageTitle, CardHeader, SectionHeader, type Crumb } from './components/headers';
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell';

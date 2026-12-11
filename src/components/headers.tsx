@@ -1,11 +1,24 @@
-import type { ReactNode } from 'react';
-import { cx } from '../provider';
+import { Fragment, type ReactNode } from 'react';
+import { cx, UILink } from '../provider';
 
-/** Header of a view inside the sidebar shell: optional breadcrumbs, title, description and actions. */
-export function PageHeader({ title, description, actions, crumbs }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; crumbs?: ReactNode }) {
+export interface Crumb { label: ReactNode; href?: string }
+
+/**
+ * Header of a view inside the sidebar shell: optional breadcrumbs, title, description and actions.
+ * `crumbs` takes a list of `{ label, href }` (slashes go in between) or your own nodes.
+ */
+export function PageHeader({ title, description, actions, crumbs }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; crumbs?: Crumb[] | ReactNode }) {
+  const trail = Array.isArray(crumbs)
+    ? (crumbs as Crumb[]).map((c, i) => (
+      <Fragment key={i}>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {c.href ? <UILink href={c.href}>{c.label}</UILink> : <span>{c.label}</span>}
+      </Fragment>
+    ))
+    : crumbs;
   return (
     <>
-      {crumbs && <div className="crumbs">{crumbs}</div>}
+      {crumbs && <nav className="crumbs" aria-label="Breadcrumb">{trail}</nav>}
       <div className="page-head">
         <div>
           <h1>{title}</h1>

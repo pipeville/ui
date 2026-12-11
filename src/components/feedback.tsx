@@ -18,11 +18,13 @@ export function Loading({ label = 'Loading…', className }: { label?: string; c
 
 export type AlertKind = 'error' | 'ok' | 'info' | 'warn';
 
-export function Alert({ kind = 'error', title, children }: { kind?: AlertKind; title?: ReactNode; children?: ReactNode }) {
+/** Inline message. `action` puts a small button at the end of the line (e.g. "Unlock now"). */
+export function Alert({ kind = 'error', title, action, children }: { kind?: AlertKind; title?: ReactNode; action?: ReactNode; children?: ReactNode }) {
   return (
-    <div className={`alert alert-${kind}`} role={kind === 'error' ? 'alert' : 'status'}>
+    <div className={cx(`alert alert-${kind}`, !!action && 'items-center')} role={kind === 'error' ? 'alert' : 'status'}>
       {kind === 'ok' ? <ICheck size={16} /> : <IAlert size={16} />}
-      <span>{title && <b>{title}</b>} {children}</span>
+      <span className={action ? 'grow' : undefined}>{title && <b>{title}</b>} {children}</span>
+      {action}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
  * A keyboard shortcut on the whole page. Plain keys ("n") are ignored while typing in a field and when a
@@ -68,4 +68,52 @@ export function downloadCsv(filename: string, rows: (string | number | boolean |
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+export interface Action<A extends unknown[], R> {
+  /** Runs the action. Resolves to its result, or to undefined when it threw (the error is in `error`). */
+  run: (...args: A) => Promise<R | undefined>;
+  /** True while a run is in flight: pass it to Button's `busy`. */
+  busy: boolean;
+  /** What the last run threw (null after a success or reset): pass it to ErrorAlert. */
+  error: unknown;
+  /** Clears the error, e.g. when the user edits the form again. */
+  reset: () => void;
+}
+
+/**
+ * Busy and error state for something the user starts: a submit, a save, a verify. Wraps an async
+ * function so a view doesn't keep its own `busy` / `error` / try-catch:
+ * `const save = useAction(api.save); <Button busy={save.busy} onClick={() => save.run(form)}>`.
+ */
+export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R> | R): Action<A, R> {
+  const fnRef = useRef(fn);
+  useEffect(() => { fnRef.current = fn; });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const run = useCallback(async (...args: A) => {
+    setBusy(true);
+    setError(null);
+    try {
+      return await fnRef.current(...args);
+    } catch (e) {
+      setError(e);
+      return undefined;
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+  const reset = useCallback(() => setError(null), []);
+  return { run, busy, error, reset };
+}
+
+/**
+ * Client-side text filter for a list: keeps the items where any of `fields(item)` contains the query
+ * (case-insensitive). `active` is true while there is a query, for "No matches" empty states.
+ */
+export function useSearch<T>(items: readonly T[], fields: (item: T) => (string | null | undefined)[], initial = '') {
+  const [query, setQuery] = useState(initial);
+  const term = query.trim().toLowerCase();
+  const results = term ? items.filter((it) => fields(it).some((f) => f?.toLowerCase().includes(term))) : items.slice();
+  return { query, setQuery, results, active: term.length > 0, term };
 }

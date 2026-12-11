@@ -37,8 +37,12 @@ export function ButtonLink({ variant = 'primary', size, block, className, ...res
   return <UILink className={buttonClass({ variant, size, block, className })} {...rest} />;
 }
 
-/** Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip. */
-export function IconButton({ label, className, children, type = 'button', title, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; children: ReactNode }) {
+/**
+ * Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip.
+ * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row.
+ */
+export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; href?: string; children: ReactNode }) {
+  if (href) return <UILink href={href} className={cx('icon-btn', className)} aria-label={label} title={title ?? label}>{children}</UILink>;
   return (
     <button type={type} className={cx('icon-btn', className)} aria-label={label} title={title ?? label} {...rest}>
       {children}

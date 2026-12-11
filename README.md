@@ -33,14 +33,24 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 
 | Area | Exports |
 | --- | --- |
-| Shells | `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUser`, `SidebarUserMenu` · `AppBrand`, `AppSwitcher`, `AppTile`, `pipevilleApps` · `TopBarShell`, `TopBar`, `UserMenu`, `MenuItem`, `MenuSeparator` · `CenteredShell`, `AuthCard`, `FullPageLoader`, `CardLoader` |
-| View headers | `PageHeader` (sidebar views: crumbs, title, description, actions) · `PageTitle` (top-bar pages) · `CardHeader` (centered cards) · `SectionHeader` (card sections, with count + actions) |
-| Buttons | `Button` (primary / secondary / danger / ghost, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` · `buttonClass()` |
-| UI kit | `Field`, `Switch`, `Checkbox` · `Alert`, `ErrorAlert`, `InlineError`, `Spinner`, `Skeleton`, `SkeletonRows`, `Empty`, `LoadError` · `Dialog`, `ConfirmDialog` · `useToast` · `Card`, `Pill`, `Avatar`, `initials()` · `Brand`, `ThemeToggle` · icons (`I*`, `Logo`) |
-| Theme | `getTheme`, `applyTheme` (system / light / dark, stored under `pv-theme`) |
+| Layout | `Stack`, `Row`, `Spacer`, `Grid`, `Columns`, `Column`, `Toolbar` |
+| Text | `Text`, `Heading`, `Meta` · `ContextPill`, `Eyebrow`, `TextDivider`, `Kbd` |
+| Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
+| View headers | `PageHeader` (crumbs, title, description, actions) · `PageTitle` · `CardHeader` · `SectionHeader` |
+| Buttons | `Button` (primary / secondary / danger / ghost / link, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` |
+| Forms | `Field` (with `control` for other inputs), `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` |
+| Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
+| Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
+| Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
+| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces |
+| Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
+
+The docs site has a page for every export. `pnpm check:ui-docs` (run by CI and the pre-commit hook)
+fails when an export has no page, so a new component needs one before it can be committed.
 
 The CSS classes behind the components (`.card`, `.row`, `.kv`, `.tr`, `.chip`, `.seg`, `.panel`, …)
-are part of the kit too and can be used directly for markup that has no component yet.
+are public too, for markup no component covers. Prefer the components: a view should need neither
+inline styles nor raw class names for layout and text.
 
 ## Develop
 

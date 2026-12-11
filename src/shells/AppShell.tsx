@@ -6,6 +6,7 @@ import { buttonClass } from '../components/Button';
 import { initials } from '../components/display';
 import { CardHeader } from '../components/headers';
 import { MenuItem, MenuSeparator, MenuThemeSwitch } from '../components/Menu';
+import { IconTile } from '../components/primitives';
 import { useToast } from '../components/Toast';
 import { IAlert, IBan, ILock, ILogout, IUser } from '../icons';
 import { useUI } from '../provider';
@@ -143,7 +144,7 @@ export function AppSignIn({ signIn, returnTo, text }: { signIn: SignInHref; retu
   useTitle('Sign in');
   return (
     <AppAuthShell>
-      <span className="square-icon"><ILock size={20} /></span>
+      <IconTile shape="square" tone="neutral"><ILock size={20} /></IconTile>
       <CardHeader title={`Sign in to ${app.fullName}`} subtitle={text ?? `${app.description}. Sign in with your Pipeville ID account.`} />
       <SignInButton href={signIn({ returnTo })}>Sign in with Pipeville ID</SignInButton>
     </AppAuthShell>
@@ -166,7 +167,7 @@ export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; er
   if (error === 'access_denied') {
     return (
       <AppAuthShell>
-        <span className="square-icon bad"><IBan size={20} /></span>
+        <IconTile shape="square" tone="bad"><IBan size={20} /></IconTile>
         <CardHeader
           title={`You don't have access to ${app.fullName}`}
           subtitle="You're signed in to Pipeville ID, but none of your groups may use this app. Ask a Pipeville ID admin to add you to one that can, then sign in again."
@@ -180,7 +181,7 @@ export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; er
     const p = PROBLEMS[error] ?? { title: "Couldn't sign you in", text: 'Pipeville ID sent the sign-in back with an error.' };
     return (
       <AppAuthShell>
-        <span className="square-icon warn"><IAlert size={20} /></span>
+        <IconTile shape="square" tone="warn"><IAlert size={20} /></IconTile>
         <CardHeader title={p.title} subtitle={p.text} />
         {detail && <div className="panel mono small">{detail}</div>}
         {error !== 'unavailable' && <SignInButton href={signIn()}>Sign in with Pipeville ID</SignInButton>}

@@ -1,0 +1,74 @@
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { cx } from '../provider';
+
+/** Spacing steps, in pixels. They match the `gap-*` utility classes. */
+export type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32;
+export type FlexAlign = 'start' | 'center' | 'end' | 'baseline' | 'stretch';
+export type FlexJustify = 'start' | 'center' | 'end' | 'between';
+
+const alignClass: Record<FlexAlign, string> = { start: 'items-start', center: 'items-center', end: 'items-end', baseline: 'items-baseline', stretch: 'items-stretch' };
+const justifyClass: Record<FlexJustify, string | undefined> = { start: undefined, center: 'justify-center', end: 'justify-end', between: 'justify-between' };
+
+type FlexProps = HTMLAttributes<HTMLElement> & {
+  gap?: Gap;
+  align?: FlexAlign;
+  justify?: FlexJustify;
+  /** Let children wrap onto the next line. */
+  wrap?: boolean;
+  /** Take the free space in a parent row (flex: 1, min-width: 0). */
+  grow?: boolean;
+  as?: 'div' | 'span' | 'section' | 'ul' | 'ol' | 'li' | 'header' | 'footer' | 'nav';
+};
+
+function flexClass(dir: 'row' | 'col', { gap, align, justify, wrap, grow }: Pick<FlexProps, 'gap' | 'align' | 'justify' | 'wrap' | 'grow'>) {
+  return cx(dir === 'col' ? 'flex col' : 'flex', `gap-${gap}`, align && alignClass[align], justify && justifyClass[justify], wrap && 'wrap', grow && 'grow');
+}
+
+/** Vertical flex column: children one under another with an even gap (default 12px). */
+export function Stack({ gap = 12, align, justify, wrap, grow, as: Tag = 'div', className, ...rest }: FlexProps) {
+  return <Tag className={cx(flexClass('col', { gap, align, justify, wrap, grow }), className)} {...rest} />;
+}
+
+/** Horizontal flex row, vertically centered, with an even gap (default 8px). */
+export function Row({ gap = 8, align = 'center', justify, wrap, grow, as: Tag = 'div', className, ...rest }: FlexProps) {
+  return <Tag className={cx(flexClass('row', { gap, align, justify, wrap, grow }), className)} {...rest} />;
+}
+
+/** Empty element that takes the free space in a Row or Toolbar, pushing what follows to the end. */
+export const Spacer = () => <span className="grow" aria-hidden="true" />;
+
+/**
+ * Equal-width grid. `columns` is a count (equal columns) or any grid-template-columns value.
+ * Counted grids fold into one column under 640px unless `keep` is set.
+ */
+export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...rest }: HTMLAttributes<HTMLDivElement> & {
+  columns?: number | string; gap?: Gap; keep?: boolean; align?: FlexAlign;
+}) {
+  const cols = typeof columns === 'number' ? `repeat(${columns}, minmax(0, 1fr))` : columns;
+  return (
+    <div
+      className={cx('grid', `gap-${gap}`, typeof columns === 'number' && !keep && 'grid-fold', align && alignClass[align], className)}
+      style={{ gridTemplateColumns: cols, ...style } as CSSProperties}
+      {...rest}
+    />
+  );
+}
+
+/** Main + side columns for detail pages. They sit side by side when there is room and stack when narrow. */
+export function Columns({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx('cols', className)} {...rest} />;
+}
+
+/** One column inside Columns: the wide main one, or `side` for the narrow one. Children stack 20px apart. */
+export function Column({ side, className, ...rest }: HTMLAttributes<HTMLDivElement> & { side?: boolean }) {
+  return <div className={cx(side ? 'col-side' : 'col-main', className)} {...rest} />;
+}
+
+/**
+ * The row of controls above a list or table: filters on the left; a SearchInput inside moves to the
+ * right end (and to its own full-width line on phones). Put a Spacer before anything else that
+ * should sit at the end.
+ */
+export function Toolbar({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cx('toolbar', className)}>{children}</div>;
+}

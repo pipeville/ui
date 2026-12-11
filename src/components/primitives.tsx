@@ -91,16 +91,26 @@ export function OptionButton({ className, ...rest }: ButtonHTMLAttributes<HTMLBu
   return <button type="button" className={cx('alt', className)} {...rest} />;
 }
 
+/**
+ * A title over a muted description, taking the free space of a row: the text part of a CardRow
+ * (a session, a 2FA method, a member). `size="sm"` is the denser one SettingRow uses.
+ */
+export function RowTitle({ title, description, size, className }: { title: ReactNode; description?: ReactNode; size?: 'sm'; className?: string }) {
+  return (
+    <div className={cx('grow', size === 'sm' && 'text-sm', className)}>
+      <div className="medium">{title}</div>
+      {description && <div className={cx('muted', size === 'sm' ? 'text-xs' : 'text-sm')}>{description}</div>}
+    </div>
+  );
+}
+
 /** Setting with a title, a muted description and a control on the right. `danger` for a danger-zone card. */
 export function SettingRow({ title, description, action, danger, className }: {
   title: ReactNode; description?: ReactNode; action?: ReactNode; danger?: boolean; className?: string;
 }) {
   return (
     <div className={cx(danger ? 'danger-row' : 'setting-row', className)}>
-      <div className="grow text-sm">
-        <div className="medium">{title}</div>
-        {description && <div className="mut text-xs">{description}</div>}
-      </div>
+      <RowTitle title={title} description={description} size="sm" />
       {action}
     </div>
   );
