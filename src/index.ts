@@ -31,6 +31,7 @@ export {
   type DotTone, type ChartTooltipRow,
 } from './components/data';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl';
+export { TabNav, Pagination, pageWindow, type TabNavItem } from './components/nav';
 export { DigitsInput, CodeInput } from './components/CodeInput';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette';
 

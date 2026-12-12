@@ -414,3 +414,21 @@ a.identity-link:hover .identity-name { text-decoration: underline; text-underlin
 /* ExternalLink */
 .ext-link { display: inline-flex; align-items: center; gap: 4px; }
 .ext-link-lead { gap: 8px; }
+
+/* TabNav: page tabs that are links, underlined when open. */
+.tab-nav { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--divider); scrollbar-width: none; }
+.tab-nav-flush { border-bottom: 0; margin-bottom: -1px; }
+.tab-nav-item { padding: 8px 12px 10px; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; display: inline-flex; gap: 6px; align-items: baseline; }
+.tab-nav-item:hover { color: var(--text); }
+.tab-nav-item[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
+.tab-nav-item .n { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+
+/* Pagination: numbered pages under a table. */
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--divider); font-size: var(--text-sm); }
+.pager-range { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pager-pages { display: inline-flex; align-items: center; gap: 2px; }
+.pager-btn { min-width: 28px; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-variant-numeric: tabular-nums; }
+.pager-btn:hover:not(:disabled) { background: var(--surface-3); color: var(--text); }
+.pager-btn:disabled { opacity: .4; cursor: default; }
+.pager-btn[aria-current='page'] { background: var(--surface-3); color: var(--text); font-weight: var(--weight-medium); }
+.pager-gap { color: var(--muted); padding: 0 4px; }
