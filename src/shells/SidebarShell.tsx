@@ -98,13 +98,16 @@ export function SidebarUser({ initials, name, meta, actions }: { initials: strin
  * Signed-in user block for the sidebar footer that opens a menu upwards (account links, sign out, MenuThemeSwitch…).
  * Use it as the whole `footer` of SidebarShell.
  */
-export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', children }: {
-  initials: string; name: ReactNode; meta?: ReactNode; label?: string; children: ReactNode;
+export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', down, children }: {
+  initials: string; name: ReactNode; meta?: ReactNode; label?: string;
+  /** Open the menu downwards: for the block at the top of a SettingsNav rather than a sidebar footer. */
+  down?: boolean;
+  children: ReactNode;
 }) {
   return (
     <Menu
       className="side-user"
-      placement="top-stretch"
+      placement={down ? 'bottom-stretch' : 'top-stretch'}
       label={label}
       trigger={(open) => (
         <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>

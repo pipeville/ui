@@ -40,17 +40,19 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = false, lab
 export const shortAppName = (name: string) => name.replace(/^Pipeville /, '');
 
 /** An app's icon on its coloured tile (white icon). Without a colour (tools outside the suite) the tile is plain. */
-export function AppTile({ app, size = 16, className, children }: {
+export function AppTile({ app, size = 16, box, className, children }: {
   app: Pick<PipevilleApp, 'Icon' | 'color'>;
   /** Icon size in px. */
   size?: number;
+  /** `md`: a 36px tile, the size of an AppLogo, for lists that mix suite apps with other apps. Default 30px. */
+  box?: 'md';
   className?: string;
   /** Drawn over the tile, e.g. a corner badge. */
   children?: ReactNode;
 }) {
   const { Icon, color } = app;
   return (
-    <span className={cx('app-tile', !color && 'app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
+    <span className={cx('app-tile', box === 'md' && 'app-tile-md', !color && 'app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
       <Icon size={size} strokeWidth={size < 18 ? 2 : 1.8} />
       {children}
     </span>

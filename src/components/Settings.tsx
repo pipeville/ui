@@ -23,14 +23,14 @@ export function SettingsLayout({ nav, children }: {
 export function SettingsNav({ label = 'Sections', heading, children }: {
   /** Accessible name of the <nav>. */
   label?: string;
-  /** Shown above the entries (wide screens only), e.g. the person or project the settings belong to. */
+  /** Above the entries (on phones too), e.g. the person the settings belong to, or their SidebarUserMenu `down`. */
   heading?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <nav aria-label={label} className="settings-nav">
       {heading && <div className="settings-nav-head">{heading}</div>}
-      {children}
+      <div className="settings-nav-items">{children}</div>
     </nav>
   );
 }
