@@ -57,13 +57,13 @@
 }
 
 /* ---------- App launcher (the app menu's tiles on a page) ---------- */
-.launcher { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
-.launcher-cell { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 6px 12px; border-radius: var(--r-lg); text-align: center; color: var(--text-2); transition: background 0.12s; }
+.launcher { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.launcher-cell { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 6px; border-radius: var(--r-lg); text-align: center; color: var(--text-2); transition: background 0.12s; }
 .launcher-cell:hover { background: var(--surface-3); color: var(--text); }
 .launcher-cell:hover .launcher-tile { transform: translateY(-1px); }
-.launcher-tile { width: 52px; height: 52px; border-radius: 14px; transition: transform 0.12s; }
-.launcher-tile .app-cell-ext { width: 18px; height: 18px; top: -5px; right: -5px; }
-.launcher-name { font-size: var(--text-sm); line-height: 1.25; font-weight: var(--weight-medium); }
+.app-tile.launcher-tile { width: 60px; height: 60px; border-radius: 16px; transition: transform 0.12s; }
+.launcher-tile .app-cell-ext { width: 20px; height: 20px; padding: 4px; top: -5px; right: -5px; }
+.launcher-name { font-size: var(--text-base); line-height: 1.25; font-weight: var(--weight-medium); }
 
 .page-title { font-size: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

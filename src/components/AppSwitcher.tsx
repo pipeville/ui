@@ -70,7 +70,7 @@ export function AppLauncher({ apps = pipevilleApps, external = externalApps, lab
       {apps.map((app) => (
         <li key={app.id}>
           <a href={app.url} className="launcher-cell" title={app.description}>
-            <AppTile app={app} className="launcher-tile" size={22} />
+            <AppTile app={app} className="launcher-tile" size={28} />
             <span className="launcher-name">{shortAppName(app.name)}</span>
           </a>
         </li>
@@ -78,8 +78,8 @@ export function AppLauncher({ apps = pipevilleApps, external = externalApps, lab
       {external.map((app) => (
         <li key={app.id}>
           <a href={app.url} className="launcher-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
-            <AppTile app={app} className="launcher-tile" size={22}>
-              <IExternal className="app-cell-ext" size={10} strokeWidth={2.2} aria-hidden />
+            <AppTile app={app} className="launcher-tile" size={28}>
+              <IExternal className="app-cell-ext" size={12} strokeWidth={2.2} aria-hidden />
             </AppTile>
             <span className="launcher-name">{app.name}</span>
           </a>
