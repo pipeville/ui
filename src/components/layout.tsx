@@ -77,3 +77,24 @@ export function Column({ side, className, ...rest }: HTMLAttributes<HTMLDivEleme
 export function Toolbar({ gap, className, children }: { gap?: Gap; className?: string; children: ReactNode }) {
   return <div className={cx('toolbar', gap !== undefined && `gap-${gap}`, className)}>{children}</div>;
 }
+
+/**
+ * Bento grid: cards of different widths and heights in one grid, for dashboards and overview pages.
+ * Put each card in a BentoCell. `columns` applies when there is room; it drops to two columns when the
+ * grid itself is narrower than 720px and to one under 480px (container width, not the window).
+ */
+export function Bento({ columns = 3, className, children }: { columns?: 2 | 3 | 4; className?: string; children: ReactNode }) {
+  return (
+    <div className="bento-wrap">
+      <div className={cx('bento', `bento-${columns}`, className)}>{children}</div>
+    </div>
+  );
+}
+
+/**
+ * One tile of a Bento: `span` columns wide and `rows` rows tall. A Card inside fills the tile, so
+ * the cards of a row line up at the bottom.
+ */
+export function BentoCell({ span = 1, rows = 1, className, children }: { span?: 1 | 2 | 3 | 4; rows?: 1 | 2 | 3; className?: string; children: ReactNode }) {
+  return <div className={cx('bento-cell', span > 1 && `bento-span-${span}`, rows > 1 && `bento-rows-${rows}`, className)}>{children}</div>;
+}

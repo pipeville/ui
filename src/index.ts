@@ -10,7 +10,7 @@ export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, dow
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button';
 
 // Layout and text
-export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, type Gap, type FlexAlign, type FlexJustify } from './components/layout';
+export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, Bento, BentoCell, type Gap, type FlexAlign, type FlexJustify } from './components/layout';
 export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text';
 
 // UI kit
@@ -42,6 +42,7 @@ export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/Ce
 export { Menu, MenuItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell';
 export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell';
-export { AppSwitcher } from './components/AppSwitcher';
+export { AppSwitcher, AppLauncher } from './components/AppSwitcher';
+export { SettingsLayout, SettingsNav, SettingsNavItem } from './components/Settings';
 export { pipevilleApps, externalApps, identityApp, findApp, type PipevilleApp } from './apps';
 export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell';
