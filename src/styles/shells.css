@@ -202,3 +202,13 @@ a.app-brand:hover { color: var(--text); text-decoration: none; opacity: 0.75; }
 .app-cell[aria-current='page'] .app-cell-name { font-weight: var(--weight-semibold); }
 .app-cell-ext { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--border); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .app-brand { transition: none; } }
+
+/* Inside an app shell, the list sticks where it starts (the main area's padding), so it doesn't shift on long pages. */
+.main .settings-nav { top: 32px; }
+
+/* Groups in a SettingsNav (NavLabel between entries): spaced on the side, dropped when it is a row of tabs. */
+.settings-nav-items .nav-label { margin: 14px 0 4px; }
+.settings-nav-items .nav-label:first-child { margin-top: 0; }
+@media (max-width: 860px) {
+  .settings-nav-items .nav-label { display: none; }
+}
