@@ -3,7 +3,7 @@
 The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
 headers, buttons and a basic React UI kit. Extracted from Pipeville ID.
 
-**Docs and examples:** <https://szydlovski.github.io/pipeville-ui/>
+**Docs and examples:** <https://docs.pipeville.dev/ui/>
 
 ## Install
 
@@ -59,6 +59,13 @@ npm install
 npm run build     # dist/ (ESM + .d.ts) and dist/styles
 npm run dev       # rebuild on change (tsc --watch)
 ```
+
+### Publishing
+
+Every release (the `dev` to `main` merge) that changes `packages/ui` publishes the kit to npm, from
+[`.github/workflows/ui-publish.yml`](../../.github/workflows/ui-publish.yml). Without a change to
+`version` here it publishes npm's latest version plus one patch; to release a minor or major, set
+the new `version` in this `package.json`.
 
 ### Docs site
 
