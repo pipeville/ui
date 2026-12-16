@@ -79,6 +79,7 @@ export const IKeyboard = (p: IconProps) => <Svg {...p}><rect x="2.5" y="6" width
 
 // Measures and data
 export const IClock = (p: IconProps) => <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></Svg>;
+export const ICalendar = (p: IconProps) => <Svg {...p}><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17" /><path d="M8 3v4M16 3v4" /></Svg>;
 export const IGauge = (p: IconProps) => <Svg {...p}><path d="M4.5 17a8.5 8.5 0 1 1 15 0" /><path d="M12 13l4-4" /><circle cx="12" cy="13.5" r="1" /></Svg>;
 export const IFlame = (p: IconProps) => <Svg {...p}><path d="M12 21c4 0 6.5-2.6 6.5-6.2 0-3.8-3-6.3-4.5-9.8-1.6 2.4-1.6 4.4-1.6 4.4S11 8 10 6c-2 2.6-4.5 5.3-4.5 8.8C5.5 18.4 8 21 12 21Z" /></Svg>;
 export const IHash = (p: IconProps) => <Svg {...p}><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16" /></Svg>;

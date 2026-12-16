@@ -30,6 +30,12 @@ export {
   Stat, StatGrid, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
   type DotTone, type ChartTooltipRow,
 } from './components/data';
+export { Calendar, DatePicker, DateRangePicker, type CalendarProps, type DatePickerVariant } from './components/Calendar';
+export { Board, type BoardColumn, type BoardItemState, type BoardProps } from './components/Board';
+export {
+  parseISODate, toISODate, todayISO, addDays, addMonths, startOfMonth, endOfMonth, startOfWeek, daysBetween, formatDate, formatRange, rangePresets, datePresets,
+  type ISODate, type DateRange, type DatePreset,
+} from './dates';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl';
 export { TabNav, Pagination, pageWindow, type TabNavItem } from './components/nav';
 export { DigitsInput, CodeInput } from './components/CodeInput';
