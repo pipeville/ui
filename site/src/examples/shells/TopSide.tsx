@@ -16,7 +16,7 @@ export default function Example() {
   return (
     <SidebarShell
       layout="top-side"
-      brand={<AppBrand app={findApp('analytics')!} href="/docs/sidebar-shell" />}
+      brand={<AppBrand app={findApp('watchtower')!} href="/docs/sidebar-shell" />}
       topBar={<><Button size="sm" variant="secondary">Invite</Button><Avatar initials="ML" dark /></>}
       nav={
         <>
