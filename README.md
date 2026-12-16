@@ -1,7 +1,8 @@
 # Pipeville UI
 
-The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
-headers, buttons and a React UI kit. Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
+The design system for Pipeville apps: design tokens (light + dark), app shells, view
+headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (the default) and **Dusk**
+(`<UIProvider theme={dusk}>`, or `defineTheme({ extends: dusk })` to start your own). Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
 
 **Docs and examples:** <https://szydlovski.github.io/pipeville-ui/> · **Changelog:** [CHANGELOG.md](CHANGELOG.md) (also in the package and on the docs site). Every entry says whether it changes the look and whether apps must act.
 

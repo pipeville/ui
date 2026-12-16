@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Brand, CommandPalette, Empty, Menu, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, NavLabel, SidebarShell,
-  IApps, IBook, IChevronUpDown, IExternal, type PaletteItem,
+  SegmentedControl, IApps, IBook, IChevronUpDown, IExternal, type PaletteItem, type ThemeName,
 } from '@pipeville/ui';
 import { Link } from '../router';
 import { VIEWS } from '../views/registry';
@@ -10,11 +10,13 @@ import { DocPageView } from './DocPage';
 import { ViewPage, ViewsIndex } from './ViewPages';
 
 import { VERSION } from '../version';
+import { useKitTheme } from '../kitTheme';
 
 export { VERSION };
 
 export function DocsApp({ path }: { path: string }) {
   const [palette, setPalette] = useState(false);
+  const [kit, setKit] = useKitTheme();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((p) => !p); }
@@ -53,6 +55,10 @@ export function DocsApp({ path }: { path: string }) {
         closeKey={path}
         nav={
           <div className="sb-nav">
+            <div className="sb-kit-theme">
+              <SegmentedControl<ThemeName> label="Kit theme" size="sm" value={kit} onChange={setKit}
+                options={[{ value: 'porcelain', label: 'Porcelain' }, { value: 'dusk', label: 'Dusk' }]} />
+            </div>
             {groups.map(({ g, pages }) => (
               <div key={g} className="sb-nav-group">
                 <NavLabel>{g}</NavLabel>

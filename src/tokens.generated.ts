@@ -321,6 +321,11 @@ export type ComponentTokenName =
   | '--seg-selected-weight'
   | '--seg-selected-color'
   | '--seg-count-color'
+  | '--seg-sm-pad'
+  | '--seg-sm-radius'
+  | '--seg-sm-size'
+  | '--seg-sm-item-pad'
+  | '--seg-sm-item-radius'
   | '--switch-track-bg'
   | '--switch-on-bg'
   | '--switch-thumb-on-bg'
@@ -356,6 +361,11 @@ export type ComponentTokenName =
   | '--eyebrow-tracking'
   | '--eyebrow-weight'
   | '--stat-cols'
+  | '--stats-bg'
+  | '--stats-border-width'
+  | '--stats-border'
+  | '--stats-radius'
+  | '--stats-shadow'
   | '--stat-label-size'
   | '--stat-label-color'
   | '--stat-value-font'
@@ -367,10 +377,14 @@ export type ComponentTokenName =
   | '--stat-highlight-fg'
   | '--stat-highlight-muted'
   | '--chart-tick'
+  | '--chart-tip-border'
+  | '--popover-border'
+  | '--chart-tip-radius'
+  | '--chart-tip-bg'
+  | '--popover-bg'
+  | '--chart-tip-shadow'
   | '--chart-empty'
   | '--table-row-hover-bg'
-  | '--popover-bg'
-  | '--popover-border'
   | '--popover-radius'
   | '--popover-shadow'
   | '--popover-item-radius'
@@ -767,6 +781,11 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--seg-selected-weight", "tier": "component", "group": "seg", "fallback": "var(--weight-medium)" },
   { "name": "--seg-selected-color", "tier": "component", "group": "seg", "fallback": "var(--text)" },
   { "name": "--seg-count-color", "tier": "component", "group": "seg", "fallback": "var(--muted)" },
+  { "name": "--seg-sm-pad", "tier": "component", "group": "seg", "fallback": "2px" },
+  { "name": "--seg-sm-radius", "tier": "component", "group": "seg", "fallback": "8px" },
+  { "name": "--seg-sm-size", "tier": "component", "group": "seg", "fallback": "var(--text-xs)" },
+  { "name": "--seg-sm-item-pad", "tier": "component", "group": "seg", "fallback": "3px 9px" },
+  { "name": "--seg-sm-item-radius", "tier": "component", "group": "seg", "fallback": "6px" },
   { "name": "--switch-track-bg", "tier": "component", "group": "switch", "fallback": "var(--border-strong)" },
   { "name": "--switch-on-bg", "tier": "component", "group": "switch", "fallback": "var(--primary-bg)" },
   { "name": "--switch-thumb-on-bg", "tier": "component", "group": "switch", "fallback": "var(--primary-fg)" },
@@ -802,6 +821,11 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--eyebrow-tracking", "tier": "component", "group": "eyebrow", "fallback": "0.06em" },
   { "name": "--eyebrow-weight", "tier": "component", "group": "eyebrow", "fallback": "var(--weight-medium)" },
   { "name": "--stat-cols", "tier": "component", "group": "stat", "fallback": "4" },
+  { "name": "--stats-bg", "tier": "component", "group": "stats", "fallback": "var(--card-bg, var(--surface))" },
+  { "name": "--stats-border-width", "tier": "component", "group": "stats", "fallback": "var(--card-border-width, 1px)" },
+  { "name": "--stats-border", "tier": "component", "group": "stats", "fallback": "var(--card-border, var(--border))" },
+  { "name": "--stats-radius", "tier": "component", "group": "stats", "fallback": "var(--card-radius, var(--r-xl))" },
+  { "name": "--stats-shadow", "tier": "component", "group": "stats", "fallback": "var(--card-shadow, none)" },
   { "name": "--stat-label-size", "tier": "component", "group": "stat", "fallback": "var(--text-sm)" },
   { "name": "--stat-label-color", "tier": "component", "group": "stat", "fallback": "var(--muted)" },
   { "name": "--stat-value-font", "tier": "component", "group": "stat", "fallback": "inherit" },
@@ -813,10 +837,14 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--stat-highlight-fg", "tier": "component", "group": "stat", "fallback": "var(--primary-fg)" },
   { "name": "--stat-highlight-muted", "tier": "component", "group": "stat", "fallback": "color-mix(in srgb, var(--primary-fg) 70%, transparent)" },
   { "name": "--chart-tick", "tier": "component", "group": "chart", "fallback": "var(--faint)" },
+  { "name": "--chart-tip-border", "tier": "component", "group": "chart", "fallback": "var(--popover-border, var(--border))" },
+  { "name": "--popover-border", "tier": "component", "group": "popover", "fallback": "var(--border)" },
+  { "name": "--chart-tip-radius", "tier": "component", "group": "chart", "fallback": "var(--r-md)" },
+  { "name": "--chart-tip-bg", "tier": "component", "group": "chart", "fallback": "var(--popover-bg, var(--surface))" },
+  { "name": "--popover-bg", "tier": "component", "group": "popover", "fallback": "var(--surface)" },
+  { "name": "--chart-tip-shadow", "tier": "component", "group": "chart", "fallback": "var(--shadow-pop)" },
   { "name": "--chart-empty", "tier": "component", "group": "chart", "fallback": "var(--border-hover)" },
   { "name": "--table-row-hover-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
-  { "name": "--popover-bg", "tier": "component", "group": "popover", "fallback": "var(--surface)" },
-  { "name": "--popover-border", "tier": "component", "group": "popover", "fallback": "var(--border)" },
   { "name": "--popover-radius", "tier": "component", "group": "popover", "fallback": "var(--r-lg)" },
   { "name": "--popover-shadow", "tier": "component", "group": "popover", "fallback": "var(--shadow-pop)" },
   { "name": "--popover-item-radius", "tier": "component", "group": "popover", "fallback": "var(--r-sm)" },

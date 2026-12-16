@@ -1,4 +1,4 @@
-// Pipeville UI: the Porcelain design system for Pipeville apps.
+// Pipeville UI: the design system for Pipeville apps, with two built-in themes (Porcelain, the default, and Dusk).
 // Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
 export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo } from './provider.js';
@@ -8,6 +8,7 @@ export {
   type PipevilleTheme, type ThemeDefinition, type ThemeTokens, type ThemeScopeProps, type ComponentTokens, type TokenValue, type ColorScheme,
   type TokenInfo, type TokenName, type BaseTokenName, type ComponentTokenName,
 } from './theming.js';
+export { porcelain, dusk, themes, type ThemeName } from './themes.js';
 export * from './icons.js';
 export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action } from './hooks.js';
 

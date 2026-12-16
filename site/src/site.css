@@ -18,6 +18,9 @@ p code, td code, li code { background: var(--surface-3); border-radius: var(--r-
 /* ---------- Docs layout ---------- */
 .sb-nav { display: flex; flex-direction: column; gap: 10px; }
 .sb-nav-group { display: flex; flex-direction: column; gap: 1px; }
+.sb-kit-theme { padding: 0 2px 6px; }
+.sb-kit-theme .seg { width: 100%; }
+.sb-kit-theme .seg > * { flex: 1; justify-content: center; }
 .sb-nav .nav-label { margin: 4px 0; }
 .side-foot .who div:first-child { font-weight: 500; }
 .sb-main { width: 100%; max-width: 960px; }
