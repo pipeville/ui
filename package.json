@@ -42,6 +42,7 @@
     "site:build": "vite build --config site/vite.config.ts",
     "site:preview": "vite preview --config site/vite.config.ts",
     "changeset": "changeset",
+    "release:stage": "node scripts/stage-release.mjs",
     "prepublishOnly": "npm run build",
     "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css"
   },
