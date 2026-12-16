@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   Button, Card, CardBody, CardRow, Chip, Field, Input, Pill, Row, SearchInput, SegmentedControl, Select, Stack, Switch, Table, TableCell, TableHead, TableRow, Text,
-  ThemeScope, TOKENS, defineTheme, readToken, type TokenInfo, type TokenName, type TokenValue,
+  ThemeScope, TOKENS, defineTheme, readToken, porcelain, dusk, type TokenInfo, type TokenName, type TokenValue,
 } from '@pipeville/ui';
 import { Code } from './Code';
 import { Showcase } from '../showcase/Showcase';
@@ -29,6 +29,21 @@ export const theme = defineTheme({
 
 // App.tsx
 <UIProvider link={Link} theme={theme}>…</UIProvider>`;
+
+const BUILT_IN = `import { UIProvider, defineTheme, dusk, porcelain } from '@pipeville/ui';
+
+// Porcelain is the kit's own CSS: no theme needed. Dusk is one prop away.
+<UIProvider link={Link} theme={dusk}>…</UIProvider>
+
+// Start your own theme from either one.
+export const theme = defineTheme({
+  extends: dusk,                                   // or porcelain
+  tokens: { '--accent': { light: '#0F766E', dark: '#5EEAD4' } },
+  components: { card: { radius: '16px' } },
+});
+
+// Porcelain inside a Dusk app (or the other way round), for one subtree.
+<ThemeScope theme={porcelain}>…</ThemeScope>`;
 
 const SCOPE = `import { ThemeScope, defineTheme } from '@pipeville/ui';
 
@@ -145,6 +160,18 @@ function Sample() {
 export function ThemingPage() {
   return (
     <>
+      <section className="sb-section">
+        <h2 className="sb-h2">Built-in themes: Porcelain and Dusk</h2>
+        <p className="sb-p">The kit ships two complete themes, both in light and dark. <b>Porcelain</b> is the default: quiet neutrals, a blue accent, Inter, hairline borders. <b>Dusk</b> is indigo and lavender with coral for alerts, Manrope, pill-shaped controls and cards told apart by tone and shadow instead of borders. Dusk sets its own palette, radii, shadows, type weights and component tokens; it is not a colour swap.</p>
+        <p className="sb-p">Use <code>dusk</code> as the app theme, or start your own theme from either one with <code>extends</code>. <code>porcelain</code> as a theme object resets every token Dusk changes, so it can bring Porcelain back inside a Dusk subtree. <code>themes</code> lists both by name, for pickers. The switch at the top of the sidebar shows this whole site in either theme.</p>
+        <div className="sb-theme-pair">
+          <ThemeScope theme={porcelain}><Sample /></ThemeScope>
+          <ThemeScope theme={dusk}><Sample /></ThemeScope>
+          <ThemeScope theme={dusk} scheme="dark"><Sample /></ThemeScope>
+        </div>
+        <p className="sb-p mut">The same card in Porcelain, Dusk, and Dusk dark.</p>
+        <Code code={BUILT_IN} />
+      </section>
       <section className="sb-section">
         <h2 className="sb-h2">Three tiers, all overridable</h2>
         <p className="sb-p"><b>Base</b> tokens are the scales and semantic colours (<code>--surface</code>, <code>--accent</code>, <code>--r-md</code>, <code>--text-sm</code>). <b>Component</b> tokens name one part, variant or state of one component (<code>--btn-primary-hover-bg</code>, <code>--card-radius</code>, <code>--nav-active-fg</code>). A component token defaults to a base token, so changing <code>--accent</code> moves every accent in the kit, and changing <code>--btn-primary-bg</code> moves only that. Every token is listed in the <Link href="/docs/tokens">token reference</Link>.</p>

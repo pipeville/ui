@@ -100,3 +100,37 @@ describe('static theme CSS', () => {
     expect(themeCss({ theme, inline: false }).transformIndexHtml('<head></head>')).toBe('<head></head>');
   });
 });
+
+describe('built-in themes', () => {
+  it('Dusk sets only tokens the kit reads, and pins no scheme', async () => {
+    const { dusk } = await import('../src/index.js');
+    const known = new Set(TOKENS.map((t) => t.name));
+    expect(Object.keys(dusk.vars).filter((k) => !known.has(k))).toEqual([]);
+    expect(dusk.scheme).toBeUndefined();
+    expect(dusk.vars['--font-sans']).toContain('Manrope');
+    expect(dusk.vars['--accent']).toBe('light-dark(#6A52E0, #B9A7FF)');
+  });
+
+  it('Porcelain resets every token Dusk changes to the kit default', async () => {
+    const { dusk, porcelain } = await import('../src/index.js');
+    expect(Object.keys(porcelain.vars).sort()).toEqual(Object.keys(dusk.vars).sort());
+    expect(porcelain.vars['--accent']).toBe('light-dark(#2B4FE0, #8BA0FF)');
+    expect(porcelain.vars['--card-border-width']).toBe('1px');
+    expect(porcelain.vars['--btn-radius']).toBe('var(--control-radius, var(--r-md))');
+  });
+
+  it('either one can start an app theme', async () => {
+    const { dusk, porcelain, themes } = await import('../src/index.js');
+    const mine = defineTheme({ extends: dusk, tokens: { '--accent': '#0A7' } });
+    expect(mine.vars['--accent']).toBe('#0A7');
+    expect(mine.vars['--font-sans']).toBe(dusk.vars['--font-sans']);
+    expect(defineTheme({ extends: porcelain }).vars['--r-md']).toBe('8px');
+    expect(Object.keys(themes)).toEqual(['porcelain', 'dusk']);
+  });
+
+  it('is available without React from @pipeville/ui/theme', async () => {
+    const entry = await import('../src/theme-entry.js');
+    expect(entry.dusk.vars['--accent']).toBeDefined();
+    expect(typeof entry.defineTheme).toBe('function');
+  });
+});

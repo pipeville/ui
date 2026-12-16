@@ -213,7 +213,7 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .seg button { border: 0; background: transparent; border-radius: var(--seg-item-radius); padding: var(--seg-item-pad); color: var(--seg-item-color, var(--text-2)); font: inherit; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 .seg button[aria-selected='true'], .seg button[aria-checked='true'] { background: var(--seg-selected-bg, var(--surface)); box-shadow: var(--seg-selected-shadow, var(--shadow-seg)); font-weight: var(--seg-selected-weight, var(--weight-medium)); color: var(--seg-selected-color, var(--text)); }
 .seg .n { font-family: var(--font-mono); color: var(--seg-count-color, var(--muted)); font-size: var(--text-xs); }
-.seg-sm { --seg-pad: 2px; --seg-radius: 8px; --seg-size: var(--text-xs); --seg-item-pad: 3px 9px; --seg-item-radius: 6px; }
+.seg-sm { --seg-pad: var(--seg-sm-pad, 2px); --seg-radius: var(--seg-sm-radius, 8px); --seg-size: var(--seg-sm-size, var(--text-xs)); --seg-item-pad: var(--seg-sm-item-pad, 3px 9px); --seg-item-radius: var(--seg-sm-item-radius, 6px); }
 
 /* ---------- Keyboard keys ---------- */
 .kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--r-xs); background: var(--surface); color: var(--muted); font-family: var(--font-mono); font-size: var(--text-2xs); line-height: 1; }
@@ -392,10 +392,10 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 /* ---------- Figures (Stat, StatGrid) ---------- */
 .stats { display: grid; grid-template-columns: repeat(var(--stat-cols, 4), minmax(0, 1fr)); }
 .stats-cards { gap: 12px; }
-.stats-joined { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; }
+.stats-joined { background: var(--stats-bg, var(--card-bg, var(--surface))); border: var(--stats-border-width, var(--card-border-width, 1px)) solid var(--stats-border, var(--card-border, var(--border))); border-radius: var(--stats-radius, var(--card-radius, var(--r-xl))); box-shadow: var(--stats-shadow, var(--card-shadow, none)); overflow: hidden; }
 .stats-joined.stats-bare { background: none; border: 0; border-radius: 0; }
 .stats-joined > .stat { box-shadow: -1px 0 0 var(--divider); }
-.stats-cards > .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); }
+.stats-cards > .stat { background: var(--stats-bg, var(--card-bg, var(--surface))); border: var(--stats-border-width, var(--card-border-width, 1px)) solid var(--stats-border, var(--card-border, var(--border))); border-radius: var(--stats-radius, var(--card-radius, var(--r-xl))); box-shadow: var(--stats-shadow, var(--card-shadow, none)); }
 .stat { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .stat-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--stat-label-size, var(--text-sm)); color: var(--stat-label-color, var(--muted)); }
 .stat-label svg { color: var(--faint); flex: none; }
@@ -443,7 +443,7 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .chart svg { display: block; width: 100%; height: auto; }
 .chart-axis { font-family: var(--font-mono); font-size: 10px; fill: var(--chart-tick, var(--faint)); font-variant-numeric: tabular-nums; }
 .chart-empty { display: grid; place-items: center; min-height: 80px; height: 100%; padding: 24px 0; font-size: var(--text-sm); color: var(--muted); text-align: center; }
-.chart-tip { display: flex; flex-direction: column; gap: 4px; min-width: 140px; max-width: 320px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-pop); font-size: var(--text-xs); line-height: 1.45; color: var(--text); }
+.chart-tip { display: flex; flex-direction: column; gap: 4px; min-width: 140px; max-width: 320px; padding: 8px 12px; border: 1px solid var(--chart-tip-border, var(--popover-border, var(--border))); border-radius: var(--chart-tip-radius, var(--r-md)); background: var(--chart-tip-bg, var(--popover-bg, var(--surface))); box-shadow: var(--chart-tip-shadow, var(--shadow-pop)); font-size: var(--text-xs); line-height: 1.45; color: var(--text); }
 .chart-tip-at { position: absolute; top: 0; z-index: 15; pointer-events: none; white-space: nowrap; }
 .chart-tip-above { top: -8px; }
 .chart-tip-title { color: var(--muted); }

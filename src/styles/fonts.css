@@ -1,4 +1,6 @@
-/* Inter (variable) for UI text and IBM Plex Mono for code/meta, as used by the Porcelain tokens. */
+/* Inter (variable) for UI text and IBM Plex Mono for code/meta (Porcelain), Manrope for Dusk. */
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
+/* Manrope (variable) for the Dusk theme. Browsers only download a font a page actually uses. */
+@import '@fontsource-variable/manrope/index.css';

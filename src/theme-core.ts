@@ -1,4 +1,4 @@
-// @pipeville/ui/theme: defineTheme without React, so build tools (vite.config, server templates) can import a theme.
+// Theming core: defineTheme and theme CSS, without React (re-exported by @pipeville/ui/theme).
 import type { ComponentTokenName, TokenName } from './tokens.generated.js';
 
 export type { TokenInfo, TokenName, BaseTokenName, ComponentTokenName } from './tokens.generated.js';

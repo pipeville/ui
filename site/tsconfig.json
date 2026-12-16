@@ -3,7 +3,7 @@
   "compilerOptions": {
     "types": ["vite/client", "node"],
     // The site builds against the kit's source (vite.config.ts), so the docs always show this commit's kit.
-    "paths": { "@pipeville/ui": ["../src/index.ts"], "@pipeville/ui/board": ["../src/board.ts"], "@pipeville/ui/theme": ["../src/theme-core.ts"], "@pipeville/ui/vite": ["../src/vite.ts"] }
+    "paths": { "@pipeville/ui": ["../src/index.ts"], "@pipeville/ui/board": ["../src/board.ts"], "@pipeville/ui/theme": ["../src/theme-entry.ts"], "@pipeville/ui/vite": ["../src/vite.ts"] }
   },
   "include": ["src", "../src", "vite.config.ts"]
 }
