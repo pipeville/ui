@@ -27,7 +27,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ busy, variant = 'primary', size, block, destructive, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
   return (
-    <button type={type} className={buttonClass({ variant, size, block, destructive, className })} disabled={disabled || busy} aria-busy={busy || undefined} {...rest}>
+    <button type={type} className={buttonClass({ variant, size, block, destructive, className })} data-pv="button" data-variant={variant} data-size={size} disabled={disabled || busy} aria-busy={busy || undefined} {...rest}>
       {busy && <Spinner />}
       {children}
     </button>
@@ -42,7 +42,8 @@ export function ButtonLink({ variant = 'primary', size, block, destructive, relo
   href: string; variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; reload?: boolean;
 }) {
   const cls = buttonClass({ variant, size, block, destructive, className });
-  return reload ? <a className={cls} {...rest} /> : <UILink className={cls} {...rest} />;
+  const attrs = { 'data-pv': 'button', 'data-variant': variant, 'data-size': size };
+  return reload ? <a className={cls} {...attrs} {...rest} /> : <UILink className={cls} {...attrs} {...rest} />;
 }
 
 /**
@@ -50,9 +51,9 @@ export function ButtonLink({ variant = 'primary', size, block, destructive, relo
  * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row.
  */
 export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; href?: string; children: ReactNode }) {
-  if (href) return <UILink href={href} className={cx('icon-btn', className)} aria-label={label} title={title ?? label}>{children}</UILink>;
+  if (href) return <UILink href={href} className={cx('icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label}>{children}</UILink>;
   return (
-    <button type={type} className={cx('icon-btn', className)} aria-label={label} title={title ?? label} {...rest}>
+    <button type={type} className={cx('icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label} {...rest}>
       {children}
     </button>
   );
