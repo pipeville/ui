@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, SegmentedControl, type DateRange } from '../src/index.js';
+import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, Popover, PopoverAnchor, PopoverItem, usePopover, SegmentedControl, type DateRange } from '../src/index.js';
 
 /** Exact accessible name of a December 2026 day button, e.g. "Friday, 18 December 2026". */
 const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -169,6 +169,49 @@ describe('Menu', () => {
     expect(screen.queryByRole('menu')).toBeTruthy();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  });
+});
+
+describe('Popover', () => {
+  function Picker({ onPick }: { onPick: (v: string) => void }) {
+    const { open, setOpen, anchor } = usePopover();
+    return (
+      <PopoverAnchor anchor={anchor}>
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}>Range</button>
+        <Popover open={open} label="Ranges">
+          {['7 days', '30 days'].map((r) => <PopoverItem key={r} onClick={() => { onPick(r); setOpen(false); }}>{r}</PopoverItem>)}
+        </Popover>
+      </PopoverAnchor>
+    );
+  }
+
+  it('opens inside its anchor, picks, and closes on Escape and outside clicks', async () => {
+    const onPick = vi.fn();
+    render(<><Picker onPick={onPick} /><p>Elsewhere</p></>);
+    const trigger = screen.getByRole('button', { name: 'Range' });
+    await userEvent.click(trigger);
+    const panel = await screen.findByRole('dialog', { name: 'Ranges' });
+    expect(trigger.parentElement!.contains(panel)).toBe(true);
+    await userEvent.click(screen.getByRole('button', { name: '30 days' }));
+    expect(onPick).toHaveBeenCalledWith('30 days');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await userEvent.click(trigger);
+    await screen.findByRole('dialog');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await userEvent.click(trigger);
+    await screen.findByRole('dialog');
+    await userEvent.click(screen.getByText('Elsewhere'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('renders a form when given onSubmit', async () => {
+    const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+    render(<Popover open label="Save" onSubmit={onSubmit}><input aria-label="Name" /><button type="submit">Save</button></Popover>);
+    const form = await screen.findByRole('form', { name: 'Save' }).catch(() => document.querySelector('form'));
+    expect(form?.tagName).toBe('FORM');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onSubmit).toHaveBeenCalledOnce();
   });
 });
 

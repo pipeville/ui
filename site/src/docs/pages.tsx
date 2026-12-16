@@ -407,7 +407,7 @@ export const PAGES: DocPage[] = [
     ] },
 
   { slug: 'popover', title: 'Popover', group: 'Overlays', imports: ['Popover', 'PopoverAnchor', 'PopoverItem', 'PopoverSeparator', 'usePopover'],
-    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover, which closes it on outside click or Escape.',
+    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover, which closes it on outside click or Escape. Base UI positions it against its parent (the anchor): it flips above when there is no room below, stays on screen, takes focus when it opens and gives it back when it closes.',
     examples: [
       { id: 'overlay/PopoverPicker', title: 'Picker', description: '`active` marks the current choice. Wrap the trigger and the Popover in a PopoverAnchor given `anchor`.' },
       { id: 'overlay/PopoverForm', title: 'Form', description: 'With `onSubmit` the panel is a padded form. `align="end"` lines it up with the trigger’s right edge.' },
@@ -420,6 +420,11 @@ export const PAGES: DocPage[] = [
         ['padded', 'boolean', 'false', 'The same layout without a <form>, e.g. one input that applies on change.'],
         ['label', 'string', '—', 'Accessible name.'],
         ['className', 'string', '—', 'E.g. a width.'], children,
+      ] },
+      { name: 'Tokens', rows: [
+        ['--popover-width, --popover-form-width, --popover-pad, --popover-form-pad, --popover-form-gap', 'CSS', '220px, 280px, 6px, 12px, 8px', 'Size and spacing.'],
+        ['--popover-bg, --popover-border, --popover-radius, --popover-shadow', 'CSS', 'surface roles, --r-lg', 'The panel.'],
+        ['--popover-item-pad, --popover-item-radius, --popover-item-size, --popover-item-hover-bg, --popover-sep-color', 'CSS', '7px 10px, --r-sm, --text-sm, --surface-3, --divider', 'PopoverItem and PopoverSeparator. Set any token on :root, a parent or [data-pv="popover"].'],
       ] },
       { name: 'PopoverAnchor', rows: [['anchor', '(el: HTMLElement | null) => void', '—', 'Required. From usePopover().'], ['className', 'string', '—', ''], children] },
       { name: 'PopoverItem', rows: [['onClick', '() => void', '—', 'Required.'], ['active', 'boolean', 'false', 'The current choice.'], ['className', 'string', '—', ''], children] },
