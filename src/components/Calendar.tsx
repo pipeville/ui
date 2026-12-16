@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useLayer } from '../internal/layer.js';
 import {
   addDays, addMonths, clampDate, datePresets as defaultDatePresets, formatDate, formatRange, inRange, longDate, monthGrid, monthTitle, orderedRange, parseISODate,
   rangePresets as defaultRangePresets, sameMonth, startOfMonth, startOfWeek, todayISO, weekdayNames, type DatePreset, type DateRange, type ISODate,
@@ -239,6 +240,7 @@ function PickerShell({ text, empty, base, children }: {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const layer = useLayer();
   const panel = useRef<HTMLDivElement>(null);
   const variant = base.variant ?? 'field';
 
@@ -320,7 +322,7 @@ function PickerShell({ text, empty, base, children }: {
           }}>
           {children(() => close())}
         </div>,
-        document.body,
+        layer ?? document.body,
       )}
     </span>
   );
