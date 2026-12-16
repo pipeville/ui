@@ -12,8 +12,9 @@ headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (th
 npm install @pipeville/ui
 ```
 
-Needs React 19. The package ships ESM. `Board` lives at `@pipeville/ui/board` and needs `@dnd-kit/core` installed
-(an optional peer dependency), so apps without a board don't install it.
+Needs React 19. The package ships ESM. `Board` lives at `@pipeville/ui/board` and needs `@dnd-kit/core` installed,
+and the charts live at `@pipeville/ui/charts` and need `recharts` (both optional peer dependencies), so apps without
+a board or charts don't install them.
 
 ## Use it
 
@@ -43,7 +44,7 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 | Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
 | Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
 | Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
-| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `Board` from `@pipeville/ui/board` (drag and drop columns) |
+| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `BarChart`, `LineChart`, `AreaChart`, `PieChart` from `@pipeville/ui/charts` · `Board` from `@pipeville/ui/board` (drag and drop columns) |
 | Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
 
 The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has

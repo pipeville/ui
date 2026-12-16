@@ -84,6 +84,14 @@
   --chart-bad: light-dark(#C2261B, #F2655B);
   --chart-bad-fill: light-dark(rgba(194, 38, 27, 0.07), rgba(242, 101, 91, 0.14));
   --chart-cursor: light-dark(rgba(17, 17, 19, 0.04), rgba(255, 255, 255, 0.05));
+  /* Series colours for charts with several series, in order (checked for colour-blind separation).
+     Slot 1 is the main chart colour; never reuse a status colour for a series. */
+  --series-1: light-dark(#2B4FE0, #7D95FF);
+  --series-2: light-dark(#F47230, #E76624);
+  --series-3: light-dark(#00B894, #00A888);
+  --series-4: light-dark(#F2A600, #D28E05);
+  --series-5: light-dark(#EE7FAC, #E24D8B);
+  --series-6: light-dark(#008A17, #0AAC23);
   /* Blue ramp for heatmaps and shares, lightest to darkest. */
   --ramp-0: light-dark(#F1F3FD, #15182A);
   --ramp-1: light-dark(#C9D3FA, #222B55);

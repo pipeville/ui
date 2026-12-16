@@ -22,6 +22,10 @@
       "types": "./dist/board.d.ts",
       "import": "./dist/board.js"
     },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
     "./theme": {
       "types": "./dist/theme-entry.d.ts",
       "import": "./dist/theme-entry.js"
@@ -68,7 +72,8 @@
   "peerDependencies": {
     "@dnd-kit/core": "^6.3.1",
     "react": ">=19",
-    "react-dom": ">=19"
+    "react-dom": ">=19",
+    "recharts": "^3.2.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
@@ -88,6 +93,7 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
     "typescript": "~5.9",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.1",
@@ -96,6 +102,9 @@
   "homepage": "https://szydlovski.github.io/pipeville-ui/",
   "peerDependenciesMeta": {
     "@dnd-kit/core": {
+      "optional": true
+    },
+    "recharts": {
       "optional": true
     }
   }
