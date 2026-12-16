@@ -1,11 +1,12 @@
 name: Release
 
 # Changesets: on every push to main, opens or updates the "Release" PR (next version + CHANGELOG.md).
-# Merging that PR publishes to npm.
+# Merging that PR STAGES the version on npm (scripts/stage-release.mjs): nothing is public until a maintainer
+# approves it with 2FA on npmjs.com or with `npm stage approve <id>`.
 #
-# Auth is npm trusted publishing (OIDC): no npm token. npm only trusts GitHub-hosted runners. One-time
-# setup on npmjs.com: @pipeville/ui > Settings > Trusted publishing > GitHub Actions, owner szydlovski,
-# repository pipeville-ui, workflow release.yml.
+# Auth is npm trusted publishing (OIDC): no npm token. npm only trusts GitHub-hosted runners. Set up on
+# npmjs.com: @pipeville/ui > Settings > Trusted publishing > GitHub Actions, owner szydlovski, repository
+# pipeville-ui, workflow release.yml, permission "npm stage publish".
 on:
   push:
     branches: [main]
@@ -30,13 +31,14 @@ jobs:
           node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@^11.5.1 && npm ci
+      # npm stage needs a recent npm 11.
+      - run: npm install -g npm@^11.21.0 && npm ci
       - uses: changesets/action@v1
         with:
           title: Release
           commit: Release
           version: npx changeset version
-          publish: npx changeset publish
+          publish: npm run release:stage
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
