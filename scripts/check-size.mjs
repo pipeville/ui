@@ -16,11 +16,13 @@ const dist = join(root, 'dist');
 const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 
 // Budgets in bytes. Measured at 0.10.0: 419 kB unpacked, 110 kB packed, 18 kB of CSS and 52 kB of JS gzipped.
+// Raised at 0.13.0 for the filter bar kit (484 kB unpacked, 126 kB packed, 61 kB JS gzipped), with room for v0.7's
+// moved-in components; charts ship as their own entry with their own budget.
 const BUDGET = {
-  'package (unpacked)': 480_000,
-  'package (tarball)': 130_000,
+  'package (unpacked)': 540_000,
+  'package (tarball)': 145_000,
   'styles.css (gzip, all files)': 24_000,
-  'JS (gzip, all files)': 62_000,
+  'JS (gzip, all files)': 70_000,
 };
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

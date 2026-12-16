@@ -42,6 +42,14 @@ export {
   type ISODate, type DateRange, type DatePreset,
 } from './dates.js';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl.js';
+export {
+  FilterBar, FilterSearch, FilterSelect, FilterSegment, FilterToggle, FilterDateRange, FilterTokens, AddFilter, ActiveFilters, FilterEmpty, filterChips,
+  type FilterOption, type AddFilterField, type FilterChip,
+} from './components/Filters.js';
+export {
+  useFilters, filter, urlFilterStore, memoryFilterStore, resolveRange, rangeValue, filterRangePresets,
+  type FilterField, type FilterSchema, type FilterValues, type FilterStore, type Filters, type ActiveFilter, type RangePreset,
+} from './filters.js';
 export { TabNav, Pagination, pageWindow, type TabNavItem } from './components/nav.js';
 export { DigitsInput, CodeInput } from './components/CodeInput.js';
 export { Tooltip } from './components/Tooltip.js';

@@ -116,6 +116,9 @@ export const dusk: PipevilleTheme = defineTheme({
     board: { 'col-border': 'transparent', 'card-border': 'transparent', 'col-bg': 'var(--surface-2)' },
     alert: { radius: 'var(--r-md)' },
     empty: { 'icon-bg': 'var(--accent-soft)' },
+    ftrig: { radius: '999px', border: 'transparent', bg: 'var(--surface-3)', 'hover-border': 'transparent', 'open-bg': 'var(--border-strong)', 'set-border': 'transparent', 'set-bg': ld('#E6DFFF', 'rgba(185, 167, 255, 0.26)'), 'set-fg': ld('#4A36B8', '#D9CFFF'), 'pad-x': '14px' },
+    fchip: { pad: '0 4px 0 12px' },
+    fadd: { 'border-style': 'solid' },
   },
 });
 

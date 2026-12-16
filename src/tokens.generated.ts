@@ -172,6 +172,15 @@ export type ComponentTokenName =
   | '--popover-item-pad'
   | '--tooltip-pad'
   | '--tooltip-max-width'
+  | '--fbar-gap'
+  | '--fbar-search-width'
+  | '--ftrig-pad-x'
+  | '--ftrig-gap'
+  | '--ftrig-value-max'
+  | '--fpanel-width'
+  | '--fpanel-list-height'
+  | '--fchip-height'
+  | '--fchip-pad'
   | '--auth-card-width'
   | '--auth-card-width-wide'
   | '--auth-card-pad'
@@ -436,6 +445,38 @@ export type ComponentTokenName =
   | '--tooltip-radius'
   | '--tooltip-size'
   | '--tooltip-shadow'
+  | '--fbar-pad'
+  | '--fbar-bg'
+  | '--fbar-radius'
+  | '--ftrig-height'
+  | '--ftrig-border'
+  | '--ftrig-radius'
+  | '--ftrig-bg'
+  | '--ftrig-fg'
+  | '--ftrig-size'
+  | '--ftrig-hover-border'
+  | '--ftrig-hover-fg'
+  | '--ftrig-open-bg'
+  | '--ftrig-set-bg'
+  | '--ftrig-set-border'
+  | '--ftrig-set-fg'
+  | '--ftrig-label-weight'
+  | '--ftrig-value-weight'
+  | '--ftrig-count-bg'
+  | '--ftrig-count-fg'
+  | '--ftoggle-radius'
+  | '--ftoggle-on-bg'
+  | '--ftoggle-on-fg'
+  | '--fadd-border-style'
+  | '--fadd-fg'
+  | '--fpanel-cal-pad'
+  | '--fchip-border'
+  | '--fchip-radius'
+  | '--fchip-bg'
+  | '--fchip-fg'
+  | '--fchip-size'
+  | '--fchip-label-fg'
+  | '--fchip-label-opacity'
   | '--auth-bg'
   | '--auth-card-bg'
   | '--auth-card-border'
@@ -632,6 +673,15 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--popover-item-pad", "tier": "component", "group": "popover", "value": "7px 10px" },
   { "name": "--tooltip-pad", "tier": "component", "group": "tooltip", "value": "5px 8px" },
   { "name": "--tooltip-max-width", "tier": "component", "group": "tooltip", "value": "260px" },
+  { "name": "--fbar-gap", "tier": "component", "group": "fbar", "value": "8px" },
+  { "name": "--fbar-search-width", "tier": "component", "group": "fbar", "value": "260px" },
+  { "name": "--ftrig-pad-x", "tier": "component", "group": "ftrig", "value": "10px" },
+  { "name": "--ftrig-gap", "tier": "component", "group": "ftrig", "value": "6px" },
+  { "name": "--ftrig-value-max", "tier": "component", "group": "ftrig", "value": "200px" },
+  { "name": "--fpanel-width", "tier": "component", "group": "fpanel", "value": "240px" },
+  { "name": "--fpanel-list-height", "tier": "component", "group": "fpanel", "value": "280px" },
+  { "name": "--fchip-height", "tier": "component", "group": "fchip", "value": "26px" },
+  { "name": "--fchip-pad", "tier": "component", "group": "fchip", "value": "0 3px 0 10px" },
   { "name": "--auth-card-width", "tier": "component", "group": "auth", "value": "392px" },
   { "name": "--auth-card-width-wide", "tier": "component", "group": "auth", "value": "408px" },
   { "name": "--auth-card-pad", "tier": "component", "group": "auth", "value": "28px" },
@@ -896,6 +946,38 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--tooltip-radius", "tier": "component", "group": "tooltip", "fallback": "var(--r-sm)" },
   { "name": "--tooltip-size", "tier": "component", "group": "tooltip", "fallback": "var(--text-xs)" },
   { "name": "--tooltip-shadow", "tier": "component", "group": "tooltip", "fallback": "var(--shadow-pop)" },
+  { "name": "--fbar-pad", "tier": "component", "group": "fbar", "fallback": "0" },
+  { "name": "--fbar-bg", "tier": "component", "group": "fbar", "fallback": "transparent" },
+  { "name": "--fbar-radius", "tier": "component", "group": "fbar", "fallback": "0" },
+  { "name": "--ftrig-height", "tier": "component", "group": "ftrig", "fallback": "var(--control-height-sm)" },
+  { "name": "--ftrig-border", "tier": "component", "group": "ftrig", "fallback": "var(--border-strong)" },
+  { "name": "--ftrig-radius", "tier": "component", "group": "ftrig", "fallback": "var(--control-radius, var(--r-md))" },
+  { "name": "--ftrig-bg", "tier": "component", "group": "ftrig", "fallback": "var(--surface)" },
+  { "name": "--ftrig-fg", "tier": "component", "group": "ftrig", "fallback": "var(--text-2)" },
+  { "name": "--ftrig-size", "tier": "component", "group": "ftrig", "fallback": "var(--text-sm)" },
+  { "name": "--ftrig-hover-border", "tier": "component", "group": "ftrig", "fallback": "var(--border-hover)" },
+  { "name": "--ftrig-hover-fg", "tier": "component", "group": "ftrig", "fallback": "var(--text)" },
+  { "name": "--ftrig-open-bg", "tier": "component", "group": "ftrig", "fallback": "var(--surface-3)" },
+  { "name": "--ftrig-set-bg", "tier": "component", "group": "ftrig", "fallback": "var(--accent-tint)" },
+  { "name": "--ftrig-set-border", "tier": "component", "group": "ftrig", "fallback": "var(--accent-border)" },
+  { "name": "--ftrig-set-fg", "tier": "component", "group": "ftrig", "fallback": "var(--accent-hover)" },
+  { "name": "--ftrig-label-weight", "tier": "component", "group": "ftrig", "fallback": "var(--weight-medium)" },
+  { "name": "--ftrig-value-weight", "tier": "component", "group": "ftrig", "fallback": "var(--weight-medium)" },
+  { "name": "--ftrig-count-bg", "tier": "component", "group": "ftrig", "fallback": "var(--accent)" },
+  { "name": "--ftrig-count-fg", "tier": "component", "group": "ftrig", "fallback": "var(--primary-fg)" },
+  { "name": "--ftoggle-radius", "tier": "component", "group": "ftoggle", "fallback": "var(--r-xs)" },
+  { "name": "--ftoggle-on-bg", "tier": "component", "group": "ftoggle", "fallback": "var(--accent)" },
+  { "name": "--ftoggle-on-fg", "tier": "component", "group": "ftoggle", "fallback": "var(--primary-fg)" },
+  { "name": "--fadd-border-style", "tier": "component", "group": "fadd", "fallback": "dashed" },
+  { "name": "--fadd-fg", "tier": "component", "group": "fadd", "fallback": "var(--muted)" },
+  { "name": "--fpanel-cal-pad", "tier": "component", "group": "fpanel", "fallback": "12px" },
+  { "name": "--fchip-border", "tier": "component", "group": "fchip", "fallback": "transparent" },
+  { "name": "--fchip-radius", "tier": "component", "group": "fchip", "fallback": "var(--r-pill)" },
+  { "name": "--fchip-bg", "tier": "component", "group": "fchip", "fallback": "var(--accent-soft)" },
+  { "name": "--fchip-fg", "tier": "component", "group": "fchip", "fallback": "var(--accent-hover)" },
+  { "name": "--fchip-size", "tier": "component", "group": "fchip", "fallback": "var(--text-xs)" },
+  { "name": "--fchip-label-fg", "tier": "component", "group": "fchip", "fallback": "inherit" },
+  { "name": "--fchip-label-opacity", "tier": "component", "group": "fchip", "fallback": "0.75" },
   { "name": "--auth-bg", "tier": "component", "group": "auth", "fallback": "var(--bg)" },
   { "name": "--auth-card-bg", "tier": "component", "group": "auth", "fallback": "var(--surface)" },
   { "name": "--auth-card-border", "tier": "component", "group": "auth", "fallback": "var(--border)" },
