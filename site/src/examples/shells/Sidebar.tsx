@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  AppBrand, AppSwitcher, ButtonLink, Card, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu,
-  findApp, IApps, IGroups, IList, ILogout, IPlus, IUser, IUsers,
+  AppBrand, AppSwitcher, ButtonLink, Card, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu, IApps, IGroups, IList, ILogout, IPlus, IUser, IUsers,
 } from '@pipeville/ui';
+import { demoApp } from '../../demoApps';
 
 const NAV = [
   { key: 'users', label: 'Users', icon: <IUsers size={16} />, count: 7 },
@@ -16,7 +16,7 @@ export default function Example() {
   const current = NAV.find((n) => n.key === page)!;
   return (
     <SidebarShell
-      brand={<AppBrand app={findApp('id')!} href="/docs/sidebar-shell" />}
+      brand={<AppBrand app={demoApp('id')} href="/docs/sidebar-shell" />}
       apps={<AppSwitcher current="id" />}
       nav={
         <>

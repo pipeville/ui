@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  AppShell, NavGroup, NavItem, SectionHeader, SidebarShell, Stat, Table, TableRow, UIProvider, useTitle, pipevilleApps,
+  AppShell, NavGroup, NavItem, SectionHeader, SidebarShell, Stat, Table, TableRow, UIProvider, useTitle, IBuilding, IShield, type PipevilleApp,
 } from '../src/index.js';
 
 describe('NavItem and NavGroup', () => {
@@ -55,6 +55,13 @@ describe('SidebarShell layout="top-side"', () => {
   });
 });
 
+const suite: PipevilleApp[] = [
+  { id: 'admin', name: 'Admin', tag: 'admin', description: '', url: 'https://admin.example/', Icon: IShield, color: '#2B4FE0' },
+  { id: 'crm', name: 'CRM', tag: 'crm', description: '', url: 'https://crm.example/', Icon: IBuilding, color: '#B4235A' },
+  { id: 'id', name: 'Pipeville ID', tag: 'id', description: '', url: 'https://id.example/', Icon: IShield, hidden: true },
+  { id: 'deploy', name: 'Deploy', tag: 'deploy', description: '', url: 'https://deploy.example/', Icon: IShield, external: true },
+];
+
 describe('UIProvider brand and apps', () => {
   function Title({ t }: { t?: string }) { useTitle(t); return null; }
 
@@ -73,12 +80,22 @@ describe('UIProvider brand and apps', () => {
 
   it('lists the given apps in the app menu', () => {
     render(
-      <UIProvider app="crm" apps={pipevilleApps.slice(0, 2)}>
+      <UIProvider app="crm" apps={suite} accountHref="https://id.example/account">
         <AppShell nav={null} user={{ name: 'Maya' }} pathname="/"><Title /></AppShell>
       </UIProvider>,
     );
     expect(screen.getByRole('button', { name: 'Apps' })).toBeTruthy();
     expect(document.title).toBe('Pipeville CRM');
+  });
+
+  it('finds a hidden app by id, and shows no app menu or account link without them', () => {
+    render(
+      <UIProvider app="id" apps={suite.filter((a) => a.hidden)}>
+        <AppShell nav={null} user={{ name: 'Maya' }} pathname="/"><Title /></AppShell>
+      </UIProvider>,
+    );
+    expect(document.title).toBe('Pipeville ID');
+    expect(screen.queryByRole('button', { name: 'Apps' })).toBeNull();
   });
 });
 

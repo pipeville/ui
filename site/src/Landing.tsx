@@ -22,7 +22,7 @@ import { UIProvider, applyTheme, getTheme } from '@pipeville/ui';
 applyTheme(getTheme());
 
 root.render(
-  <UIProvider link={RouterLink} errorMessage={toMessage}>
+  <UIProvider link={RouterLink} apps={myApps} errorMessage={toMessage}>
     <App />
   </UIProvider>,
 );`;

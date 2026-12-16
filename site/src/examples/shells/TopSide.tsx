@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  AppBrand, Avatar, Button, Card, Empty, NavItem, NavLabel, PageHeader, SidebarShell,
-  findApp, IChart, IGlobe, ILogs, IServer,
+  AppBrand, Avatar, Button, Card, Empty, NavItem, NavLabel, PageHeader, SidebarShell, IChart, IGlobe, ILogs, IServer,
 } from '@pipeville/ui';
+import { demoApp } from '../../demoApps';
 
 const NAV = [
   { key: 'sites', label: 'Sites', icon: <IGlobe size={16} /> },
@@ -16,7 +16,7 @@ export default function Example() {
   return (
     <SidebarShell
       layout="top-side"
-      brand={<AppBrand app={findApp('watchtower')!} href="/docs/sidebar-shell" />}
+      brand={<AppBrand app={demoApp('watchtower')} href="/docs/sidebar-shell" />}
       topBar={<><Button size="sm" variant="secondary">Invite</Button><Avatar initials="ML" dark /></>}
       nav={
         <>

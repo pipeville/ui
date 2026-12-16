@@ -56,5 +56,5 @@ export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell.js';
 export { SidebarShell, NavItem, NavLabel, NavGroup, SidebarUser, SidebarUserMenu } from './shells/SidebarShell.js';
 export { AppSwitcher, AppLauncher } from './components/AppSwitcher.js';
 export { SettingsLayout, SettingsNav, SettingsNavItem } from './components/Settings.js';
-export { pipevilleApps, externalApps, identityApp, findApp, type PipevilleApp } from './apps.js';
+export { menuApps, type PipevilleApp } from './apps.js';
 export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell.js';

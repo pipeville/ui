@@ -1,9 +1,11 @@
 import { AppShell, Empty, NavItem, PageHeader, UIProvider, useApp, useTitle, IChart, IServer, IPulse } from '@pipeville/ui';
+import { demoAccountHref, demoApps } from '../../demoApps';
 
-// Every Pipeville app names itself once on UIProvider; AppShell, useApp and useTitle read it from there.
+// Every app passes the suite's app list and names itself once on UIProvider; AppShell, useApp and useTitle
+// read them from there.
 export default function Example() {
   return (
-    <UIProvider app="analytics">
+    <UIProvider app="watchtower" apps={demoApps} accountHref={demoAccountHref}>
       <AppShell
         pathname="/sites"
         user={{ name: 'Maya Lindqvist', email: 'maya@pipeville.io' }}

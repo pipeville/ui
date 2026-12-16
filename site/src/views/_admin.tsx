@@ -1,8 +1,8 @@
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
-  AppBrand, AppSwitcher, NavItem, NavLabel, PageHeader, Pill, SidebarShell, SidebarUser, ThemeToggle, initials, useSearch,
-  findApp, type SegmentOption, IApps, IGroups, IList, ILogout, ISend, IUser, IUsers,
+  AppBrand, AppSwitcher, NavItem, NavLabel, PageHeader, Pill, SidebarShell, SidebarUser, ThemeToggle, initials, useSearch, type SegmentOption, IApps, IGroups, IList, ILogout, ISend, IUser, IUsers,
 } from '@pipeville/ui';
+import { demoApp } from '../demoApps';
 import { APPS, GROUPS, INVITES, ME, USERS, groupById, type User } from './_data';
 
 const NAV = [
@@ -18,7 +18,7 @@ export function AdminShell({ active, children }: { active: string; children: Rea
   return (
     <SidebarShell
       label="Admin"
-      brand={<AppBrand app={findApp('admin')!} href="/admin/users" />}
+      brand={<AppBrand app={demoApp('admin')} href="/admin/users" />}
       apps={<AppSwitcher current="admin" />}
       nav={
         <>
