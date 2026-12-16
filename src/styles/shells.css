@@ -1,3 +1,4 @@
+@layer pipeville {
 /* Pipeville UI: app shells (centered, top bar, sidebar) and view headers. */
 /* Shell tokens (zero specificity): set them on :root, a parent, or the shell's [data-pv] element. */
 :where(:root) {
@@ -245,4 +246,5 @@ a.app-brand:hover { color: var(--text); text-decoration: none; opacity: 0.75; }
 .settings-nav-items .nav-label:first-child { margin-top: 0; }
 @media (max-width: 860px) {
   .settings-nav-items .nav-label { display: none; }
+}
 }

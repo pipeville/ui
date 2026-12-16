@@ -42,7 +42,7 @@ export function GettingStarted() {
       <section className="sb-section">
         <h2 className="sb-h2">Install</h2>
         <Code code="npm install @pipeville/ui" />
-        <p className="sb-p">React 18 or newer is a peer dependency. The package ships ESM with extensionless imports, so use it through a bundler such as Vite.</p>
+        <p className="sb-p">React 19 or newer is a peer dependency. The package ships ESM with extensionless imports, so use it through a bundler such as Vite.</p>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Import the styles and apply the theme</h2>
@@ -57,7 +57,7 @@ export function GettingStarted() {
         <h2 className="sb-h2">Build a view</h2>
         <p className="sb-p">Pick a shell for the area of the app (<Link href="/docs/centered-shell">centered</Link> for sign-in flows, <Link href="/docs/top-bar-shell">top bar</Link> for account pages, <Link href="/docs/sidebar-shell">sidebar</Link> for admin tools), start each view with a header, and compose cards from section headers and rows.</p>
         <Code code={PAGE} />
-        <p className="sb-p">For complete screens, see the <Link href="/views">full views</Link> from Pipeville ID.</p>
+        <p className="sb-p">To give the app its own look, see <Link href="/docs/theming">Theming</Link>. For complete screens, see the <Link href="/views">full views</Link> from Pipeville ID.</p>
       </section>
     </>
   );

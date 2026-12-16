@@ -3,6 +3,10 @@
 
 export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig } from './provider.js';
 export { getTheme, applyTheme, useTheme, type Theme } from './theme.js';
+export {
+  defineTheme, ThemeScope, ThemeStyle, readToken, isDarkAt, themeId, useThemeScope, TOKENS,
+  type PipevilleTheme, type ThemeDefinition, type ThemeScopeProps, type ComponentTokens, type TokenValue, type ColorScheme, type TokenInfo, type TokenName,
+} from './theming.js';
 export * from './icons.js';
 export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action } from './hooks.js';
 
