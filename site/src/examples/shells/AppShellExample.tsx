@@ -1,0 +1,34 @@
+import { AppShell, Empty, NavItem, PageHeader, UIProvider, useApp, useTitle, IChart, IServer, IPulse } from '@pipeville/ui';
+
+// Every Pipeville app names itself once on UIProvider; AppShell, useApp and useTitle read it from there.
+export default function Example() {
+  return (
+    <UIProvider app="analytics">
+      <AppShell
+        pathname="/sites"
+        user={{ name: 'Maya Lindqvist', email: 'maya@pipeville.io' }}
+        onSignOut={() => {}}
+        nav={
+          <>
+            <NavItem href="#sites" icon={<IServer size={16} />} active>Sites</NavItem>
+            <NavItem href="#monitoring" icon={<IChart size={16} />}>Monitoring</NavItem>
+            <NavItem href="#uptime" icon={<IPulse size={16} />}>Uptime</NavItem>
+          </>
+        }
+      >
+        <Sites />
+      </AppShell>
+    </UIProvider>
+  );
+}
+
+function Sites() {
+  const app = useApp();
+  useTitle('Sites'); // tab title: "Sites · Pipeville Analytics"
+  return (
+    <>
+      <PageHeader title="Sites" description={`${app.fullName}: ${app.description}.`} />
+      <Empty title="No sites yet">Add the tracking script to a site to see it here.</Empty>
+    </>
+  );
+}

@@ -1,0 +1,64 @@
+import { Code } from './Code';
+import { Link } from '../router';
+
+const MAIN = `// main.tsx
+import '@pipeville/ui/fonts.css';   // Inter + IBM Plex Mono (skip if the app ships its own)
+import '@pipeville/ui/styles.css';  // tokens, base, components, shells
+import { applyTheme, getTheme } from '@pipeville/ui';
+
+applyTheme(getTheme()); // before the first render: no flash of the wrong theme`;
+
+const APP = `// App.tsx
+import { UIProvider } from '@pipeville/ui';
+import { Link } from './router';           // anything that renders an <a href>
+import { errorMessage } from './api';      // (error: unknown) => string
+
+export function App() {
+  return (
+    <UIProvider link={Link} errorMessage={errorMessage}>
+      <Routes />
+    </UIProvider>
+  );
+}`;
+
+const PAGE = `import { Button, Card, PageHeader, SectionHeader, useToast } from '@pipeville/ui';
+
+export function Settings() {
+  const toast = useToast();
+  return (
+    <>
+      <PageHeader title="Settings" actions={<Button size="sm" onClick={() => toast('Saved')}>Save</Button>} />
+      <Card>
+        <SectionHeader title="Notifications" />
+        <div className="row">…</div>
+      </Card>
+    </>
+  );
+}`;
+
+export function GettingStarted() {
+  return (
+    <>
+      <section className="sb-section">
+        <h2 className="sb-h2">Install</h2>
+        <Code code="npm install @pipeville/ui" />
+        <p className="sb-p">React 18 or newer is a peer dependency. The package ships ESM with extensionless imports, so use it through a bundler such as Vite.</p>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Import the styles and apply the theme</h2>
+        <Code code={MAIN} />
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Wrap the app in UIProvider</h2>
+        <p className="sb-p">The kit draws links (brand, nav items, menu items, ButtonLink) with the component you pass as <code>link</code>, so they navigate with your router. Without one they are plain anchors. <code>errorMessage</code> turns thrown values into text for ErrorAlert and LoadError. The provider also hosts toasts.</p>
+        <Code code={APP} />
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Build a view</h2>
+        <p className="sb-p">Pick a shell for the area of the app (<Link href="/docs/centered-shell">centered</Link> for sign-in flows, <Link href="/docs/top-bar-shell">top bar</Link> for account pages, <Link href="/docs/sidebar-shell">sidebar</Link> for admin tools), start each view with a header, and compose cards from section headers and rows.</p>
+        <Code code={PAGE} />
+        <p className="sb-p">For complete screens, see the <Link href="/views">full views</Link> from Pipeville ID.</p>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,226 @@
+import { useEffect, useState } from 'react';
+import * as UI from '@pipeville/ui';
+import { Example } from './Example';
+
+/** Re-renders when the theme changes, so computed token values stay current. */
+function useThemeTick() {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const bump = () => setTick((t) => t + 1);
+    const mo = new MutationObserver(bump);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', bump);
+    return () => { mo.disconnect(); mq.removeEventListener('change', bump); };
+  }, []);
+  return tick;
+}
+
+const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const COLOR_GROUPS: { title: string; note: string; tokens: [string, string][] }[] = [
+  { title: 'Grounds and surfaces', note: 'Page backgrounds, cards and inputs, and the quieter panels in between.', tokens: [
+    ['--bg', 'Centered and top-bar page ground'], ['--bg-app', 'Sidebar shell content ground'], ['--surface', 'Cards, inputs'],
+    ['--surface-2', 'Panels, table heads, sidebar'], ['--surface-3', 'Chips, hover, segmented control'], ['--surface-sunk', 'Read-only inputs'],
+  ] },
+  { title: 'Lines', note: 'Borders for edges, dividers between rows.', tokens: [
+    ['--border', 'Card and table edges'], ['--border-strong', 'Inputs, secondary buttons'], ['--border-hover', 'Hovered borders'], ['--divider', 'Rows inside cards'],
+  ] },
+  { title: 'Text', note: 'Five steps from body text to placeholder.', tokens: [
+    ['--text', 'Body and headings'], ['--text-2', 'Secondary text, nav'], ['--muted', 'Descriptions, labels'], ['--faint', 'Meta, footers'], ['--ghost', 'Placeholders'],
+  ] },
+  { title: 'Accent and primary', note: 'Accent is for links and focus; primary is the solid ink of main buttons.', tokens: [
+    ['--accent', 'Links, focus, caret'], ['--accent-hover', ''], ['--accent-soft', 'Admin pills, selection'], ['--accent-tint', 'Info alerts'], ['--accent-border', ''],
+    ['--primary-bg', 'Primary buttons, dark avatars'], ['--primary-fg', 'Text on primary'],
+  ] },
+  { title: 'Status', note: 'Danger, ok and warn, each with a soft fill for backgrounds.', tokens: [
+    ['--danger', 'Error text'], ['--danger-strong', 'Danger buttons'], ['--danger-soft', ''], ['--danger-border', ''],
+    ['--ok', 'Success text'], ['--ok-dot', 'Status dots'], ['--ok-soft', ''], ['--warn', 'Warnings'], ['--warn-soft', ''],
+  ] },
+];
+
+export function ColorsPage() {
+  useThemeTick();
+  return (
+    <>
+      <p className="sb-p">Switch the theme from the menu at the bottom of the sidebar: every value below is read live from the page. Dark values apply with <code>prefers-color-scheme: dark</code>, or when <code>data-theme="dark"</code> is set on the root.</p>
+      {COLOR_GROUPS.map((g) => (
+        <section key={g.title} className="sb-section">
+          <h2 className="sb-h2">{g.title}</h2>
+          <p className="sb-p">{g.note}</p>
+          <div className="sb-swatches">
+            {g.tokens.map(([name, use]) => (
+              <div key={name} className="sb-swatch">
+                <span className="chip-color" style={{ background: `var(${name})` }} />
+                <span className="mono" style={{ fontSize: 12.5 }}>{name}</span>
+                <span className="mono faint" style={{ fontSize: 11.5 }}>{token(name)}</span>
+                {use && <span className="mut" style={{ fontSize: 12 }}>{use}</span>}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <section className="sb-section">
+        <h2 className="sb-h2">Radii</h2>
+        <div className="sb-swatches">
+          {['--r-xs', '--r-sm', '--r-md', '--r-lg', '--r-xl', '--r-2xl', '--r-pill'].map((r) => (
+            <div key={r} className="sb-swatch">
+              <span className="sb-radius" style={{ borderRadius: `var(${r})` }} />
+              <span className="mono" style={{ fontSize: 12.5 }}>{r}</span>
+              <span className="mono faint" style={{ fontSize: 11.5 }}>{token(r)}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Shadows</h2>
+        <div className="sb-swatches">
+          {[['--shadow-card', 'Centered cards'], ['--shadow-pop', 'Dialogs, menus, toasts'], ['--shadow-seg', 'Selected segment']].map(([s, use]) => (
+            <div key={s} className="sb-swatch">
+              <span className="sb-shadow" style={{ boxShadow: `var(${s})` }} />
+              <span className="mono" style={{ fontSize: 12.5 }}>{s}</span>
+              <span className="mut" style={{ fontSize: 12 }}>{use}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+const SCALE: [string, string, React.CSSProperties][] = [
+  ['.page-title', '28 / 600 / -0.025em', { fontSize: 28, fontWeight: 600, letterSpacing: '-0.025em' }],
+  ['.page-head h1', '24 / 600 / -0.02em', { fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }],
+  ['.auth-title', '22 / 600 / -0.02em', { fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }],
+  ['.dialog-head h2', '17 / 600 / -0.015em', { fontSize: 17, fontWeight: 600, letterSpacing: '-0.015em' }],
+  ['.h2.lg', '15 / 600', { fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }],
+  ['.h2', '14 / 600', { fontSize: 14, fontWeight: 600 }],
+  ['body', '14 / 400 / 1.45', { fontSize: 14 }],
+  ['.mut', '13 / muted', { fontSize: 13, color: 'var(--muted)' }],
+  ['.mono', '12 / IBM Plex Mono', { fontSize: 12, fontFamily: 'var(--font-mono)' }],
+  ['.eyebrow', '12 / 500 / uppercase', { fontSize: 12, color: 'var(--faint)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 500 }],
+];
+
+export function TypographyPage() {
+  return (
+    <>
+      <section className="sb-section">
+        <h2 className="sb-h2">Families</h2>
+        <div className="sb-fonts">
+          <div className="card card-body"><div className="eyebrow">--font-sans</div><div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', margin: '6px 0' }}>Inter Variable</div><div className="mut">Interface text, with the cv11 and ss01 features on.</div></div>
+          <div className="card card-body"><div className="eyebrow">--font-mono</div><div className="mono" style={{ fontSize: 30, margin: '6px 0' }}>IBM Plex Mono</div><div className="mut">Codes, IDs, client IDs, IPs, counts and footers.</div></div>
+        </div>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Scale</h2>
+        <div className="card">
+          {SCALE.map(([cls, spec, style]) => (
+            <div key={cls} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="mono faint" style={{ width: 120, flex: 'none', fontSize: 12 }}>{cls}</span>
+              <span className="mono faint" style={{ width: 150, flex: 'none', fontSize: 12 }}>{spec}</span>
+              <span className="grow trunc" style={style}>Two-step verification</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <TypeTokensSection />
+    </>
+  );
+}
+
+const TYPE_TOKENS: [string, string, string][] = [
+  ['--text-2xs', 'text-2xs', 'Keyboard hints, tags'],
+  ['--text-xs', 'text-xs', 'Meta, captions, chips'],
+  ['--text-sm', 'text-sm', 'Secondary text, dense rows'],
+  ['--text-base', 'text-base', 'Body, inputs, buttons'],
+  ['--text-md', 'text-md', 'Emphasized names'],
+];
+
+const UTILITIES: [string, string][] = [
+  ['.medium / .semibold / .regular', 'Font weight 500 / 600 / 400 (--weight-medium, --weight-semibold).'],
+  ['.muted / .faint / .text / .warn-text', 'Text colour only. (.mut is muted and 13px.)'],
+  ['.mono', 'IBM Plex Mono.'],
+  ['.block / .min-0 / .grow / .trunc', 'display: block; min-width: 0; flex: 1; one-line ellipsis.'],
+  ['.hstack', 'A row of inline items, centered, 4px apart (a value and its copy button).'],
+  ['.stack', 'A flex column.'],
+  ['.self-start / .self-auto', 'align-self, e.g. to stop a control stretching in a column.'],
+  ['.sr-only / .nowrap', 'Visually hidden but announced; no wrapping.'],
+];
+
+export function TypeTokensSection() {
+  useThemeTick();
+  return (
+    <>
+      <section className="sb-section">
+        <h2 className="sb-h2">Size and weight tokens</h2>
+        <p className="sb-p">Every font size in the kit comes from these tokens. Each has a utility class of the same name, so markup doesn’t need inline styles.</p>
+        <div className="card">
+          {TYPE_TOKENS.map(([t, cls, use]) => (
+            <div key={t} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="mono faint text-xs" style={{ width: 120, flex: 'none' }}>{t}</span>
+              <span className="mono faint text-xs" style={{ width: 90, flex: 'none' }}>.{cls} · {token(t)}</span>
+              <span className={`grow trunc ${cls}`}>Two-step verification</span>
+              <span className="mut hide-sm">{use}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Utility classes</h2>
+        <div className="card">
+          {UTILITIES.map(([cls, what]) => (
+            <div key={cls} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="mono text-xs" style={{ width: 260, flex: 'none' }}>{cls}</span>
+              <span className="mut grow">{what}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function IconsPage() {
+  const toast = UI.useToast();
+  const [q, setQ] = useState('');
+  const names = Object.keys(UI).filter((k) => /^I[A-Z]/.test(k)).filter((k) => k.toLowerCase().includes(q.toLowerCase()));
+  const copy = async (n: string) => {
+    try { await navigator.clipboard.writeText(`<${n} size={16} />`); toast(`Copied <${n} />`); } catch { toast('Copy failed', 'err'); }
+  };
+  return (
+    <section className="sb-section">
+      <div className="toolbar">
+        <span className="mut">{names.length} icons and the <span className="mono">Logo</span>. Click one to copy its JSX.</span>
+        <label className="search"><span className="sr-only">Filter icons</span><input className="in sm" type="search" placeholder="Filter icons" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      </div>
+      <div className="sb-icons">
+        {!q && <button type="button" className="sb-icon" onClick={() => copy('Logo')}><UI.Logo size={24} /><span className="mono">Logo</span></button>}
+        {names.map((n) => {
+          const Icon = (UI as unknown as Record<string, (p: { size?: number }) => React.ReactElement>)[n];
+          return <button key={n} type="button" className="sb-icon" onClick={() => copy(n)}><Icon size={20} /><span className="mono">{n}</span></button>;
+        })}
+      </div>
+      <p className="sb-p">Icons take every SVG prop plus <code>size</code> (default 16). They are <code>aria-hidden</code>: give the button or link around them an accessible name.</p>
+    </section>
+  );
+}
+
+const CLASS_EXAMPLES = [
+  { id: 'classes/Rows', title: 'Rows: .row, .row.lg, .row.foot', description: 'List rows inside a card. The first row after a header drops its border.' },
+  { id: 'classes/KeyValue', title: 'Key-value: .kv and .kv-grid', description: '.kv for short label/value pairs, .kv-grid for long mono values (collapses on phones). Component: KeyValue.' },
+  { id: 'classes/Chips', title: 'Chips: .chip, .chips', description: 'Mono tags for group names, scopes and IDs. Component: Chip, ChipList.' },
+  { id: 'classes/Segmented', title: 'Segmented control: .seg', description: 'Use role="tablist" and aria-selected on the buttons. Component: SegmentedControl.' },
+  { id: 'classes/Table', title: 'Grid tables: .table-wrap, .tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .tr, or --cols once on the table. Component: Table.' },
+  { id: 'classes/Panels', title: 'Panels and dividers: .panel, .or, .alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
+  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.dot, .tile (with .tile-round/.tile-square/.tile-row and a tone), .context-pill, .eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
+  { id: 'classes/Layout', title: 'Layout: .toolbar, .cols, .grid-2', description: '.cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
+];
+
+export function CssClassesPage() {
+  return (
+    <section className="sb-section">
+      <h2 className="sb-h2">Examples</h2>
+      {CLASS_EXAMPLES.map((ex) => <Example key={ex.id} ex={ex} />)}
+    </section>
+  );
+}

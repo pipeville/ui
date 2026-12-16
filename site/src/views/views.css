@@ -1,0 +1,66 @@
+/* App-level styles from Pipeville ID (web/src/styles/app.css). Not part of @pipeville/ui: the views use them on top of the kit. */
+.app-banner { padding-bottom: 20px; border-bottom: 1px solid var(--divider); }
+.app-banner .app-ini { width: 40px; height: 40px; border-radius: var(--r-lg); }
+.app-banner .v { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.app-banner .host { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.term { width: 100%; text-align: left; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--r-md); padding: 10px 12px; overflow-wrap: anywhere; }
+.term .k { display: inline-block; min-width: 7.5ch; }
+
+/* strength meter */
+.meter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.meter span { height: 4px; border-radius: 2px; background: var(--border); transition: background 0.15s; }
+.meter[data-score='1'] span:nth-child(-n+1) { background: var(--danger-ring); }
+.meter[data-score='2'] span:nth-child(-n+2) { background: var(--warn); }
+.meter[data-score='3'] span:nth-child(-n+3) { background: var(--ok-dot); }
+.meter[data-score='4'] span { background: var(--ok-dot); }
+.checks { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.checks .ok { color: var(--ok); display: flex; align-items: center; gap: 8px; }
+.checks .no { color: var(--muted); display: flex; align-items: center; gap: 8px; }
+
+/* 2FA setup + recovery codes */
+.steps { padding: 0; }
+.step { padding: 24px; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid var(--divider); }
+.step:last-child { border-bottom: 0; }
+.step h2 { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.step-n { flex: none; width: 22px; height: 22px; border-radius: var(--r-pill); border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; background: var(--surface); }
+.qr { align-self: center; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: var(--r-xl); line-height: 0; }
+.qr img { width: 168px; height: 168px; image-rendering: pixelated; display: block; }
+.keybox { flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; padding: 0 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.02em; overflow-x: auto; white-space: nowrap; user-select: all; }
+.codes { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; column-gap: 16px; }
+.code { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.04em; display: flex; gap: 10px; }
+.code i { font-style: normal; color: var(--ghost); width: 18px; text-align: right; flex: none; }
+@media (max-width: 380px) { .codes { grid-template-columns: minmax(0, 1fr); } }
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.app-card { display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--surface); color: var(--text); transition: border-color 0.12s, box-shadow 0.12s; }
+.app-card:hover { border-color: var(--border-hover); color: var(--text); box-shadow: 0 4px 16px rgba(17, 17, 19, 0.05); }
+.app-card .foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--divider); font-size: 12px; color: var(--muted); }
+.group-list { flex: 1 1 280px; max-width: 320px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.g { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: 9px; color: var(--text); }
+.g:hover { background: var(--surface-2); color: var(--text); }
+.g[aria-current='page'] { background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--border); }
+.secret { border: 1px solid var(--accent-border); background: var(--accent-tint); border-radius: var(--r-xl); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.secret code { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 40px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--accent-border); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.01em; overflow-wrap: anywhere; color: var(--text); }
+.ev { font-family: var(--font-mono); font-size: 12px; padding: 1px 7px; border-radius: var(--r-sm); justify-self: start; white-space: nowrap; }
+.ev-ok { color: var(--text); background: var(--surface-3); }
+.ev-bad { color: var(--danger); background: var(--danger-soft); }
+.ev-adm { color: var(--accent-hover); background: var(--accent-soft); }
+.palette-list { display: flex; flex-direction: column; max-height: 50vh; overflow-y: auto; }
+.palette-list a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--r-md); color: var(--text); font-size: 14px; }
+.palette-list a[aria-selected='true'], .palette-list a:hover { background: var(--surface-3); color: var(--text); }
+@media (max-width: 900px) {
+  .group-list { max-width: none; }
+}
+
+/* Audit log: a wide table on desktop, stacked entries on phones. */
+.audit-table { min-width: 860px; }
+.audit-table .tr { align-items: baseline; }
+.audit-table .audit-row { font-size: 13px; padding: 10px 16px; }
+@media (max-width: 640px) {
+  .audit-table { min-width: 0; }
+  .audit-table .tr.head { display: none; }
+  .audit-table .tr { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 4px; }
+  .audit-table .tr > :nth-child(2) { order: -1; font-weight: 500; }
+  .audit-table .tr > :nth-child(1) { text-align: right; }
+  .audit-table .tr > :nth-child(3), .audit-table .tr > :nth-child(4) { grid-column: 1 / -1; }
+  .audit-table .tr > :nth-child(5) { display: none; }
+}

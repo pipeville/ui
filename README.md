@@ -1,9 +1,9 @@
 # Pipeville UI
 
 The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
-headers, buttons and a basic React UI kit. Extracted from Pipeville ID.
+headers, buttons and a React UI kit. Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
 
-**Docs and examples:** <https://docs.pipeville.dev/ui/>
+**Docs and examples:** <https://szydlovski.github.io/pipeville-ui/>
 
 ## Install
 
@@ -38,15 +38,15 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 | Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
 | View headers | `PageHeader` (crumbs, title, description, actions) · `PageTitle` · `CardHeader` · `SectionHeader` |
 | Buttons | `Button` (primary / secondary / danger / ghost / link, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` |
-| Forms | `Field` (with `control` for other inputs), `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` |
+| Forms | `Field` (with `control` for other inputs), `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` · `Calendar`, `DatePicker`, `DateRangePicker` and date helpers |
 | Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
 | Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
 | Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
-| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces |
+| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `Board` (drag and drop columns) |
 | Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
 
-The docs site has a page for every export. `pnpm check:ui-docs` (run by CI and the pre-commit hook)
-fails when an export has no page, so a new component needs one before it can be committed.
+The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has
+no page, so a new component needs one before it can be merged.
 
 The CSS classes behind the components (`.card`, `.row`, `.kv`, `.tr`, `.chip`, `.seg`, `.panel`, …)
 are public too, for markup no component covers. Prefer the components: a view should need neither
@@ -56,25 +56,37 @@ inline styles nor raw class names for layout and text.
 
 ```sh
 npm install
-npm run build     # dist/ (ESM + .d.ts) and dist/styles
-npm run dev       # rebuild on change (tsc --watch)
+npm run build        # dist/ (ESM + .d.ts) and dist/styles
+npm run dev          # rebuild on change (tsc --watch), for an app linked to this clone
+npm run site:dev     # the docs site against src/, http://localhost:5173/
+npm run typecheck && npm run lint && npm test && npm run check:docs   # what CI runs
 ```
 
-### Publishing
+### Working on the kit and an app at once
 
-Every release (the `dev` to `main` merge) that changes `packages/ui` publishes the kit to npm, from
-[`.github/workflows/ui-publish.yml`](../../.github/workflows/ui-publish.yml). Without a change to
-`version` here it publishes npm's latest version plus one patch; to release a minor or major, set
-the new `version` in this `package.json`.
+Point the app at this clone instead of npm, without committing it. In a pnpm app (pipeville-suite):
+
+```sh
+pnpm add @pipeville/ui@link:../pipeville-ui   # undo with: git checkout package.json pnpm-lock.yaml && pnpm install
+```
+
+Run `npm run dev` here so the app sees changes as you make them.
+
+### Releasing
+
+Each PR that changes the package adds a changeset (`npm run changeset`). Merging to `main` keeps a
+"Release" PR open with the next version and the changelog; merging that PR publishes to npm through
+[`.github/workflows/release.yml`](.github/workflows/release.yml) (npm trusted publishing, no token).
+Apps pick the new version up through Dependabot.
 
 ### Docs site
 
-The landing page and component docs live in the suite's docs app, at
-[`apps/docs/ui`](../../apps/docs/ui), served at <https://docs.pipeville.dev/ui/>. They build against this
-package's `src/` directly, so they always show the current kit. Every example is a real module in
-`apps/docs/ui/src/examples/` and the docs show its exact source; the full views in
-`apps/docs/ui/src/views/` are pages from Pipeville ID rebuilt with mock data.
+[`site/`](site) is the landing page and component docs, published to GitHub Pages on every push to
+`main`. It builds against `src/` directly, so it always shows the current kit. Every example is a real
+module in `site/src/examples/` and the docs show its exact source; the full views in
+`site/src/views/` are pages from Pipeville ID rebuilt with mock data.
 
-```sh
-pnpm --filter @pipeville/docs dev     # http://localhost:2830/ui/
-```
+### History
+
+The kit started here, lived in the suite monorepo (`packages/ui`) from December 2026, and came back
+with that history intact. The pre-monorepo head is tagged `legacy-standalone`.
