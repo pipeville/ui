@@ -1,5 +1,16 @@
 # @pipeville/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- 1464466: Menu, MenuItem, ActionMenu, UserMenu, SidebarUserMenu, AppSwitcher and MenuThemeSwitch now sit on Base UI's Menu: arrow keys, Home/End and type-ahead move between items, focus returns to the trigger, and popups flip or shrink (with scrolling) when there is no room instead of running off screen. The popup still renders inside the `.menu` wrapper, so app CSS like `.my-menu .menu-pop` keeps working. New `MenuLinkItem` for hand-laid-out menus. New `--menu-*` component tokens; the old `.menu-pop-up`, `.menu-pop-down` and `.menu-pop-up-start` classes are gone (placement is computed now).
+
+  Breaking for custom triggers: `trigger` must return one element that takes a ref and spreads props (a `<button>`, Button or IconButton all do). The peer dependency is now React 19, which passes `ref` as a prop through the kit's own components.
+
+- 1f37fac: Popover is positioned by Base UI against its anchor: it flips above when there is no room below, shifts to stay on screen, shrinks and scrolls to the available height, takes focus when it opens and returns it to the trigger when it closes. The API is unchanged (`usePopover` still owns open and close). New `--popover-*` component tokens. The `.popover-end` class is gone; `align="end"` is handled by positioning.
+- d5258be: SegmentedControl sits on Base UI Tabs (`kind="tabs"`) and RadioGroup (`kind="radio"`), with arrow-key and Home/End movement. ToastProvider sits on Base UI Toast: timers pause on hover and while the window is hidden, toasts can be swiped away, F6 jumps to them, and `useToast()` keeps the same signature. New `Tooltip` component. New `--seg-*`, `--toast-*` and `--tooltip-*` component tokens.
+
 ## 0.5.0
 
 ### Minor Changes
