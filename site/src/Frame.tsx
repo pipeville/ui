@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { UIProvider, type LinkComponent } from '@pipeville/ui';
+import { demoAccountHref, demoApps } from './demoApps';
 import { getExample } from './examples/registry';
 import { getView, viewForHref } from './views/registry';
 
@@ -41,5 +42,5 @@ export function Frame({ path }: { path: string }) {
     const v = getView(id);
     if (v) body = <v.Component />;
   }
-  return <UIProvider link={FrameLink}>{body}</UIProvider>;
+  return <UIProvider link={FrameLink} apps={demoApps} accountHref={demoAccountHref}>{body}</UIProvider>;
 }

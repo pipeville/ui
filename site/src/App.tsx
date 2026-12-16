@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { UIProvider } from '@pipeville/ui';
+import { demoAccountHref, demoApps } from './demoApps';
 import { SiteLink, usePath } from './router';
 import { Landing } from './Landing';
 import { DocsApp } from './docs/DocsApp';
@@ -13,7 +14,7 @@ export function App() {
   if (path.startsWith('/frame/')) return <Frame path={path} />;
 
   return (
-    <UIProvider link={SiteLink}>
+    <UIProvider link={SiteLink} apps={demoApps} accountHref={demoAccountHref}>
       {path === '/' ? <Landing /> : <DocsApp path={path} />}
     </UIProvider>
   );

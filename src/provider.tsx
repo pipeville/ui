@@ -7,19 +7,24 @@ import { ThemeStyle, type PipevilleTheme } from './theming.js';
 export type LinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>;
 
 export interface UIConfig {
-  /** The Pipeville app this is (`pipevilleApps` id): AppShell, the sign-in screens and useTitle read it. */
+  /** The app this is (an `apps` id): AppShell, the sign-in screens and useTitle read it. */
   app?: string;
   /** Renders every link the kit draws (brand, nav items, menu items, ButtonLink). Default: plain <a>. */
   link: LinkComponent;
   /** Turns a thrown value into a user-facing message (ErrorAlert, LoadError). */
   errorMessage: (error: unknown) => string;
   /**
-   * The app's own brand, for an app that is not in `pipevilleApps`: its name, mark and tile colour in
+   * The app's own brand, for an app that is not in `apps`: its name, mark and tile colour in
    * AppShell, the sign-in screens and the tab title. Wins over the `app` entry it would otherwise come from.
    */
   brand?: AppBrandInfo;
-  /** The apps the app menu (AppShell's AppSwitcher) lists, and `app` is looked up in. Default: `pipevilleApps` and the outside tools. [] hides the menu. */
+  /**
+   * Your suite's apps, in menu order: AppShell's app menu and AppLauncher list them, and `app` is looked up
+   * in them. Mark outside tools `external` and apps kept out of menus `hidden`. None: no app menu.
+   */
   apps?: PipevilleApp[];
+  /** "Your account" in AppShell's account menu (e.g. your sign-in service's account page). None: no item. */
+  accountHref?: string;
 }
 
 /** UIProvider `brand`: what the kit shows for an app outside the Pipeville suite. */
@@ -50,14 +55,14 @@ const UICtx = createContext<UIConfig>({ link: PlainLink, errorMessage: defaultEr
 export const useUI = () => useContext(UICtx);
 
 /** Root provider: names the app and wires its router link and error formatting into the kit; hosts toasts. */
-export function UIProvider({ app, link, errorMessage, brand, apps, theme, children }: Partial<UIConfig> & {
+export function UIProvider({ app, link, errorMessage, brand, apps, accountHref, theme, children }: Partial<UIConfig> & {
   /** The app's theme (defineTheme), applied to the whole document. */
   theme?: PipevilleTheme;
   children: ReactNode;
 }) {
   const value = useMemo<UIConfig>(
-    () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage, brand, apps }),
-    [app, link, errorMessage, brand, apps],
+    () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage, brand, apps, accountHref }),
+    [app, link, errorMessage, brand, apps, accountHref],
   );
   return (
     <UICtx.Provider value={value}>

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import {
-  AppBrand, Card, Empty, NavGroup, NavItem, PageHeader, SidebarShell, ThemeScope, defineTheme,
-  findApp, IBell, IBuilding, IChart, ICalendar, IInbox, IList, ISettings, IUsers,
+  AppBrand, Card, Empty, NavGroup, NavItem, PageHeader, SidebarShell, ThemeScope, defineTheme, IBell, IBuilding, IChart, ICalendar, IInbox, IList, ISettings, IUsers,
 } from '@pipeville/ui';
+import { demoApp } from '../../demoApps';
 
 // The nav tokens a theme can set: an active bar, count badges, the disabled look.
 const theme = defineTheme({
@@ -29,7 +29,7 @@ export default function Example() {
   return (
     <ThemeScope theme={theme}>
       <SidebarShell
-        brand={<AppBrand app={findApp('crm')!} href="/docs/sidebar-shell" />}
+        brand={<AppBrand app={demoApp('crm')} href="/docs/sidebar-shell" />}
         nav={
           <>
             {ITEMS.map((n) => item(n.key, n.label, n.icon, n.count))}
