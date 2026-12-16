@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Pill, PickItem, PickList } from '@pipeville/ui';
+import { Identity, Pill, PickItem, PickList, Text } from '@pipeville/ui';
 
 const PEOPLE = [
   { id: '1', name: 'Maya Lindqvist', email: 'maya@pipeville.io', ini: 'ML' },
@@ -10,13 +10,12 @@ const PEOPLE = [
 export default function Example() {
   const [members, setMembers] = useState<string[]>(['1']);
   return (
-    <div style={{ width: 400 }}>
+    <div className="w-full max-w-md">
       <PickList>
         {PEOPLE.map((p) => (
           <PickItem key={p.id} disabled={members.includes(p.id)} onClick={() => setMembers((m) => [...m, p.id])}>
-            <Avatar initials={p.ini} size="sm" />
-            <span className="grow trunc">{p.name} <span className="mut">{p.email}</span></span>
-            {members.includes(p.id) ? <span className="mut">Member</span> : p.disabled ? <Pill>Disabled</Pill> : null}
+            <Identity size="sm" name={p.name} detail={p.email} initials={p.ini} grow />
+            {members.includes(p.id) ? <Text tone="muted" size="sm">Member</Text> : p.disabled ? <Pill>Disabled</Pill> : null}
           </PickItem>
         ))}
       </PickList>

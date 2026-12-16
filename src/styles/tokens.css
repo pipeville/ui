@@ -68,6 +68,37 @@
   --r-xl: 12px;
   --r-2xl: 14px;
   --r-pill: 999px;
+
+  /* Data colors for charts, bars and heatmaps (also usable from SVG attributes). */
+  --chart-1: #2B4FE0;            /* main series */
+  --chart-1-active: #1C3BB8;
+  --chart-1-fill: rgba(43, 79, 224, 0.08);
+  --chart-2: #C9D3FA;            /* back series */
+  --chart-2-active: #93A6F2;
+  --chart-bad: #C2261B;
+  --chart-bad-fill: rgba(194, 38, 27, 0.07);
+  --chart-grid: var(--divider);
+  --chart-axis: var(--border-strong);
+  --chart-tick: var(--faint);
+  --chart-cursor: rgba(17, 17, 19, 0.04);
+  --chart-empty: var(--border-hover);
+  --chart-dot-ring: var(--surface);
+  /* Blue ramp for heatmaps and shares, lightest to darkest. */
+  --ramp-0: #F1F3FD;
+  --ramp-1: #C9D3FA;
+  --ramp-2: #93A6F2;
+  --ramp-3: #5C7BEA;
+  --ramp-4: #2B4FE0;
+  --ramp-5: #1C3BB8;
+  /* App colours: each app's tile in the app menu (AppSwitcher) and the sidebar header (AppBrand), under a white icon. */
+  --app-id: #2B4FE0;
+  --app-monitoring: #0F766E;
+  --app-analytics: #6D4AE0;
+  --app-logs: #334155;
+  --app-uptime: #1F7A4D;
+  --app-crm: #B4235A;
+  --app-admin: #2B4FE0;
+  --app-docs: #C2570C;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -112,6 +143,28 @@
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6);
     --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.7);
     --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --chart-1: #7D95FF;
+    --chart-1-active: #B0BEFF;
+    --chart-1-fill: rgba(125, 149, 255, 0.14);
+    --chart-2: #2F3A6B;
+    --chart-2-active: #46559A;
+    --chart-bad: #F2655B;
+    --chart-bad-fill: rgba(242, 101, 91, 0.14);
+    --chart-cursor: rgba(255, 255, 255, 0.05);
+    --ramp-0: #15182A;
+    --ramp-1: #222B55;
+    --ramp-2: #33448A;
+    --ramp-3: #4A62C4;
+    --ramp-4: #7D95FF;
+    --ramp-5: #B0BEFF;
+    --app-id: #4A68F0;
+    --app-monitoring: #138A80;
+    --app-analytics: #7C5CF0;
+    --app-logs: #475569;
+    --app-uptime: #23905A;
+    --app-crm: #C42E66;
+    --app-admin: #4A68F0;
+    --app-docs: #D2661A;
   }
 }
 
@@ -156,4 +209,26 @@
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6);
   --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.7);
   --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --chart-1: #7D95FF;
+  --chart-1-active: #B0BEFF;
+  --chart-1-fill: rgba(125, 149, 255, 0.14);
+  --chart-2: #2F3A6B;
+  --chart-2-active: #46559A;
+  --chart-bad: #F2655B;
+  --chart-bad-fill: rgba(242, 101, 91, 0.14);
+  --chart-cursor: rgba(255, 255, 255, 0.05);
+  --ramp-0: #15182A;
+  --ramp-1: #222B55;
+  --ramp-2: #33448A;
+  --ramp-3: #4A62C4;
+  --ramp-4: #7D95FF;
+  --ramp-5: #B0BEFF;
+  --app-id: #4A68F0;
+  --app-monitoring: #138A80;
+  --app-analytics: #7C5CF0;
+  --app-logs: #475569;
+  --app-uptime: #23905A;
+  --app-crm: #C42E66;
+  --app-admin: #4A68F0;
+  --app-docs: #D2661A;
 }

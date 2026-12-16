@@ -1,10 +1,10 @@
-import { Button } from '@pipeville/ui';
+import { Button, Stack } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <Stack gap={8} className="w-full max-w-sm">
       <Button block>Continue</Button>
       <Button block variant="secondary">Use another account</Button>
-    </div>
+    </Stack>
   );
 }

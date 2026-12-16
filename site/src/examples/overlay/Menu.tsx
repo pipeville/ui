@@ -1,8 +1,8 @@
-import { MenuItem, MenuSeparator, MenuThemeSwitch, UserMenu, ILogout, IShield, IUser } from '@pipeville/ui';
+import { MenuItem, MenuSeparator, MenuThemeSwitch, UserMenu, ILogout, IShield, IUser, Row } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <div style={{ display: 'flex', justifyContent: 'flex-end', width: '100%', minHeight: 260, alignItems: 'flex-start' }}>
+    <Row justify="end" align="start" className="w-full demo-h-260">
       <UserMenu initials="ML" name="Maya Lindqvist" email="maya@pipeville.io">
         <MenuItem href="/docs/menu" icon={<IUser size={15} />}>Account</MenuItem>
         <MenuItem href="/docs/menu" icon={<IShield size={15} />}>Admin</MenuItem>
@@ -10,6 +10,6 @@ export default function Example() {
         <MenuSeparator />
         <MenuThemeSwitch />
       </UserMenu>
-    </div>
+    </Row>
   );
 }

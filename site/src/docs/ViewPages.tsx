@@ -52,7 +52,7 @@ export function ViewPage({ view }: { view: ViewInfo }) {
         <span className="eyebrow">Full view · <span className="mono">{view.shell}</span></span>
         <h1>{view.title}</h1>
         <p className="sb-lead">{md(view.description)}</p>
-        <p className="mut">Based on <span className="mono">pipeville-id/web/src/{view.origin}</span>. Classes like <span className="mono">.app-banner</span> or <span className="mono">.digits</span> are app-level CSS, in the <span className="mono">views.css</span> tab below.</p>
+        <p className="mut">Based on <span className="mono">pipeville-id/web/src/{view.origin}</span>. The few class names left (<span className="mono">.app-banner</span>, <span className="mono">.codes</span>…) are app-level CSS, in the <span className="mono">views.css</span> tab below.</p>
       </header>
 
       <div className="sb-viewer">

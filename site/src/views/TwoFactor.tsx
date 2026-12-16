@@ -1,73 +1,57 @@
-import { useState } from 'react';
-import { Button, CardHeader, InlineError, IChart, IChevronRight, IKey, IMail, IPhone } from '@pipeville/ui';
-import { AuthShell, DigitsInput } from './_auth';
+import {
+  AuthCard, Button, CardHeader, CodeInput, ContextPill, DigitsInput, Eyebrow, Field, Fieldset, Glyph, InlineError, OptionButton, Stack, Text,
+  IChart, IChevronRight, IKey, IMail, IPhone,
+} from '@pipeville/ui';
+import { AuthShell, useTwoFactorChallenge, type TwoFactorMethod } from './_auth';
 
-type Method = 'totp' | 'email' | 'recovery';
-
-const intro: Record<Method, React.ReactNode> = {
-  totp: <>Enter the 6-digit code from your authenticator app.</>,
-  email: <>We emailed a 6-digit code to <b>ma•••@pipeville.io</b>. It expires in 10 minutes.</>,
-  recovery: <>Enter one of the recovery codes you saved when you turned on two-step verification. Each works once.</>,
+const COPY: Record<TwoFactorMethod, { title: string; intro: React.ReactNode; option: React.ReactNode; icon: React.ReactNode }> = {
+  totp: {
+    title: 'Two-step verification', intro: 'Enter the 6-digit code from your authenticator app.',
+    option: 'Use your authenticator app', icon: <IPhone size={18} />,
+  },
+  email: {
+    title: 'Two-step verification', intro: <>We emailed a 6-digit code to <b>ma•••@pipeville.io</b>. It expires in 10 minutes.</>,
+    option: <>Email me a code <Text tone="muted">· ma•••@pipeville.io</Text></>, icon: <IMail size={18} />,
+  },
+  recovery: {
+    title: 'Use a recovery code', intro: 'Enter one of the recovery codes you saved when you turned on two-step verification. Each works once.',
+    option: 'Use a recovery code', icon: <IKey size={18} />,
+  },
 };
 
 /** Second sign-in step. Any code other than 123456 is rejected, so the error state is easy to see. */
 export default function TwoFactor() {
-  const [method, setMethod] = useState<Method>('totp');
-  const [code, setCode] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-
-  const verify = () => {
-    if (method !== 'recovery' && code.length !== 6) { setErr('Enter all 6 digits.'); return; }
-    setBusy(true); setErr(null);
-    setTimeout(() => {
-      setBusy(false);
-      if (code !== '123456') { setErr("That code didn't work. 4 attempts left before you have to sign in again."); setCode(''); }
-    }, 600);
-  };
-
-  const others = (['totp', 'email', 'recovery'] as Method[]).filter((m) => m !== method);
-
+  const tf = useTwoFactorChallenge();
   return (
     <AuthShell>
-      <div className="auth-card">
-        <CardHeader
-          above={<span className="context-pill"><IChart size={12} />Continuing to Analytics</span>}
-          title={method === 'recovery' ? 'Use a recovery code' : 'Two-step verification'}
-          subtitle={intro[method]}
-        />
-        <form onSubmit={(e) => { e.preventDefault(); verify(); }}>
-          {method === 'recovery' ? (
-            <div className="field">
-              <label className="lbl" htmlFor="rc">Recovery code</label>
-              <input id="rc" className="code-in recovery" placeholder="xxxxx-xxxxx" value={code} onChange={(e) => setCode(e.target.value)} aria-invalid={err ? true : undefined} />
-            </div>
+      <AuthCard>
+        <CardHeader above={<ContextPill><IChart size={12} />Continuing to Analytics</ContextPill>} title={COPY[tf.method].title} subtitle={COPY[tf.method].intro} />
+        <form onSubmit={tf.submit}>
+          {tf.method === 'recovery' ? (
+            <Field label="Recovery code" control={(p) => (
+              <CodeInput {...p} compact invalid={!!tf.error} placeholder="xxxxx-xxxxx" value={tf.code} onChange={(e) => tf.setCode(e.target.value)} />
+            )} />
           ) : (
-            <fieldset style={{ border: 0, margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
-              <legend className="lbl" style={{ padding: 0, marginBottom: 8 }}>{method === 'email' ? 'Email code' : 'Authentication code'}</legend>
-              <DigitsInput key={method} value={code} onChange={(v) => { setCode(v); setErr(null); }} invalid={!!err} />
-            </fieldset>
+            <Fieldset legend={tf.method === 'email' ? 'Email code' : 'Authentication code'}>
+              <DigitsInput key={tf.method} value={tf.code} onChange={tf.setCode} invalid={!!tf.error} autoFocus />
+            </Fieldset>
           )}
-          {err && <InlineError>{err}</InlineError>}
-          {method === 'email' && <p className="mut" style={{ marginTop: -4 }}>Didn’t get it? <span>Resend in <span className="mono">0:24</span></span></p>}
-          <Button type="submit" block busy={busy}>Verify</Button>
+          {tf.error && <InlineError>{tf.error}</InlineError>}
+          {tf.method === 'email' && <Text as="p" size="sm" tone="muted">Didn’t get it? Resend in <Text mono>0:24</Text></Text>}
+          <Button type="submit" block busy={tf.busy}>Verify</Button>
         </form>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span className="eyebrow">Other ways to verify</span>
-          {others.map((m) => (
-            <button key={m} type="button" className="alt" onClick={() => { setMethod(m); setCode(''); setErr(null); }}>
-              {m === 'totp' ? <IPhone size={18} style={{ color: 'var(--muted)' }} /> : m === 'email' ? <IMail size={18} style={{ color: 'var(--muted)' }} /> : <IKey size={18} style={{ color: 'var(--muted)' }} />}
-              <span className="grow">
-                {m === 'totp' && 'Use your authenticator app'}
-                {m === 'email' && <>Email me a code <span className="sub">· ma•••@pipeville.io</span></>}
-                {m === 'recovery' && 'Use a recovery code'}
-              </span>
-              <IChevronRight size={14} style={{ color: 'var(--faint)' }} />
-            </button>
+        <Stack gap={8}>
+          <Eyebrow>Other ways to verify</Eyebrow>
+          {tf.others.map((m) => (
+            <OptionButton key={m} onClick={() => tf.switchTo(m)}>
+              <Glyph tone="muted">{COPY[m].icon}</Glyph>
+              <Text grow>{COPY[m].option}</Text>
+              <Glyph tone="faint"><IChevronRight size={14} /></Glyph>
+            </OptionButton>
           ))}
-        </div>
-        <p className="auth-note" style={{ marginTop: -4 }}><Button variant="ghost" style={{ fontSize: 13 }}>Cancel and return to Analytics</Button></p>
-      </div>
+        </Stack>
+        <Text as="p" align="center"><Button variant="ghost">Cancel and return to Analytics</Button></Text>
+      </AuthCard>
     </AuthShell>
   );
 }

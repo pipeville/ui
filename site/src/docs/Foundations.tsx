@@ -213,7 +213,7 @@ const CLASS_EXAMPLES = [
   { id: 'classes/Table', title: 'Grid tables: .table-wrap, .tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .tr, or --cols once on the table. Component: Table.' },
   { id: 'classes/Panels', title: 'Panels and dividers: .panel, .or, .alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
   { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.dot, .tile (with .tile-round/.tile-square/.tile-row and a tone), .context-pill, .eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
-  { id: 'classes/Layout', title: 'Layout: .toolbar, .cols, .grid-2', description: '.cols holds a main and a side column that stack when narrow.' },
+  { id: 'classes/Layout', title: 'Layout: .toolbar, .cols, .grid-2', description: '.cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
 ];
 
 export function CssClassesPage() {

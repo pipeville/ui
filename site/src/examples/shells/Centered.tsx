@@ -1,4 +1,4 @@
-import { AuthCard, Brand, Button, CardHeader, CenteredShell, Field } from '@pipeville/ui';
+import { AuthCard, Brand, Button, CardHeader, CenteredShell, Field, Text } from '@pipeville/ui';
 
 export default function Example() {
   return (
@@ -9,7 +9,7 @@ export default function Example() {
           <Field label="Email" type="email" autoComplete="username" />
           <Button type="submit" block>Send reset link</Button>
         </form>
-        <p className="auth-note"><a href="#" onClick={(e) => e.preventDefault()}>Back to sign in</a></p>
+        <Text as="p" size="sm" align="center"><Button variant="link">Back to sign in</Button></Text>
       </AuthCard>
     </CenteredShell>
   );

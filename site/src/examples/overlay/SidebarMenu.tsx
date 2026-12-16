@@ -2,7 +2,7 @@ import { MenuItem, MenuSeparator, MenuThemeSwitch, SidebarUserMenu, ILogout, IUs
 
 export default function Example() {
   return (
-    <div className="side-foot" style={{ width: 224, marginTop: 200, borderTop: 0 }}>
+    <div className="side-foot demo-sidebar-foot">
       <SidebarUserMenu initials="ML" name="Maya Lindqvist" meta="maya@pipeville.io">
         <MenuItem href="/docs/menu" icon={<IUser size={15} />}>My account</MenuItem>
         <MenuItem icon={<ILogout size={15} />} onClick={() => {}}>Sign out</MenuItem>

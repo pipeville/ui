@@ -1,19 +1,15 @@
-import { Avatar, Panel, PanelRow } from '@pipeville/ui';
+import { Identity, Panel, PanelRow, Stack, Text } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <div className="stack" style={{ width: 360, gap: 16 }}>
+    <Stack gap={16} className="w-full max-w-sm">
       <Panel>
-        <PanelRow label="App"><span className="medium">Grafana</span></PanelRow>
-        <PanelRow label="Signed in as"><span className="trunc">priya@pipeville.io</span></PanelRow>
+        <PanelRow label="App"><Text weight="medium">Grafana</Text></PanelRow>
+        <PanelRow label="Signed in as"><Text truncate>priya@pipeville.io</Text></PanelRow>
       </Panel>
       <Panel row>
-        <Avatar initials="PS" dark />
-        <div className="min-0">
-          <div className="medium text-base trunc">Priya Shah</div>
-          <div className="mut trunc">priya@pipeville.io</div>
-        </div>
+        <Identity name="Priya Shah" detail="priya@pipeville.io" avatar="dark" />
       </Panel>
-    </div>
+    </Stack>
   );
 }

@@ -33,6 +33,7 @@ export function Landing() {
     <div className="lp">
       <TopBar brand={<Brand tag="ui" href="/" />}>
         <nav className="lp-nav" aria-label="Site">
+          <a href="/" className="hide-sm">Pipeville docs</a>
           <Link href="/docs/getting-started">Docs</Link>
           <Link href="/docs/button" className="hide-sm">Components</Link>
           <Link href="/views">Views</Link>

@@ -27,7 +27,7 @@ export const VIEWS: ViewInfo[] = [
     description: 'Two-column detail view: groups and sessions, then 2FA, key-value details and a danger zone. Most buttons open dialogs.' },
   { slug: 'groups', file: 'Groups', title: 'Groups', shell: 'SidebarShell', origin: 'pages/admin/Groups.tsx', uses: ['_admin.tsx', '_data.ts', '_lib.ts'],
     description: 'Master-detail: the group list and the selected group’s members and allowed apps.' },
-  { slug: 'apps', file: 'Apps', title: 'Apps', shell: 'SidebarShell', origin: 'pages/admin/Apps.tsx', uses: ['_admin.tsx', '_data.ts', '_lib.ts'],
+  { slug: 'apps', file: 'Apps', title: 'Apps', shell: 'SidebarShell', origin: 'pages/admin/Apps.tsx', uses: ['_admin.tsx', '_auth.tsx', '_data.ts', '_lib.ts'],
     description: 'Registered OIDC clients as a card grid with status dots and allowed groups.' },
   { slug: 'audit', file: 'Audit', title: 'Audit log', shell: 'SidebarShell', origin: 'pages/admin/Audit.tsx', uses: ['_admin.tsx', '_data.ts', '_lib.ts'],
     description: 'A wide event table with a filter. Under 640px the rows stack into entries.' },

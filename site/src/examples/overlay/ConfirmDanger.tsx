@@ -6,7 +6,7 @@ export default function Example() {
   const toast = useToast();
   return (
     <>
-      <Button variant="ghost" className="danger" onClick={() => setOpen(true)}>Turn off two-step verification</Button>
+      <Button variant="ghost" destructive onClick={() => setOpen(true)}>Turn off two-step verification</Button>
       {open && (
         <ConfirmDialog
           title="Turn off two-step verification?"

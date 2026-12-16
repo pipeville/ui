@@ -1,7 +1,7 @@
 # Pipeville UI
 
 The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
-headers, buttons and a basic React UI kit. Extracted from Pipeville ID.
+headers, buttons and a React UI kit. Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
 
 **Docs and examples:** <https://szydlovski.github.io/pipeville-ui/>
 
@@ -33,34 +33,60 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 
 | Area | Exports |
 | --- | --- |
-| Shells | `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUser` · `TopBarShell`, `TopBar`, `UserMenu`, `MenuItem`, `MenuSeparator` · `CenteredShell`, `AuthCard`, `FullPageLoader`, `CardLoader` |
-| View headers | `PageHeader` (sidebar views: crumbs, title, description, actions) · `PageTitle` (top-bar pages) · `CardHeader` (centered cards) · `SectionHeader` (card sections, with count + actions) |
-| Buttons | `Button` (primary / secondary / danger / ghost, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` · `buttonClass()` |
-| UI kit | `Field`, `Switch`, `Checkbox` · `Alert`, `ErrorAlert`, `InlineError`, `Spinner`, `Skeleton`, `SkeletonRows`, `Empty`, `LoadError` · `Dialog`, `ConfirmDialog` · `useToast` · `Card`, `Pill`, `Avatar`, `initials()` · `Brand`, `ThemeToggle` · icons (`I*`, `Logo`) |
-| Theme | `getTheme`, `applyTheme` (system / light / dark, stored under `pv-theme`) |
+| Layout | `Stack`, `Row`, `Spacer`, `Grid`, `Columns`, `Column`, `Toolbar` |
+| Text | `Text`, `Heading`, `Meta` · `ContextPill`, `Eyebrow`, `TextDivider`, `Kbd` |
+| Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
+| View headers | `PageHeader` (crumbs, title, description, actions) · `PageTitle` · `CardHeader` · `SectionHeader` |
+| Buttons | `Button` (primary / secondary / danger / ghost / link, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` |
+| Forms | `Field` (with `control` for other inputs), `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` · `Calendar`, `DatePicker`, `DateRangePicker` and date helpers |
+| Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
+| Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
+| Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
+| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `Board` (drag and drop columns) |
+| Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
+
+The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has
+no page, so a new component needs one before it can be merged.
 
 The CSS classes behind the components (`.card`, `.row`, `.kv`, `.tr`, `.chip`, `.seg`, `.panel`, …)
-are part of the kit too and can be used directly for markup that has no component yet.
+are public too, for markup no component covers. Prefer the components: a view should need neither
+inline styles nor raw class names for layout and text.
 
 ## Develop
 
 ```sh
 npm install
-npm run build     # dist/ (ESM + .d.ts) and dist/styles
-npm run dev       # rebuild on change (tsc --watch)
+npm run build        # dist/ (ESM + .d.ts) and dist/styles
+npm run dev          # rebuild on change (tsc --watch), for an app linked to this clone
+npm run site:dev     # the docs site against src/, http://localhost:5173/
+npm run typecheck && npm run lint && npm test && npm run check:docs   # what CI runs
 ```
+
+### Working on the kit and an app at once
+
+Point the app at this clone instead of npm, without committing it. In a pnpm app (pipeville-suite):
+
+```sh
+pnpm add @pipeville/ui@link:../pipeville-ui   # undo with: git checkout package.json pnpm-lock.yaml && pnpm install
+```
+
+Run `npm run dev` here so the app sees changes as you make them.
+
+### Releasing
+
+Each PR that changes the package adds a changeset (`npm run changeset`). Merging to `main` keeps a
+"Release" PR open with the next version and the changelog; merging that PR publishes to npm through
+[`.github/workflows/release.yml`](.github/workflows/release.yml) (npm trusted publishing, no token).
+Apps pick the new version up through Dependabot.
 
 ### Docs site
 
-`site/` is the landing page and component docs, published to GitHub Pages at
-<https://szydlovski.github.io/pipeville-ui/>. It builds against `src/` directly, so it always shows the current
-kit. Every example is a real module in `site/src/examples/` and the docs show its exact source; the full views in
+[`site/`](site) is the landing page and component docs, published to GitHub Pages on every push to
+`main`. It builds against `src/` directly, so it always shows the current kit. Every example is a real
+module in `site/src/examples/` and the docs show its exact source; the full views in
 `site/src/views/` are pages from Pipeville ID rebuilt with mock data.
 
-```sh
-npm run site:dev      # http://localhost:5173
-npm run site:build    # site/dist
-```
+### History
 
-Pushing to `main` deploys it (`.github/workflows/pages.yml`). In the repository settings, set
-Pages → Source to "GitHub Actions" once.
+The kit started here, lived in the suite monorepo (`packages/ui`) from December 2026, and came back
+with that history intact (the last standalone release is 616fb51, "Release 0.2.0").

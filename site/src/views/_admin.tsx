@@ -1,9 +1,9 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
-  Brand, NavItem, NavLabel, PageHeader, Pill, SidebarShell, SidebarUser, ThemeToggle, initials,
-  IApps, IGroups, IList, ILogout, ISend, IUser, IUsers,
+  AppBrand, AppSwitcher, NavItem, NavLabel, PageHeader, Pill, SidebarShell, SidebarUser, ThemeToggle, initials, useSearch,
+  findApp, type SegmentOption, IApps, IGroups, IList, ILogout, ISend, IUser, IUsers,
 } from '@pipeville/ui';
-import { APPS, GROUPS, INVITES, ME, USERS, type User } from './_data';
+import { APPS, GROUPS, INVITES, ME, USERS, groupById, type User } from './_data';
 
 const NAV = [
   { href: '/admin/users', label: 'Users', icon: <IUsers size={16} />, n: USERS.length },
@@ -13,12 +13,13 @@ const NAV = [
   { href: '/admin/audit', label: 'Audit log', icon: <IList size={16} /> },
 ];
 
-/** The Pipeville ID admin area: sidebar navigation with counts, the signed-in admin at the bottom. */
+/** The Admin app (users, groups, apps and invites in Pipeville ID, and the audit log): sidebar navigation with counts, the signed-in admin at the bottom. */
 export function AdminShell({ active, children }: { active: string; children: ReactNode }) {
   return (
     <SidebarShell
       label="Admin"
-      brand={<Brand tag="id" small href="/admin/users" caret={false} />}
+      brand={<AppBrand app={findApp('admin')!} href="/admin/users" />}
+      apps={<AppSwitcher current="admin" />}
       nav={
         <>
           {NAV.map((i) => <NavItem key={i.href} href={i.href} icon={i.icon} count={i.n} active={active === i.href}>{i.label}</NavItem>)}
@@ -49,4 +50,32 @@ export function UserStatus({ u, showAdmin = true }: { u: User; showAdmin?: boole
   if (!u.hasPassword) return <Pill tone="warn">Reset pending</Pill>;
   if (u.isAdmin && showAdmin) return <Pill tone="admin">Admin</Pill>;
   return <Pill tone="ok">Active</Pill>;
+}
+
+const has2fa = (u: User) => u.totp || u.emailCodes;
+export type UserTab = 'all' | 'nofa' | 'disabled' | 'invited';
+const TAB_FILTER: Record<UserTab, (u: User) => boolean> = {
+  all: () => true,
+  nofa: (u) => !has2fa(u) && !u.disabled,
+  disabled: (u) => u.disabled,
+  invited: () => false,
+};
+
+/**
+ * The Users list's state: the filter tab (with counts), the text filter, and which users and
+ * invites to show. In Pipeville ID the lists come from GET /api/admin/users and /invites.
+ */
+export function useUserList() {
+  const [tab, setTab] = useState<UserTab>('all');
+  const search = useSearch(USERS, (u) => [u.name, u.email, ...u.groups.map((g) => groupById(g).name)]);
+  const users = tab === 'invited' ? [] : search.results.filter(TAB_FILTER[tab]);
+  const invites = tab === 'invited' || (tab === 'all' && !search.active) ? INVITES : [];
+  const count = (t: UserTab) => (t === 'invited' ? INVITES.length : USERS.filter(TAB_FILTER[t]).length);
+  const tabs: SegmentOption<UserTab>[] = [
+    { value: 'all', label: 'All', count: count('all') },
+    { value: 'nofa', label: '2FA off', count: count('nofa'), countColor: count('nofa') ? 'var(--warn)' : undefined },
+    { value: 'disabled', label: 'Disabled', count: count('disabled') },
+    { value: 'invited', label: 'Invited', count: count('invited') },
+  ];
+  return { tab, setTab, tabs, query: search.query, setQuery: search.setQuery, searching: search.active, users, invites, showEmpty: tab !== 'invited' && !users.length };
 }

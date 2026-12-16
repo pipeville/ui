@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { IMonitor, IMoon, ISun } from '../icons';
+import { IMonitor, IMore, IMoon, ISun } from '../icons';
+import { IconButton } from './Button';
 import { cx, UILink } from '../provider';
 import { useTheme, type Theme } from '../theme';
 
@@ -13,8 +14,8 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   trigger: (open: boolean) => ReactNode;
   /** Top of the popover, e.g. name and email. */
   header?: ReactNode;
-  /** bottom-end: below, right-aligned (top bars). top-stretch: above, full width of the trigger (sidebar footers). */
-  placement?: 'bottom-end' | 'top-stretch';
+  /** bottom-end: below, right-aligned (top bars). bottom-start: below, left-aligned. bottom-stretch: below, full width of the trigger (a user block at the top of a SettingsNav). top-stretch: above, full width of the trigger (sidebar footers). top-start: above, left-aligned, as wide as its content. */
+  placement?: 'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start';
   className?: string;
   label?: string;
   children: ReactNode;
@@ -39,7 +40,7 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
     }}>
       {trigger(open)}
       {open && (
-        <div className={cx('menu-pop', placement === 'top-stretch' && 'menu-pop-up')} role="menu" aria-label={label}>
+        <div className={cx('menu-pop', placement === 'top-stretch' && 'menu-pop-up', placement === 'bottom-start' && 'menu-pop-start', placement === 'bottom-stretch' && 'menu-pop-down', placement === 'top-start' && 'menu-pop-up-start')} role="menu" aria-label={label}>
           {header && <div className="who">{header}</div>}
           <MenuCtx.Provider value={() => setOpen(false)}>{children}</MenuCtx.Provider>
         </div>
@@ -48,16 +49,33 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   );
 }
 
-/** Menu entry: a link when `href` is set, otherwise a button. */
-export function MenuItem({ href, icon, onClick, children }: { href?: string; icon?: ReactNode; onClick?: () => void; children: ReactNode }) {
+/** Menu entry: a link when `href` is set, otherwise a button. `danger` draws a destructive action in red. */
+export function MenuItem({ href, icon, onClick, danger, children }: { href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean; children: ReactNode }) {
   const close = useContext(MenuCtx);
   const handle = () => { close(); onClick?.(); };
+  const className = danger ? 'danger' : undefined;
   return href
-    ? <UILink href={href} role="menuitem" onClick={handle}>{icon}{children}</UILink>
-    : <button type="button" role="menuitem" onClick={handle}>{icon}{children}</button>;
+    ? <UILink href={href} role="menuitem" className={className} onClick={handle}>{icon}{children}</UILink>
+    : <button type="button" role="menuitem" className={className} onClick={handle}>{icon}{children}</button>;
+}
+
+/** A "More" (⋯) icon button that opens a Menu of row actions. Clicks inside don't reach a clickable parent row. */
+export function ActionMenu({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="contents" onClick={(e) => e.stopPropagation()}>
+      <Menu label={label} trigger={(open) => (
+        <IconButton label={label} title={label} aria-haspopup="menu" aria-expanded={open}><IMore size={16} /></IconButton>
+      )}>
+        {children}
+      </Menu>
+    </div>
+  );
 }
 
 export const MenuSeparator = () => <div className="sep" role="separator" />;
+
+/** A small uppercase heading over a group of MenuItems ("Service", "Source"), or a quiet note in a Menu ("No saved views yet"). */
+export const MenuLabel = ({ children }: { children: ReactNode }) => <div className="menu-label" role="presentation">{children}</div>;
 
 const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
   { value: 'system', label: 'System', Icon: IMonitor },

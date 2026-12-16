@@ -1,19 +1,30 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { IAlert, ICheck, IRefresh } from '../icons';
-import { useUI } from '../provider';
+import { cx, useUI } from '../provider';
 import { Button } from './Button';
 
 export function Spinner({ label }: { label?: string }) {
   return <span className="spinner" role={label ? 'status' : undefined} aria-label={label} />;
 }
 
+/** A loading line in place of a page's or a card's content, padded to sit inside the shell or a card. */
+export function Loading({ label = 'Loading…', className }: { label?: string; className?: string }) {
+  return (
+    <div className={cx('loading-line p-16', className)} aria-busy="true">
+      <Spinner label="Loading" /> {label}
+    </div>
+  );
+}
+
 export type AlertKind = 'error' | 'ok' | 'info' | 'warn';
 
-export function Alert({ kind = 'error', title, children }: { kind?: AlertKind; title?: ReactNode; children?: ReactNode }) {
+/** Inline message. `action` puts a small button at the end of the line (e.g. "Unlock now"). */
+export function Alert({ kind = 'error', title, action, children }: { kind?: AlertKind; title?: ReactNode; action?: ReactNode; children?: ReactNode }) {
   return (
-    <div className={`alert alert-${kind}`} role={kind === 'error' ? 'alert' : 'status'}>
+    <div className={cx(`alert alert-${kind}`, !!action && 'items-center')} role={kind === 'error' ? 'alert' : 'status'}>
       {kind === 'ok' ? <ICheck size={16} /> : <IAlert size={16} />}
-      <span>{title && <b>{title}</b>} {children}</span>
+      <span className={action ? 'grow' : undefined}>{title && <b>{title}</b>} {children}</span>
+      {action}
     </div>
   );
 }
@@ -29,8 +40,13 @@ export function InlineError({ children }: { children: ReactNode }) {
   return <p className="inline-error" role="alert"><IAlert size={16} /><span>{children}</span></p>;
 }
 
-export function Skeleton({ w = '100%', h = 14, style }: { w?: number | string; h?: number; style?: CSSProperties }) {
-  return <span className="skel" style={{ width: w, height: h, ...style }} aria-hidden="true" />;
+export function Skeleton({ w = '100%', h = 14, round, card, className, style }: {
+  w?: number | string; h?: number; round?: boolean;
+  /** A card's corner radius, for a placeholder in place of a whole card. */
+  card?: boolean;
+  className?: string; style?: CSSProperties;
+}) {
+  return <span className={cx('skel', round && 'skeleton-avatar', card && 'skel-card', className)} style={{ width: w, height: h, ...style }} aria-hidden="true" />;
 }
 
 /** Placeholder list rows (avatar + two lines) while a list loads. */
@@ -38,9 +54,9 @@ export function SkeletonRows({ rows = 4, pad = '12px 18px' }: { rows?: number; p
   return (
     <div aria-busy="true" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: pad, borderTop: i ? '1px solid var(--divider)' : 0 }}>
-          <Skeleton w={30} h={30} style={{ borderRadius: 999, flex: 'none' }} />
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div key={i} className="skeleton-row" style={{ padding: pad }}>
+          <Skeleton w={30} h={30} className="skeleton-avatar" />
+          <div className="grow flex col gap-6">
             <Skeleton w={`${40 + ((i * 17) % 30)}%`} h={12} />
             <Skeleton w={`${25 + ((i * 11) % 20)}%`} h={10} />
           </div>
@@ -50,13 +66,17 @@ export function SkeletonRows({ rows = 4, pad = '12px 18px' }: { rows?: number; p
   );
 }
 
-export function Empty({ icon, title, children, action }: { icon?: ReactNode; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
+/**
+ * Placeholder for a list or card with nothing in it: a bold `title` and a muted line under it, or only the
+ * muted line (`<Empty>Nothing collected yet.</Empty>`). `icon` and `action` dress it up for a whole page.
+ */
+export function Empty({ icon, title, children, action }: { icon?: ReactNode; title?: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="empty">
       {icon && <span className="empty-icon">{icon}</span>}
-      <b>{title}</b>
+      {title && <b>{title}</b>}
       {children && <span>{children}</span>}
-      {action && <div style={{ marginTop: 8 }}>{action}</div>}
+      {action && <div className="mt-8">{action}</div>}
     </div>
   );
 }
@@ -66,10 +86,10 @@ export function LoadError({ error, onRetry, title = "Couldn't load this" }: { er
   const { errorMessage } = useUI();
   return (
     <div className="empty" role="alert">
-      <span className="empty-icon" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}><IAlert size={18} /></span>
+      <span className="empty-icon bad"><IAlert size={18} /></span>
       <b>{title}</b>
       <span>{errorMessage(error)}</span>
-      {onRetry && <div style={{ marginTop: 8 }}><Button variant="secondary" size="sm" onClick={onRetry}><IRefresh size={14} />Try again</Button></div>}
+      {onRetry && <div className="mt-8"><Button variant="secondary" size="sm" onClick={onRetry}><IRefresh size={14} />Try again</Button></div>}
     </div>
   );
 }

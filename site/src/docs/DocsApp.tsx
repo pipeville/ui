@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Brand, CommandPalette, Empty, Menu, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, NavLabel, SidebarShell,
-  IApps, IChevronUpDown, IExternal, type PaletteItem,
+  IApps, IBook, IChevronUpDown, IExternal, type PaletteItem,
 } from '@pipeville/ui';
 import { Link } from '../router';
 import { VIEWS } from '../views/registry';
@@ -44,6 +44,7 @@ export function DocsApp({ path }: { path: string }) {
   return (
     <>
       <SidebarShell
+        wide
         label="Documentation"
         brand={<Brand tag="ui" small href="/" caret={false} />}
         onSearch={() => setPalette(true)}
@@ -70,6 +71,7 @@ export function DocsApp({ path }: { path: string }) {
               <IChevronUpDown size={14} />
             </button>
           )}>
+            <MenuItem href={`${location.origin}/`} icon={<IBook size={15} />}>Pipeville docs</MenuItem>
             <MenuItem href="https://github.com/szydlovski/pipeville-ui" icon={<IExternal size={15} />}>GitHub</MenuItem>
             <MenuSeparator />
             <MenuThemeSwitch />

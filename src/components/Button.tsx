@@ -4,14 +4,14 @@ import { cx, UILink } from '../provider';
 import { Spinner } from './feedback';
 import { useToast } from './Toast';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'xs';
 
-const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'btn', secondary: 'btn2', danger: 'btn-danger', ghost: 'btn-ghost' };
+const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'btn', secondary: 'btn2', danger: 'btn-danger', ghost: 'btn-ghost', link: 'btn-ghost btn-link' };
 
 /** Class list for button-looking elements, e.g. a router link styled as a button. */
-export function buttonClass({ variant = 'primary', size, block, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; className?: string } = {}) {
-  return cx(VARIANT_CLASS[variant], size, block && 'btn-block', className);
+export function buttonClass({ variant = 'primary', size, block, destructive, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; className?: string } = {}) {
+  return cx(VARIANT_CLASS[variant], size, block && 'btn-block', destructive && 'danger', className);
 }
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -21,24 +21,36 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: ButtonSize;
   /** Full width. */
   block?: boolean;
+  /** Red text on a secondary or ghost button: a destructive action that isn't the main one (Disable, Delete in a header). */
+  destructive?: boolean;
 };
 
-export function Button({ busy, variant = 'primary', size, block, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
+export function Button({ busy, variant = 'primary', size, block, destructive, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
   return (
-    <button type={type} className={buttonClass({ variant, size, block, className })} disabled={disabled || busy} aria-busy={busy || undefined} {...rest}>
+    <button type={type} className={buttonClass({ variant, size, block, destructive, className })} disabled={disabled || busy} aria-busy={busy || undefined} {...rest}>
       {busy && <Spinner />}
       {children}
     </button>
   );
 }
 
-/** A link that looks like a button. Navigates with the app's link component. */
-export function ButtonLink({ variant = 'primary', size, block, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; variant?: ButtonVariant; size?: ButtonSize; block?: boolean }) {
-  return <UILink className={buttonClass({ variant, size, block, className })} {...rest} />;
+/**
+ * A link that looks like a button. Navigates with the app's link component; `reload` makes it a plain
+ * <a> for a full page load (a server-rendered route outside the app, like /login after an OIDC logout).
+ */
+export function ButtonLink({ variant = 'primary', size, block, destructive, reload, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string; variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; reload?: boolean;
+}) {
+  const cls = buttonClass({ variant, size, block, destructive, className });
+  return reload ? <a className={cls} {...rest} /> : <UILink className={cls} {...rest} />;
 }
 
-/** Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip. */
-export function IconButton({ label, className, children, type = 'button', title, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; children: ReactNode }) {
+/**
+ * Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip.
+ * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row.
+ */
+export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; href?: string; children: ReactNode }) {
+  if (href) return <UILink href={href} className={cx('icon-btn', className)} aria-label={label} title={title ?? label}>{children}</UILink>;
   return (
     <button type={type} className={cx('icon-btn', className)} aria-label={label} title={title ?? label} {...rest}>
       {children}

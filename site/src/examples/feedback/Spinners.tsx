@@ -1,13 +1,11 @@
-import { Button, Spinner } from '@pipeville/ui';
+import { Button, Row, Spinner, Text } from '@pipeville/ui';
 
 export default function Example() {
   return (
     <>
       <Spinner label="Loading" />
-      <span style={{ display: 'inline-flex', gap: 10, alignItems: 'center', color: 'var(--muted)', fontSize: 13 }}>
-        <Spinner /> Loading sign-in…
-      </span>
-      <span style={{ color: 'var(--accent)' }}><Spinner /></span>
+      <Text tone="muted" size="sm"><Row as="span" gap={10}><Spinner /> Loading sign-in…</Row></Text>
+      <Text tone="accent"><Spinner /></Text>
       <Button variant="secondary" size="sm" busy>Sending</Button>
     </>
   );

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cx } from '../provider';
 
-export interface SegmentOption<T extends string> {
+export interface SegmentOption<T extends string | number> {
   value: T;
   label: ReactNode;
   /** Small monospace count after the label. */
@@ -12,22 +12,24 @@ export interface SegmentOption<T extends string> {
 
 /**
  * Pill-shaped segmented control. `kind="tabs"` filters a view (role tablist); `kind="radio"` picks a
- * form value (role radiogroup). Name it with `label` or `labelledBy`.
+ * form value (role radiogroup). Name it with `label` or `labelledBy`. Values may be strings or numbers;
+ * `size="sm"` is the compact one for card headers and toolbars.
  */
-export function SegmentedControl<T extends string>({ value, onChange, options, kind = 'tabs', label, labelledBy, className }: {
+export function SegmentedControl<T extends string | number>({ value, onChange, options, kind = 'tabs', size, label, labelledBy, className }: {
   value: T;
   onChange: (v: T) => void;
   options: SegmentOption<T>[];
   kind?: 'tabs' | 'radio';
+  size?: 'sm';
   label?: string;
   labelledBy?: string;
   className?: string;
 }) {
   const radio = kind === 'radio';
   return (
-    <div role={radio ? 'radiogroup' : 'tablist'} aria-label={label} aria-labelledby={labelledBy} className={cx('seg', className)}>
+    <div role={radio ? 'radiogroup' : 'tablist'} aria-label={label} aria-labelledby={labelledBy} className={cx('seg', size === 'sm' && 'seg-sm', className)}>
       {options.map((o) => (
-        <button key={o.value} type="button" role={radio ? 'radio' : 'tab'}
+        <button key={String(o.value)} type="button" role={radio ? 'radio' : 'tab'}
           aria-selected={o.value === value} aria-checked={radio ? o.value === value : undefined}
           onClick={() => onChange(o.value)}>
           {o.label}

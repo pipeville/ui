@@ -14,13 +14,15 @@ export function TopBar({ brand, children }: { brand: ReactNode; children?: React
 
 /**
  * Page under a top bar (account-style pages). By default the content sits in a centered 760px column;
- * `column={false}` leaves layout to the children (e.g. a centered card flow).
+ * `wide` widens it to 1180px (a SettingsLayout or a Bento); `column={false}` leaves layout to the
+ * children (e.g. a centered card flow). Without `topBar` the page has no bar (a SettingsLayout whose
+ * SettingsNav heading carries the account menu).
  */
-export function TopBarShell({ topBar, column = true, children }: { topBar: ReactNode; column?: boolean; children: ReactNode }) {
+export function TopBarShell({ topBar, column = true, wide, children }: { topBar?: ReactNode; column?: boolean; wide?: boolean; children: ReactNode }) {
   return (
     <div className="acct">
       {topBar}
-      <main className={column ? 'acct-main' : undefined}>{children}</main>
+      <main className={column ? (wide ? 'acct-main acct-wide' : 'acct-main') : undefined}>{children}</main>
     </div>
   );
 }

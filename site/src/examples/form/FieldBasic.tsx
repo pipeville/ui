@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Field } from '@pipeville/ui';
+import { Field, Stack } from '@pipeville/ui';
 
 export default function Example() {
   const [name, setName] = useState('Maya Lindqvist');
   return (
-    <div style={{ width: 340, display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <Stack gap={16} className="w-full max-w-sm">
       <Field label="Name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
       <Field label="Email" type="email" placeholder="you@pipeville.io" />
-    </div>
+    </Stack>
   );
 }

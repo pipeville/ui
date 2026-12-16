@@ -29,11 +29,6 @@ export function fmtUntil(d: Date) {
 
 export const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
-export function appInitials(name: string) {
-  const words = name.trim().split(/\s+/);
-  return words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0, 1).toUpperCase();
-}
-
 export function hostOf(uri: string | null | undefined) {
   if (!uri) return null;
   try { return new URL(uri).host; } catch { return null; }

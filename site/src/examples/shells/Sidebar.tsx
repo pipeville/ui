@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  Brand, ButtonLink, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu,
-  IApps, IGroups, IList, ILogout, IPlus, IUser, IUsers,
+  AppBrand, AppSwitcher, ButtonLink, Card, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu,
+  findApp, IApps, IGroups, IList, ILogout, IPlus, IUser, IUsers,
 } from '@pipeville/ui';
 
 const NAV = [
@@ -16,7 +16,8 @@ export default function Example() {
   const current = NAV.find((n) => n.key === page)!;
   return (
     <SidebarShell
-      brand={<Brand tag="id" small caret={false} />}
+      brand={<AppBrand app={findApp('id')!} href="/docs/sidebar-shell" />}
+      apps={<AppSwitcher current="id" />}
       nav={
         <>
           {NAV.map((n) => (
@@ -38,7 +39,7 @@ export default function Example() {
     >
       <PageHeader title={current.label} description="Each NavItem sets aria-current when active."
         actions={<ButtonLink size="sm" href="#"><IPlus size={14} />New</ButtonLink>} />
-      <div className="card"><Empty icon={current.icon} title={`${current.label} go here`}>The main column scrolls; the sidebar stays put.</Empty></div>
+      <Card><Empty icon={current.icon} title={`${current.label} go here`}>The main column scrolls; the sidebar stays put.</Empty></Card>
     </SidebarShell>
   );
 }

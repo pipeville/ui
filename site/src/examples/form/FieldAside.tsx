@@ -1,10 +1,10 @@
-import { Field } from '@pipeville/ui';
+import { Button, Field } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <div style={{ width: 340 }}>
+    <div className="w-full max-w-sm">
       <Field label="Password" type="password" autoComplete="current-password"
-        aside={<a href="#" onClick={(e) => e.preventDefault()} style={{ fontSize: 13 }}>Forgot password?</a>} />
+        aside={<Button variant="link">Forgot password?</Button>} />
     </div>
   );
 }

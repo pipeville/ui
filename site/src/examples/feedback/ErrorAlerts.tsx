@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ErrorAlert } from '@pipeville/ui';
+import { Button, ErrorAlert, Row, Stack } from '@pipeville/ui';
 
 export default function Example() {
   const [error, setError] = useState<unknown>(null);
@@ -11,12 +11,12 @@ export default function Example() {
     }
   };
   return (
-    <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
+    <Stack gap={10} align="start" className="w-full max-w-md">
       <ErrorAlert error={error} />
-      <div style={{ display: 'flex', gap: 8 }}>
+      <Row>
         <Button size="sm" onClick={save}>Save</Button>
         <Button size="sm" variant="secondary" onClick={() => setError(null)}>Clear</Button>
-      </div>
-    </div>
+      </Row>
+    </Stack>
   );
 }

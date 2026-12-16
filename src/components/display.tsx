@@ -1,20 +1,97 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cx } from '../provider';
+import { cx, UILink } from '../provider';
 
-/** Bordered surface. `danger` tints it for destructive actions. */
-export function Card({ as: Tag = 'div', lg, danger, className, ...rest }: HTMLAttributes<HTMLElement> & { as?: 'div' | 'section'; lg?: boolean; danger?: boolean }) {
-  return <Tag className={cx('card', lg && 'lg', danger && 'danger-card', className)} {...rest} />;
+export type CardProps = HTMLAttributes<HTMLElement> & {
+  as?: 'div' | 'section' | 'article' | 'form';
+  /** Larger corner radius (account pages, centered cards). */
+  lg?: boolean;
+  /** Danger-zone styling: red border and section title. */
+  danger?: boolean;
+  /**
+   * Pads the card and stacks its children: `true` 20px 24px with a 16px gap, `'sm'` 18px with a 12px gap (an
+   * inline form above a list), `'lg'` 28px with a 20px gap (the sign-in card). Leave it off for a card made of
+   * SectionHeader + CardRow / Table rows, which pad themselves.
+   */
+  padded?: boolean | 'sm' | 'lg';
+  /** Grey background instead of the surface colour: a form panel that sits above a list. */
+  subtle?: boolean;
+  /** Soft drop shadow, for a card that stands alone on the page background. */
+  elevated?: boolean;
+  /** Caps the width and fills up to it: sm 392px, md 408px, lg 640px, xl 720px. */
+  width?: 'sm' | 'md' | 'lg' | 'xl';
+  /** Centers children and text (confirmation and problem cards). */
+  center?: boolean;
+};
+
+/**
+ * Bordered surface: the one card component. Bare, it holds section headers and rows; `padded`,
+ * `elevated`, `width` and `center` turn it into a standalone card (AuthCard is the sign-in preset).
+ */
+export function Card({ as: Tag = 'div', lg, danger, padded, subtle, elevated, width, center, className, ...rest }: CardProps) {
+  return (
+    <Tag
+      className={cx('card', lg && 'lg', danger && 'danger-card', padded && cx('card-pad', padded !== true && `card-pad-${padded}`), subtle && 'card-subtle',
+        elevated && 'card-elevated', width && `card-w-${width}`, center && 'card-center', className)}
+      {...rest}
+    />
+  );
+}
+
+/** Padded block inside a bare Card, for a form or prose between section rows. `compact` pads 16px (a chart, a loading placeholder). */
+export function CardBody({ compact, className, ...rest }: HTMLAttributes<HTMLDivElement> & { compact?: boolean }) {
+  return <div className={cx('card-body', compact && 'compact', className)} {...rest} />;
+}
+
+/**
+ * One row of a bare Card: a flex row with a divider above it. `lg` is the roomier account-page row,
+ * `foot` the grey closing row for a summary or a quiet action. `justify="between"` for label + value.
+ */
+export function CardRow({ lg, compact, foot, justify, align, wrap, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
+  lg?: boolean;
+  /** Tighter 8px 16px row with a 10px gap: a bar of controls (a property picker) under a chart. */
+  compact?: boolean;
+  foot?: boolean; justify?: 'between' | 'end'; align?: 'start' | 'baseline'; wrap?: boolean;
+}) {
+  return (
+    <div
+      className={cx('row', lg && 'lg', compact && 'compact', foot && 'foot', justify === 'between' ? 'justify-between' : justify === 'end' ? 'justify-end' : undefined,
+        align === 'start' ? 'items-start' : align === 'baseline' ? 'items-baseline' : undefined, wrap && 'wrap', className)}
+      {...rest}
+    />
+  );
+}
+
+/**
+ * The small faint closing line of a report card: a source credit, "Newest 50 of 1,204", a note on the
+ * chart above. Children sit at both ends (put an empty span first to push a lone item right).
+ */
+export function CardFoot({ as: Tag = 'div', className, ...rest }: HTMLAttributes<HTMLElement> & { as?: 'div' | 'p' }) {
+  return <Tag className={cx('card-foot', className)} {...rest} />;
 }
 
 export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad';
 
-export function Pill({ tone = 'off', dot, children }: { tone?: PillTone; dot?: boolean; children: ReactNode }) {
-  return <span className={`pill pill-${tone}`}>{dot && <span className="dot" />}{children}</span>;
+export function Pill({ tone = 'off', dot, className, children }: { tone?: PillTone; dot?: boolean; className?: string; children: ReactNode }) {
+  return <span className={cx('pill', `pill-${tone}`, className)}>{dot && <span className="dot" />}{children}</span>;
 }
 
 /** Round initials avatar. */
-export function Avatar({ initials, size, dark }: { initials: string; size?: 'sm' | 'lg'; dark?: boolean }) {
-  return <span className={cx('av', dark && 'dark', size)} aria-hidden="true">{initials}</span>;
+export function Avatar({ initials, size, dark, className }: { initials: string; size?: 'sm' | 'lg'; dark?: boolean; className?: string }) {
+  return <span className={cx('av', dark && 'dark', size, className)} aria-hidden="true">{initials}</span>;
+}
+
+/**
+ * The mark of a third-party app (an OIDC client, a client's site): its logo when there is one, else one or
+ * two letters from its name on a grey tile. md is 36px (lists, cards), lg 40px (the sign-in banner).
+ */
+export function AppLogo({ name, src, size = 'md', className }: { name: string; src?: string | null; size?: 'md' | 'lg'; className?: string }) {
+  const words = name.trim().split(/\s+/);
+  const letters = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0, 1).toUpperCase();
+  return (
+    <span className={cx('app-ini', size === 'lg' && 'app-ini-lg', className)} aria-hidden="true">
+      {src ? <img src={src} alt="" referrerPolicy="no-referrer" /> : letters}
+    </span>
+  );
 }
 
 /** Two-letter initials from a name, falling back to the local part of an email address. */
@@ -24,4 +101,50 @@ export function initials(name: string | null | undefined, email?: string) {
   if (!parts.length) return '?';
   const s = parts.length === 1 ? parts[0].slice(0, 2) : parts[0][0] + parts[parts.length - 1][0];
   return s.toUpperCase();
+}
+
+/**
+ * A person: initials avatar, name, and a muted second line (usually the email). Links the whole block
+ * with `href`. Use it in table cells, member lists and "continue as" panels.
+ */
+export function Identity({ name, detail, initials: ini, email, avatar = 'default', size = 'md', suffix, href, grow, className }: {
+  name: ReactNode;
+  /** Second line: email, role, last seen. */
+  detail?: ReactNode;
+  /** Avatar letters. Default: from `name` (when a string) and `email`. */
+  initials?: string;
+  /** Used for the avatar letters when the name is empty. Not shown unless also passed as `detail`. */
+  email?: string;
+  /** `dark` for the signed-in user, `dashed` for someone invited but not signed up yet. */
+  avatar?: 'default' | 'dark' | 'dashed';
+  /** sm: 24px avatar, one line of text at 13px · md: 30px · lg: 48px, for a page header. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Muted text after the name, e.g. "· you". */
+  suffix?: ReactNode;
+  href?: string;
+  /** Take the free space in a row. */
+  grow?: boolean;
+  className?: string;
+}) {
+  const letters = ini ?? initials(typeof name === 'string' ? name : null, email);
+  const body = (
+    <>
+      <Avatar initials={letters} dark={avatar === 'dark'} size={size === 'md' ? undefined : size} className={avatar === 'dashed' ? 'av-dashed' : undefined} />
+      <span className="identity-text">
+        <span className="identity-name">{name}{suffix && <span className="identity-suffix"> {suffix}</span>}</span>
+        {detail && <span className="identity-detail">{detail}</span>}
+      </span>
+    </>
+  );
+  const cls = cx('identity', `identity-${size}`, grow && 'grow', className);
+  return href ? <UILink href={href} className={cx(cls, 'identity-link')}>{body}</UILink> : <span className={cls}>{body}</span>;
+}
+
+/**
+ * Preformatted monospace text in a sunken box: a snippet to copy, a request body, raw JSON. Long lines
+ * wrap unless `nowrap` (then the box scrolls sideways, for code that must stay on one line); `scroll`
+ * caps the height and scrolls the rest.
+ */
+export function CodeBlock({ nowrap, scroll, className, ...rest }: HTMLAttributes<HTMLPreElement> & { nowrap?: boolean; scroll?: boolean }) {
+  return <pre className={cx('code-block', nowrap && 'code-nowrap', scroll && 'code-scroll', className)} {...rest} />;
 }

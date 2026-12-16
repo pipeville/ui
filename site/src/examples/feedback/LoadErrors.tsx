@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LoadError, SkeletonRows } from '@pipeville/ui';
+import { Card, LoadError, SkeletonRows } from '@pipeville/ui';
 
 export default function Example() {
   const [loading, setLoading] = useState(false);
@@ -8,8 +8,8 @@ export default function Example() {
     setTimeout(() => setLoading(false), 1200);
   };
   return (
-    <div className="card" style={{ width: '100%', maxWidth: 520 }}>
+    <Card className="w-full max-w-md">
       {loading ? <SkeletonRows rows={2} /> : <LoadError error={new Error('The server took too long to answer.')} onRetry={retry} />}
-    </div>
+    </Card>
   );
 }

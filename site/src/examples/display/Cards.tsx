@@ -1,20 +1,20 @@
-import { Button, Card, SectionHeader, IPlus } from '@pipeville/ui';
+import { Button, Card, CardRow, Chip, SectionHeader, Text, IPlus } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <Card as="section" style={{ width: '100%', maxWidth: 560 }} aria-labelledby="ex-groups">
+    <Card as="section" className="w-full max-w-lg" aria-labelledby="ex-groups">
       <SectionHeader title="Groups" count={2} id="ex-groups" actions={<Button variant="secondary" size="xs"><IPlus size={13} />Add to group</Button>} />
-      <div className="row">
-        <span className="chip">admins</span>
-        <span className="mut grow trunc">Dashboard, Grafana, Pipeville CMS</span>
+      <CardRow>
+        <Chip>admins</Chip>
+        <Text tone="muted" size="sm" truncate grow>Dashboard, Grafana, Pipeville CMS</Text>
         <Button variant="ghost">Remove</Button>
-      </div>
-      <div className="row">
-        <span className="chip">ops</span>
-        <span className="mut grow trunc">Dashboard, Grafana</span>
+      </CardRow>
+      <CardRow>
+        <Chip>ops</Chip>
+        <Text tone="muted" size="sm" truncate grow>Dashboard, Grafana</Text>
         <Button variant="ghost">Remove</Button>
-      </div>
-      <div className="row foot"><span className="mut">Can sign in to <b style={{ color: 'var(--text)', fontWeight: 500 }}>3 apps</b>.</span></div>
+      </CardRow>
+      <CardRow foot><Text tone="muted" size="sm">Can sign in to <Text tone="default" weight="medium">3 apps</Text>.</Text></CardRow>
     </Card>
   );
 }

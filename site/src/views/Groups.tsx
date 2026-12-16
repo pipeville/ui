@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Button, ConfirmDialog, Dialog, Empty, Field, SectionHeader, UILink, initials, useToast, IPlus } from '@pipeville/ui';
+import {
+  Button, Card, CardRow, Column, Columns, ConfirmDialog, Dialog, Empty, Field, Heading, Identity, Row, SectionHeader, Spacer, Text, TextLink, useToast, IPlus,
+} from '@pipeville/ui';
 import { AdminShell, PageHead } from './_admin';
 import { GROUPS, appById, membersOf } from './_data';
 import { plural } from './_lib';
@@ -16,56 +18,54 @@ export default function Groups() {
     <AdminShell active="/admin/groups">
       <PageHead title="Groups" description="The only way to grant app access. Need one person in? Make a group of one."
         actions={<Button size="sm" onClick={() => setDlg('new')}><IPlus size={14} />New group</Button>} />
-      <div className="cols">
-        <div className="card group-list" role="list" aria-label="Groups">
+      <Columns>
+        <Card className="group-list" role="list" aria-label="Groups">
           {GROUPS.map((x) => {
             const n = membersOf(x.id).length;
             return (
               <a key={x.id} role="listitem" className="g" href="#" aria-current={x.id === sel ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setSel(x.id); }}>
-                <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <span className="mono" style={{ fontSize: 13, fontWeight: 500 }}>{x.name}</span>
-                  <span className="mut" style={{ fontSize: 12 }}>{plural(n, 'member')}</span>
-                </span>
-                <span className="mut trunc" style={{ fontSize: 12 }}>{x.apps.map((a) => appById(a).name).join(', ') || 'No apps'}{n === 1 ? ' · group of one' : ''}</span>
+                <Row justify="between">
+                  <Text mono size="sm" weight="medium">{x.name}</Text>
+                  <Text tone="muted" size="xs">{plural(n, 'member')}</Text>
+                </Row>
+                <Text tone="muted" size="xs" truncate>{x.apps.map((a) => appById(a).name).join(', ') || 'No apps'}{n === 1 ? ' · group of one' : ''}</Text>
               </a>
             );
           })}
-        </div>
+        </Card>
 
-        <div className="col-main" style={{ flexBasis: 420 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h2 className="mono" style={{ fontSize: 20, fontWeight: 500 }}>{g.name}</h2>
-            <span className="mut">{g.description || 'No description'} · <span className="mono" style={{ fontSize: 12 }}>{g.id}</span></span>
-            <span style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
-              <Button variant="secondary" size="sm">Edit</Button>
-              <Button variant="secondary" size="sm" className="danger" onClick={() => setDlg('delete')}>Delete</Button>
-            </span>
-          </div>
+        <Column>
+          <Row gap={12} wrap>
+            <Heading size="md" mono>{g.name}</Heading>
+            <Text tone="muted" size="sm">{g.description || 'No description'} · <Text mono size="xs">{g.id}</Text></Text>
+            <Spacer />
+            <Button variant="secondary" size="sm">Edit</Button>
+            <Button variant="secondary" size="sm" destructive onClick={() => setDlg('delete')}>Delete</Button>
+          </Row>
 
-          <section className="card" aria-labelledby="g-m">
+          <Card as="section" aria-labelledby="g-m">
             <SectionHeader title="Members" count={members.length} id="g-m" as="h3" actions={<Button variant="secondary" size="xs"><IPlus size={13} />Add member</Button>} />
             {members.length ? members.map((m) => (
-              <div key={m.id} className="row">
-                <span className="av">{initials(m.name, m.email)}</span>
-                <UILink href={`/admin/users/${m.id}`} className="grow trunc" style={{ color: 'var(--text)' }}>{m.name} <span className="mut">{m.email}</span></UILink>
+              <CardRow key={m.id}>
+                <Identity size="sm" name={m.name} email={m.email} detail={m.email} href={`/admin/users/${m.id}`} grow />
                 <Button variant="ghost" onClick={() => toast(`Removed ${m.name}`)}>Remove</Button>
-              </div>
+              </CardRow>
             )) : <Empty title="No members">Add people to give them this group's apps.</Empty>}
-          </section>
+          </Card>
 
-          <section className="card" aria-labelledby="g-a">
+          <Card as="section" aria-labelledby="g-a">
             <SectionHeader title="Allowed apps" count={g.apps.length} id="g-a" as="h3" actions={<Button variant="secondary" size="xs"><IPlus size={13} />Allow app</Button>} />
             {g.apps.map((id) => (
-              <div key={id} className="row">
-                <UILink href={`/admin/apps/${id}`} style={{ flex: 1, fontWeight: 500, color: 'var(--text)' }}>{appById(id).name}</UILink>
-                <span className="mono mut trunc" style={{ fontSize: 12, flex: 1 }}>{id}</span>
+              <CardRow key={id}>
+                <TextLink href={`/admin/apps/${id}`} weight="medium" grow>{appById(id).name}</TextLink>
+                <Text mono size="xs" tone="muted" truncate grow>{id}</Text>
                 <Button variant="ghost" onClick={() => toast(`${appById(id).name} revoked`)}>Revoke</Button>
-              </div>
+              </CardRow>
             ))}
-            <div className="row foot"><span className="mut">Revoking also stops members' refresh tokens for that app.</span></div>
-          </section>
-        </div>
-      </div>
+            <CardRow foot><Text tone="muted" size="sm">Revoking also stops members' refresh tokens for that app.</Text></CardRow>
+          </Card>
+        </Column>
+      </Columns>
 
       {dlg === 'new' && (
         <Dialog title="New group" onClose={() => setDlg(null)}

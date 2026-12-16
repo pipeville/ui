@@ -1,0 +1,47 @@
+import type { ReactNode } from 'react';
+import { cx, UILink } from '../provider';
+
+/**
+ * A settings-style page: a short list of sections on the left and the open section on the right, as in
+ * an app's settings or account pages (not an app sidebar). The list sticks while the section scrolls;
+ * under 860px it turns into a row of tabs above the section.
+ */
+export function SettingsLayout({ nav, children }: {
+  /** A SettingsNav. */
+  nav: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="settings">
+      {nav}
+      <div className="settings-body">{children}</div>
+    </div>
+  );
+}
+
+/** The list of sections for SettingsLayout: SettingsNavItem entries (NavLabel works between them for groups). */
+export function SettingsNav({ label = 'Sections', heading, children }: {
+  /** Accessible name of the <nav>. */
+  label?: string;
+  /** Above the entries (on phones too), e.g. the person the settings belong to, or their SidebarUserMenu `down`. */
+  heading?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <nav aria-label={label} className="settings-nav">
+      {heading && <div className="settings-nav-head">{heading}</div>}
+      <div className="settings-nav-items">{children}</div>
+    </nav>
+  );
+}
+
+/** One section in a SettingsNav: icon, name and an optional count or badge at the end. */
+export function SettingsNavItem({ href, icon, count, active, children }: {
+  href: string; icon?: ReactNode; count?: ReactNode; active?: boolean; children: ReactNode;
+}) {
+  return (
+    <UILink className={cx('nav', 'settings-nav-item')} href={href} aria-current={active ? 'page' : undefined}>
+      {icon}{children}{count !== undefined && count !== null && <span className="n">{count}</span>}
+    </UILink>
+  );
+}

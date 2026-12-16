@@ -16,11 +16,9 @@ code { font-family: var(--font-mono); font-size: 0.92em; }
 p code, td code, li code { background: var(--surface-3); border-radius: var(--r-xs); padding: 1px 5px; }
 
 /* ---------- Docs layout ---------- */
-.side .navs { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -8px; padding: 0 8px 8px; }
 .sb-nav { display: flex; flex-direction: column; gap: 10px; }
 .sb-nav-group { display: flex; flex-direction: column; gap: 1px; }
-.sb-nav .nav { height: 30px; font-size: 13.5px; }
-.sb-nav .nav-label { margin: 4px 0 4px; }
+.sb-nav .nav-label { margin: 4px 0; }
 .side-foot .who div:first-child { font-weight: 500; }
 .sb-main { width: 100%; max-width: 960px; }
 .main:has(.sb-article.wide) .sb-main { max-width: 1200px; }
@@ -188,3 +186,13 @@ p code, td code, li code { background: var(--surface-3); border-radius: var(--r-
   .sb-stage { padding: 24px 16px; }
   .sb-pager { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Example stages for popovers (room to open) and the empty chart */
+.popover-demo { width: 100%; min-height: 240px; }
+.chart-demo-empty { height: 120px; }
+/* Room for examples whose popovers open into empty space. */
+.demo-h-200 { min-height: 200px; }
+.demo-h-260 { min-height: 260px; }
+.demo-h-360 { min-height: 360px; }
+.demo-w-196 { width: 196px; }
+.demo-sidebar-foot { width: 224px; margin-top: 200px; border-top: 0; }

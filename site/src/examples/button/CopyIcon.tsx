@@ -1,15 +1,14 @@
-import { CopyButton } from '@pipeville/ui';
+import { CopyButton, Panel, PanelRow, Row, Text } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <div className="panel" style={{ width: 380 }}>
-      <div className="panel-row">
-        <span>Client ID</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          <span className="mono">pipeville-dash</span>
+    <Panel className="w-full max-w-sm">
+      <PanelRow label="Client ID">
+        <Row gap={4}>
+          <Text mono>pipeville-dash</Text>
           <CopyButton value="pipeville-dash" iconOnly label="Copy client ID" />
-        </span>
-      </div>
-    </div>
+        </Row>
+      </PanelRow>
+    </Panel>
   );
 }

@@ -17,6 +17,55 @@
 .topbar-right { display: flex; align-items: center; gap: 12px; font-size: var(--text-sm); min-width: 0; }
 .acct { min-height: 100vh; background: var(--bg); }
 .acct-main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-direction: column; gap: 20px; }
+.acct-main.acct-wide { max-width: 1180px; }
+
+/* ---------- Settings layout (sections on the left) ---------- */
+.settings { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 40px; align-items: start; }
+.settings-nav { position: sticky; top: 40px; display: flex; flex-direction: column; gap: 10px; }
+.settings-nav-head { padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+.settings-nav-items { display: flex; flex-direction: column; gap: 2px; }
+.settings-nav-item { height: 36px; }
+.settings-nav-item svg { flex: none; color: var(--muted); }
+.settings-nav-item[aria-current='page'] svg { color: var(--text); }
+.settings-body { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+@media (max-width: 860px) {
+  .settings { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .settings-nav { position: static; }
+  .settings-nav-items { flex-direction: row; overflow-x: auto; margin: 0 -24px; padding: 0 24px 2px; scrollbar-width: none; }
+  .settings-nav-item { flex: none; }
+}
+
+/* ---------- Bento grid ---------- */
+.bento-wrap { container-type: inline-size; }
+.bento { display: grid; gap: 20px; grid-auto-flow: row dense; }
+.bento-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bento-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bento-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bento-cell { min-width: 0; display: flex; flex-direction: column; }
+.bento-cell > .card { flex: 1; display: flex; flex-direction: column; }
+.bento-span-2 { grid-column: span 2; }
+.bento-span-3 { grid-column: span 3; }
+.bento-span-4 { grid-column: span 4; }
+.bento-rows-2 { grid-row: span 2; }
+.bento-rows-3 { grid-row: span 3; }
+@container (max-width: 720px) {
+  .bento-3, .bento-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-span-3, .bento-span-4 { grid-column: span 2; }
+}
+@container (max-width: 480px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento-cell { grid-column: auto; grid-row: auto; }
+}
+
+/* ---------- App launcher (the app menu's tiles on a page) ---------- */
+.launcher { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.launcher-cell { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 6px; border-radius: var(--r-lg); text-align: center; color: var(--text-2); transition: background 0.12s; }
+.launcher-cell:hover { background: var(--surface-3); color: var(--text); }
+.launcher-cell:hover .launcher-tile { transform: translateY(-1px); }
+.app-tile.launcher-tile { width: 60px; height: 60px; border-radius: 16px; transition: transform 0.12s; }
+.launcher-tile .app-cell-ext { width: 20px; height: 20px; padding: 4px; top: -5px; right: -5px; }
+.launcher-name { font-size: var(--text-base); line-height: 1.25; font-weight: var(--weight-medium); }
+
 .page-title { font-size: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
@@ -24,6 +73,8 @@
 .menu-pop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-pop); padding: 6px; display: flex; flex-direction: column; z-index: 20; }
 .menu-pop a, .menu-pop button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); border: 0; background: none; color: var(--text); font-size: var(--text-sm); text-align: left; cursor: pointer; }
 .menu-pop a:hover, .menu-pop button:hover { background: var(--surface-3); color: var(--text); }
+.menu-pop .danger { color: var(--danger); }
+.menu-pop .danger:hover { color: var(--danger); background: var(--danger-soft); }
 .menu-pop .sep { height: 1px; background: var(--divider); margin: 4px 0; }
 .menu-pop .who { padding: 8px 10px 10px; font-size: var(--text-xs); color: var(--muted); border-bottom: 1px solid var(--divider); margin-bottom: 4px; }
 .menu-pop .who b { display: block; color: var(--text); font-size: var(--text-sm); font-weight: var(--weight-medium); }
@@ -31,6 +82,7 @@
 @media (max-width: 640px) {
   .topbar { padding: 12px 16px; }
   .acct-main { padding: 28px 16px 48px; }
+  .settings-nav-items { margin: 0 -16px; padding: 0 16px 2px; }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .card-body { padding: 16px; }
   .sh.lg, .row.lg { padding-left: 16px; padding-right: 16px; }
@@ -61,12 +113,21 @@
 .page-head h1 { font-size: 24px; font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
 .page-head p { font-size: var(--text-base); color: var(--muted); margin-top: 4px; }
 .crumbs { font-size: var(--text-sm); color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--text); }
 .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .toolbar .search { margin-left: auto; width: 260px; max-width: 100%; }
 .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
 .col-main { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .col-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .foot-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+/* Wide variant (docs): a roomier sidebar whose long, grouped list scrolls on its own, with denser entries. */
+.admin-wide .side { width: 280px; padding: 20px 16px; }
+.admin-wide .side .navs { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -8px; padding: 0 8px 8px; gap: 1px; }
+.admin-wide .nav { height: 30px; font-size: 13.5px; }
+.admin-wide .nav-label { margin: 16px 0 4px; }
+.admin-wide .navs > .nav-label:first-child { margin-top: 2px; }
+
 .mobile-bar { display: none; }
 @media (max-width: 900px) {
   .admin { flex-direction: column; }
@@ -96,6 +157,7 @@ button.nav { border: 0; background: none; cursor: pointer; width: 100%; text-ali
 .auth-head > * + .auth-title { margin-top: 4px; }
 
 /* ---------- Menus: upward placement, theme switch, sidebar user menu ---------- */
+.menu-pop-down { left: 0; right: 0; min-width: 0; }
 .menu-pop-up { top: auto; bottom: calc(100% + 6px); left: 0; right: 0; min-width: 0; }
 .menu-theme { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 10px; font-size: var(--text-sm); color: var(--text); }
 .menu-pop .menu-theme-seg { display: inline-flex; gap: 2px; padding: 2px; background: var(--surface-3); border-radius: var(--r-md); }
@@ -109,3 +171,44 @@ button.nav { border: 0; background: none; cursor: pointer; width: 100%; text-ali
 .side-user-btn .who { min-width: 0; flex: 1; display: flex; flex-direction: column; font-size: var(--text-sm); color: var(--text); }
 .side-user-btn .who > :first-child { font-weight: var(--weight-medium); }
 .side-user-meta { font-size: var(--text-xs); color: var(--muted); }
+
+/* Sidebar bottom: the Apps menu (AppSwitcher) right above the footer, both under one rule. */
+.side-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.side-bottom .side-foot { margin-top: 0; border-top: 0; padding: 4px 6px 0; }
+.side-bottom .side-foot:has(.side-user) { padding: 0; }
+
+/* App header (AppBrand) and app tiles (AppTile) */
+.app-brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 4px; color: var(--text); transition: opacity 0.25s ease; }
+a.app-brand:hover { color: var(--text); text-decoration: none; opacity: 0.75; }
+.app-brand-words { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.app-brand-name { font-size: var(--text-md); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
+.app-brand-suite { font-size: 11.5px; color: var(--faint); }
+.app-tile { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: var(--r-md); background: var(--primary-bg); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(17, 17, 19, 0.14); }
+.app-tile.app-tile-md { width: 36px; height: 36px; border-radius: 9px; }
+.app-tile-plain { background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 1px var(--border); }
+
+/* App switcher (AppSwitcher, SidebarShell's `apps`) */
+.menu-pop-up-start { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; }
+.app-switcher { width: 100%; }
+.app-switcher-icon { width: 30px; height: 30px; flex: none; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--border); color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; }
+.app-switcher-label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text); }
+.app-switcher .menu-pop { width: 252px; min-width: 0; padding: 6px; }
+.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.menu-pop a.app-cell { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 9px 2px 7px; border-radius: var(--r-md); text-align: center; }
+.menu-pop a.app-cell[aria-current='page'] { background: var(--accent-tint); }
+.app-cell-tile { width: 36px; height: 36px; border-radius: var(--r-lg); }
+.app-cell-name { font-size: 11.5px; line-height: 1.2; color: var(--text-2); font-weight: var(--weight-medium); }
+.menu-pop a.app-cell:hover .app-cell-name, .app-cell[aria-current='page'] .app-cell-name { color: var(--text); }
+.app-cell[aria-current='page'] .app-cell-name { font-weight: var(--weight-semibold); }
+.app-cell-ext { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--border); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .app-brand { transition: none; } }
+
+/* Inside an app shell, the list sticks where it starts (the main area's padding), so it doesn't shift on long pages. */
+.main .settings-nav { top: 32px; }
+
+/* Groups in a SettingsNav (NavLabel between entries): spaced on the side, dropped when it is a row of tabs. */
+.settings-nav-items .nav-label { margin: 14px 0 4px; }
+.settings-nav-items .nav-label:first-child { margin-top: 0; }
+@media (max-width: 860px) {
+  .settings-nav-items .nav-label { display: none; }
+}

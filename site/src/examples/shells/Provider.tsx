@@ -1,4 +1,4 @@
-import { ErrorAlert, LoadError, UIProvider } from '@pipeville/ui';
+import { Card, ErrorAlert, LoadError, Stack, UIProvider } from '@pipeville/ui';
 
 class ApiError extends Error {
   constructor(public code: string) { super(code); }
@@ -12,10 +12,10 @@ export default function Example() {
   const error = new ApiError('rate_limited');
   return (
     <UIProvider errorMessage={errorMessage}>
-      <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <Stack className="w-full max-w-md">
         <ErrorAlert error={error} />
-        <div className="card"><LoadError error={error} onRetry={() => {}} /></div>
-      </div>
+        <Card><LoadError error={error} onRetry={() => {}} /></Card>
+      </Stack>
     </UIProvider>
   );
 }

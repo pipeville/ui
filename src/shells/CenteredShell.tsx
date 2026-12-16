@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Card } from '../components/display';
 import { Spinner } from '../components/feedback';
 import { cx } from '../provider';
 
@@ -25,16 +26,23 @@ export function CenteredShell({ brand, tools, top, footer, children }: {
   );
 }
 
-/** The card used inside CenteredShell. */
+/**
+ * The card used inside CenteredShell: a Card preset (`lg padded="lg" elevated width="sm"`), 392px wide,
+ * or 408px with `wide`. `center` centers its content for confirmation and problem cards.
+ */
 export function AuthCard({ wide, center, className, children }: { wide?: boolean; center?: boolean; className?: string; children: ReactNode }) {
-  return <div className={cx('auth-card', wide && 'wide', center && 'center', className)}>{children}</div>;
+  return (
+    <Card lg padded="lg" elevated width={wide ? 'md' : 'sm'} center={center} className={cx('auth-card', wide && 'wide', center && 'center', className)}>
+      {children}
+    </Card>
+  );
 }
 
 /** Whole-page loading state. */
 export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="auth" style={{ justifyContent: 'center' }} aria-busy="true">
-      <span style={{ color: 'var(--muted)', display: 'inline-flex', gap: 10, alignItems: 'center', fontSize: 13 }}>
+    <div className="auth justify-center" aria-busy="true">
+      <span className="loading-line">
         <Spinner label="Loading" /> {label}
       </span>
     </div>
@@ -44,8 +52,8 @@ export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
 /** Card-sized loading placeholder that keeps the layout stable. */
 export function CardLoader({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="auth-card" aria-busy="true" style={{ alignItems: 'center', padding: '48px 28px', color: 'var(--muted)' }}>
-      <span style={{ display: 'inline-flex', gap: 10, alignItems: 'center', fontSize: 13 }}><Spinner label={label} />{label}</span>
+    <div className="auth-card card-loader" aria-busy="true">
+      <span className="loading-line"><Spinner label={label} />{label}</span>
     </div>
   );
 }

@@ -4,7 +4,7 @@ export default function Example() {
   return (
     <CenteredShell
       brand={<Brand tag="id" />}
-      top={<div style={{ width: '100%', maxWidth: 408 }}><Alert kind="info">This link was already used. You are signed in.</Alert></div>}
+      top={<div className="card-w-md"><Alert kind="info">This link was already used. You are signed in.</Alert></div>}
     >
       <AuthCard center>
         <span className="round-icon ok"><ICheck size={22} /></span>

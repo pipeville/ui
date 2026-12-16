@@ -1,22 +1,10 @@
 /* App-level styles from Pipeville ID (web/src/styles/app.css). Not part of @pipeville/ui: the views use them on top of the kit. */
-.app-banner { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--divider); }
+.app-banner { padding-bottom: 20px; border-bottom: 1px solid var(--divider); }
 .app-banner .app-ini { width: 40px; height: 40px; border-radius: var(--r-lg); }
-.app-banner .k { font-size: 13px; color: var(--muted); }
 .app-banner .v { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .app-banner .host { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
 .term { width: 100%; text-align: left; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--r-md); padding: 10px 12px; overflow-wrap: anywhere; }
 .term .k { display: inline-block; min-width: 7.5ch; }
-
-/* 6-digit code */
-.digits { display: flex; align-items: center; gap: 6px; }
-.dg { width: 44px; height: 52px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); text-align: center; font-family: var(--font-mono); font-size: 22px; color: var(--text); padding: 0; outline: none; caret-color: var(--accent); min-width: 0; flex: 0 1 44px; }
-.dg:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
-.digits[aria-invalid='true'] .dg { border-color: var(--danger-ring); }
-.digits .sep { width: 10px; height: 2px; background: var(--border-hover); margin: 0 4px; flex: none; }
-.code-in { display: block; width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.18em; color: var(--text); background: var(--surface); outline: none; }
-.code-in:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
-.code-in[aria-invalid='true'] { border-color: var(--danger-ring); }
-.code-in.recovery { font-size: 16px; letter-spacing: 0.08em; }
 
 /* strength meter */
 .meter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
@@ -65,6 +53,8 @@
 
 /* Audit log: a wide table on desktop, stacked entries on phones. */
 .audit-table { min-width: 860px; }
+.audit-table .tr { align-items: baseline; }
+.audit-table .audit-row { font-size: 13px; padding: 10px 16px; }
 @media (max-width: 640px) {
   .audit-table { min-width: 0; }
   .audit-table .tr.head { display: none; }
