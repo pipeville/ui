@@ -60,3 +60,7 @@
 ### Patch Changes
 
 - 0d678b3: The published build is now real ESM: every relative import carries its `.js` extension, so Node and bundlers without extension guessing can load it. Packaging is checked with publint and Are the Types Wrong on every PR, and the kit has its first component tests (Dialog, Calendar, DatePicker inside a Dialog, ActionMenu, SegmentedControl, Board) running in jsdom with Testing Library.
+
+## 0.4.0 (not published)
+
+The last version number set in the pipeville-suite monorepo before the kit moved back to this repo. It was never published; 0.5.0 is the first release from here. `0.0.0-stage` on npm was a test of staged publishing; ignore it.

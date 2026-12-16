@@ -18,6 +18,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./board": {
+      "types": "./dist/board.d.ts",
+      "import": "./dist/board.js"
+    },
+    "./theme": {
+      "types": "./dist/theme-core.d.ts",
+      "import": "./dist/theme-core.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
     "./styles.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
@@ -26,7 +38,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -44,21 +57,22 @@
     "site:preview": "vite preview --config site/vite.config.ts",
     "changeset": "changeset",
     "prepublishOnly": "npm run build",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css"
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css && node scripts/check-size.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@dnd-kit/core": "^6.3.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2"
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-dom": ">=19"
+    "react-dom": ">=19",
+    "@dnd-kit/core": "^6.3.1"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/cli": "^2.29.7",
+    "@dnd-kit/core": "^6.3.1",
     "@eslint/js": "^10.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -78,5 +92,10 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "homepage": "https://szydlovski.github.io/pipeville-ui/"
+  "homepage": "https://szydlovski.github.io/pipeville-ui/",
+  "peerDependenciesMeta": {
+    "@dnd-kit/core": {
+      "optional": true
+    }
+  }
 }

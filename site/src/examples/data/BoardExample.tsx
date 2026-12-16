@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Board, Pill, Spacer, Text, type BoardColumn } from '@pipeville/ui';
+import { Pill, Spacer, Text } from '@pipeville/ui';
+import { Board, type BoardColumn } from '@pipeville/ui/board';
 
 type Stage = 'todo' | 'doing' | 'done';
 interface Task { id: string; title: string; stage: Stage }

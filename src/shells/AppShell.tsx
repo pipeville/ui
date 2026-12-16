@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { findApp, type PipevilleApp } from '../apps.js';
+import { externalApps, findApp, identityApp, pipevilleApps, type PipevilleApp } from '../apps.js';
 import { AppSwitcher } from '../components/AppSwitcher.js';
-import { AppBrand, Brand } from '../components/Brand.js';
+import { AppBrand, appFullName, AppTile, Brand } from '../components/Brand.js';
 import { buttonClass } from '../components/Button.js';
 import { initials } from '../components/display.js';
 import { CardHeader } from '../components/headers.js';
@@ -13,11 +13,17 @@ import { useUI } from '../provider.js';
 import { AuthCard, CenteredShell } from './CenteredShell.js';
 import { SidebarShell, SidebarUserMenu } from './SidebarShell.js';
 
-/** The app named on UIProvider (`app`). Every Pipeville app sets it; a stand-in keeps the kit usable without. */
+/**
+ * The app named on UIProvider: its `brand` when set, otherwise the `app` entry (looked up in UIProvider `apps`, then the suite's
+ * list). Every Pipeville app sets `app`; a stand-in keeps the kit usable without.
+ */
 export function useApp(): PipevilleApp & { fullName: string } {
-  const { app } = useUI();
-  const a = findApp(app) ?? { id: app ?? 'app', name: app ?? 'Pipeville', tag: app ?? '', description: '', url: '/', Icon: () => null };
-  return { ...a, fullName: a.name.startsWith('Pipeville') ? a.name : `Pipeville ${a.name}` };
+  const { app, brand, apps } = useUI();
+  const found = (app === identityApp.id ? identityApp : apps?.find((a) => a.id === app)) ?? findApp(app);
+  const a: PipevilleApp = brand
+    ? { id: app ?? found?.id ?? 'app', name: brand.name, tag: brand.tag ?? '', description: brand.description ?? '', url: found?.url ?? '/', Icon: () => null, mark: brand.mark, color: brand.color, suite: brand.suite ?? null }
+    : found ?? { id: app ?? 'app', name: app ?? 'Pipeville', tag: app ?? '', description: '', url: '/', Icon: () => null };
+  return { ...a, fullName: appFullName(a) };
 }
 
 /** Sets the tab title: "Users · Pipeville ID", or the app's name alone. */
@@ -39,7 +45,7 @@ export interface AppShellUser {
  * navigation, ⌘K search, and the account menu (Pipeville ID account, sign out, theme). Apps pass their
  * nav items and, optionally, a palette; everything else is the same in every app.
  */
-export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, children }: {
+export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, layout, topBar, children }: {
   /** NavItem / NavLabel elements. */
   nav: ReactNode;
   user: AppShellUser;
@@ -57,9 +63,15 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
   search?: { label: string; palette: (close: () => void) => ReactNode };
   /** Accessible name of the sidebar navigation. Default: the app's name. */
   label?: string;
+  /** `top-side`: the app's name moves into a full-width top bar, with the sidebar below it (SidebarShell `layout`). */
+  layout?: 'side' | 'top-side';
+  /** Right side of the top bar in the `top-side` layout. */
+  topBar?: ReactNode;
   children: ReactNode;
 }) {
   const app = useApp();
+  const { apps: uiApps } = useUI();
+  const switcherApps = uiApps ?? pipevilleApps;
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const hasSearch = !!search;
@@ -90,11 +102,13 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
       <SidebarShell
         label={label ?? app.name}
         brand={<AppBrand app={app} href={home} />}
-        apps={<AppSwitcher current={app.id} />}
+        apps={switcherApps.length ? <AppSwitcher current={app.id} apps={switcherApps} external={uiApps ? [] : externalApps} /> : undefined}
         nav={nav}
         onSearch={search ? () => setOpen(true) : undefined}
         searchLabel={search?.label}
         closeKey={pathname}
+        layout={layout}
+        topBar={topBar}
         footer={(
           <SidebarUserMenu initials={initials(user.name, user.email ?? undefined)} name={user.name || user.email || 'Signed in'} meta={user.email ?? undefined}>
             {(accountHref ?? id) && <MenuItem href={accountHref ?? `${id!.url}account`} icon={<IUser size={15} />}>Your account</MenuItem>}
@@ -117,8 +131,10 @@ export type SignInHref = (opts?: { returnTo?: string; another?: boolean }) => st
 
 function AppAuthShell({ children }: { children: ReactNode }) {
   const app = useApp();
+  const { brand } = useUI();
+  const mark = brand ? <Brand name={app.name} tag={app.tag || undefined} label={app.fullName} logo={<AppTile app={app} />} /> : <Brand tag={app.tag} label={app.fullName} />;
   return (
-    <CenteredShell brand={<Brand tag={app.tag} label={app.fullName} />} footer={app.id === 'id' ? undefined : <>Signs in through Pipeville ID</>}>
+    <CenteredShell brand={mark} footer={app.id === 'id' ? undefined : <>Signs in through Pipeville ID</>}>
       <AuthCard>{children}</AuthCard>
     </CenteredShell>
   );

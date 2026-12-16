@@ -3,7 +3,7 @@
 The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
 headers, buttons and a React UI kit. Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
 
-**Docs and examples:** <https://szydlovski.github.io/pipeville-ui/>
+**Docs and examples:** <https://szydlovski.github.io/pipeville-ui/> · **Changelog:** [CHANGELOG.md](CHANGELOG.md) (also in the package and on the docs site). Every entry says whether it changes the look and whether apps must act.
 
 ## Install
 
@@ -11,8 +11,8 @@ headers, buttons and a React UI kit. Used by the Pipeville suite (szydlovski/pip
 npm install @pipeville/ui
 ```
 
-Needs React 18 or 19. The package ships ESM with extensionless relative imports, so use it through a
-bundler (e.g. Vite).
+Needs React 19. The package ships ESM. `Board` lives at `@pipeville/ui/board` and needs `@dnd-kit/core` installed
+(an optional peer dependency), so apps without a board don't install it.
 
 ## Use it
 
@@ -42,7 +42,7 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 | Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
 | Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
 | Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
-| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `Board` (drag and drop columns) |
+| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `Board` from `@pipeville/ui/board` (drag and drop columns) |
 | Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
 
 The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has

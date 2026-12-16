@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import {
-  Alert, Avatar, Board, Button, Card, CardBody, CardRow, Checkbox, Chip, ChipList, DatePicker, Disclosure, Eyebrow, Field, Heading, IconButton, IPause, IPlay, IPlus,
+  Alert, Avatar, Button, Card, CardBody, CardRow, Checkbox, Chip, ChipList, DatePicker, Disclosure, Eyebrow, Field, Heading, IconButton, IPause, IPlay, IPlus,
   KeyValue, Pill, Row, SegmentedControl, Select, Sparkline, Stack, Stat, StatGrid, StatusDot, Switch, Table, TableCell, TableHead, TableRow, Text, Textarea, ThemeScope,
   type ISODate, type PipevilleTheme,
 } from '@pipeville/ui';
+import { Board } from '@pipeville/ui/board';
 import { Code } from '../docs/Code';
 import { tidepool } from './themes/tidepool';
 import { ledgerline } from './themes/ledgerline';

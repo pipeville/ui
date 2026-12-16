@@ -1,11 +1,12 @@
 // Pipeville UI: the Porcelain design system for Pipeville apps.
 // Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
-export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig } from './provider.js';
+export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo } from './provider.js';
 export { getTheme, applyTheme, useTheme, type Theme } from './theme.js';
 export {
-  defineTheme, ThemeScope, ThemeStyle, readToken, isDarkAt, themeId, useThemeScope, TOKENS,
-  type PipevilleTheme, type ThemeDefinition, type ThemeScopeProps, type ComponentTokens, type TokenValue, type ColorScheme, type TokenInfo, type TokenName,
+  defineTheme, ThemeScope, ThemeStyle, readToken, isDarkAt, themeId, appThemeCss, useThemeScope, TOKENS,
+  type PipevilleTheme, type ThemeDefinition, type ThemeTokens, type ThemeScopeProps, type ComponentTokens, type TokenValue, type ColorScheme,
+  type TokenInfo, type TokenName, type BaseTokenName, type ComponentTokenName,
 } from './theming.js';
 export * from './icons.js';
 export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action } from './hooks.js';
@@ -22,7 +23,7 @@ export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRow
 export { Field, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input, type FieldProps, type FieldControlProps, type SelectOption } from './components/form.js';
 export { Dialog, ConfirmDialog } from './components/Dialog.js';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast.js';
-export { AppBrand, AppTile, Brand, shortAppName, ThemeToggle } from './components/Brand.js';
+export { AppBrand, AppTile, Brand, appFullName, shortAppName, ThemeToggle } from './components/Brand.js';
 export { Card, CardBody, CardRow, CardFoot, Identity, AppLogo, Pill, Avatar, CodeBlock, initials, type CardProps, type PillTone } from './components/display.js';
 export {
   Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, RowTitle, SettingRow, PickList, PickItem, Kbd,
@@ -35,7 +36,6 @@ export {
   type DotTone, type ChartTooltipRow,
 } from './components/data.js';
 export { Calendar, DatePicker, DateRangePicker, type CalendarProps, type DatePickerVariant } from './components/Calendar.js';
-export { Board, type BoardColumn, type BoardItemState, type BoardProps } from './components/Board.js';
 export {
   parseISODate, toISODate, todayISO, addDays, addMonths, startOfMonth, endOfMonth, startOfWeek, daysBetween, formatDate, formatRange, rangePresets, datePresets,
   type ISODate, type DateRange, type DatePreset,
@@ -53,7 +53,7 @@ export { Breadcrumbs, PageHeader, PageTitle, CardHeader, SectionHeader, type Cru
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell.js';
 export { Menu, MenuItem, MenuLinkItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu.js';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell.js';
-export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell.js';
+export { SidebarShell, NavItem, NavLabel, NavGroup, SidebarUser, SidebarUserMenu } from './shells/SidebarShell.js';
 export { AppSwitcher, AppLauncher } from './components/AppSwitcher.js';
 export { SettingsLayout, SettingsNav, SettingsNavItem } from './components/Settings.js';
 export { pipevilleApps, externalApps, identityApp, findApp, type PipevilleApp } from './apps.js';

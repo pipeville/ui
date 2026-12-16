@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { ColorsPage, CssClassesPage, IconsPage, TypographyPage } from './Foundations';
 import { GettingStarted } from './GettingStarted';
 import { InspectorPage, ThemingPage, TokensPage } from './Theming';
+import { ChangelogPage } from './Changelog';
 
 export interface ExampleRef { id: string; title: string; description?: ReactNode; /** Render in an iframe of this height (shells, full pages). */ frame?: number }
 /** [prop, type, default, description] */
@@ -9,8 +10,10 @@ export type PropRow = [string, string, string, ReactNode];
 export interface PropTable { name: string; rows: PropRow[] }
 export interface DocPage {
   slug: string; title: string; group: string; summary: ReactNode;
-  /** Names imported from '@pipeville/ui'. */
+  /** Names imported from '@pipeville/ui' (or from `from`). */
   imports?: string[];
+  /** Entry point the imports come from, when not the main one (e.g. '@pipeville/ui/board'). */
+  from?: string;
   examples?: ExampleRef[];
   props?: PropTable[];
   notes?: ReactNode;
@@ -25,13 +28,26 @@ export const PAGES: DocPage[] = [
   // ---------- Getting started ----------
   { slug: 'getting-started', title: 'Getting started', group: 'Overview', render: GettingStarted,
     summary: 'Install the package, import the styles once, and wrap the app in UIProvider.' },
+  { slug: 'changelog', title: 'Changelog', group: 'Overview', render: ChangelogPage,
+    summary: 'What changed in each release, from CHANGELOG.md (also in the npm package). Every entry says whether the look changes and whether apps need to do anything.' },
 
   // ---------- Foundations ----------
   { slug: 'colors', title: 'Colors & tokens', group: 'Foundations', render: ColorsPage,
     summary: 'Porcelain is a set of CSS custom properties with light and dark values. Components only use these tokens, so the theme switches without re-rendering.' },
   { slug: 'theming', title: 'Theming', group: 'Foundations', render: ThemingPage, wide: true,
-    imports: ['defineTheme', 'ThemeScope', 'ThemeStyle', 'useThemeScope', 'themeId', 'readToken', 'isDarkAt'],
+    imports: ['defineTheme', 'ThemeScope', 'ThemeStyle', 'useThemeScope', 'themeId', 'appThemeCss', 'readToken', 'isDarkAt'],
     summary: 'Re-theme an app, a subtree or a single component part. Base tokens, semantic colours and per-component tokens are all CSS variables, set with defineTheme, ThemeScope or plain CSS.' },
+  { slug: 'theme-css', title: 'Static theme CSS', group: 'Foundations', imports: ['themeCss'], from: '@pipeville/ui/vite',
+    summary: 'The app theme as a plain stylesheet, for pages React never renders: server error pages, OAuth callback errors, static HTML. A Vite plugin inlines it into index.html and emits it as a file; appThemeCss returns the same CSS for any other build step.',
+    notes: 'Write the theme with `defineTheme` from `@pipeville/ui/theme` (the theming core without React) so vite.config.ts can import it in Node. The stylesheet holds only the theme: link the kit’s styles.css too. See Theming › Pages React doesn’t render.',
+    props: [
+      { name: 'themeCss(options)', rows: [
+        ['theme', 'PipevilleTheme', '—', 'Required. The app theme (defineTheme).'],
+        ['fileName', 'string', "'pipeville-theme.css'", 'Where the stylesheet is emitted in the build output.'],
+        ['inline', 'boolean', 'true', 'Also write the theme into index.html as an unlayered <style>, so the first paint is themed.'],
+      ] },
+      { name: 'appThemeCss(theme)', rows: [['returns', 'string', '—', 'The theme as rules on `:root, [data-theme]` plus its color-scheme: what UIProvider writes. From @pipeville/ui or @pipeville/ui/theme.']] },
+    ] },
   { slug: 'tokens', title: 'Token reference', group: 'Foundations', render: TokensPage, imports: ['TOKENS'],
     summary: 'Every token the kit reads, with its light and dark value or its default, generated from the stylesheets.' },
   { slug: 'theme-inspector', title: 'Theme inspector', group: 'Foundations', render: InspectorPage, wide: true,
@@ -210,8 +226,8 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
     ] },
 
-  { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'],
-    summary: 'Columns of cards moved by drag and drop: a pipeline or a status board. The card lifts after a few pixels, so links and menus inside still work; keyboard users lift it with Space and move it with the arrows. A dropped card moves at once while onMove saves, and goes back if it fails.',
+  { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'], from: '@pipeville/ui/board',
+    summary: 'Columns of cards moved by drag and drop: a pipeline or a status board. The card lifts after a few pixels, so links and menus inside still work; keyboard users lift it with Space and move it with the arrows. A dropped card moves at once while onMove saves, and goes back if it fails. It is a separate entry point that needs `@dnd-kit/core` (an optional peer dependency): `npm install @dnd-kit/core`.',
     examples: [
       { id: 'data/BoardExample', title: 'Task board', description: '`canMove` dims columns a card may not go to. onMove here waits 300 ms like a save would.' },
     ],
@@ -538,7 +554,7 @@ export const PAGES: DocPage[] = [
   { slug: 'pill', title: 'Pill', group: 'Display', imports: ['Pill'],
     summary: 'A status label. Five tones, optionally with a dot.',
     examples: [{ id: 'display/Pills', title: 'Tones' }],
-    props: [{ name: 'Pill', rows: [['tone', "'ok' | 'admin' | 'off' | 'warn' | 'bad'", "'off'", ''], ['dot', 'boolean', 'false', 'Leading dot.'], children] }] },
+    props: [{ name: 'Pill', rows: [['tone', "'ok' | 'admin' | 'off' | 'warn' | 'bad' | 'info'", "'off'", 'info: neutral news (beta, new), in the --info colours (the accent family by default).'], ['dot', 'boolean', 'false', 'Leading dot.'], children] }] },
   { slug: 'chip', title: 'Chip', group: 'Display', imports: ['Chip', 'ChipList'],
     summary: 'Small monospace tags for group names, scopes and IDs. A chip can link somewhere or be removable; ChipList wraps them and shows a fallback when empty.',
     examples: [
@@ -554,7 +570,7 @@ export const PAGES: DocPage[] = [
     examples: [{ id: 'display/IconTiles', title: 'Shapes and tones' }],
     props: [{ name: 'IconTile', rows: [
       ['shape', "'round' | 'square' | 'row'", "'round'", '48px circle, 44px square, 32px square.'],
-      ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'neutral'", 'by shape', 'round → accent, square → warn, row → neutral.'],
+      ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'neutral' | 'info'", 'by shape', 'round → accent, square → warn, row → neutral.'],
       ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'The icon (22, 20 or 16px).'],
     ] }] },
   { slug: 'text-bits', title: 'Text pieces', group: 'Display', imports: ['ContextPill', 'Eyebrow', 'TextDivider', 'Kbd'],
@@ -576,9 +592,10 @@ export const PAGES: DocPage[] = [
       { name: 'Avatar', rows: [['initials', 'string', '—', 'Required.'], ['size', "'sm' | 'lg'", '—', '24px / 48px (default 30px).'], ['dark', 'boolean', 'false', 'Inverted, for the signed-in user.']] },
       { name: 'initials(name, email?)', rows: [['name', 'string | null | undefined', '—', ''], ['email', 'string', '—', 'Fallback: the part before @.']] },
     ] },
-  { slug: 'brand', title: 'Brand', group: 'Display', imports: ['Brand', 'AppBrand', 'AppTile', 'shortAppName'],
+  { slug: 'brand', title: 'Brand', group: 'Display', imports: ['Brand', 'AppBrand', 'AppTile', 'shortAppName', 'appFullName'],
     summary: 'The Pipeville wordmark: logo, name, an optional product tag, and an opt-in blinking caret. As a link it fades softly on hover. Inside an app’s sidebar, AppBrand shows the app instead: its coloured tile, its name, and Pipeville under it.',
-    examples: [{ id: 'display/Brands', title: 'Variants' }, { id: 'display/AppBrands', title: 'AppBrand and AppTile', description: 'Every app has a colour (`color` in pipevilleApps, a --app-<id> token). AppTile draws its icon on it; tools outside the suite get a plain tile.' }],
+    examples: [{ id: 'display/Brands', title: 'Variants' }, { id: 'display/AppBrands', title: 'AppBrand and AppTile', description: 'Every app has a colour (`color` in pipevilleApps, a --app-<id> token). AppTile draws its icon on it; tools outside the suite get a plain tile.' },
+      { id: 'display/CustomBrand', title: 'Apps outside the suite', description: '`mark` replaces the icon on the tile and `suite` replaces “Pipeville” under the name (null for none). UIProvider `brand` does the same for a whole app.' }],
     props: [{ name: 'Brand', rows: [
       ['tag', 'string', '—', 'Product tag, e.g. "id", "dash".'],
       ['name', 'string', "'Pipeville'", ''],
@@ -588,7 +605,8 @@ export const PAGES: DocPage[] = [
       ['label', 'string', 'name + TAG', 'Accessible name.'],
       ['logo', 'ReactNode', '—', 'Replaces the mark. Then only the name and tag link to href.'],
     ] },
-    { name: 'AppBrand', rows: [['app', 'PipevilleApp', '—', 'Required. Usually findApp(id).'], ['href', 'string', '—', 'Makes it a home link.']] },
+    { name: 'AppBrand', rows: [['app', 'PipevilleApp', '—', 'Required. Usually findApp(id). Its `suite` is the line under the name (default "Pipeville", null for none); its `mark` replaces the icon.'], ['href', 'string', '—', 'Makes it a home link.']] },
+    { name: 'appFullName(app)', rows: [['app', 'PipevilleApp', '—', '"CRM" → "Pipeville CRM"; the suite in front, or the name alone when `suite` is null.']] },
     { name: 'shortAppName(name)', rows: [['name', 'string', '—', '"Pipeville Analytics" → "Analytics".']] },
     { name: 'AppTile', rows: [['app', 'PipevilleApp', '—', 'Required: its Icon and color.'], ['size', 'number', '16', 'Icon size in px; size the tile with a class.'], ['box', "'md'", '—', 'A 36px tile, as big as an AppLogo, for lists that mix both.'], ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'Drawn over the tile, e.g. a badge.']] },
   ] },
@@ -605,13 +623,13 @@ export const PAGES: DocPage[] = [
   // ---------- Lists & tables ----------
   { slug: 'stats', title: 'Stat & StatGrid', group: 'Data & charts', imports: ['Stat', 'StatGrid'],
     summary: 'Figures with a label: KPI strips, summary tiles, a value with a change under it.',
-    examples: [{ id: 'data/Stats', title: 'Cards and a joined strip', description: '`variant="cards"` gives each figure its own tile; the default joins them in one box with dividers. Put units in <small>.' }],
+    examples: [{ id: 'data/Stats', title: 'Cards and a joined strip', description: '`variant="cards"` gives each figure its own tile; the default joins them in one box with dividers. Put units in <small>.' }, { id: 'data/StatHighlight', title: 'Highlight', description: '`tone="highlight"` puts the figure that matters on dark ink. Themes set --stat-highlight-bg, -fg, -muted and -radius.' }],
     props: [
       { name: 'StatGrid', rows: [['variant', "'joined' | 'cards'", "'joined'", ''], ['columns', 'number', '4', 'Two columns on narrow screens.'], ['bare', 'boolean', 'false', 'Joined, without the outer border: inside a Card.'], ['className', 'string', '—', ''], children] },
       { name: 'Stat', rows: [
         ['label', 'ReactNode', '—', 'Required.'], ['value', 'ReactNode', '—', 'Required.'], ['icon', 'ReactNode', '—', 'Right of the label.'],
         ['sub', 'ReactNode', '—', 'Line under the value, e.g. a change.'], ['foot', 'ReactNode', '—', 'Faint last line, e.g. when it was measured.'],
-        ['tone', "'bad' | 'none'", '—', 'bad: something is wrong. none: no reading yet (ghost value).'],
+        ['tone', "'bad' | 'highlight' | 'none'", '—', 'bad: something is wrong. highlight: the one figure that matters, on dark ink (--stat-highlight-*). none: no reading yet (ghost value).'],
         ['size', "'sm' | 'md' | 'lg'", "'md'", 'Value size: 22, 26 or 32px.'], ['span', 'number', '—', 'Grid columns to span.'], ['className', 'string', '—', ''],
       ] },
     ] },
@@ -619,7 +637,7 @@ export const PAGES: DocPage[] = [
     summary: 'A status light. `live` adds a soft ping for something being watched right now; it stops under reduced motion.',
     examples: [{ id: 'data/StatusDots', title: 'Tones and sizes' }],
     props: [{ name: 'StatusDot', rows: [
-      ['tone', "'ok' | 'bad' | 'warn' | 'off' | 'accent'", "'off'", ''], ['live', 'boolean', 'false', 'Pinging.'], ['size', "'sm' | 'lg'", '—', '6px or 12px; 8px by default.'],
+      ['tone', "'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info'", "'off'", ''], ['live', 'boolean', 'false', 'Pinging.'], ['size', "'sm' | 'lg'", '—', '6px or 12px; 8px by default.'],
       ['label', 'string', '—', 'Give it when the dot is the only sign of the status; otherwise it is hidden from assistive tech.'], ['className', 'string', '—', ''],
     ] }] },
   { slug: 'charts', title: 'Chart pieces', group: 'Data & charts', imports: ['ChartTooltip', 'ChartLegend', 'ChartEmpty', 'Sparkline', 'chartStyle', 'niceMax'],
@@ -656,10 +674,11 @@ export const PAGES: DocPage[] = [
     summary: 'A data table built from CSS grid rows in a bordered frame that scrolls sideways on small screens. Set the columns once on the Table.',
     examples: [
       { id: 'data/TableBasic', title: 'Table', description: 'Any element with role="cell" works as a cell, e.g. a ChipList.' },
+      { id: 'data/TableStriped', title: 'Striped', description: '`striped` shades every other row (--table-striped-bg). A theme can stripe every table with --table-stripe-bg, and recolour the hover of clickable rows with --table-row-hover-bg.' },
       { id: 'data/TableInCard', title: 'Inside a Card, with link rows', description: '`bare` drops the frame so the Card’s border is the only one. TableLinkRow makes the whole row a link; `align` right-aligns a header over a numeric column.' },
     ],
     props: [
-      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['bare', 'boolean', 'false', 'No border, radius or background: for a table inside a Card.'], ['className', 'string', '—', ''], children] },
+      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['bare', 'boolean', 'false', 'No border, radius or background: for a table inside a Card.'], ['striped', 'boolean', 'false', 'Zebra rows.'], ['className', 'string', '—', ''], children] },
       { name: 'TableHead', rows: [['columns', 'ReactNode[]', '—', 'Required. One header per column; use an sr-only span for icon columns.'], ['align', "Record<number, 'start' | 'end' | 'center'>", '—', "By column index, e.g. { 3: 'end' }."], ['className', 'string', '—', ''], ['style', 'CSSProperties', '—', '']] },
       { name: 'TableLinkRow', rows: [['href', 'string', '—', 'Required. Goes through UIProvider’s link.'], ['dim', 'boolean', 'false', ''], ['title', 'string', '—', ''], ['className', 'string', '—', ''], children] },
       { name: 'TableRow', rows: [['dim', 'boolean', 'false', 'Greyed out (disabled users, expired invites).'], ['size', "'2xs' | 'xs' | 'sm' | 'base' | 'md'", '—', 'Text size of every cell, e.g. xs for a dense log.'], ['…rest', 'HTMLAttributes', '—', 'E.g. key, style.']] },
@@ -725,8 +744,8 @@ export const PAGES: DocPage[] = [
     ] },
   { slug: 'section-header', title: 'SectionHeader', group: 'View headers', imports: ['SectionHeader'],
     summary: 'The header row of a card section: title with an optional count on the left, actions on the right.',
-    examples: [{ id: 'headers/SectionHeaders', title: 'SectionHeader' }],
-    props: [{ name: 'SectionHeader', rows: [['title', 'ReactNode', '—', 'Required.'], ['count', 'ReactNode', '—', 'Muted number after the title.'], ['actions', 'ReactNode', '—', ''], ['id', 'string', '—', 'For aria-labelledby on the section.'], ['as', "'h2' | 'h3'", "'h2'", ''], ['lg', 'boolean', 'false', 'Roomier, for account pages.']] }] },
+    examples: [{ id: 'headers/SectionHeaders', title: 'SectionHeader' }, { id: 'headers/SectionHeaderBare', title: 'Outside a card', description: '`bare` drops the card padding and the divider, for a header above a card. Themes set --section-head-pad and --section-head-divider (and the -bare- pair).' }],
+    props: [{ name: 'SectionHeader', rows: [['title', 'ReactNode', '—', 'Required.'], ['count', 'ReactNode', '—', 'Muted number after the title.'], ['actions', 'ReactNode', '—', ''], ['id', 'string', '—', 'For aria-labelledby on the section.'], ['as', "'h2' | 'h3'", "'h2'", ''], ['lg', 'boolean', 'false', 'Roomier, for account pages.'], ['bare', 'boolean', 'false', 'No padding or divider: a header outside a card.']] }] },
 
   // ---------- Shells ----------
   { slug: 'centered-shell', title: 'CenteredShell', group: 'App shells', imports: ['CenteredShell', 'AuthCard', 'FullPageLoader', 'CardLoader'],
@@ -760,9 +779,13 @@ export const PAGES: DocPage[] = [
     summary: 'The app menu’s tiles on a page: each app on its big coloured tile with its name under it, in as many columns as fit. Filter `apps` to what the person may use; tools outside the suite come last and open in a new tab.',
     examples: [{ id: 'shells/AppLauncherExample', title: 'Your apps' }],
     props: [{ name: 'AppLauncher', rows: [['apps', 'PipevilleApp[]', 'pipevilleApps', ''], ['external', 'PipevilleApp[]', 'externalApps', 'Pass [] to leave them out.'], ['label', 'string', "'Apps'", 'Accessible name of the list.']] }] },
-  { slug: 'sidebar-shell', title: 'SidebarShell', group: 'App shells', imports: ['SidebarShell', 'NavItem', 'NavLabel', 'SidebarUser', 'SidebarUserMenu', 'AppBrand', 'AppSwitcher'],
+  { slug: 'sidebar-shell', title: 'SidebarShell', group: 'App shells', imports: ['SidebarShell', 'NavItem', 'NavLabel', 'NavGroup', 'SidebarUser', 'SidebarUserMenu', 'AppBrand', 'AppSwitcher'],
     summary: 'A left sidebar and a content column, for admin areas and tools. Under 900px the sidebar becomes a drawer behind a mobile bar: open the example in its own tab and narrow the window to see it.',
-    examples: [{ id: 'shells/Sidebar', title: 'SidebarShell', frame: 640 }],
+    examples: [
+      { id: 'shells/Sidebar', title: 'SidebarShell', frame: 640 },
+      { id: 'shells/SidebarNav', title: 'Groups, counts, an active bar', description: 'Collapsible NavGroups remember whether they are open. The active bar, count badges and disabled look are nav tokens (--nav-active-bar-*, --nav-count-*, --nav-disabled-opacity); this example sets them with a theme.', frame: 560 },
+      { id: 'shells/TopSide', title: 'Top bar above the sidebar', description: '`layout="top-side"`: the brand moves into a full-width top bar with `topBar` on its right. Top bar tokens are --admin-topbar-height, --admin-topbar-pad-x and the --topbar-* colours.', frame: 520 },
+    ],
     props: [
       { name: 'SidebarShell', rows: [
         ['brand', 'ReactNode', '—', 'Required. Shown in the sidebar and the mobile bar; in a Pipeville app, <AppBrand/>.'],
@@ -775,9 +798,12 @@ export const PAGES: DocPage[] = [
         ['closeKey', 'unknown', '—', 'The drawer closes when this changes: pass the pathname.'],
         ['label', 'string', "'Main'", 'Accessible name of the <nav>.'],
         ['wide', 'boolean', 'false', 'Docs variant: a 280px sidebar whose navigation scrolls on its own, with denser entries.'],
+        ['layout', "'side' | 'top-side'", "'side'", 'top-side: a full-width top bar with the brand, the sidebar below it.'],
+        ['topBar', 'ReactNode', '—', 'Right side of the top bar (top-side layout).'],
         children,
       ] },
-      { name: 'NavItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['count', 'ReactNode', '—', 'Right-aligned mono count.'], ['active', 'boolean', 'false', 'aria-current="page".'], ['onClick', '() => void', '—', ''], children] },
+      { name: 'NavItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['count', 'ReactNode', '—', 'Right-aligned mono count.'], ['active', 'boolean', 'false', 'aria-current="page".'], ['disabled', 'boolean', 'false', 'Shown but inert: aria-disabled, dimmed (--nav-disabled-opacity), no link.'], ['onClick', '() => void', '—', ''], children] },
+      { name: 'NavGroup', rows: [['label', 'ReactNode', '—', 'Required. The group’s label.'], ['collapsible', 'boolean', 'false', 'The label becomes a toggle that folds the group.'], ['defaultOpen', 'boolean', 'true', 'Open on the first visit.'], ['storageKey', 'string | false', 'the label', 'localStorage key for the remembered state; false to not remember.'], children] },
       { name: 'SidebarUser', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Mono line under the name.'], ['actions', 'ReactNode', '—', 'Static footer block; prefer SidebarUserMenu.']] },
     ] },
   { slug: 'provider', title: 'UIProvider', group: 'App shells', imports: ['UIProvider', 'UILink', 'useUI', 'defaultErrorMessage'],
@@ -788,6 +814,9 @@ export const PAGES: DocPage[] = [
         ['link', 'ComponentType<AnchorHTMLAttributes & { href: string }>', 'plain <a>', 'Renders every link the kit draws.'],
         ['errorMessage', '(error: unknown) => string', 'defaultErrorMessage', 'Turns a thrown value into a message. defaultErrorMessage uses an Error’s message, or a generic line.'],
         ['app', 'string', '—', 'Your app’s id in pipevilleApps. AppShell, useApp and useTitle read it.'],
+        ['brand', '{ name, mark?, color?, suite?, tag?, description? }', '—', 'For an app outside the suite: its name, logo, tile colour and the line under the name. AppShell, the sign-in screens and useTitle use it instead of the app list.'],
+        ['apps', 'PipevilleApp[]', 'pipevilleApps', 'The apps AppShell’s app menu lists and `app` is looked up in. Give your own family of apps; [] hides the menu.'],
+        ['theme', 'PipevilleTheme', '—', 'The app theme (defineTheme), written on :root and every [data-theme].'],
         children,
       ] },
     ] },
@@ -803,7 +832,7 @@ export const PAGES: DocPage[] = [
         ['pathname', 'string', '—', 'Required. Closes the mobile drawer on navigation.'], ['home', 'string', "'/'", 'Where the app name links.'],
         ['accountHref', 'string', 'Pipeville ID account', ''], ['menu', 'ReactNode', '—', 'Extra account-menu items.'],
         ['onSignOut', '() => unknown', '—', 'Shows Sign out; a rejected promise shows an error toast.'],
-        ['search', '{ label, palette: (close) => ReactNode }', '—', '⌘K: render a CommandPalette.'], ['label', 'string', 'app name', 'Accessible name of the nav.'], children,
+        ['search', '{ label, palette: (close) => ReactNode }', '—', '⌘K: render a CommandPalette.'], ['label', 'string', 'app name', 'Accessible name of the nav.'], ['layout', "'side' | 'top-side'", "'side'", 'top-side: the app’s name moves into a full-width top bar.'], ['topBar', 'ReactNode', '—', 'Right side of the top bar (top-side layout).'], children,
       ] },
       { name: 'AppSignIn', rows: [['signIn', 'SignInHref', '—', 'Required. Builds the URL that starts a sign-in.'], ['returnTo', 'string', '—', ''], ['text', 'ReactNode', 'app description', '']] },
       { name: 'AppSignedOut', rows: [['signIn', 'SignInHref', '—', 'Required.'], ['error', 'string | null', '—', 'From ?error=.'], ['detail', 'string | null', '—', 'From ?detail=, shown in a mono panel.']] },

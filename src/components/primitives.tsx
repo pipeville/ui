@@ -61,7 +61,7 @@ export function PanelRow({ label, children }: { label: ReactNode; children: Reac
 
 /* ---------- Icon tiles ---------- */
 
-export type IconTileTone = 'accent' | 'ok' | 'warn' | 'bad' | 'neutral';
+export type IconTileTone = 'accent' | 'ok' | 'warn' | 'bad' | 'neutral' | 'info';
 
 /**
  * Icon on a tinted tile. `round` (48px, page heroes), `square` (44px, problem cards), `row` (32px, list rows).

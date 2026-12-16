@@ -28,6 +28,12 @@ p code, td code, li code { background: var(--surface-3); border-radius: var(--r-
 .sb-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.025em; }
 .sb-lead { font-size: 16px; line-height: 1.55; color: var(--text-2); max-width: 680px; }
 .sb-section { display: flex; flex-direction: column; gap: 16px; }
+.sb-changelog { display: flex; flex-direction: column; gap: 40px; }
+.sb-changelog .sb-section { gap: 8px; }
+.sb-h3 { font-size: 14px; font-weight: 600; margin-top: 8px; }
+.sb-li { position: relative; padding-left: 18px; }
+.sb-li::before { content: '•'; position: absolute; left: 4px; color: var(--faint); }
+.sb-li-2, .sb-indent { margin-left: 18px; }
 .sb-h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; padding-bottom: 8px; border-bottom: 1px solid var(--divider); }
 .sb-p { font-size: 14px; line-height: 1.6; color: var(--text-2); max-width: 720px; }
 

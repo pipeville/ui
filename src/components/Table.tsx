@@ -7,11 +7,14 @@ import { textClass, type TextSize, type TextStyle } from './text.js';
  * grid-template-columns value shared by every TableHead / TableRow inside. `bare` drops the
  * frame (border, radius, background) for a table that sits inside a Card.
  */
-export function Table({ label, columns, minWidth, bare, className, children }: {
-  label: string; columns: string; minWidth?: number; bare?: boolean; className?: string; children: ReactNode;
+export function Table({ label, columns, minWidth, bare, striped, className, children }: {
+  label: string; columns: string; minWidth?: number; bare?: boolean;
+  /** Zebra rows (`--table-striped-bg`). A theme can stripe every table with `--table-stripe-bg` instead. */
+  striped?: boolean;
+  className?: string; children: ReactNode;
 }) {
   return (
-    <div className={cx('table-wrap', bare && 'table-bare')}>
+    <div className={cx('table-wrap', bare && 'table-bare', striped && 'table-striped')}>
       <div role="table" aria-label={label} className={className} style={{ '--cols': columns, minWidth } as CSSProperties}>{children}</div>
     </div>
   );

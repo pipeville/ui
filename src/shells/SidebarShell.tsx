@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { IconButton } from '../components/Button.js';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
-import { IChevronUpDown, IMenu, ISearch, IX } from '../icons.js';
+import { IChevronDown, IChevronUpDown, IMenu, ISearch, IX } from '../icons.js';
 import { UILink } from '../provider.js';
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -11,8 +11,9 @@ const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(n
  * App shell with a left sidebar (collapses to a drawer under 900px) and a main content column.
  * `closeKey` closes the mobile drawer whenever it changes; pass the current pathname.
  * `wide`: the docs variant, a wider sidebar with denser entries for long, grouped navigation.
+ * `layout="top-side"`: a top bar across the full width (brand on the left, `topBar` on the right) with the sidebar below it.
  */
-export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, children }: {
+export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, layout = 'side', topBar, children }: {
   brand: ReactNode;
   /** Sidebar navigation: NavItem / NavLabel elements. */
   nav: ReactNode;
@@ -30,6 +31,10 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
   label?: string;
   /** Wider sidebar with denser entries (documentation, long grouped lists). */
   wide?: boolean;
+  /** `side` (default): the brand tops the sidebar. `top-side`: a full-width top bar holds the brand and `topBar`, the sidebar sits below it. */
+  layout?: 'side' | 'top-side';
+  /** Right side of the top bar in the `top-side` layout (search, account, actions). */
+  topBar?: ReactNode;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -37,19 +42,19 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
   const [lastKey, setLastKey] = useState(closeKey);
   if (closeKey !== lastKey) { setLastKey(closeKey); setOpen(false); }
   const hint = searchHint === undefined ? (isMac() ? '⌘K' : 'Ctrl K') : searchHint;
-  return (
-    <div className={`admin${wide ? ' admin-wide' : ''}`}>
-      <div className="mobile-bar">
-        <IconButton label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>
-        {brand}
-        {onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="icon-slot" />}
-      </div>
+  const top = layout === 'top-side';
+  const menuButton = <IconButton label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>;
+  const searchButton = onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="icon-slot" />;
+  const side = (
+    <>
       {open && <div className="side-scrim" onClick={() => setOpen(false)} />}
       <nav aria-label={label} className={`side${open ? ' open' : ''}`}>
-        <div className="side-head">
-          {brand}
-          {open && <IconButton label="Close navigation" onClick={() => setOpen(false)}><IX size={16} /></IconButton>}
-        </div>
+        {(!top || open) && (
+          <div className="side-head">
+            {top ? <span /> : brand}
+            {open && <IconButton label="Close navigation" onClick={() => setOpen(false)}><IX size={16} /></IconButton>}
+          </div>
+        )}
         {onSearch && (
           <button type="button" className="side-search" onClick={onSearch}>
             <ISearch size={14} /><span>{searchLabel}</span>{hint && <span className="mono text-2xs">{hint}</span>}
@@ -64,21 +69,96 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
         )}
       </nav>
       <main className="main" id="main">{children}</main>
+    </>
+  );
+  if (top) {
+    return (
+      <div className={`admin admin-top${wide ? ' admin-wide' : ''}`}>
+        <header className="admin-topbar">
+          <span className="admin-topbar-menu">{menuButton}</span>
+          {brand}
+          <div className="admin-topbar-right">
+            {topBar}
+            <span className="admin-topbar-menu">{onSearch && searchButton}</span>
+          </div>
+        </header>
+        <div className="admin-body">{side}</div>
+      </div>
+    );
+  }
+  return (
+    <div className={`admin${wide ? ' admin-wide' : ''}`}>
+      <div className="mobile-bar">
+        {menuButton}
+        {brand}
+        {searchButton}
+      </div>
+      {side}
     </div>
   );
 }
 
-/** Sidebar entry: a link when `href` is set, otherwise a button. */
-export function NavItem({ href, icon, count, active, onClick, children }: {
-  href?: string; icon?: ReactNode; count?: ReactNode; active?: boolean; onClick?: () => void; children: ReactNode;
+/**
+ * Sidebar entry: a link when `href` is set, otherwise a button. `count` shows at the right (`--nav-count-*` tokens style it);
+ * `disabled` keeps it in place but inert (aria-disabled, `--nav-disabled-opacity`).
+ */
+export function NavItem({ href, icon, count, active, disabled, onClick, children }: {
+  href?: string; icon?: ReactNode; count?: ReactNode; active?: boolean;
+  /** Shown but not usable: no link, no click, dimmed. */
+  disabled?: boolean;
+  onClick?: () => void; children: ReactNode;
 }) {
   const inner = <>{icon}{children}{count !== undefined && count !== null && <span className="n">{count}</span>}</>;
+  if (disabled) return href ? <span className="nav" aria-disabled="true">{inner}</span> : <button type="button" className="nav" aria-disabled="true" disabled>{inner}</button>;
   return href
     ? <UILink className="nav" href={href} onClick={onClick} aria-current={active ? 'page' : undefined}>{inner}</UILink>
     : <button type="button" className="nav" onClick={onClick}>{inner}</button>;
 }
 
 export const NavLabel = ({ children }: { children: ReactNode }) => <div className="nav-label">{children}</div>;
+
+const readOpen = (key: string | undefined, fallback: boolean) => {
+  if (!key || typeof localStorage === 'undefined') return fallback;
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v === '1';
+  } catch { return fallback; }
+};
+
+/**
+ * A labelled group of NavItems. `collapsible` turns the label into a toggle (aria-expanded) that folds the group; the
+ * open state is remembered per browser under `storageKey` (default: the label, when it is a string). Without
+ * `collapsible` it is a NavLabel followed by its items.
+ */
+export function NavGroup({ label, collapsible, defaultOpen = true, storageKey, children }: {
+  label: ReactNode;
+  collapsible?: boolean;
+  /** Open on first visit. Default true. */
+  defaultOpen?: boolean;
+  /** localStorage key for the remembered state; pass `false` to not remember. */
+  storageKey?: string | false;
+  children: ReactNode;
+}) {
+  const key = storageKey === false ? undefined : `pv-nav-group:${storageKey ?? (typeof label === 'string' ? label : '')}`;
+  const remember = collapsible && key && key !== 'pv-nav-group:' ? key : undefined;
+  const [open, setOpen] = useState(() => (collapsible ? readOpen(remember, defaultOpen) : true));
+  const id = useId();
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (remember) try { localStorage.setItem(remember, next ? '1' : '0'); } catch { /* storage off */ }
+  };
+  if (!collapsible) return <div className="nav-group"><div className="nav-label">{label}</div>{children}</div>;
+  return (
+    <div className="nav-group" data-state={open ? 'open' : 'closed'}>
+      <button type="button" className="nav-label nav-group-toggle" aria-expanded={open} aria-controls={id} onClick={toggle}>
+        <span className="nav-group-label">{label}</span>
+        <IChevronDown size={12} className="nav-group-chevron" aria-hidden />
+      </button>
+      <div className="nav-group-items" id={id} hidden={!open}>{children}</div>
+    </div>
+  );
+}
 
 /** Signed-in user block for the sidebar footer. */
 export function SidebarUser({ initials, name, meta, actions }: { initials: string; name: ReactNode; meta?: ReactNode; actions?: ReactNode }) {
