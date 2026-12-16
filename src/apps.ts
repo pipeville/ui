@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { IBell, IBook, IBuilding, IChart, IDeploy, IShield, type IconProps } from './icons';
+import { IBell, IBook, IBuilding, IChart, IDeploy, IShield, type IconProps } from './icons.js';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {

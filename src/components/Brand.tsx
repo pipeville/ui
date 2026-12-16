@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import type { PipevilleApp } from '../apps';
-import { IMonitor, IMoon, ISun, Logo } from '../icons';
-import { cx, UILink } from '../provider';
-import { useTheme, type Theme } from '../theme';
+import type { PipevilleApp } from '../apps.js';
+import { IMonitor, IMoon, ISun, Logo } from '../icons.js';
+import { cx, UILink } from '../provider.js';
+import { useTheme, type Theme } from '../theme.js';
 
 /**
  * The Pipeville wordmark: logo, name and an optional product tag ("id", "dash"…). Fades softly on hover when it is a link.

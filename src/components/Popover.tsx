@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
-import { cx } from '../provider';
+import { cx } from '../provider.js';
 
 /**
  * A floating panel under a trigger, for content a Menu can't hold: forms, pickers, custom items.

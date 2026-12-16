@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { IMonitor, IMore, IMoon, ISun } from '../icons';
-import { IconButton } from './Button';
-import { cx, UILink } from '../provider';
-import { useTheme, type Theme } from '../theme';
+import { IMonitor, IMore, IMoon, ISun } from '../icons.js';
+import { IconButton } from './Button.js';
+import { cx, UILink } from '../provider.js';
+import { useTheme, type Theme } from '../theme.js';
 
 const MenuCtx = createContext<() => void>(() => {});
 

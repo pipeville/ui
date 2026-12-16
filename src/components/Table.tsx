@@ -1,6 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import { cx, UILink } from '../provider';
-import { textClass, type TextSize, type TextStyle } from './text';
+import { cx, UILink } from '../provider.js';
+import { textClass, type TextSize, type TextStyle } from './text.js';
 
 /**
  * Grid-based data table in a bordered, horizontally scrolling frame. `columns` is a CSS

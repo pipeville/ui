@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { Card } from '../components/display';
-import { Spinner } from '../components/feedback';
-import { cx } from '../provider';
+import { Card } from '../components/display.js';
+import { Spinner } from '../components/feedback.js';
+import { cx } from '../provider.js';
 
 /** Centered single-column layout for sign-in style flows: brand on top, cards in the middle, a footer line. */
 export function CenteredShell({ brand, tools, top, footer, children }: {

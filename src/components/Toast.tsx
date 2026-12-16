@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
-import { IAlert, ICheck } from '../icons';
+import { IAlert, ICheck } from '../icons.js';
 
 export type ToastKind = 'ok' | 'err';
 export type ToastFn = (msg: string, kind?: ToastKind) => void;

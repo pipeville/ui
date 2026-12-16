@@ -1,5 +1,5 @@
 import type { CSSProperties, ElementType, FormHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
-import { cx } from '../provider';
+import { cx } from '../provider.js';
 
 /** Spacing steps, in pixels. They match the `gap-*` utility classes. */
 export type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32;

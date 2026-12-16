@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from 'react';
-import { ToastProvider } from './components/Toast';
+import { ToastProvider } from './components/Toast.js';
 
 /** Anything that renders an anchor: the host app's router link, or a plain <a>. */
 export type LinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>;

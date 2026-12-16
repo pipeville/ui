@@ -1,17 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { findApp, type PipevilleApp } from '../apps';
-import { AppSwitcher } from '../components/AppSwitcher';
-import { AppBrand, Brand } from '../components/Brand';
-import { buttonClass } from '../components/Button';
-import { initials } from '../components/display';
-import { CardHeader } from '../components/headers';
-import { MenuItem, MenuSeparator, MenuThemeSwitch } from '../components/Menu';
-import { IconTile } from '../components/primitives';
-import { useToast } from '../components/Toast';
-import { IAlert, IBan, ILock, ILogout, IUser } from '../icons';
-import { useUI } from '../provider';
-import { AuthCard, CenteredShell } from './CenteredShell';
-import { SidebarShell, SidebarUserMenu } from './SidebarShell';
+import { findApp, type PipevilleApp } from '../apps.js';
+import { AppSwitcher } from '../components/AppSwitcher.js';
+import { AppBrand, Brand } from '../components/Brand.js';
+import { buttonClass } from '../components/Button.js';
+import { initials } from '../components/display.js';
+import { CardHeader } from '../components/headers.js';
+import { MenuItem, MenuSeparator, MenuThemeSwitch } from '../components/Menu.js';
+import { IconTile } from '../components/primitives.js';
+import { useToast } from '../components/Toast.js';
+import { IAlert, IBan, ILock, ILogout, IUser } from '../icons.js';
+import { useUI } from '../provider.js';
+import { AuthCard, CenteredShell } from './CenteredShell.js';
+import { SidebarShell, SidebarUserMenu } from './SidebarShell.js';
 
 /** The app named on UIProvider (`app`). Every Pipeville app sets it; a stand-in keeps the kit usable without. */
 export function useApp(): PipevilleApp & { fullName: string } {

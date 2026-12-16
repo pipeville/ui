@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Button } from './Button';
-import { ErrorAlert } from './feedback';
-import { Field } from './form';
+import { Button } from './Button.js';
+import { ErrorAlert } from './feedback.js';
+import { Field } from './form.js';
 
 /** Modal dialog: portal, focus trap, Escape and backdrop click close, body scroll lock. */
 export function Dialog({ title, description, children, footer, onClose, wide, labelledBy }: {

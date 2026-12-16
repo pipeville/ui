@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
-import { IExternal } from '../icons';
-import { cx, UILink } from '../provider';
+import { IExternal } from '../icons.js';
+import { cx, UILink } from '../provider.js';
 
 export type TextSize = '2xs' | 'xs' | 'sm' | 'base' | 'md';
 export type TextTone = 'default' | 'secondary' | 'muted' | 'faint' | 'ok' | 'warn' | 'bad' | 'accent';
