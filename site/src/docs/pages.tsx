@@ -219,7 +219,7 @@ export const PAGES: DocPage[] = [
     ] },
 
   { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
-    summary: 'A row of pill buttons with one selected. As tabs it filters a view; as a radio group it picks a form value.',
+    summary: 'A row of pill buttons with one selected. As tabs (Base UI Tabs) it filters a view; as a radio group (Base UI RadioGroup) it picks a form value. Arrow keys and Home/End move between options.',
     examples: [
       { id: 'form/SegmentedTabs', title: 'Filter tabs with counts', description: '`countColor` flags a count that needs attention.' },
       { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `self-start` stops it stretching in a column.' },
@@ -237,6 +237,11 @@ export const PAGES: DocPage[] = [
       { name: 'SegmentOption<T>', rows: [
         ['value', 'T', '—', 'Required.'], ['label', 'ReactNode', '—', 'Required.'],
         ['count', 'ReactNode', '—', 'Small mono count after the label.'], ['countColor', 'string', '—', 'CSS color for the count.'],
+      ] },
+      { name: 'Tokens', rows: [
+        ['--seg-bg, --seg-pad, --seg-gap, --seg-radius, --seg-size', 'CSS', '--surface-3, 3px, 2px, 9px, --text-sm', 'The track. size="sm" sets its own pad, radius, size and item pad/radius on .seg-sm.'],
+        ['--seg-item-pad, --seg-item-radius, --seg-item-color, --seg-count-color', 'CSS', '5px 12px, 7px, --text-2, --muted', 'Options.'],
+        ['--seg-selected-bg, --seg-selected-color, --seg-selected-shadow, --seg-selected-weight', 'CSS', '--surface, --text, --shadow-seg, medium', 'The selected option. Set tokens on :root, a parent or [data-pv="segmented"]; options carry data-part="segment".'],
       ] },
     ] },
   { slug: 'code-input', title: 'DigitsInput & CodeInput', group: 'Forms', imports: ['DigitsInput', 'CodeInput'],
@@ -281,7 +286,24 @@ export const PAGES: DocPage[] = [
     examples: [{ id: 'feedback/Toasts', title: 'useToast' }],
     props: [{ name: 'toast(message, kind?)', rows: [
       ['message', 'string', '—', ''],
-      ['kind', "'ok' | 'err'", "'ok'", 'Errors are red and announced with role="alert".'],
+      ['kind', "'ok' | 'err'", "'ok'", 'Errors are red and announced assertively; confirmations politely.'],
+    ] }, { name: 'Tokens', rows: [
+      ['--toast-bg, --toast-fg, --toast-err-bg, --toast-err-fg', 'CSS', '--primary-bg/fg, --danger-strong, #fff', 'Colours.'],
+      ['--toast-offset, --toast-gap, --toast-radius, --toast-pad, --toast-size, --toast-shadow, --toast-enter', 'CSS', '16px, 8px, --r-lg, 10px 14px, --text-sm, --shadow-pop, rise', 'Placement and shape. Set on :root, a parent or [data-pv="toasts"].'],
+    ] }],
+    notes: <>On Base UI Toast: the timer pauses while the pointer is over a toast or the window is hidden, a toast can be swiped down to dismiss, and F6 moves focus to the toasts.</> },
+  { slug: 'tooltip', title: 'Tooltip', group: 'Overlays', imports: ['Tooltip'],
+    summary: 'A short hint on hover or keyboard focus (Base UI Tooltip). It supplements a name, never replaces one: icon buttons still need their label.',
+    examples: [{ id: 'overlay/TooltipExample', title: 'Tooltip', description: 'Hover or tab to the buttons. Moving from one to the next opens the next at once.' }],
+    props: [{ name: 'Tooltip', rows: [
+      ['content', 'ReactNode', '—', 'Required. The hint.'],
+      ['children', 'ReactElement', '—', 'Required. One element that takes a ref and spreads props.'],
+      ['side', "'top' | 'bottom' | 'left' | 'right'", "'top'", 'Flips when there is no room.'],
+      ['align', "'start' | 'center' | 'end'", "'center'", ''],
+      ['delay', 'number', '500', 'Hover delay in ms; focus opens it at once.'],
+      ['className', 'string', '—', ''],
+    ] }, { name: 'Tokens', rows: [
+      ['--tooltip-bg, --tooltip-fg, --tooltip-radius, --tooltip-pad, --tooltip-size, --tooltip-max-width, --tooltip-shadow', 'CSS', '--primary-bg/fg, --r-sm, 5px 8px, --text-xs, 260px, --shadow-pop', 'Set on :root, a parent or [data-pv="tooltip"].'],
     ] }] },
   { slug: 'spinner', title: 'Spinner & Loading', group: 'Feedback', imports: ['Spinner', 'Loading'],
     summary: 'A small spinner that inherits the text colour. Buttons show one when busy. Loading is a spinner with a label, padded to stand in for a page or a card’s content.',

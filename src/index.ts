@@ -39,6 +39,7 @@ export {
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl.js';
 export { TabNav, Pagination, pageWindow, type TabNavItem } from './components/nav.js';
 export { DigitsInput, CodeInput } from './components/CodeInput.js';
+export { Tooltip } from './components/Tooltip.js';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette.js';
 
 // View headers

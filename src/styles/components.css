@@ -148,13 +148,27 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .empty b { color: var(--text); font-weight: var(--weight-medium); font-size: var(--text-base); }
 
 /* ---------- Segmented control ---------- */
-.seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-3); border-radius: 9px; font-size: var(--text-sm); flex-wrap: wrap; }
-.seg button { border: 0; background: transparent; border-radius: 7px; padding: 5px 12px; color: var(--text-2); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
-.seg button[aria-selected='true'] { background: var(--surface); box-shadow: var(--shadow-seg); font-weight: var(--weight-medium); color: var(--text); }
-.seg .n { font-family: var(--font-mono); color: var(--muted); font-size: var(--text-xs); }
-.seg button { white-space: nowrap; }
-.seg-sm { padding: 2px; border-radius: 8px; font-size: var(--text-xs); }
-.seg-sm button { padding: 3px 9px; border-radius: 6px; }
+/* SegmentedControl (Base UI Tabs / RadioGroup). Tokens with zero specificity; override on :root, a parent or [data-pv="segmented"]. */
+:where(:root) {
+  --seg-bg: var(--surface-3);
+  --seg-pad: 3px;
+  --seg-gap: 2px;
+  --seg-radius: 9px;
+  --seg-size: var(--text-sm);
+  --seg-item-pad: 5px 12px;
+  --seg-item-radius: 7px;
+  --seg-item-color: var(--text-2);
+  --seg-selected-bg: var(--surface);
+  --seg-selected-color: var(--text);
+  --seg-selected-shadow: var(--shadow-seg);
+  --seg-selected-weight: var(--weight-medium);
+  --seg-count-color: var(--muted);
+}
+.seg { display: inline-flex; gap: var(--seg-gap); padding: var(--seg-pad); background: var(--seg-bg); border-radius: var(--seg-radius); font-size: var(--seg-size); flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; border-radius: var(--seg-item-radius); padding: var(--seg-item-pad); color: var(--seg-item-color); font: inherit; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+.seg button[aria-selected='true'], .seg button[aria-checked='true'] { background: var(--seg-selected-bg); box-shadow: var(--seg-selected-shadow); font-weight: var(--seg-selected-weight); color: var(--seg-selected-color); }
+.seg .n { font-family: var(--font-mono); color: var(--seg-count-color); font-size: var(--text-xs); }
+.seg-sm { --seg-pad: 2px; --seg-radius: 8px; --seg-size: var(--text-xs); --seg-item-pad: 3px 9px; --seg-item-radius: 6px; }
 
 /* ---------- Keyboard keys ---------- */
 .kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--r-xs); background: var(--surface); color: var(--muted); font-family: var(--font-mono); font-size: var(--text-2xs); line-height: 1; }
@@ -222,9 +236,27 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .dialog-foot { padding: var(--dialog-foot-pad-top) var(--dialog-pad-x) var(--dialog-foot-pad-bottom); display: flex; justify-content: flex-end; gap: var(--dialog-foot-gap); flex-wrap: wrap; }
 
 /* ---------- Toasts ---------- */
-.toasts { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 60; width: max-content; max-width: calc(100vw - 32px); }
-.toast { display: flex; align-items: center; gap: 10px; background: var(--primary-bg); color: var(--primary-fg); border-radius: var(--r-lg); padding: 10px 14px; font-size: var(--text-sm); box-shadow: var(--shadow-pop); animation: rise 0.16s ease-out; }
-.toast.err { background: var(--danger-strong); color: #fff; }
+/* Toasts (Base UI). Component tokens with zero specificity: set them on :root, a parent or [data-pv="toasts"]. */
+:where(:root) {
+  --toast-offset: 16px;
+  --toast-gap: 8px;
+  --toast-bg: var(--primary-bg);
+  --toast-fg: var(--primary-fg);
+  --toast-err-bg: var(--danger-strong);
+  --toast-err-fg: #fff;
+  --toast-radius: var(--r-lg);
+  --toast-pad: 10px 14px;
+  --toast-size: var(--text-sm);
+  --toast-shadow: var(--shadow-pop);
+  --toast-enter: rise 0.16s ease-out;
+}
+.toasts { position: fixed; bottom: var(--toast-offset); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: var(--toast-gap); z-index: 60; width: max-content; max-width: calc(100vw - 2 * var(--toast-offset)); outline: none; }
+.toast { background: var(--toast-bg); color: var(--toast-fg); border-radius: var(--toast-radius); padding: var(--toast-pad); font-size: var(--toast-size); box-shadow: var(--toast-shadow); animation: var(--toast-enter); transform: translateY(var(--toast-swipe-movement-y, 0)); transition: opacity 0.15s, transform 0.15s; }
+.toast[data-ending-style] { opacity: 0; }
+.toast[data-limited] { display: none; }
+.toast.err { background: var(--toast-err-bg); color: var(--toast-err-fg); }
+.toast-content { display: flex; align-items: center; gap: 10px; }
+.toast-title { font: inherit; margin: 0; }
 
 /* ---------- Pick list (add member / allow app) ---------- */
 .pick { display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
@@ -579,3 +611,18 @@ a.identity-link:hover .identity-name { text-decoration: underline; text-underlin
 .board[data-state='dragging'] { cursor: grabbing; user-select: none; }
 @media (max-width: 640px) { .board { --board-col-width: 85%; } }
 @media (prefers-reduced-motion: reduce) { .board-card-overlay { transform: none; } .cal-day, .board-col, .board-card { transition: none; } }
+
+/* ---------- Tooltip (Base UI) ----------
+   Tokens with zero specificity; override on :root, a parent or [data-pv="tooltip"]. */
+:where(:root) {
+  --tooltip-bg: var(--primary-bg);
+  --tooltip-fg: var(--primary-fg);
+  --tooltip-radius: var(--r-sm);
+  --tooltip-pad: 5px 8px;
+  --tooltip-size: var(--text-xs);
+  --tooltip-max-width: 260px;
+  --tooltip-shadow: var(--shadow-pop);
+}
+.tooltip-positioner { z-index: 70; }
+.tooltip { background: var(--tooltip-bg); color: var(--tooltip-fg); border-radius: var(--tooltip-radius); padding: var(--tooltip-pad); font-size: var(--tooltip-size); line-height: 1.35; max-width: var(--tooltip-max-width); box-shadow: var(--tooltip-shadow); transition: opacity 0.12s; }
+.tooltip[data-starting-style], .tooltip[data-ending-style] { opacity: 0; }

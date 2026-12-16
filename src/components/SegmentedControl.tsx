@@ -1,3 +1,6 @@
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
+import { Tabs } from '@base-ui/react/tabs';
 import type { ReactNode } from 'react';
 import { cx } from '../provider.js';
 
@@ -25,17 +28,29 @@ export function SegmentedControl<T extends string | number>({ value, onChange, o
   labelledBy?: string;
   className?: string;
 }) {
-  const radio = kind === 'radio';
+  const cls = cx('seg', size === 'sm' && 'seg-sm', className);
+  const body = (o: SegmentOption<T>) => <>
+    {o.label}
+    {o.count !== undefined && <span className="n" data-part="count" style={o.countColor ? { color: o.countColor } : undefined}>{o.count}</span>}
+  </>;
+  // Base UI: roving focus with arrow keys and Home/End; tabs activate on Enter/Space or click, radios on arrow keys.
+  if (kind === 'radio') {
+    return (
+      <RadioGroup value={value} onValueChange={(v) => onChange(v as T)} className={cls} data-pv="segmented" data-kind="radio"
+        aria-label={label} aria-labelledby={labelledBy}>
+        {options.map((o) => (
+          <Radio.Root key={String(o.value)} value={o.value} nativeButton render={<button type="button" />} data-part="segment">{body(o)}</Radio.Root>
+        ))}
+      </RadioGroup>
+    );
+  }
   return (
-    <div role={radio ? 'radiogroup' : 'tablist'} aria-label={label} aria-labelledby={labelledBy} className={cx('seg', size === 'sm' && 'seg-sm', className)}>
-      {options.map((o) => (
-        <button key={String(o.value)} type="button" role={radio ? 'radio' : 'tab'}
-          aria-selected={o.value === value} aria-checked={radio ? o.value === value : undefined}
-          onClick={() => onChange(o.value)}>
-          {o.label}
-          {o.count !== undefined && <span className="n" style={o.countColor ? { color: o.countColor } : undefined}>{o.count}</span>}
-        </button>
-      ))}
-    </div>
+    <Tabs.Root value={value} onValueChange={(v) => onChange(v as T)} className="contents">
+      <Tabs.List className={cls} data-pv="segmented" data-kind="tabs" aria-label={label} aria-labelledby={labelledBy}>
+        {options.map((o) => (
+          <Tabs.Tab key={String(o.value)} value={o.value} data-part="segment">{body(o)}</Tabs.Tab>
+        ))}
+      </Tabs.List>
+    </Tabs.Root>
   );
 }
