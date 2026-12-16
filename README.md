@@ -89,4 +89,4 @@ module in `site/src/examples/` and the docs show its exact source; the full view
 ### History
 
 The kit started here, lived in the suite monorepo (`packages/ui`) from December 2026, and came back
-with that history intact. The pre-monorepo head is tagged `legacy-standalone`.
+with that history intact (the last standalone release is 616fb51, "Release 0.2.0").
