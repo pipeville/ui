@@ -376,12 +376,29 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .tr.click:hover { background: var(--surface-2); }
 
 /* ---------- Popover ---------- */
-.popover { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 220px; display: flex; flex-direction: column; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-pop); }
-.popover-end { left: auto; right: 0; }
-.popover-form { gap: 8px; width: 280px; padding: 12px; }
-.popover-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; border-radius: var(--r-sm); background: none; text-align: left; font-size: var(--text-sm); color: var(--text); cursor: pointer; }
-.popover-item:hover, .popover-item.on { background: var(--surface-3); }
-.popover-sep { height: 1px; margin: 4px 0; background: var(--divider); }
+/* Component tokens with zero specificity: set them on :root, a parent or [data-pv="popover"]. */
+:where(:root) {
+  --popover-width: 220px;
+  --popover-form-width: 280px;
+  --popover-bg: var(--surface);
+  --popover-border: var(--border);
+  --popover-radius: var(--r-lg);
+  --popover-shadow: var(--shadow-pop);
+  --popover-pad: 6px;
+  --popover-form-pad: 12px;
+  --popover-form-gap: 8px;
+  --popover-item-pad: 7px 10px;
+  --popover-item-radius: var(--r-sm);
+  --popover-item-size: var(--text-sm);
+  --popover-item-hover-bg: var(--surface-3);
+  --popover-sep-color: var(--divider);
+}
+.popover-positioner { z-index: 30; outline: none; }
+.popover { min-width: var(--popover-width); max-height: var(--available-height); overflow-y: auto; display: flex; flex-direction: column; padding: var(--popover-pad); background: var(--popover-bg); border: 1px solid var(--popover-border); border-radius: var(--popover-radius); box-shadow: var(--popover-shadow); outline: none; }
+.popover-form { gap: var(--popover-form-gap); width: var(--popover-form-width); padding: var(--popover-form-pad); }
+.popover-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: var(--popover-item-pad); border: 0; border-radius: var(--popover-item-radius); background: none; text-align: left; font-size: var(--popover-item-size); color: var(--text); cursor: pointer; }
+.popover-item:hover, .popover-item.on { background: var(--popover-item-hover-bg); }
+.popover-sep { height: 1px; margin: 4px 0; background: var(--popover-sep-color); }
 
 /* ---------- Card options (Card padded / elevated / width / center) ---------- */
 .card-pad { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
