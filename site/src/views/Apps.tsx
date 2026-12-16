@@ -9,7 +9,7 @@ export default function Apps() {
     <AdminShell active="/admin/apps">
       <PageHead title="Apps" description={<>OIDC clients that sign in through <Text mono size="sm" tone="default">https://id.pipeville.io</Text></>}
         actions={<ButtonLink size="sm" href="/admin/apps/new"><IPlus size={14} />Register app</ButtonLink>} />
-      <div className="app-grid">
+      <div className="view-app-grid">
         {APPS.map((c) => {
           const gs = GROUPS.filter((g) => g.apps.includes(c.clientId));
           return (

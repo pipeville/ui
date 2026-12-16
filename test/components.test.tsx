@@ -1,8 +1,8 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, MenuItem, SegmentedControl, type DateRange } from '../src/index.js';
+import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, SegmentedControl, type DateRange } from '../src/index.js';
 
 /** Exact accessible name of a December 2026 day button, e.g. "Friday, 18 December 2026". */
 const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -136,13 +136,39 @@ describe('DatePicker', () => {
   });
 });
 
-describe('ActionMenu', () => {
-  it('opens and runs an item', async () => {
-    const onClick = vi.fn();
-    render(<ActionMenu label="Actions"><MenuItem onClick={onClick}>Rename</MenuItem></ActionMenu>);
-    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
-    await userEvent.click(screen.getByText('Rename'));
-    expect(onClick).toHaveBeenCalledOnce();
+describe('Menu', () => {
+  // jsdom: user-event's pointer sequence doesn't open Base UI menus (real browsers do), so these use the keyboard
+  // and fireEvent.click.
+  it('opens from the keyboard, moves with arrows, runs an item and returns focus', async () => {
+    const rename = vi.fn();
+    const remove = vi.fn();
+    render(<ActionMenu label="Actions"><MenuItem onClick={rename}>Rename</MenuItem><MenuItem danger onClick={remove}>Remove</MenuItem></ActionMenu>);
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeTruthy();
+    await waitFor(() => expect(document.activeElement?.textContent).toBe('Rename'));
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(remove).toHaveBeenCalledOnce();
+    expect(rename).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it('opens on click, closes on Escape, and keeps the theme switch open', async () => {
+    render(<Menu label="Account" trigger={(open) => <button type="button">Account {open ? 'open' : 'closed'}</button>}>
+      <MenuItem href="/account">Your account</MenuItem><MenuThemeSwitch />
+    </Menu>);
+    fireEvent.click(screen.getByRole('button', { name: /Account/ }));
+    expect(await screen.findByRole('menu', { name: 'Account' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Account open' }).getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('menuitem', { name: 'Your account' }).getAttribute('href')).toBe('/account');
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Dark theme' }));
+    expect(screen.getByRole('menuitemradio', { name: 'Dark theme' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.queryByRole('menu')).toBeTruthy();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
   });
 });
 

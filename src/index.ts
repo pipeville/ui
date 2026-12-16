@@ -46,7 +46,7 @@ export { Breadcrumbs, PageHeader, PageTitle, CardHeader, SectionHeader, type Cru
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell.js';
-export { Menu, MenuItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu.js';
+export { Menu, MenuItem, MenuLinkItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu.js';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell.js';
 export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell.js';
 export { AppSwitcher, AppLauncher } from './components/AppSwitcher.js';

@@ -1,7 +1,7 @@
 import { externalApps, pipevilleApps, type PipevilleApp } from '../apps.js';
 import { IDots, IExternal } from '../icons.js';
 import { AppTile, shortAppName } from './Brand.js';
-import { Menu } from './Menu.js';
+import { Menu, MenuLinkItem } from './Menu.js';
 
 /**
  * The "Apps" button at the bottom of a sidebar, above the account: it opens a grid of every Pipeville app,
@@ -34,19 +34,19 @@ export function AppSwitcher({ current, apps = pipevilleApps, external = external
         {apps.map((app) => {
           const here = app.id === current;
           return (
-            <a key={app.id} href={app.url} role="menuitem" className="app-cell" title={app.description} aria-current={here ? 'page' : undefined}>
+            <MenuLinkItem key={app.id} href={app.url} className="app-cell" title={app.description} aria-current={here ? 'page' : undefined}>
               <AppTile app={app} className="app-cell-tile" size={18} />
               <span className="app-cell-name">{shortAppName(app.name)}</span>
-            </a>
+            </MenuLinkItem>
           );
         })}
         {external.map((app) => (
-          <a key={app.id} href={app.url} role="menuitem" className="app-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
+          <MenuLinkItem key={app.id} href={app.url} className="app-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
             <AppTile app={app} className="app-cell-tile" size={18}>
               <IExternal className="app-cell-ext" size={10} strokeWidth={2.2} aria-hidden />
             </AppTile>
             <span className="app-cell-name">{app.name}</span>
-          </a>
+          </MenuLinkItem>
         ))}
       </div>
     </Menu>
