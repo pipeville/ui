@@ -1,6 +1,6 @@
 import { StatusDot } from '@pipeville/ui';
 
-const TONES = ['ok', 'bad', 'warn', 'off', 'accent'] as const;
+const TONES = ['ok', 'bad', 'warn', 'off', 'accent', 'info'] as const;
 
 export default function Example() {
   return (

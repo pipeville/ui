@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { defineTheme, ThemeScope, TOKENS, UIProvider } from '../src/index.js';
+import { appThemeCss, defineTheme, ThemeScope, TOKENS, UIProvider } from '../src/index.js';
+import { themeCss } from '../src/vite.js';
 
 describe('defineTheme', () => {
   it('writes base, component and app tokens, with light/dark pairs as light-dark()', () => {
@@ -47,5 +48,55 @@ describe('ThemeScope', () => {
     render(<UIProvider theme={t}><p>app</p></UIProvider>);
     const style = [...document.querySelectorAll('style')].find((s) => s.textContent?.includes('--accent: teal'));
     expect(style?.textContent).toContain(':root, [data-theme] {');
+  });
+});
+
+describe('outer modes', () => {
+  const panel = defineTheme({
+    scheme: 'dark',
+    tokens: { '--surface': '#111' },
+    outer: { light: { tokens: { '--surface': '#222' } }, dark: { tokens: { '--surface': '#000' } } },
+  });
+
+  it('writes outer rules keyed on the root data-theme and the system preference', () => {
+    const css = panel.css('.x');
+    expect(css).toContain(":root[data-theme='light'] .x");
+    expect(css).toContain(":root[data-theme='dark'] .x");
+    expect(css).toMatch(/@media \(prefers-color-scheme: light\)\s*\{\s*:root:not\(\[data-theme='dark'\]\) \.x/);
+    expect(css).toContain('--surface: #222');
+    expect(css).toContain('--surface: #000');
+    // Outer values are not part of the theme's own variables.
+    expect(panel.vars['--surface']).toBe('#111');
+  });
+
+  it('ThemeScope renders the outer rules for its own scope', () => {
+    const { container } = render(<ThemeScope theme={panel}><p>in</p></ThemeScope>);
+    const scope = container.querySelector('[data-pv-scope]')!;
+    const id = scope.getAttribute('data-pv-scope');
+    expect(id).toBeTruthy();
+    const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+    expect(css).toContain(`:root[data-theme='dark'] [data-pv-scope="${id}"]`);
+  });
+});
+
+describe('static theme CSS', () => {
+  const theme = defineTheme({ tokens: { '--accent': { light: '#0F766E', dark: '#5EEAD4' } }, scheme: 'light' });
+
+  it('appThemeCss writes :root and [data-theme] with the scheme', () => {
+    const css = appThemeCss(theme);
+    expect(css).toContain(':root, [data-theme]');
+    expect(css).toContain('--accent: light-dark(#0F766E, #5EEAD4)');
+    expect(css).toContain('color-scheme: light');
+  });
+
+  it('the themeCss Vite plugin inlines the theme and emits a stylesheet', () => {
+    const plugin = themeCss({ theme });
+    const html = plugin.transformIndexHtml('<html><head></head><body></body></html>');
+    expect(html).toContain('<style data-pv-theme>');
+    expect(html).toContain('--accent: light-dark(#0F766E, #5EEAD4)');
+    const emitted: { fileName: string; source: string }[] = [];
+    plugin.generateBundle.call({ emitFile: (f) => { emitted.push(f); return 'ref'; } });
+    expect(emitted).toEqual([{ type: 'asset', fileName: 'pipeville-theme.css', source: appThemeCss(theme) }]);
+    expect(themeCss({ theme, inline: false }).transformIndexHtml('<head></head>')).toBe('<head></head>');
   });
 });

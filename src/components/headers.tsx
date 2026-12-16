@@ -57,12 +57,15 @@ export function CardHeader({ title, subtitle, above }: { title: ReactNode; subti
   );
 }
 
-/** Header row of a card section: title (+ optional count) on the left, actions on the right. */
-export function SectionHeader({ title, count, actions, id, as: H = 'h2', lg }: {
-  title: ReactNode; count?: ReactNode; actions?: ReactNode; id?: string; as?: 'h2' | 'h3'; lg?: boolean;
+/**
+ * Header row of a card section: title (+ optional count) on the left, actions on the right. `bare` drops the
+ * card padding and divider, for a heading above content outside a card (`--section-head-bare-*`).
+ */
+export function SectionHeader({ title, count, actions, id, as: H = 'h2', lg, bare }: {
+  title: ReactNode; count?: ReactNode; actions?: ReactNode; id?: string; as?: 'h2' | 'h3'; lg?: boolean; bare?: boolean;
 }) {
   return (
-    <div className={cx('sh', lg && 'lg')}>
+    <div className={cx('sh', lg && 'lg', bare && 'sh-bare')}>
       <H className={cx('h2', lg && 'lg')} id={id}>{title}{count !== undefined && <> <span className="count">{count}</span></>}</H>
       {actions}
     </div>

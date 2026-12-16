@@ -31,3 +31,6 @@ jobs:
       - run: npm run build
       - run: npm run check:package
       - run: npm run site:build
+      # Sizes against their budgets on the run's summary page (the Release PR's checks show what the release weighs).
+      - name: Size report
+        run: '{ echo "### Package size"; echo; echo "\`\`\`"; node scripts/check-size.mjs; echo "\`\`\`"; } >> "$GITHUB_STEP_SUMMARY"'

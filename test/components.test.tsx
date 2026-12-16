@@ -2,7 +2,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, Popover, PopoverAnchor, PopoverItem, usePopover, ToastProvider, useToast, Tooltip, IconButton, SegmentedControl, type DateRange } from '../src/index.js';
+import { ActionMenu, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, Popover, PopoverAnchor, PopoverItem, usePopover, ToastProvider, useToast, Tooltip, IconButton, SegmentedControl, type DateRange } from '../src/index.js';
+import { Board } from '../src/board.js';
 
 /** Exact accessible name of a December 2026 day button, e.g. "Friday, 18 December 2026". */
 const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

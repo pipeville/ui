@@ -54,6 +54,44 @@ const CSS = `/* Plain CSS works too. The kit's styles live in @layer pipeville,
 .billing { --card-bg: var(--surface-2); --table-head-bg: transparent; }
 [data-pv='button'][data-variant='primary'] { letter-spacing: 0.01em; }`;
 
+const OUTER = `// A sidebar that is always dark, but darker when the app around it is dark too.
+const sidebar = defineTheme({
+  scheme: 'dark',
+  tokens: { '--side-bg': '#1E2230' },
+  outer: {
+    light: { tokens: { '--side-bg': '#1E2230' } },   // app light: a soft slate
+    dark: { tokens: { '--side-bg': '#0B0D12' } },    // app dark: near-black, so it still reads as a panel
+  },
+});
+
+<ThemeScope theme={sidebar}>…</ThemeScope>`;
+
+const FONTS = `// main.tsx: load the font like any other asset…
+import '@fontsource-variable/manrope';
+
+// theme.ts: …and name it in the theme.
+export const theme = defineTheme({
+  tokens: { '--font-sans': "'Manrope Variable', system-ui, sans-serif" },
+});`;
+
+const STATIC = `// vite.config.ts
+import { themeCss } from '@pipeville/ui/vite';
+import { theme } from './src/theme';   // defineTheme from '@pipeville/ui/theme': no React, safe in Node
+
+export default defineConfig({
+  plugins: [react(), themeCss({ theme })],
+});
+
+// The build now
+//  - inlines the theme into index.html (the first paint is already themed), and
+//  - emits /pipeville-theme.css for pages React never renders:
+<link rel="stylesheet" href="/pipeville-ui.css">       <!-- the kit's styles.css, copied or bundled -->
+<link rel="stylesheet" href="/pipeville-theme.css">
+
+// Anywhere else (a server template, a script): the same CSS as a string.
+import { appThemeCss } from '@pipeville/ui/theme';
+writeFileSync('public/theme.css', appThemeCss(theme));`;
+
 const READ = `import { readToken } from '@pipeville/ui';
 
 readToken('--accent');                 // '#2B4FE0' (or the dark value in dark mode)
@@ -63,6 +101,30 @@ const brand = defineTheme({
   tokens: { '--accent': { light: '#0F766E', dark: '#5EEAD4' }, '--accent-soft': { light: '#E6F4F1', dark: 'rgba(94, 234, 212, 0.12)' }, '--r-md': '12px' },
   components: { btn: { 'primary-bg': 'var(--accent)', 'primary-fg': { light: '#fff', dark: '#06201C' }, radius: '999px' }, card: { radius: '16px' }, chip: { bg: 'var(--accent-soft)', fg: 'var(--accent)' } },
 });
+
+const outerPanel = defineTheme({
+  scheme: 'dark',
+  tokens: { '--bg': '#1E2230', '--card-bg': '#1E2230' },
+  outer: {
+    light: { tokens: { '--bg': '#1E2230', '--card-bg': '#1E2230' } },
+    dark: { tokens: { '--bg': '#0B0D12', '--card-bg': '#0B0D12' } },
+  },
+});
+
+function OuterDemo() {
+  return (
+    <ThemeScope theme={outerPanel}>
+      <Card>
+        <CardBody>
+          <Stack gap={8}>
+            <Text weight="semibold">Always-dark panel</Text>
+            <Text size="sm" tone="muted">Slate while the site is light, near-black while it is dark.</Text>
+          </Stack>
+        </CardBody>
+      </Card>
+    </ThemeScope>
+  );
+}
 
 function Sample() {
   const [on, setOn] = useState(true);
@@ -108,6 +170,23 @@ export function ThemingPage() {
       <section className="sb-section">
         <h2 className="sb-h2">Building on a theme</h2>
         <Code code={EXTEND} />
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">A forced scheme that follows the app</h2>
+        <p className="sb-p">A scope forced to dark resolves every <code>light-dark()</code> to its dark side, whatever the app around it is doing, and CSS has no way to read the outer scheme from inside. <code>outer</code> fills that gap: tokens in <code>outer.light</code> apply while the app is light, those in <code>outer.dark</code> while it is dark. ThemeScope writes them as rules keyed on the root's <code>data-theme</code> (and the system preference when the app follows the system).</p>
+        <Code code={OUTER} />
+        <div className="sb-theme-pair"><OuterDemo /></div>
+        <p className="sb-p mut">Switch the site between light and dark: the panel stays dark, but its shade follows the site.</p>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Fonts</h2>
+        <p className="sb-p">A theme only names fonts; it never loads them, so a theme can't start a network request behind your back. Import the font in the app (Fontsource or your own <code>@font-face</code>) and point <code>--font-sans</code> or <code>--font-mono</code> at it. In development the kit warns in the console when the first family a theme names has no loaded <code>@font-face</code>, which catches a missing import or a misspelt name.</p>
+        <Code code={FONTS} />
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Pages React doesn't render</h2>
+        <p className="sb-p">Server error pages, OAuth callback errors and other static HTML never see <code>UIProvider theme</code>. The <code>themeCss</code> Vite plugin (from <code>@pipeville/ui/vite</code>) writes the app theme into index.html and emits it as a stylesheet those pages can link. <code>appThemeCss(theme)</code> returns the same CSS for any other build step. See <Link href="/docs/theme-css">Static theme CSS</Link>.</p>
+        <Code code={STATIC} />
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Plain CSS</h2>

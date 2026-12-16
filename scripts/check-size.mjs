@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Size budget for the published package (run after `npm run build`; part of `npm run check:package`).
+// Fails when the tarball, the styles or the JS grow past their budget, so growth is a decision, not an accident.
+// Raise a budget in the same PR as the change that needs it, and say why in the changeset.
+//
+//   node scripts/check-size.mjs          check against the budgets
+//   node scripts/check-size.mjs --json   print the sizes as JSON (for the Release PR body)
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
+
+// Budgets in bytes. Measured at 0.10.0: 419 kB unpacked, 110 kB packed, 18 kB of CSS and 52 kB of JS gzipped.
+const BUDGET = {
+  'package (unpacked)': 480_000,
+  'package (tarball)': 130_000,
+  'styles.css (gzip, all files)': 24_000,
+  'JS (gzip, all files)': 62_000,
+};
+
+const walk = (dir) => readdirSync(dir).flatMap((f) => {
+  const p = join(dir, f);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
+const gz = (files) => gzipSync(Buffer.concat(files.map((f) => readFileSync(f)))).length;
+
+let files;
+try { files = walk(dist); } catch { console.error('No dist/: run `npm run build` first.'); process.exit(1); }
+
+const pack = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))[0];
+const sizes = {
+  'package (unpacked)': pack.unpackedSize,
+  'package (tarball)': pack.size,
+  'styles.css (gzip, all files)': gz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css'))),
+  'JS (gzip, all files)': gz(files.filter((f) => f.endsWith('.js'))),
+};
+
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify(sizes, null, 2));
+  process.exit(0);
+}
+
+let failed = false;
+for (const [name, size] of Object.entries(sizes)) {
+  const over = size > BUDGET[name];
+  failed ||= over;
+  console.log(`${over ? '✗' : '✓'} ${name.padEnd(30)} ${kB(size).padStart(9)}  (budget ${kB(BUDGET[name])})`);
+}
+if (failed) {
+  console.error('\nOver budget. Make it smaller, or raise the budget in scripts/check-size.mjs and say why in the changeset.');
+  process.exit(1);
+}

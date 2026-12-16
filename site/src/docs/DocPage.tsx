@@ -11,7 +11,7 @@ export function DocPageView({ page }: { page: DocPage }) {
         <span className="eyebrow">{page.group}</span>
         <h1>{page.title}</h1>
         <p className="sb-lead">{md(page.summary)}</p>
-        {page.imports && <Code code={`import { ${page.imports.join(', ')} } from '@pipeville/ui';`} />}
+        {page.imports && <Code code={`import { ${page.imports.join(', ')} } from '${page.from ?? '@pipeville/ui'}';`} />}
       </header>
       {Custom && <Custom />}
       {page.examples?.length ? (

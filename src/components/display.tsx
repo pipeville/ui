@@ -69,7 +69,7 @@ export function CardFoot({ as: Tag = 'div', className, ...rest }: HTMLAttributes
   return <Tag className={cx('card-foot', className)} {...rest} />;
 }
 
-export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad';
+export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad' | 'info';
 
 export function Pill({ tone = 'off', dot, className, children }: { tone?: PillTone; dot?: boolean; className?: string; children: ReactNode }) {
   return <span className={cx('pill', `pill-${tone}`, className)}>{dot && <span className="dot" />}{children}</span>;

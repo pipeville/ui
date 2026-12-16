@@ -35,7 +35,8 @@ export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, c
   sub?: ReactNode;
   /** Faint last line: where the figure comes from, how old it is. */
   foot?: ReactNode;
-  tone?: 'bad' | 'none';
+  /** bad: red. highlight: the figure that matters, on dark ink (`--stat-highlight-*`). */
+  tone?: 'bad' | 'highlight' | 'none';
   /** sm 22px, md 26px, lg 32px. */
   size?: 'sm' | 'md' | 'lg';
   /** Columns the tile spans. */
@@ -54,7 +55,7 @@ export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, c
 
 /* ---------- Status ---------- */
 
-export type DotTone = 'ok' | 'bad' | 'warn' | 'off' | 'accent';
+export type DotTone = 'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info';
 
 /**
  * A status light. `live` adds a soft ping (it stops for reduced motion). Give `label` when the dot is

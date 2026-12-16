@@ -93,10 +93,18 @@ export interface TokenInfo {
   note?: string;
 }
 
-export const TOKENS = ${JSON.stringify(list, null, 1).replace(/\n\s*/g, ' ').replace(/\}, \{/g, '},\n  {').replace(/^\[ /, '[\n  ').replace(/ \]$/, ',\n]')} as const satisfies readonly TokenInfo[];
+/** Base tokens: scales and semantic colours. */
+export type BaseTokenName =
+${list.filter((t) => t.tier === 'base').map((t) => `  | '${t.name}'`).join('\n')};
+
+/** Component tokens: one component's part, variant or state. */
+export type ComponentTokenName =
+${list.filter((t) => t.tier === 'component').map((t) => `  | '${t.name}'`).join('\n')};
 
 /** Every token the kit reads. */
-export type TokenName = (typeof TOKENS)[number]['name'];
+export type TokenName = BaseTokenName | ComponentTokenName;
+
+export const TOKENS: readonly TokenInfo[] = ${JSON.stringify(list, null, 1).replace(/\n\s*/g, ' ').replace(/\}, \{/g, '},\n  {').replace(/^\[ /, '[\n  ').replace(/ \]$/, ',\n]')};
 `;
 
 if (process.argv.includes('--check')) {

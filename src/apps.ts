@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { IBell, IBook, IBuilding, IChart, IDeploy, IShield, type IconProps } from './icons.js';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
@@ -15,6 +15,13 @@ export interface PipevilleApp {
   Icon: ComponentType<IconProps>;
   /** The app's colour: its tile in the app menu and the sidebar header (a white icon on top). Tools outside the suite have none. */
   color?: string;
+  /** Drawn on the app's tile instead of `Icon`: a logo (svg or img) for an app outside the suite. */
+  mark?: ReactNode;
+  /**
+   * The family the app belongs to: the line under its name in AppBrand and the start of its full name
+   * ("Pipeville CRM"). Default "Pipeville"; null for an app that stands alone.
+   */
+  suite?: string | null;
 }
 
 /** Every Pipeville app, in menu order. */

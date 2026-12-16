@@ -41,7 +41,7 @@ export const shortAppName = (name: string) => name.replace(/^Pipeville /, '');
 
 /** An app's icon on its coloured tile (white icon). Without a colour (tools outside the suite) the tile is plain. */
 export function AppTile({ app, size = 16, box, className, children }: {
-  app: Pick<PipevilleApp, 'Icon' | 'color'>;
+  app: Pick<PipevilleApp, 'Icon' | 'color' | 'mark'>;
   /** Icon size in px. */
   size?: number;
   /** `md`: a 36px tile, the size of an AppLogo, for lists that mix suite apps with other apps. Default 30px. */
@@ -50,28 +50,36 @@ export function AppTile({ app, size = 16, box, className, children }: {
   /** Drawn over the tile, e.g. a corner badge. */
   children?: ReactNode;
 }) {
-  const { Icon, color } = app;
+  const { Icon, color, mark } = app;
   return (
     <span className={cx('app-tile', box === 'md' && 'app-tile-md', !color && 'app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
-      <Icon size={size} strokeWidth={size < 18 ? 2 : 1.8} />
+      {mark ?? <Icon size={size} strokeWidth={size < 18 ? 2 : 1.8} />}
       {children}
     </span>
   );
 }
 
+/** "Pipeville CRM": an app's name with its suite in front (none for `suite: null`). */
+export function appFullName(app: Pick<PipevilleApp, 'name' | 'suite'>) {
+  const suite = app.suite === undefined ? 'Pipeville' : app.suite;
+  if (!suite) return app.name;
+  return app.name.startsWith(`${suite} `) || app.name === suite ? app.name : `${suite} ${app.name}`;
+}
+
 /**
- * The top of an app's sidebar: the app's coloured tile, its name, and "Pipeville" under it. A home link when
+ * The top of an app's sidebar: the app's coloured tile, its name, and its suite ("Pipeville") under it. A home link when
  * `href` is set. AppShell renders it; apps built on SidebarShell pass it as `brand`.
  */
 export function AppBrand({ app, href }: { app: PipevilleApp; href?: string }) {
-  const name = shortAppName(app.name);
-  const full = `Pipeville ${name}`;
+  const suite = app.suite === undefined ? 'Pipeville' : app.suite;
+  const name = suite && app.name.startsWith(`${suite} `) ? app.name.slice(suite.length + 1) : app.name;
+  const full = appFullName(app);
   const inner = (
     <>
       <AppTile app={app} />
       <span className="app-brand-words">
         <span className="app-brand-name">{name}</span>
-        <span className="app-brand-suite">Pipeville</span>
+        {suite && <span className="app-brand-suite">{suite}</span>}
       </span>
     </>
   );
