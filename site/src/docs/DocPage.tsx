@@ -6,7 +6,7 @@ import type { DocPage } from './pages';
 export function DocPageView({ page }: { page: DocPage }) {
   const Custom = page.render;
   return (
-    <article className="sb-article">
+    <article className={page.wide ? 'sb-article wide' : 'sb-article'}>
       <header className="sb-head">
         <span className="eyebrow">{page.group}</span>
         <h1>{page.title}</h1>

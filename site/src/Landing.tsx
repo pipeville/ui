@@ -6,7 +6,7 @@ import {
 } from '@pipeville/ui';
 import { Code } from './docs/Code';
 import { PAGES } from './docs/pages';
-import { VERSION } from './docs/DocsApp';
+import { VERSION } from './version';
 import { Link } from './router';
 import { VIEWS } from './views/registry';
 

@@ -9,7 +9,9 @@ import { GROUP_ORDER, PAGES } from './pages';
 import { DocPageView } from './DocPage';
 import { ViewPage, ViewsIndex } from './ViewPages';
 
-export const VERSION = '0.1.0';
+import { VERSION } from '../version';
+
+export { VERSION };
 
 export function DocsApp({ path }: { path: string }) {
   const [palette, setPalette] = useState(false);
