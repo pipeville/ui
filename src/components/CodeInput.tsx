@@ -1,5 +1,5 @@
 import { useEffect, useRef, type InputHTMLAttributes } from 'react';
-import { cx } from '../provider';
+import { cx } from '../provider.js';
 
 /**
  * One-time-code boxes (default 6, split in two halves) that behave like one field: typing advances,

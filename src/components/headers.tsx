@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { cx, UILink } from '../provider';
+import { cx, UILink } from '../provider.js';
 
 export interface Crumb { label: ReactNode; href?: string }
 

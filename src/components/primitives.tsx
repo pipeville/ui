@@ -1,6 +1,6 @@
 import { Children, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
-import { IX } from '../icons';
-import { cx, UILink } from '../provider';
+import { IX } from '../icons.js';
+import { cx, UILink } from '../provider.js';
 
 /* ---------- Chips ---------- */
 

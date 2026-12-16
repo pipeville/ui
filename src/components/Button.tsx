@@ -1,8 +1,8 @@
 import { useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { ICheck, ICopy } from '../icons';
-import { cx, UILink } from '../provider';
-import { Spinner } from './feedback';
-import { useToast } from './Toast';
+import { ICheck, ICopy } from '../icons.js';
+import { cx, UILink } from '../provider.js';
+import { Spinner } from './feedback.js';
+import { useToast } from './Toast.js';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'xs';

@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom';
 import {
   addDays, addMonths, clampDate, datePresets as defaultDatePresets, formatDate, formatRange, inRange, longDate, monthGrid, monthTitle, orderedRange, parseISODate,
   rangePresets as defaultRangePresets, sameMonth, startOfMonth, startOfWeek, todayISO, weekdayNames, type DatePreset, type DateRange, type ISODate,
-} from '../dates';
-import { ICalendar, IChevronLeft, IChevronRight, IX } from '../icons';
-import { cx } from '../provider';
+} from '../dates.js';
+import { ICalendar, IChevronLeft, IChevronRight, IX } from '../icons.js';
+import { cx } from '../provider.js';
 
 /** What the calendar shows and how it reads dates. Shared by Calendar, DatePicker and DateRangePicker. */
 interface CalendarBase {

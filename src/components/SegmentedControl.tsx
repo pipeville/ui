@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx } from '../provider';
+import { cx } from '../provider.js';
 
 export interface SegmentOption<T extends string | number> {
   value: T;

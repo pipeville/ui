@@ -1,6 +1,6 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
-import { ISearch } from '../icons';
-import { cx } from '../provider';
+import { ISearch } from '../icons.js';
+import { cx } from '../provider.js';
 
 export type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: ReactNode;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ISearch } from '../icons';
-import { UILink } from '../provider';
+import { ISearch } from '../icons.js';
+import { UILink } from '../provider.js';
 
 export interface PaletteItem {
   /** Where the item goes (through the app's link component). Give `href` or `onSelect`. */

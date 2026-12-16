@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Avatar } from '../components/display';
-import { Menu } from '../components/Menu';
+import { Avatar } from '../components/display.js';
+import { Menu } from '../components/Menu.js';
 
 /** Sticky top bar: brand on the left, anything on the right. */
 export function TopBar({ brand, children }: { brand: ReactNode; children?: ReactNode }) {

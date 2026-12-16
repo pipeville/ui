@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { IAlert, ICheck, IRefresh } from '../icons';
-import { cx, useUI } from '../provider';
-import { Button } from './Button';
+import { IAlert, ICheck, IRefresh } from '../icons.js';
+import { cx, useUI } from '../provider.js';
+import { Button } from './Button.js';
 
 export function Spinner({ label }: { label?: string }) {
   return <span className="spinner" role={label ? 'status' : undefined} aria-label={label} />;

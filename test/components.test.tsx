@@ -1,0 +1,109 @@
+import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { ActionMenu, Board, Calendar, DatePicker, Dialog, MenuItem, SegmentedControl, type DateRange } from '../src/index.js';
+
+/** Exact accessible name of a December 2026 day button, e.g. "Friday, 18 December 2026". */
+const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const TODAY = '2026-12-16';
+
+describe('Dialog', () => {
+  it('moves focus inside and closes on Escape', async () => {
+    const onClose = vi.fn();
+    render(<Dialog title="Edit" onClose={onClose}><input aria-label="Name" /></Dialog>);
+    expect(screen.getByRole('dialog', { name: 'Edit' })).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByLabelText('Name'));
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Calendar', () => {
+  it('picks a day by click and by keyboard', async () => {
+    const onChange = vi.fn();
+    render(<Calendar value="2026-12-10" onChange={onChange} today={TODAY} locale="en-GB" />);
+    await userEvent.click(screen.getByRole('button', { name: day(18) }));
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-18');
+    screen.getByRole('button', { name: day(10) }).focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-18');
+  });
+
+  it('takes a range in either order, and from a shortcut', async () => {
+    const onChange = vi.fn();
+    render(<Calendar mode="range" value={null} onChange={onChange} today={TODAY} locale="en-GB"
+      presets={[{ label: 'Last 7 days', value: (t) => ({ start: '2026-12-10', end: t }) }]} />);
+    await userEvent.click(screen.getByRole('button', { name: day(20) }));
+    expect(onChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: day(14) }));
+    expect(onChange).toHaveBeenLastCalledWith({ start: '2026-12-14', end: '2026-12-20' } satisfies DateRange);
+    await userEvent.click(screen.getByRole('option', { name: 'Last 7 days' }));
+    expect(onChange).toHaveBeenLastCalledWith({ start: '2026-12-10', end: TODAY });
+  });
+
+  it('refuses days outside min and max', () => {
+    render(<Calendar value={null} onChange={() => {}} today={TODAY} locale="en-GB" min="2026-12-05" max="2026-12-20" />);
+    expect((screen.getByRole('button', { name: day(4) }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: day(21) }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe('DatePicker', () => {
+  it('opens, picks, closes and returns focus; Escape closes only the calendar inside a Dialog', async () => {
+    const onClose = vi.fn();
+    function Form() {
+      const [d, setD] = useState<string | null>(null);
+      return <Dialog title="Edit" onClose={onClose}><DatePicker label="Deadline" value={d} onChange={setD} today={TODAY} locale="en-GB" /></Dialog>;
+    }
+    render(<Form />);
+    const trigger = screen.getByRole('button', { name: 'Deadline: Pick a date' });
+    await userEvent.click(trigger);
+    expect(screen.getByRole('dialog', { name: 'Deadline' })).toBeTruthy();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: 'Deadline' })).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.click(trigger);
+    await userEvent.click(screen.getByRole('button', { name: day(24) }));
+    expect(screen.getByRole('button', { name: 'Deadline: 24 Dec 2026' })).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Deadline: 24 Dec 2026' }));
+  });
+});
+
+describe('ActionMenu', () => {
+  it('opens and runs an item', async () => {
+    const onClick = vi.fn();
+    render(<ActionMenu label="Actions"><MenuItem onClick={onClick}>Rename</MenuItem></ActionMenu>);
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    await userEvent.click(screen.getByText('Rename'));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+});
+
+describe('SegmentedControl', () => {
+  it('reports the chosen value', async () => {
+    const onChange = vi.fn();
+    render(<SegmentedControl label="Range" value="7d" onChange={onChange} options={[{ value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }]} />);
+    await userEvent.click(screen.getByText('30 days'));
+    expect(onChange).toHaveBeenCalledWith('30d');
+  });
+});
+
+describe('Board', () => {
+  it('lays cards out by column and moves one with the keyboard', async () => {
+    const onMove = vi.fn();
+    const items = [{ id: 'a', title: 'Brief', col: 'todo' as const }, { id: 'b', title: 'Design', col: 'doing' as const }];
+    render(<Board label="Tasks" columns={[{ id: 'todo', title: 'To do' }, { id: 'doing', title: 'Doing', empty: 'Nothing' }]} items={items}
+      getId={(t) => t.id} getColumn={(t) => t.col} getLabel={(t) => t.title} onMove={onMove} renderItem={(t) => t.title} />);
+    expect(screen.getByRole('listitem', { name: 'To do' }).textContent).toContain('Brief');
+    expect(screen.getByRole('listitem', { name: 'Doing' }).textContent).toContain('Design');
+    const card = screen.getByRole('button', { name: 'Brief' });
+    expect(card.getAttribute('aria-roledescription')).toBe('Movable card');
+    // jsdom has no layout, so a keyboard drop can't land on a column here; this checks lifting and cancelling.
+    card.focus();
+    await act(async () => { await userEvent.keyboard(' '); });
+    await act(async () => { await userEvent.keyboard('{Escape}'); });
+    expect(onMove).not.toHaveBeenCalled();
+  });
+});

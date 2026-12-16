@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx, UILink } from '../provider';
+import { cx, UILink } from '../provider.js';
 
 /**
  * A settings-style page: a short list of sections on the left and the open section on the right, as in

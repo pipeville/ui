@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { cx, UILink } from '../provider';
-import { IChevronLeft, IChevronRight } from '../icons';
+import { cx, UILink } from '../provider.js';
+import { IChevronLeft, IChevronRight } from '../icons.js';
 
 export interface TabNavItem {
   href: string;

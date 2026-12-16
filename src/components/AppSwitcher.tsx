@@ -1,7 +1,7 @@
-import { externalApps, pipevilleApps, type PipevilleApp } from '../apps';
-import { IDots, IExternal } from '../icons';
-import { AppTile, shortAppName } from './Brand';
-import { Menu } from './Menu';
+import { externalApps, pipevilleApps, type PipevilleApp } from '../apps.js';
+import { IDots, IExternal } from '../icons.js';
+import { AppTile, shortAppName } from './Brand.js';
+import { Menu } from './Menu.js';
 
 /**
  * The "Apps" button at the bottom of a sidebar, above the account: it opens a grid of every Pipeville app,

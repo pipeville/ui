@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { cx } from '../provider';
+import { cx } from '../provider.js';
 
 /* ---------- Figures ---------- */
 

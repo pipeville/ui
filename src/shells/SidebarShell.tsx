@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { IconButton } from '../components/Button';
-import { Avatar } from '../components/display';
-import { Menu } from '../components/Menu';
-import { IChevronUpDown, IMenu, ISearch, IX } from '../icons';
-import { UILink } from '../provider';
+import { IconButton } from '../components/Button.js';
+import { Avatar } from '../components/display.js';
+import { Menu } from '../components/Menu.js';
+import { IChevronUpDown, IMenu, ISearch, IX } from '../icons.js';
+import { UILink } from '../provider.js';
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
