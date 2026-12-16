@@ -71,11 +71,11 @@ export function StatusDot({ tone = 'off', live, size, label, className }: { tone
 
 /** Axis, grid and cursor props in the kit's chart style, for recharts (or any SVG chart). */
 export const chartStyle = {
-  tick: { fontFamily: 'var(--font-mono)', fontSize: 11, fill: 'var(--chart-tick)' },
-  grid: 'var(--chart-grid)',
-  axis: 'var(--chart-axis)',
+  tick: { fontFamily: 'var(--font-mono)', fontSize: 11, fill: 'var(--chart-tick, var(--faint))' },
+  grid: 'var(--chart-grid, var(--divider))',
+  axis: 'var(--chart-axis, var(--border-strong))',
   cursor: 'var(--chart-cursor)',
-  dotRing: 'var(--chart-dot-ring)',
+  dotRing: 'var(--chart-dot-ring, var(--surface))',
 } as const;
 
 /** A round axis maximum at or above `v` (1, 2, 2.5, 5 × 10ⁿ). */
@@ -150,7 +150,7 @@ export function Sparkline({ values, label, width = 120, height = 28, color = 'va
     <svg className="spark" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <path d={`${line}L${width},${height}L0,${height}Z`} fill={fill} />
       <path d={line} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={width} cy={endY} r={2.5} fill={color} stroke="var(--chart-dot-ring)" strokeWidth={1.5} />
+      <circle cx={width} cy={endY} r={2.5} fill={color} stroke="var(--chart-dot-ring, var(--surface))" strokeWidth={1.5} />
     </svg>
   );
 }

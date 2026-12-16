@@ -2,6 +2,7 @@ import { Dialog as Base } from '@base-ui/react/dialog';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../provider.js';
 import { LayerContext } from './layer.js';
+import { useThemeScope } from '../theming.js';
 
 const FOCUSABLE = 'input:not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled):not([data-close])';
 
@@ -22,11 +23,12 @@ export function Modal({ onClose, label, labelledBy, describedBy, className, part
   children: ReactNode;
 }) {
   const [popup, setPopup] = useState<HTMLDivElement | null>(null);
+  const scope = useThemeScope();
   const el = useRef<HTMLDivElement | null>(null);
   const ref = useCallback((node: HTMLDivElement | null) => { el.current = node; setPopup(node); }, []);
   return (
     <Base.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <Base.Portal>
+      <Base.Portal container={scope ?? undefined}>
         <Base.Backdrop className="dialog-backdrop" data-pv="dialog-backdrop" />
         <Base.Viewport className="dialog-viewport" data-pv="dialog-viewport">
           <Base.Popup ref={ref} className={cx('dialog', className)} data-pv={part} aria-label={label}

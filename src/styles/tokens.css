@@ -1,56 +1,62 @@
+@layer pipeville {
 /* Porcelain design tokens. Light values are taken verbatim from the design canvas;
-   dark values are the same roles on a near-black ground (#060607 canvas, cards a step lighter). */
-:root {
-  color-scheme: light;
+   dark values are the same roles on a near-black ground (#060607 canvas, cards a step lighter).
+   Colours are light-dark(light, dark): they follow color-scheme, so a subtree with data-theme="dark"
+   (or color-scheme: dark) is dark without redeclaring anything. */
+:root { color-scheme: light dark; }
+
+/* Declared again on every [data-theme] element: Chrome resolves light-dark() where a variable is declared,
+   so a dark subtree needs its own copy to get the dark values. */
+:root, [data-theme] {
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --bg: #F6F6F4;            /* auth + account canvas */
-  --bg-app: #FFFFFF;        /* admin content ground */
-  --surface: #FFFFFF;       /* cards, inputs */
-  --surface-2: #FAFAF8;     /* subtle panels, table heads, sidebar */
-  --surface-3: #F1F1EE;     /* chips, hover, segmented control */
-  --surface-sunk: #F6F6F4;  /* read-only inputs */
-  --border: #E4E4E0;
-  --border-strong: #DCDCD8;
-  --border-hover: #C8C8C3;
-  --divider: #EEEEEB;
+  --bg: light-dark(#F6F6F4, #060607);            /* auth + account canvas */
+  --bg-app: light-dark(#FFFFFF, #08080A);        /* admin content ground */
+  --surface: light-dark(#FFFFFF, #0F0F11);       /* cards, inputs */
+  --surface-2: light-dark(#FAFAF8, #0B0B0D);     /* subtle panels, table heads, sidebar */
+  --surface-3: light-dark(#F1F1EE, #1A1A1E);     /* chips, hover, segmented control */
+  --surface-sunk: light-dark(#F6F6F4, #0A0A0C);  /* read-only inputs */
+  --border: light-dark(#E4E4E0, #1F1F23);
+  --border-strong: light-dark(#DCDCD8, #29292E);
+  --border-hover: light-dark(#C8C8C3, #3A3A41);
+  --divider: light-dark(#EEEEEB, #18181B);
 
-  --text: #111113;
-  --text-2: #3F3F46;
-  --muted: #55555C;
-  --faint: #6B6B73;
-  --ghost: #8A8A92;
+  --text: light-dark(#111113, #EDEDEF);
+  --text-2: light-dark(#3F3F46, #CFCFD4);
+  --muted: light-dark(#55555C, #A1A1A9);
+  --faint: light-dark(#6B6B73, #8E8E97);
+  --ghost: light-dark(#8A8A92, #75757E);
 
-  --accent: #2B4FE0;
-  --accent-hover: #1C3BB8;
-  --accent-soft: #EEF1FD;
-  --accent-tint: #F4F6FE;
-  --accent-border: #C9D3FA;
-  --focus-ring: rgba(43, 79, 224, 0.15);
+  --accent: light-dark(#2B4FE0, #8BA0FF);
+  --accent-hover: light-dark(#1C3BB8, #B0BEFF);
+  --accent-soft: light-dark(#EEF1FD, rgba(139, 160, 255, 0.12));
+  --accent-tint: light-dark(#F4F6FE, rgba(139, 160, 255, 0.07));
+  --accent-border: light-dark(#C9D3FA, rgba(139, 160, 255, 0.32));
+  --focus-ring: light-dark(rgba(43, 79, 224, 0.15), rgba(139, 160, 255, 0.22));
 
-  --primary-bg: #111113;
-  --primary-fg: #FFFFFF;
+  --primary-bg: light-dark(#111113, #EDEDEF);
+  --primary-fg: light-dark(#FFFFFF, #111113);
 
-  --danger: #A11F15;
-  --danger-ring: #D93025;
-  --danger-strong: #C2261B;
-  --danger-soft: #FDF2F1;
-  --danger-border: #F3CBC7;
-  --danger-divider: #F8DEDB;
-  --danger-focus: rgba(217, 48, 37, 0.12);
+  --danger: light-dark(#A11F15, #FF948A);
+  --danger-ring: light-dark(#D93025, #F2655B);
+  --danger-strong: light-dark(#C2261B, #D93A30);
+  --danger-soft: light-dark(#FDF2F1, rgba(242, 101, 91, 0.1));
+  --danger-border: light-dark(#F3CBC7, rgba(242, 101, 91, 0.35));
+  --danger-divider: light-dark(#F8DEDB, rgba(242, 101, 91, 0.18));
+  --danger-focus: light-dark(rgba(217, 48, 37, 0.12), rgba(242, 101, 91, 0.18));
 
-  --ok: #17603C;
-  --ok-dot: #1F7A4D;
-  --ok-soft: #EDF7F1;
-  --ok-border: #BFE3CD;
+  --ok: light-dark(#17603C, #6FD39B);
+  --ok-dot: light-dark(#1F7A4D, #4CC283);
+  --ok-soft: light-dark(#EDF7F1, rgba(76, 194, 131, 0.12));
+  --ok-border: light-dark(#BFE3CD, rgba(76, 194, 131, 0.32));
 
-  --warn: #9A5B00;
-  --warn-soft: #FDF5E6;
+  --warn: light-dark(#9A5B00, #F2B862);
+  --warn-soft: light-dark(#FDF5E6, rgba(242, 184, 98, 0.12));
 
-  --shadow-card: 0 1px 2px rgba(17, 17, 19, 0.04), 0 8px 24px rgba(17, 17, 19, 0.04);
-  --shadow-pop: 0 1px 2px rgba(17, 17, 19, 0.06), 0 16px 48px rgba(17, 17, 19, 0.12);
-  --shadow-seg: 0 1px 2px rgba(17, 17, 19, 0.08);
+  --shadow-card: 0 1px 2px light-dark(rgba(17, 17, 19, 0.04), rgba(0, 0, 0, 0.6)), 0 8px 24px light-dark(rgba(17, 17, 19, 0.04), transparent);
+  --shadow-pop: 0 1px 2px light-dark(rgba(17, 17, 19, 0.06), rgba(0, 0, 0, 0.4)), 0 16px 48px light-dark(rgba(17, 17, 19, 0.12), rgba(0, 0, 0, 0.7));
+  --shadow-seg: 0 1px 2px light-dark(rgba(17, 17, 19, 0.08), rgba(0, 0, 0, 0.4));
 
   /* Type scale: UI text is mostly 12–14px. */
   --text-2xs: 11px;  /* keyboard hints, tags */
@@ -70,165 +76,33 @@
   --r-pill: 999px;
 
   /* Data colors for charts, bars and heatmaps (also usable from SVG attributes). */
-  --chart-1: #2B4FE0;            /* main series */
-  --chart-1-active: #1C3BB8;
-  --chart-1-fill: rgba(43, 79, 224, 0.08);
-  --chart-2: #C9D3FA;            /* back series */
-  --chart-2-active: #93A6F2;
-  --chart-bad: #C2261B;
-  --chart-bad-fill: rgba(194, 38, 27, 0.07);
-  --chart-grid: var(--divider);
-  --chart-axis: var(--border-strong);
-  --chart-tick: var(--faint);
-  --chart-cursor: rgba(17, 17, 19, 0.04);
-  --chart-empty: var(--border-hover);
-  --chart-dot-ring: var(--surface);
+  --chart-1: light-dark(#2B4FE0, #7D95FF);            /* main series */
+  --chart-1-active: light-dark(#1C3BB8, #B0BEFF);
+  --chart-1-fill: light-dark(rgba(43, 79, 224, 0.08), rgba(125, 149, 255, 0.14));
+  --chart-2: light-dark(#C9D3FA, #2F3A6B);            /* back series */
+  --chart-2-active: light-dark(#93A6F2, #46559A);
+  --chart-bad: light-dark(#C2261B, #F2655B);
+  --chart-bad-fill: light-dark(rgba(194, 38, 27, 0.07), rgba(242, 101, 91, 0.14));
+  --chart-cursor: light-dark(rgba(17, 17, 19, 0.04), rgba(255, 255, 255, 0.05));
   /* Blue ramp for heatmaps and shares, lightest to darkest. */
-  --ramp-0: #F1F3FD;
-  --ramp-1: #C9D3FA;
-  --ramp-2: #93A6F2;
-  --ramp-3: #5C7BEA;
-  --ramp-4: #2B4FE0;
-  --ramp-5: #1C3BB8;
+  --ramp-0: light-dark(#F1F3FD, #15182A);
+  --ramp-1: light-dark(#C9D3FA, #222B55);
+  --ramp-2: light-dark(#93A6F2, #33448A);
+  --ramp-3: light-dark(#5C7BEA, #4A62C4);
+  --ramp-4: light-dark(#2B4FE0, #7D95FF);
+  --ramp-5: light-dark(#1C3BB8, #B0BEFF);
   /* App colours: each app's tile in the app menu (AppSwitcher) and the sidebar header (AppBrand), under a white icon. */
-  --app-id: #2B4FE0;
-  --app-monitoring: #0F766E;
-  --app-analytics: #6D4AE0;
-  --app-logs: #334155;
-  --app-uptime: #1F7A4D;
-  --app-crm: #B4235A;
-  --app-admin: #2B4FE0;
-  --app-docs: #C2570C;
+  --app-id: light-dark(#2B4FE0, #4A68F0);
+  --app-monitoring: light-dark(#0F766E, #138A80);
+  --app-analytics: light-dark(#6D4AE0, #7C5CF0);
+  --app-logs: light-dark(#334155, #475569);
+  --app-uptime: light-dark(#1F7A4D, #23905A);
+  --app-crm: light-dark(#B4235A, #C42E66);
+  --app-admin: light-dark(#2B4FE0, #4A68F0);
+  --app-docs: light-dark(#C2570C, #D2661A);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #060607;
-    --bg-app: #08080A;
-    --surface: #0F0F11;
-    --surface-2: #0B0B0D;
-    --surface-3: #1A1A1E;
-    --surface-sunk: #0A0A0C;
-    --border: #1F1F23;
-    --border-strong: #29292E;
-    --border-hover: #3A3A41;
-    --divider: #18181B;
-    --text: #EDEDEF;
-    --text-2: #CFCFD4;
-    --muted: #A1A1A9;
-    --faint: #8E8E97;
-    --ghost: #75757E;
-    --accent: #8BA0FF;
-    --accent-hover: #B0BEFF;
-    --accent-soft: rgba(139, 160, 255, 0.12);
-    --accent-tint: rgba(139, 160, 255, 0.07);
-    --accent-border: rgba(139, 160, 255, 0.32);
-    --focus-ring: rgba(139, 160, 255, 0.22);
-    --primary-bg: #EDEDEF;
-    --primary-fg: #111113;
-    --danger: #FF948A;
-    --danger-ring: #F2655B;
-    --danger-strong: #D93A30;
-    --danger-soft: rgba(242, 101, 91, 0.1);
-    --danger-border: rgba(242, 101, 91, 0.35);
-    --danger-divider: rgba(242, 101, 91, 0.18);
-    --danger-focus: rgba(242, 101, 91, 0.18);
-    --ok: #6FD39B;
-    --ok-dot: #4CC283;
-    --ok-soft: rgba(76, 194, 131, 0.12);
-    --ok-border: rgba(76, 194, 131, 0.32);
-    --warn: #F2B862;
-    --warn-soft: rgba(242, 184, 98, 0.12);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6);
-    --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.7);
-    --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --chart-1: #7D95FF;
-    --chart-1-active: #B0BEFF;
-    --chart-1-fill: rgba(125, 149, 255, 0.14);
-    --chart-2: #2F3A6B;
-    --chart-2-active: #46559A;
-    --chart-bad: #F2655B;
-    --chart-bad-fill: rgba(242, 101, 91, 0.14);
-    --chart-cursor: rgba(255, 255, 255, 0.05);
-    --ramp-0: #15182A;
-    --ramp-1: #222B55;
-    --ramp-2: #33448A;
-    --ramp-3: #4A62C4;
-    --ramp-4: #7D95FF;
-    --ramp-5: #B0BEFF;
-    --app-id: #4A68F0;
-    --app-monitoring: #138A80;
-    --app-analytics: #7C5CF0;
-    --app-logs: #475569;
-    --app-uptime: #23905A;
-    --app-crm: #C42E66;
-    --app-admin: #4A68F0;
-    --app-docs: #D2661A;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #060607;
-  --bg-app: #08080A;
-  --surface: #0F0F11;
-  --surface-2: #0B0B0D;
-  --surface-3: #1A1A1E;
-  --surface-sunk: #0A0A0C;
-  --border: #1F1F23;
-  --border-strong: #29292E;
-  --border-hover: #3A3A41;
-  --divider: #18181B;
-  --text: #EDEDEF;
-  --text-2: #CFCFD4;
-  --muted: #A1A1A9;
-  --faint: #8E8E97;
-  --ghost: #75757E;
-  --accent: #8BA0FF;
-  --accent-hover: #B0BEFF;
-  --accent-soft: rgba(139, 160, 255, 0.12);
-  --accent-tint: rgba(139, 160, 255, 0.07);
-  --accent-border: rgba(139, 160, 255, 0.32);
-  --focus-ring: rgba(139, 160, 255, 0.22);
-  --primary-bg: #EDEDEF;
-  --primary-fg: #111113;
-  --danger: #FF948A;
-  --danger-ring: #F2655B;
-  --danger-strong: #D93A30;
-  --danger-soft: rgba(242, 101, 91, 0.1);
-  --danger-border: rgba(242, 101, 91, 0.35);
-  --danger-divider: rgba(242, 101, 91, 0.18);
-  --danger-focus: rgba(242, 101, 91, 0.18);
-  --ok: #6FD39B;
-  --ok-dot: #4CC283;
-  --ok-soft: rgba(76, 194, 131, 0.12);
-  --ok-border: rgba(76, 194, 131, 0.32);
-  --warn: #F2B862;
-  --warn-soft: rgba(242, 184, 98, 0.12);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6);
-  --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.7);
-  --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --chart-1: #7D95FF;
-  --chart-1-active: #B0BEFF;
-  --chart-1-fill: rgba(125, 149, 255, 0.14);
-  --chart-2: #2F3A6B;
-  --chart-2-active: #46559A;
-  --chart-bad: #F2655B;
-  --chart-bad-fill: rgba(242, 101, 91, 0.14);
-  --chart-cursor: rgba(255, 255, 255, 0.05);
-  --ramp-0: #15182A;
-  --ramp-1: #222B55;
-  --ramp-2: #33448A;
-  --ramp-3: #4A62C4;
-  --ramp-4: #7D95FF;
-  --ramp-5: #B0BEFF;
-  --app-id: #4A68F0;
-  --app-monitoring: #138A80;
-  --app-analytics: #7C5CF0;
-  --app-logs: #475569;
-  --app-uptime: #23905A;
-  --app-crm: #C42E66;
-  --app-admin: #4A68F0;
-  --app-docs: #D2661A;
+/* Light or dark per subtree: data-theme on <html> (ThemeSwitch) or on any element. */
+[data-theme='light'] { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
 }

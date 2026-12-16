@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { ColorsPage, CssClassesPage, IconsPage, TypographyPage } from './Foundations';
 import { GettingStarted } from './GettingStarted';
+import { InspectorPage, ThemingPage, TokensPage } from './Theming';
 
 export interface ExampleRef { id: string; title: string; description?: ReactNode; /** Render in an iframe of this height (shells, full pages). */ frame?: number }
 /** [prop, type, default, description] */
@@ -26,6 +27,13 @@ export const PAGES: DocPage[] = [
   // ---------- Foundations ----------
   { slug: 'colors', title: 'Colors & tokens', group: 'Foundations', render: ColorsPage,
     summary: 'Porcelain is a set of CSS custom properties with light and dark values. Components only use these tokens, so the theme switches without re-rendering.' },
+  { slug: 'theming', title: 'Theming', group: 'Foundations', render: ThemingPage,
+    imports: ['defineTheme', 'ThemeScope', 'ThemeStyle', 'useThemeScope', 'themeId', 'readToken', 'isDarkAt'],
+    summary: 'Re-theme an app, a subtree or a single component part. Base tokens, semantic colours and per-component tokens are all CSS variables, set with defineTheme, ThemeScope or plain CSS.' },
+  { slug: 'tokens', title: 'Token reference', group: 'Foundations', render: TokensPage, imports: ['TOKENS'],
+    summary: 'Every token the kit reads, with its light and dark value or its default, generated from the stylesheets.' },
+  { slug: 'theme-inspector', title: 'Theme inspector', group: 'Foundations', render: InspectorPage,
+    summary: 'Change any token and watch the components follow, in light or dark. Copy the result as a defineTheme call.' },
   { slug: 'typography', title: 'Typography', group: 'Foundations', render: TypographyPage,
     summary: 'Inter for interface text, IBM Plex Mono for codes, IDs and meta. A small, fixed type scale, with size and weight tokens and utility classes.' },
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,

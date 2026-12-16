@@ -16,7 +16,7 @@ function useThemeTick() {
   return tick;
 }
 
-const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const token = (name: string) => UI.readToken(name);
 
 const COLOR_GROUPS: { title: string; note: string; tokens: [string, string][] }[] = [
   { title: 'Grounds and surfaces', note: 'Page backgrounds, cards and inputs, and the quieter panels in between.', tokens: [

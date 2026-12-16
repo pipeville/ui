@@ -1,3 +1,4 @@
+@layer pipeville {
 /* Pipeville UI: component styles. */
 /* ---------- Brand ---------- */
 .brand { display: flex; align-items: center; gap: 8px; color: var(--text); }
@@ -425,7 +426,7 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 /* ---------- Charts ---------- */
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; }
-.chart-axis { font-family: var(--font-mono); font-size: 10px; fill: var(--chart-tick); font-variant-numeric: tabular-nums; }
+.chart-axis { font-family: var(--font-mono); font-size: 10px; fill: var(--chart-tick, var(--faint)); font-variant-numeric: tabular-nums; }
 .chart-empty { display: grid; place-items: center; min-height: 80px; height: 100%; padding: 24px 0; font-size: var(--text-sm); color: var(--muted); text-align: center; }
 .chart-tip { display: flex; flex-direction: column; gap: 4px; min-width: 140px; max-width: 320px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-pop); font-size: var(--text-xs); line-height: 1.45; color: var(--text); }
 .chart-tip-at { position: absolute; top: 0; z-index: 15; pointer-events: none; white-space: nowrap; }
@@ -440,7 +441,7 @@ select.in { appearance: none; padding-right: 32px; background-image: linear-grad
 .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .chart-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 .spark { display: block; overflow: visible; }
-.spark-empty { display: block; height: 1px; border-top: 1px dashed var(--chart-empty); }
+.spark-empty { display: block; height: 1px; border-top: 1px dashed var(--chart-empty, var(--border-hover)); }
 
 /* ---------- Card footer, clickable rows ---------- */
 .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: auto; padding: 10px 16px 12px; border-top: 1px solid var(--divider); font-size: var(--text-xs); color: var(--faint); }
@@ -617,6 +618,9 @@ a.identity-link:hover .identity-name { text-decoration: underline; text-underlin
 @media (max-width: 640px) { .board { grid-auto-columns: var(--board-col-width-narrow, 85%); } }
 @media (prefers-reduced-motion: reduce) { .board-card-overlay { transform: none; } .cal-day, .board-col, .board-card { transition: none; } }
 
+/* ---------- ThemeScope: a wrapper that carries tokens and a scheme, without a box ---------- */
+.theme-scope { display: contents; }
+
 /* ---------- Tooltip (Base UI) ----------
    Tokens with zero specificity; override on :root, a parent or [data-pv="tooltip"]. */
 :where(:root) {
@@ -626,3 +630,4 @@ a.identity-link:hover .identity-name { text-decoration: underline; text-underlin
 .tooltip-positioner { z-index: 70; }
 .tooltip { background: var(--tooltip-bg, var(--primary-bg)); color: var(--tooltip-fg, var(--primary-fg)); border-radius: var(--tooltip-radius, var(--r-sm)); padding: var(--tooltip-pad); font-size: var(--tooltip-size, var(--text-xs)); line-height: 1.35; max-width: var(--tooltip-max-width); box-shadow: var(--tooltip-shadow, var(--shadow-pop)); transition: opacity 0.12s; }
 .tooltip[data-starting-style], .tooltip[data-ending-style] { opacity: 0; }
+}

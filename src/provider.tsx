@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from 'react';
 import { ToastProvider } from './components/Toast.js';
+import { ThemeStyle, type PipevilleTheme } from './theming.js';
 
 /** Anything that renders an anchor: the host app's router link, or a plain <a>. */
 export type LinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>;
@@ -26,13 +27,18 @@ const UICtx = createContext<UIConfig>({ link: PlainLink, errorMessage: defaultEr
 export const useUI = () => useContext(UICtx);
 
 /** Root provider: names the app and wires its router link and error formatting into the kit; hosts toasts. */
-export function UIProvider({ app, link, errorMessage, children }: Partial<UIConfig> & { children: ReactNode }) {
+export function UIProvider({ app, link, errorMessage, theme, children }: Partial<UIConfig> & {
+  /** The app's theme (defineTheme), applied to the whole document. */
+  theme?: PipevilleTheme;
+  children: ReactNode;
+}) {
   const value = useMemo<UIConfig>(
     () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage }),
     [app, link, errorMessage],
   );
   return (
     <UICtx.Provider value={value}>
+      {theme && <ThemeStyle theme={theme} />}
       <ToastProvider>{children}</ToastProvider>
     </UICtx.Provider>
   );

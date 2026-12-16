@@ -1,6 +1,7 @@
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import { cloneElement, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../provider.js';
+import { useThemeScope } from '../theming.js';
 
 /**
  * A short hint on hover or keyboard focus, on Base UI Tooltip. `children` is the one element it describes
@@ -17,11 +18,12 @@ export function Tooltip({ content, side = 'top', align = 'center', delay = 500, 
   className?: string;
   children: ReactElement<Record<string, unknown>>;
 }) {
+  const scope = useThemeScope();
   return (
     <Base.Root>
       {/* An empty title stops the browser's own tooltip (IconButton sets one) from showing on top of this one. */}
       <Base.Trigger render={cloneElement(children, { title: '' })} delay={delay} />
-      <Base.Portal>
+      <Base.Portal container={scope ?? undefined}>
         <Base.Positioner className="tooltip-positioner" side={side} align={align} sideOffset={6}>
           <Base.Popup className={cx('tooltip', className)} data-pv="tooltip">{content}</Base.Popup>
         </Base.Positioner>
