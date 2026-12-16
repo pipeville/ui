@@ -69,14 +69,34 @@
 .page-title { font-size: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+/* Menu (Base UI). Component tokens with zero specificity: set them on :root, a parent or [data-pv="menu"]. */
+:where(:root) {
+  --menu-width: 200px;
+  --menu-bg: var(--surface);
+  --menu-border: var(--border);
+  --menu-radius: var(--r-lg);
+  --menu-shadow: var(--shadow-pop);
+  --menu-pad: 6px;
+  --menu-item-pad: 8px 10px;
+  --menu-item-radius: var(--r-sm);
+  --menu-item-gap: 10px;
+  --menu-item-size: var(--text-sm);
+  --menu-item-color: var(--text);
+  --menu-item-hover-bg: var(--surface-3);
+  --menu-danger-color: var(--danger);
+  --menu-danger-hover-bg: var(--danger-soft);
+  --menu-sep-color: var(--divider);
+}
 .menu { position: relative; }
-.menu-pop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-pop); padding: 6px; display: flex; flex-direction: column; z-index: 20; }
-.menu-pop a, .menu-pop button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); border: 0; background: none; color: var(--text); font-size: var(--text-sm); text-align: left; cursor: pointer; }
-.menu-pop a:hover, .menu-pop button:hover { background: var(--surface-3); color: var(--text); }
-.menu-pop .danger { color: var(--danger); }
-.menu-pop .danger:hover { color: var(--danger); background: var(--danger-soft); }
-.menu-pop .sep { height: 1px; background: var(--divider); margin: 4px 0; }
-.menu-pop .who { padding: 8px 10px 10px; font-size: var(--text-xs); color: var(--muted); border-bottom: 1px solid var(--divider); margin-bottom: 4px; }
+.menu-positioner { z-index: 40; outline: none; }
+.menu-pop { min-width: var(--menu-width); background: var(--menu-bg); border: 1px solid var(--menu-border); border-radius: var(--menu-radius); box-shadow: var(--menu-shadow); padding: var(--menu-pad); display: flex; flex-direction: column; outline: none; max-height: var(--available-height); overflow-y: auto; }
+.menu-pop-stretch { width: var(--anchor-width); min-width: 0; }
+.menu-pop a, .menu-pop button, .menu-pop [role='menuitem'] { display: flex; align-items: center; gap: var(--menu-item-gap); padding: var(--menu-item-pad); border-radius: var(--menu-item-radius); border: 0; background: none; color: var(--menu-item-color); font: inherit; font-size: var(--menu-item-size); text-align: left; cursor: pointer; outline: none; }
+.menu-pop a:hover, .menu-pop button:hover, .menu-pop [data-highlighted] { background: var(--menu-item-hover-bg); color: var(--menu-item-color); }
+.menu-pop .danger { color: var(--menu-danger-color); }
+.menu-pop .danger:hover, .menu-pop .danger[data-highlighted] { color: var(--menu-danger-color); background: var(--menu-danger-hover-bg); }
+.menu-pop .sep { height: 1px; background: var(--menu-sep-color); margin: 4px 0; }
+.menu-pop .who { padding: 8px 10px 10px; font-size: var(--text-xs); color: var(--muted); border-bottom: 1px solid var(--menu-sep-color); margin-bottom: 4px; }
 .menu-pop .who b { display: block; color: var(--text); font-size: var(--text-sm); font-weight: var(--weight-medium); }
 .avatar-btn { border: 0; padding: 0; background: none; cursor: pointer; border-radius: var(--r-pill); }
 @media (max-width: 640px) {
@@ -157,12 +177,11 @@ button.nav { border: 0; background: none; cursor: pointer; width: 100%; text-ali
 .auth-head > * + .auth-title { margin-top: 4px; }
 
 /* ---------- Menus: upward placement, theme switch, sidebar user menu ---------- */
-.menu-pop-down { left: 0; right: 0; min-width: 0; }
-.menu-pop-up { top: auto; bottom: calc(100% + 6px); left: 0; right: 0; min-width: 0; }
 .menu-theme { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 10px; font-size: var(--text-sm); color: var(--text); }
 .menu-pop .menu-theme-seg { display: inline-flex; gap: 2px; padding: 2px; background: var(--surface-3); border-radius: var(--r-md); }
 .menu-pop .menu-theme-seg button { width: 28px; height: 24px; padding: 0; justify-content: center; border-radius: var(--r-sm); color: var(--muted); }
-.menu-pop .menu-theme-seg button:hover { background: none; color: var(--text); }
+.menu-pop .menu-theme-seg button:hover, .menu-pop .menu-theme-seg [data-highlighted] { background: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--border-hover); }
+.menu-pop .menu-theme-seg button[aria-checked='true'][data-highlighted] { box-shadow: var(--shadow-seg), inset 0 0 0 1px var(--border-hover); }
 .menu-pop .menu-theme-seg button[aria-checked='true'] { background: var(--surface); box-shadow: var(--shadow-seg); color: var(--text); }
 .side-foot:has(.side-user) { padding: 8px 0 0; }
 .side-user { flex: 1; min-width: 0; }
@@ -188,7 +207,6 @@ a.app-brand:hover { color: var(--text); text-decoration: none; opacity: 0.75; }
 .app-tile-plain { background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 1px var(--border); }
 
 /* App switcher (AppSwitcher, SidebarShell's `apps`) */
-.menu-pop-up-start { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; }
 .app-switcher { width: 100%; }
 .app-switcher-icon { width: 30px; height: 30px; flex: none; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--border); color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; }
 .app-switcher-label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text); }
@@ -196,6 +214,7 @@ a.app-brand:hover { color: var(--text); text-decoration: none; opacity: 0.75; }
 .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
 .menu-pop a.app-cell { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 9px 2px 7px; border-radius: var(--r-md); text-align: center; }
 .menu-pop a.app-cell[aria-current='page'] { background: var(--accent-tint); }
+.menu-pop a.app-cell[data-highlighted] { background: var(--menu-item-hover-bg); }
 .app-cell-tile { width: 36px; height: 36px; border-radius: var(--r-lg); }
 .app-cell-name { font-size: 11.5px; line-height: 1.2; color: var(--text-2); font-weight: var(--weight-medium); }
 .menu-pop a.app-cell:hover .app-cell-name, .app-cell[aria-current='page'] .app-cell-name { color: var(--text); }
