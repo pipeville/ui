@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, Popover, PopoverAnchor, PopoverItem, usePopover, SegmentedControl, type DateRange } from '../src/index.js';
+import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, Menu, MenuItem, MenuThemeSwitch, Popover, PopoverAnchor, PopoverItem, usePopover, ToastProvider, useToast, Tooltip, IconButton, SegmentedControl, type DateRange } from '../src/index.js';
 
 /** Exact accessible name of a December 2026 day button, e.g. "Friday, 18 December 2026". */
 const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -216,11 +216,49 @@ describe('Popover', () => {
 });
 
 describe('SegmentedControl', () => {
-  it('reports the chosen value', async () => {
+  it('reports the chosen tab, and moves with arrow keys', async () => {
     const onChange = vi.fn();
     render(<SegmentedControl label="Range" value="7d" onChange={onChange} options={[{ value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }]} />);
-    await userEvent.click(screen.getByText('30 days'));
-    expect(onChange).toHaveBeenCalledWith('30d');
+    expect(screen.getByRole('tablist', { name: 'Range' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('tab', { name: '30 days' }));
+    expect(onChange).toHaveBeenLastCalledWith('30d');
+    screen.getByRole('tab', { name: '7 days' }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '30 days' }));
+  });
+
+  it('works as a radio group with number values', async () => {
+    const onChange = vi.fn();
+    render(<SegmentedControl kind="radio" label="Retention" value={30} onChange={onChange} options={[{ value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} />);
+    expect(screen.getByRole('radio', { name: '30 days' }).getAttribute('aria-checked')).toBe('true');
+    await userEvent.click(screen.getByRole('radio', { name: '90 days' }));
+    expect(onChange).toHaveBeenLastCalledWith(90);
+  });
+});
+
+describe('Toast', () => {
+  it('shows a confirmation and an error', async () => {
+    function Buttons() {
+      const toast = useToast();
+      return <><button type="button" onClick={() => toast('Saved')}>ok</button><button type="button" onClick={() => toast('Could not save', 'err')}>err</button></>;
+    }
+    render(<ToastProvider><Buttons /></ToastProvider>);
+    await userEvent.click(screen.getByRole('button', { name: 'ok' }));
+    await userEvent.click(screen.getByRole('button', { name: 'err' }));
+    // Base UI also copies the text into a screen-reader live region, so look inside the toasts.
+    await waitFor(() => expect(document.querySelectorAll('[data-pv="toast"]').length).toBe(2));
+    const kinds = [...document.querySelectorAll('[data-pv="toast"]')].map((t) => [t.textContent, t.getAttribute('data-kind')]);
+    expect(kinds).toEqual(expect.arrayContaining([['Saved', 'ok'], ['Could not save', 'err']]));
+  });
+});
+
+describe('Tooltip', () => {
+  it('opens on keyboard focus and drops the native title', async () => {
+    render(<Tooltip content="Copy the snippet"><IconButton label="Copy"><span>c</span></IconButton></Tooltip>);
+    const btn = screen.getByRole('button', { name: 'Copy' });
+    expect(btn.getAttribute('title')).toBe('');
+    await userEvent.tab();
+    expect(await screen.findByText('Copy the snippet')).toBeTruthy();
   });
 });
 
