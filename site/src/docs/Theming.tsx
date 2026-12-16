@@ -4,6 +4,7 @@ import {
   ThemeScope, TOKENS, defineTheme, readToken, type TokenInfo, type TokenName, type TokenValue,
 } from '@pipeville/ui';
 import { Code } from './Code';
+import { Showcase } from '../showcase/Showcase';
 import { Link } from '../router';
 
 const APP_THEME = `// theme.ts
@@ -118,6 +119,11 @@ export function ThemingPage() {
         <h2 className="sb-h2">Reading tokens</h2>
         <Code code={READ} />
         <p className="sb-p">To try values live and copy the result as a theme, use the <Link href="/docs/theme-inspector">theme inspector</Link>.</p>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Showcase</h2>
+        <p className="sb-p">Nine made-up apps, one component kit. Each widget is plain kit components inside a <code>ThemeScope</code> with its own <code>defineTheme</code>: no CSS, no class names. Open <b>Theme</b> under a widget to see everything it sets. Switch the site to dark to see each theme's dark side (Neon Arcade stays dark on purpose).</p>
+        <Showcase />
       </section>
     </>
   );
