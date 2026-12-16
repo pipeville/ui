@@ -2,7 +2,7 @@ import { AppLauncher, Card, CardBody, SectionHeader, pipevilleApps } from '@pipe
 
 /** The apps someone may use: the app menu filtered by their access, plus the tools outside the suite. */
 export default function Example() {
-  const granted = new Set(['crm', 'analytics', 'docs']);
+  const granted = new Set(['crm', 'watchtower', 'docs']);
   return (
     <Card as="section" aria-labelledby="ex-launcher" width="lg">
       <SectionHeader title="Your apps" id="ex-launcher" lg />

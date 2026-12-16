@@ -607,7 +607,7 @@ export const PAGES: DocPage[] = [
     ] },
     { name: 'AppBrand', rows: [['app', 'PipevilleApp', '—', 'Required. Usually findApp(id). Its `suite` is the line under the name (default "Pipeville", null for none); its `mark` replaces the icon.'], ['href', 'string', '—', 'Makes it a home link.']] },
     { name: 'appFullName(app)', rows: [['app', 'PipevilleApp', '—', '"CRM" → "Pipeville CRM"; the suite in front, or the name alone when `suite` is null.']] },
-    { name: 'shortAppName(name)', rows: [['name', 'string', '—', '"Pipeville Analytics" → "Analytics".']] },
+    { name: 'shortAppName(name)', rows: [['name', 'string', '—', '"Pipeville Watchtower" → "Watchtower".']] },
     { name: 'AppTile', rows: [['app', 'PipevilleApp', '—', 'Required: its Icon and color.'], ['size', 'number', '16', 'Icon size in px; size the tile with a class.'], ['box', "'md'", '—', 'A 36px tile, as big as an AppLogo, for lists that mix both.'], ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'Drawn over the tile, e.g. a badge.']] },
   ] },
   { slug: 'theme', title: 'Theme', group: 'Display', imports: ['useTheme', 'ThemeToggle', 'MenuThemeSwitch', 'getTheme', 'applyTheme'],

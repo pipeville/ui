@@ -94,7 +94,7 @@
   /* App colours: each app's tile in the app menu (AppSwitcher) and the sidebar header (AppBrand), under a white icon. */
   --app-id: light-dark(#2B4FE0, #4A68F0);
   --app-monitoring: light-dark(#0F766E, #138A80);
-  --app-analytics: light-dark(#6D4AE0, #7C5CF0);
+  --app-watchtower: light-dark(#6D4AE0, #7C5CF0);
   --app-logs: light-dark(#334155, #475569);
   --app-uptime: light-dark(#1F7A4D, #23905A);
   --app-crm: light-dark(#B4235A, #C42E66);

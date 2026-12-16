@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import { IBell, IBook, IBuilding, IChart, IDeploy, IShield, type IconProps } from './icons.js';
+import { IBell, IBook, IBuilding, IDeploy, IEye, IShield, type IconProps } from './icons.js';
 
 /** A Pipeville app, as listed in the app menu (AppSwitcher). */
 export interface PipevilleApp {
@@ -28,7 +28,7 @@ export interface PipevilleApp {
 export const pipevilleApps: PipevilleApp[] = [
   { id: 'admin', name: 'Admin', tag: 'admin', description: 'Users, groups, app access and the audit log', url: 'https://admin.pipeville.dev/', Icon: IShield, color: 'var(--app-admin)' },
   { id: 'crm', name: 'CRM', tag: 'crm', description: 'Clients, their projects and people', url: 'https://crm.pipeville.dev/', Icon: IBuilding, color: 'var(--app-crm)' },
-  { id: 'analytics', name: 'Analytics', tag: 'analytics', description: 'Sites, servers, logs and uptime', url: 'https://analytics.pipeville.dev/', Icon: IChart, color: 'var(--app-analytics)' },
+  { id: 'watchtower', name: 'Watchtower', tag: 'watchtower', description: 'Sites, servers, logs and uptime', url: 'https://watchtower.pipeville.dev/', Icon: IEye, color: 'var(--app-watchtower)' },
   { id: 'docs', name: 'Docs', tag: 'docs', description: 'How the suite and its servers work', url: 'https://docs.pipeville.dev/', Icon: IBook, color: 'var(--app-docs)' },
 ];
 

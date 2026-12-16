@@ -90,7 +90,7 @@ export type BaseTokenName =
   | '--ramp-5'
   | '--app-id'
   | '--app-monitoring'
-  | '--app-analytics'
+  | '--app-watchtower'
   | '--app-logs'
   | '--app-uptime'
   | '--app-crm'
@@ -547,7 +547,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--ramp-5", "tier": "base", "group": "Data", "light": "#1C3BB8", "dark": "#B0BEFF" },
   { "name": "--app-id", "tier": "base", "group": "App colours", "light": "#2B4FE0", "dark": "#4A68F0" },
   { "name": "--app-monitoring", "tier": "base", "group": "App colours", "light": "#0F766E", "dark": "#138A80" },
-  { "name": "--app-analytics", "tier": "base", "group": "App colours", "light": "#6D4AE0", "dark": "#7C5CF0" },
+  { "name": "--app-watchtower", "tier": "base", "group": "App colours", "light": "#6D4AE0", "dark": "#7C5CF0" },
   { "name": "--app-logs", "tier": "base", "group": "App colours", "light": "#334155", "dark": "#475569" },
   { "name": "--app-uptime", "tier": "base", "group": "App colours", "light": "#1F7A4D", "dark": "#23905A" },
   { "name": "--app-crm", "tier": "base", "group": "App colours", "light": "#B4235A", "dark": "#C42E66" },

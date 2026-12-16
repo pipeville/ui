@@ -24,7 +24,7 @@ export default function Example() {
 
 function Sites() {
   const app = useApp();
-  useTitle('Sites'); // tab title: "Sites · Pipeville Analytics"
+  useTitle('Sites'); // tab title: "Sites · Pipeville Watchtower"
   return (
     <>
       <PageHeader title="Sites" description={`${app.fullName}: ${app.description}.`} />
