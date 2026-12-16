@@ -316,10 +316,11 @@ export const PAGES: DocPage[] = [
 
   // ---------- Overlays ----------
   { slug: 'dialog', title: 'Dialog', group: 'Overlays', imports: ['Dialog'],
-    summary: 'A modal dialog rendered in a portal. It traps focus, closes on Escape and backdrop click, locks body scroll and gives focus back on close.',
+    summary: 'A modal dialog on Base UI. It traps focus, makes the page behind it inert, closes on Escape and backdrop click, locks page scroll and gives focus back to where it was on close. Date pickers and other panels opened inside it stay inside its focus trap.',
     examples: [
       { id: 'overlay/DialogBasic', title: 'Basic' },
       { id: 'overlay/DialogForm', title: 'With a form', description: '`wide` for dialogs with more content. The first input gets focus.' },
+      { id: 'overlay/DialogDates', title: 'With date pickers', description: 'The calendar opens inside the dialog: Escape closes only the calendar, and picking a day keeps the dialog open.' },
     ],
     props: [{ name: 'Dialog', rows: [
       ['title', 'ReactNode', '—', 'Required. Labels the dialog.'],
@@ -329,8 +330,14 @@ export const PAGES: DocPage[] = [
       ['onClose', '() => void', '—', 'Required. Escape, backdrop click.'],
       ['wide', 'boolean', 'false', '560px instead of 440px.'],
       ['labelledBy', 'string', '—', 'Use your own heading id instead of the title.'],
+    ] }, { name: 'Tokens', rows: [
+      ['--dialog-width, --dialog-width-wide, --dialog-max-height, --dialog-offset, --dialog-edge', 'CSS', '440px, 560px, 80vh, 12vh, 16px', 'Size and where it sits: offset from the top, gap to the screen edges.'],
+      ['--dialog-bg, --dialog-border, --dialog-radius, --dialog-shadow, --dialog-backdrop', 'CSS', 'surface roles', 'Surface and backdrop.'],
+      ['--dialog-pad-x, --dialog-head-pad-top, --dialog-head-gap, --dialog-body-pad-y, --dialog-body-gap, --dialog-foot-pad-top, --dialog-foot-pad-bottom, --dialog-foot-gap', 'CSS', '22px, 20px, 6px, 16px, 14px, 14px, 18px, 8px', 'Spacing of head, body and footer.'],
+      ['--dialog-title-size, --dialog-title-weight, --dialog-desc-color', 'CSS', '17px, semibold, --muted', 'Title and description.'],
+      ['--dialog-enter, --dialog-backdrop-enter', 'CSS', 'rise 0.14s, fade 0.12s', 'Entry animations; set to none to turn them off.'],
     ] }],
-    notes: <>Buttons marked <code>data-close</code> are skipped when choosing the element to focus first.</> },
+    notes: <>Mounted means open: render it conditionally and unmount it in <code>onClose</code>. Buttons marked <code>data-close</code> are skipped when choosing the element to focus first. Tokens apply to CommandPalette too; set them on <code>:root</code>, a parent, or <code>[data-pv=&quot;dialog&quot;]</code> / <code>[data-pv=&quot;command-palette&quot;]</code>. Parts carry <code>data-part</code> (head, body, footer).</> },
   { slug: 'confirm-dialog', title: 'ConfirmDialog', group: 'Overlays', imports: ['ConfirmDialog'],
     summary: 'A ready-made confirmation. onConfirm may be async: the confirm button stays busy, and if it throws, the error appears inside the dialog instead of closing it. Optionally asks for the password again.',
     examples: [
@@ -350,7 +357,7 @@ export const PAGES: DocPage[] = [
       ['children', 'ReactNode', '—', 'Extra content above the password field.'],
     ] }] },
   { slug: 'command-palette', title: 'CommandPalette', group: 'Overlays', imports: ['CommandPalette'],
-    summary: 'A ⌘K quick-jump dialog. Give it items with an href; it filters by label and sub text, moves with the arrow keys and follows the link on Enter through UIProvider’s link component.',
+    summary: 'A ⌘K quick-jump dialog on the same Base UI modal as Dialog (focus trap, inert page, focus returned on close; Dialog tokens apply). Give it items with an href or onSelect; it filters by label, sub text and keywords, moves with the arrow keys and follows the link on Enter through UIProvider’s link component.',
     examples: [{ id: 'overlay/Palette', title: 'CommandPalette', description: 'Open it, type, use ↑ ↓ and Enter. Escape or a click outside closes it.' }],
     props: [
       { name: 'CommandPalette', rows: [

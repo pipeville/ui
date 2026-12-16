@@ -1,52 +1,29 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { Modal } from '../internal/Modal.js';
 import { Button } from './Button.js';
 import { ErrorAlert } from './feedback.js';
 import { Field } from './form.js';
 
-/** Modal dialog: portal, focus trap, Escape and backdrop click close, body scroll lock. */
+/**
+ * Modal dialog on Base UI: portal, focus trap (focus returns where it was), Escape and backdrop click close,
+ * page scroll lock, inert background. Mounted means open; render it conditionally and unmount it in `onClose`.
+ */
 export function Dialog({ title, description, children, footer, onClose, wide, labelledBy }: {
   title: ReactNode; description?: ReactNode; children?: ReactNode; footer?: ReactNode; onClose: () => void; wide?: boolean; labelledBy?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
   const tid = useId();
-  const close = useRef(onClose);
-  useEffect(() => { close.current = onClose; });
-  useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
-    const el = ref.current;
-    const first = el?.querySelector<HTMLElement>('input, select, textarea, button:not([data-close])');
-    (first ?? el)?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.stopPropagation(); close.current(); }
-      if (e.key === 'Tab' && el) {
-        const f = Array.from(el.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select, textarea, [tabindex="0"]'));
-        if (!f.length) return;
-        const a = f[0], b = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
-        else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; prev?.focus?.(); };
-  }, []);
-  return createPortal(
-    <div className="dialog-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className={`dialog${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={labelledBy ?? tid} ref={ref} tabIndex={-1}>
-        <div className="dialog-head">
-          <h2 id={tid}>{title}</h2>
-          {description && <p className="dialog-desc">{description}</p>}
-        </div>
-        {children && <div className="dialog-body">{children}</div>}
-        {footer && <div className="dialog-foot">{footer}</div>}
+  const did = useId();
+  return (
+    <Modal part="dialog" onClose={onClose} className={wide ? 'wide' : undefined} labelledBy={labelledBy ?? tid} describedBy={description ? did : undefined}>
+      <div className="dialog-head" data-part="head">
+        <h2 id={tid}>{title}</h2>
+        {description && <p className="dialog-desc" id={did}>{description}</p>}
       </div>
-    </div>,
-    document.body,
+      {children && <div className="dialog-body" data-part="body">{children}</div>}
+      {footer && <div className="dialog-foot" data-part="footer">{footer}</div>}
+    </Modal>
   );
 }
-
 /** Confirm dialog with optional password re-auth. `onConfirm` may throw; its error shows inline. */
 export function ConfirmDialog({ title, description, confirmLabel, cancelLabel = 'Cancel', danger, password, passwordLabel = 'Confirm with your password', onConfirm, onClose, children }: {
   title: ReactNode; description?: ReactNode; confirmLabel: string; cancelLabel?: string; danger?: boolean; password?: boolean; passwordLabel?: ReactNode;

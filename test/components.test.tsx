@@ -1,8 +1,8 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ActionMenu, Board, Calendar, DatePicker, Dialog, MenuItem, SegmentedControl, type DateRange } from '../src/index.js';
+import { ActionMenu, Board, Calendar, CommandPalette, ConfirmDialog, DatePicker, Dialog, MenuItem, SegmentedControl, type DateRange } from '../src/index.js';
 
 /** Exact accessible name of a December 2026 day button, e.g. "Friday, 18 December 2026". */
 const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -10,11 +10,76 @@ const day = (n: number) => new Date(Date.UTC(2026, 11, n)).toLocaleDateString('e
 const TODAY = '2026-12-16';
 
 describe('Dialog', () => {
-  it('moves focus inside and closes on Escape', async () => {
+  it('moves focus inside, closes on Escape and returns focus', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false);
+      return <>
+        <button type="button" onClick={() => setOpen(true)}>Edit</button>
+        {open && <Dialog title="Edit client" description="Name and currency" onClose={() => setOpen(false)}><input aria-label="Name" /></Dialog>}
+      </>;
+    }
+    render(<Host />);
+    const opener = screen.getByRole('button', { name: 'Edit' });
+    await userEvent.click(opener);
+    const dialog = screen.getByRole('dialog', { name: 'Edit client' });
+    expect(dialog.getAttribute('aria-describedby')).toBeTruthy();
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('Name')));
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(opener));
+  });
+
+  it('closes on a backdrop click but not on a click inside', async () => {
     const onClose = vi.fn();
     render(<Dialog title="Edit" onClose={onClose}><input aria-label="Name" /></Dialog>);
-    expect(screen.getByRole('dialog', { name: 'Edit' })).toBeTruthy();
-    expect(document.activeElement).toBe(screen.getByLabelText('Name'));
+    await userEvent.click(screen.getByLabelText('Name'));
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.click(document.querySelector('.dialog-viewport')!);
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('confirms, showing an error the action throws', async () => {
+    const onClose = vi.fn();
+    const onConfirm = vi.fn().mockRejectedValueOnce(new Error('Wrong password')).mockResolvedValueOnce(undefined);
+    render(<ConfirmDialog title="Delete client" confirmLabel="Delete" danger password onConfirm={onConfirm} onClose={onClose} />);
+    const confirm = screen.getByRole('button', { name: 'Delete' });
+    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    await userEvent.type(screen.getByLabelText(/password/i), 'hunter2');
+    await userEvent.click(confirm);
+    expect(await screen.findByText('Wrong password')).toBeTruthy();
+    await userEvent.click(confirm);
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+    expect(onConfirm).toHaveBeenLastCalledWith('hunter2');
+  });
+});
+
+describe('CommandPalette', () => {
+  it('filters, moves with arrows and runs the chosen item', async () => {
+    const onClose = vi.fn();
+    const refresh = vi.fn();
+    const theme = vi.fn();
+    render(<CommandPalette onClose={onClose} items={[
+      { label: 'Refresh data', onSelect: refresh },
+      { label: 'Switch theme', keywords: 'dark light', onSelect: theme },
+      { label: 'Sign out', onSelect: vi.fn() },
+    ]} />);
+    const input = screen.getByRole('combobox', { name: 'Search' });
+    await waitFor(() => expect(document.activeElement).toBe(input));
+    await userEvent.type(input, 'dark');
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Switch theme']);
+    await userEvent.clear(input);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(input.getAttribute('aria-activedescendant')).toBe(screen.getAllByRole('option')[1].id);
+    await userEvent.keyboard('{Enter}');
+    expect(theme).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it('closes on Escape once', async () => {
+    const onClose = vi.fn();
+    render(<CommandPalette onClose={onClose} items={[]} />);
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('combobox')));
     await userEvent.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalledOnce();
   });
