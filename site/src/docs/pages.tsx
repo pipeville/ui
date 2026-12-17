@@ -808,9 +808,10 @@ export const PAGES: DocPage[] = [
     summary: 'Small helpers every app needed its own copy of. useAction keeps busy and error state for anything the user starts, so a view has no try/catch or busy flags of its own; useSearch is on the SearchInput page.',
     examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }],
     props: [
-      { name: 'useAction(fn)', rows: [
+      { name: 'useAction(fn, feedback?)', rows: [
         ['fn', '(...args) => Promise<R> | R', '—', 'The action. Always the latest one is called.'],
         ['returns', '{ run, busy, error, reset }', '', '`run(...args)` resolves to the result, or undefined when fn threw (then `error` holds it).'],
+        ['feedback', '{ success?, error? }', '—', "Toasts: `success` text (or (result, ...args) => text), `error: true` for the error message or text of your own. E.g. useAction(api.remove, { success: 'Deleted', error: true })."],
       ] },
       { name: 'cx(...classes)', rows: [['classes', '(string | false | null | undefined)[]', '', 'Joins the truthy ones into a class name.']] },
       { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },

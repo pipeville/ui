@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useToast } from './components/Toast.js';
+import { useUI } from './provider.js';
 
 /**
  * A keyboard shortcut on the whole page. Plain keys ("n") are ignored while typing in a field and when a
@@ -81,28 +83,48 @@ export interface Action<A extends unknown[], R> {
   reset: () => void;
 }
 
+export interface ActionFeedback<A extends unknown[], R> {
+  /** A toast after it worked: text, or a function of the result and arguments (return '' for none). */
+  success?: string | ((result: R, ...args: A) => string);
+  /** A toast when it fails: true for the error message, text for your own, false for none (default false). */
+  error?: boolean | string;
+}
+
 /**
  * Busy and error state for something the user starts: a submit, a save, a verify. Wraps an async
  * function so a view doesn't keep its own `busy` / `error` / try-catch:
  * `const save = useAction(api.save); <Button busy={save.busy} onClick={() => save.run(form)}>`.
+ * `feedback` adds toasts so every save and delete answers the same way:
+ * `useAction(api.remove, { success: 'Deleted', error: true })`. The error stays in `error` either way.
  */
-export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R> | R): Action<A, R> {
+export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R> | R, feedback?: ActionFeedback<A, R>): Action<A, R> {
   const fnRef = useRef(fn);
-  useEffect(() => { fnRef.current = fn; });
+  const fbRef = useRef(feedback);
+  useEffect(() => { fnRef.current = fn; fbRef.current = feedback; });
+  const toast = useToast();
+  const { errorMessage } = useUI();
+  const msgRef = useRef(errorMessage);
+  useEffect(() => { msgRef.current = errorMessage; });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const run = useCallback(async (...args: A) => {
     setBusy(true);
     setError(null);
     try {
-      return await fnRef.current(...args);
+      const result = await fnRef.current(...args);
+      const ok = fbRef.current?.success;
+      const text = typeof ok === 'function' ? ok(result, ...args) : ok;
+      if (text) toast(text, 'ok');
+      return result;
     } catch (e) {
       setError(e);
+      const err = fbRef.current?.error;
+      if (err) toast(typeof err === 'string' ? err : msgRef.current(e), 'err');
       return undefined;
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [toast]);
   const reset = useCallback(() => setError(null), []);
   return { run, busy, error, reset };
 }

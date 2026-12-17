@@ -107,3 +107,18 @@ it('Disclosure remembers its open state', () => {
   const again = render(<Disclosure summary="More" remember="t">Body</Disclosure>);
   expect(again.container.querySelector('details')!.open).toBe(true);
 });
+
+describe('useAction feedback', () => {
+  it('toasts on success and on failure when asked', async () => {
+    const { ToastProvider, useAction: ua } = await import('../src/index.js');
+    const { renderHook, act } = await import('@testing-library/react');
+    const wrapper = ({ children }: { children: React.ReactNode }) => <ToastProvider>{children}</ToastProvider>;
+    const ok = renderHook(() => ua(async (n: number) => n * 2, { success: (r) => `Got ${r}` }), { wrapper });
+    await act(async () => { await ok.result.current.run(2); });
+    expect((await screen.findAllByText('Got 4')).length).toBeGreaterThan(0);
+    const bad = renderHook(() => ua(async () => { throw new Error('nope'); }, { error: true }), { wrapper });
+    await act(async () => { await bad.result.current.run(); });
+    expect((await screen.findAllByText('nope')).length).toBeGreaterThan(0);
+    expect(bad.result.current.error).toBeInstanceOf(Error);
+  });
+});

@@ -10,7 +10,7 @@ export {
 } from './theming.js';
 export { porcelain, dusk, themes, type ThemeName } from './themes.js';
 export * from './icons.js';
-export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action } from './hooks.js';
+export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action, type ActionFeedback } from './hooks.js';
 
 // Buttons
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button.js';
