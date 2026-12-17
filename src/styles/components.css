@@ -604,6 +604,30 @@ button.pv-bar-list-row:focus-visible { outline: 2px solid var(--accent); outline
 .pv-tl-actions { flex: none; margin-left: auto; }
 .pv-tl-day { padding: 14px 18px 4px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--faint); }
 
+/* ---------- JsonView ---------- */
+:where(:root) {
+  --json-key-width: minmax(110px, 180px);
+  --json-row-pad: 5px 0;
+  --json-indent: 14px;
+  --json-raw-max-height: 520px;
+}
+.pv-json { display: flex; flex-direction: column; font-size: var(--text-sm); }
+.pv-json-row { display: grid; grid-template-columns: var(--json-key-width) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: var(--json-row-pad); border-bottom: 1px solid var(--json-divider, var(--divider)); }
+.pv-json-group { padding: var(--json-row-pad); border-bottom: 1px solid var(--json-divider, var(--divider)); }
+.pv-json > :last-child, .pv-json-nested > :last-child { border-bottom: 0; }
+.pv-json-key { overflow: hidden; color: var(--json-key, var(--muted)); text-overflow: ellipsis; white-space: nowrap; }
+summary.pv-json-key { cursor: pointer; font-weight: var(--weight-medium); color: var(--text-2); }
+summary.pv-json-key:hover { color: var(--text); }
+.pv-json-nested { margin: 2px 0 0 2px; padding-left: var(--json-indent); border-left: 2px solid var(--json-guide, var(--divider)); }
+.pv-json-val { min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+.pv-json-faint { color: var(--faint); }
+.pv-json-yes { color: var(--ok); }
+.pv-json-num, .pv-json-mono { font-family: var(--font-mono); font-size: var(--text-xs); }
+.pv-json-list { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.pv-json-empty { color: var(--muted); }
+.pv-json-toggle { align-self: flex-end; margin-bottom: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-xs); color: var(--accent); cursor: pointer; }
+.pv-json-raw { max-height: var(--json-raw-max-height); margin: 0; padding: 12px; overflow: auto; border-radius: var(--r-md); background: var(--json-raw-bg, var(--surface-sunk)); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; color: var(--text-2); }
+
 /* ---------- Card footer, clickable rows ---------- */
 .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: auto; padding: 10px 16px 12px; border-top: 1px solid var(--divider); font-size: var(--text-xs); color: var(--faint); }
 .tr.click { cursor: pointer; }

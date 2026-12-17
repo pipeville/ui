@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { ISearch } from '../icons.js';
 import { cx } from '../provider.js';
 
@@ -65,10 +65,36 @@ export function Checkbox({ children, description, className, ...rest }: Omit<Inp
   );
 }
 
-/** Collapsed extra content behind a muted summary line ("Advanced", "Raw JSON"). Native <details>, so it works without JS. */
-export function Disclosure({ summary, open, className, children }: { summary: ReactNode; open?: boolean; className?: string; children: ReactNode }) {
+/** Reads and keeps a Disclosure's open state in localStorage (missing or blocked storage just forgets). */
+function useRemembered(key: string | undefined, initial: boolean) {
+  const [open, setOpen] = useState(() => {
+    if (!key) return initial;
+    try { const v = localStorage.getItem(`pv-disclosure:${key}`); return v == null ? initial : v === '1'; } catch { return initial; }
+  });
+  const set = (next: boolean) => {
+    setOpen(next);
+    if (key) try { localStorage.setItem(`pv-disclosure:${key}`, next ? '1' : '0'); } catch { /* storage blocked */ }
+  };
+  return [open, set] as const;
+}
+
+/**
+ * Collapsed extra content behind a muted summary line ("Advanced", "Raw JSON"). Native <details>, so it works
+ * without JS. `remember` keeps it open or closed across visits under that key; `onToggle` reports changes.
+ */
+export function Disclosure({ summary, open, remember, onToggle, className, children }: {
+  summary: ReactNode;
+  /** Open at first (or, with remember, until the person toggles it). */
+  open?: boolean;
+  /** A key to keep the open state under in localStorage, e.g. "event-raw-json". */
+  remember?: string;
+  onToggle?: (open: boolean) => void;
+  className?: string; children: ReactNode;
+}) {
+  const [isOpen, setOpen] = useRemembered(remember, !!open);
   return (
-    <details className={cx('disclosure', className)} open={open}>
+    <details className={cx('disclosure', className)} open={remember ? isOpen : open}
+      onToggle={(e) => { const next = e.currentTarget.open; if (remember && next !== isOpen) setOpen(next); onToggle?.(next); }}>
       <summary>{summary}</summary>
       <div className="disclosure-body">{children}</div>
     </details>

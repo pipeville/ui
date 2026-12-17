@@ -198,6 +198,10 @@ export type ComponentTokenName =
   | '--tl-gap'
   | '--tl-marker-width'
   | '--tl-dot-size'
+  | '--json-key-width'
+  | '--json-row-pad'
+  | '--json-indent'
+  | '--json-raw-max-height'
   | '--popover-width'
   | '--popover-form-width'
   | '--popover-pad'
@@ -447,6 +451,10 @@ export type ComponentTokenName =
   | '--tl-divider'
   | '--tl-dot'
   | '--tl-rail'
+  | '--json-divider'
+  | '--json-key'
+  | '--json-guide'
+  | '--json-raw-bg'
   | '--table-row-hover-bg'
   | '--popover-radius'
   | '--popover-shadow'
@@ -753,6 +761,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--tl-gap", "tier": "component", "group": "tl", "value": "10px" },
   { "name": "--tl-marker-width", "tier": "component", "group": "tl", "value": "28px" },
   { "name": "--tl-dot-size", "tier": "component", "group": "tl", "value": "6px" },
+  { "name": "--json-key-width", "tier": "component", "group": "json", "value": "minmax(110px, 180px)" },
+  { "name": "--json-row-pad", "tier": "component", "group": "json", "value": "5px 0" },
+  { "name": "--json-indent", "tier": "component", "group": "json", "value": "14px" },
+  { "name": "--json-raw-max-height", "tier": "component", "group": "json", "value": "520px" },
   { "name": "--popover-width", "tier": "component", "group": "popover", "value": "220px" },
   { "name": "--popover-form-width", "tier": "component", "group": "popover", "value": "280px" },
   { "name": "--popover-pad", "tier": "component", "group": "popover", "value": "6px" },
@@ -1002,6 +1014,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--tl-divider", "tier": "component", "group": "tl", "fallback": "var(--divider)" },
   { "name": "--tl-dot", "tier": "component", "group": "tl", "fallback": "var(--border-strong)" },
   { "name": "--tl-rail", "tier": "component", "group": "tl", "fallback": "var(--border-strong)" },
+  { "name": "--json-divider", "tier": "component", "group": "json", "fallback": "var(--divider)" },
+  { "name": "--json-key", "tier": "component", "group": "json", "fallback": "var(--muted)" },
+  { "name": "--json-guide", "tier": "component", "group": "json", "fallback": "var(--divider)" },
+  { "name": "--json-raw-bg", "tier": "component", "group": "json", "fallback": "var(--surface-sunk)" },
   { "name": "--table-row-hover-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--popover-radius", "tier": "component", "group": "popover", "fallback": "var(--r-lg)" },
   { "name": "--popover-shadow", "tier": "component", "group": "popover", "fallback": "var(--shadow-pop)" },

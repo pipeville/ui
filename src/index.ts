@@ -71,3 +71,5 @@ export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, u
 // Data bits moved in from the apps (v0.7)
 export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type MeterTone, type BarListItem, type StackedBarPart } from './components/bars.js';
 export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';
+export { JsonView, humanKey } from './components/JsonView.js';
+export { QueryView, type QueryLike } from './components/QueryView.js';

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { BarList, Heatmap, Meter, MeterStat, meterTone, StackedBar, Timeline, TimelineItem } from '../src/index.js';
+import { BarList, Disclosure, Heatmap, JsonView, QueryView, Meter, MeterStat, meterTone, StackedBar, Timeline, TimelineItem } from '../src/index.js';
 
 describe('meterTone', () => {
   it('is ok, warn from 80%, bad at the limit (warn when going over is allowed), off without a value', () => {
@@ -62,4 +62,48 @@ it('Timeline lists entries with their title, meta and time', () => {
   expect(screen.getByRole('list', { name: 'Activity' })).toBeTruthy();
   expect(screen.getByText('logged a call · 2 h ago')).toBeTruthy();
   expect(screen.getByText('Body')).toBeTruthy();
+});
+
+describe('JsonView', () => {
+  it('shows keys as words, booleans as yes/no, and collapses deep groups', () => {
+    const { container } = render(<JsonView value={{ clientId: 'x', remember: true, a: { b: { c: 1 } } }} collapseFrom={2} />);
+    expect(screen.getByText('client id')).toBeTruthy();
+    expect(screen.getByText('yes')).toBeTruthy();
+    const groups = container.querySelectorAll('details.pv-json-group');
+    expect((groups[0] as HTMLDetailsElement).open).toBe(true);
+    expect((groups[1] as HTMLDetailsElement).open).toBe(false);
+  });
+  it('toggles to the raw JSON', () => {
+    render(<JsonView value={{ a: 1 }} raw />);
+    fireEvent.click(screen.getByRole('button', { name: 'Show JSON' }));
+    expect(screen.getByText(/"a": 1/)).toBeTruthy();
+  });
+});
+
+describe('QueryView', () => {
+  const kids = (d: string[]) => <p>{d.join(',')}</p>;
+  it('shows loading, error with retry, empty and data', () => {
+    const refetch = vi.fn();
+    const { rerender } = render(<QueryView query={{ data: undefined, error: null, isPending: true }} loading={<p>loading</p>}>{kids}</QueryView>);
+    expect(screen.getByText('loading')).toBeTruthy();
+    rerender(<QueryView query={{ data: undefined, error: new Error('boom'), isPending: false, refetch }}>{kids}</QueryView>);
+    fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+    expect(refetch).toHaveBeenCalled();
+    rerender(<QueryView query={{ data: [], error: null, isPending: false }} empty="Nothing">{kids}</QueryView>);
+    expect(screen.getByText('Nothing')).toBeTruthy();
+    rerender(<QueryView query={{ data: ['a', 'b'], error: new Error('stale'), isPending: false }}>{kids}</QueryView>);
+    expect(screen.getByText('a,b')).toBeTruthy();
+  });
+});
+
+it('Disclosure remembers its open state', () => {
+  localStorage.removeItem('pv-disclosure:t');
+  const { container, unmount } = render(<Disclosure summary="More" remember="t">Body</Disclosure>);
+  const d = container.querySelector('details')!;
+  d.open = true;
+  fireEvent(d, new Event('toggle'));
+  expect(localStorage.getItem('pv-disclosure:t')).toBe('1');
+  unmount();
+  const again = render(<Disclosure summary="More" remember="t">Body</Disclosure>);
+  expect(again.container.querySelector('details')!.open).toBe(true);
 });
