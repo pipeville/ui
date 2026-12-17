@@ -161,6 +161,16 @@ export function ThemingPage() {
   return (
     <>
       <section className="sb-section">
+        <h2 className="sb-h2">One-line theme knobs</h2>
+        <p className="sb-p">A few tokens change a trait across every component at once. Each is read through the component tokens, so a component token still wins where set.</p>
+        <ul className="sb-p">
+          <li><code>--font-display</code>: headings, page titles and stat numbers (body text keeps <code>--font-sans</code>).</li>
+          <li><code>--control-radius</code>: buttons, inputs, selects and filter triggers, apart from <code>--r-*</code> on cards; pill controls on square cards, or the reverse.</li>
+          <li><code>--label-font</code>, <code>--label-transform</code>, <code>--label-tracking</code>: form labels, stat labels and eyebrows (e.g. small caps labels with <code>uppercase</code> and <code>0.06em</code>).</li>
+          <li><code>--focus-width</code>, <code>--focus-color</code>, <code>--focus-offset</code>: the keyboard focus ring everywhere.</li>
+        </ul>
+      </section>
+      <section className="sb-section">
         <h2 className="sb-h2">Built-in themes: Porcelain and Dusk</h2>
         <p className="sb-p">The kit ships two complete themes, both in light and dark. <b>Porcelain</b> is the default: quiet neutrals, a blue accent, Inter, hairline borders. <b>Dusk</b> is indigo and lavender with coral for alerts, Manrope, pill-shaped controls and cards told apart by tone and shadow instead of borders. Dusk sets its own palette, radii, shadows, type weights and component tokens; it is not a colour swap.</p>
         <p className="sb-p">Use <code>dusk</code> as the app theme, or start your own theme from either one with <code>extends</code>. <code>porcelain</code> as a theme object resets every token Dusk changes, so it can bring Porcelain back inside a Dusk subtree. <code>themes</code> lists both by name, for pickers. The switch at the top of the sidebar shows this whole site in either theme.</p>

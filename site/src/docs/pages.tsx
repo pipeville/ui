@@ -171,8 +171,8 @@ export const PAGES: DocPage[] = [
     props: [{ name: 'Fieldset', rows: [['legend', 'ReactNode', '—', 'Required. The label.'], ['hint', 'ReactNode', '—', 'Muted text under the controls.'], ['className', 'string', '—', ''], children] }] },
   { slug: 'disclosure', title: 'Disclosure', group: 'Forms', imports: ['Disclosure'],
     summary: 'Extra content folded behind a muted summary line: advanced form options, raw JSON, a data table under a chart.',
-    examples: [{ id: 'form/DisclosureExample', title: 'Advanced options' }],
-    props: [{ name: 'Disclosure', rows: [['summary', 'ReactNode', '—', 'Required. The always-visible line.'], ['open', 'boolean', 'false', 'Start expanded.'], ['className', 'string', '—', ''], children] }] },
+    examples: [{ id: 'form/DisclosureExample', title: 'Advanced options' }, { id: 'insight/DisclosureRemember', title: 'Remembered', description: '`remember` keeps it open (or closed) after a reload.' }],
+    props: [{ name: 'Disclosure', rows: [['summary', 'ReactNode', '—', 'Required. The always-visible line.'], ['open', 'boolean', 'false', 'Start expanded.'], ['remember', 'string', '—', 'Keeps the open state in localStorage under this key, across visits.'], ['onToggle', '(open: boolean) => void', '—', ''], ['className', 'string', '—', ''], children] }] },
   { slug: 'switch', title: 'Switch', group: 'Forms', imports: ['Switch'],
     summary: 'An on/off toggle for settings that apply right away. It is a checkbox with role="switch" underneath.',
     examples: [{ id: 'form/Switches', title: 'Switch in a row' }],
@@ -351,14 +351,25 @@ export const PAGES: DocPage[] = [
       { name: 'Skeleton', rows: [['w', 'number | string', "'100%'", 'Width.'], ['h', 'number', '14', 'Height in px.'], ['round', 'boolean', 'false', 'A circle, for an avatar placeholder.'], ['card', 'boolean', 'false', 'A card’s corner radius, in place of a whole card.'], ['style', 'CSSProperties', '—', 'Other one-off sizing.']] },
       { name: 'SkeletonRows', rows: [['rows', 'number', '4', ''], ['pad', 'string', "'12px 18px'", 'Row padding, to match the real rows.']] },
     ] },
+  { slug: 'query-view', title: 'QueryView', group: 'Feedback', imports: ['QueryView'],
+    summary: 'Loading, failed (with Try again), empty and data states of a query in one component, instead of the same if/else in every view. Takes a TanStack Query result as is. A failed refetch keeps showing the data it has.',
+    examples: [{ id: 'insight/QueryViewExample', title: 'Every state', description: 'Switch the state to see each one. In an app, pass `useQuery(…)` straight in.' }],
+    props: [{ name: 'QueryView<T>', rows: [
+      ['query', '{ data, error, isPending, refetch? }', '—', 'Required. A TanStack Query result fits.'],
+      ['children', '(data: T) => ReactNode', '—', 'Required.'],
+      ['loading', 'ReactNode', '<SkeletonRows />', ''], ['empty', 'ReactNode', '—', 'Shown when the data is empty; a string becomes an Empty. Leave out to render children anyway.'],
+      ['isEmpty', '(data: T) => boolean', 'empty array or null', ''], ['errorTitle', 'ReactNode', "\"Couldn't load this\"", ''],
+    ] }] },
   { slug: 'empty', title: 'Empty & LoadError', group: 'Feedback', imports: ['Empty', 'LoadError'],
     summary: 'Empty states for lists, and the same shape for a failed load with a retry.',
     examples: [
       { id: 'feedback/EmptyStates', title: 'Empty' },
       { id: 'feedback/LoadErrors', title: 'LoadError', description: 'Retry calls your loader again.' },
+      { id: 'insight/EmptySizes', title: 'Sizes', description: '`size="sm"` inline, default in a card, `size="lg"` for a whole page.' },
     ],
     props: [
       { name: 'Empty', rows: [['title', 'ReactNode', '—', 'Bold line. Leave it out for a single muted line (“Nothing collected yet.”).'], ['icon', 'ReactNode', '—', 'Shown in a soft tile.'], ['action', 'ReactNode', '—', 'A button under the text.'], children] },
+      { name: 'Empty size', rows: [['size', "'sm' | 'lg'", '—', 'sm: one line inside a card or table; lg: a whole empty page. Tokens --empty-sm-pad, --empty-lg-pad, --empty-lg-icon-size.']] },
       { name: 'LoadError', rows: [['error', 'unknown', '—', 'Formatted with errorMessage.'], ['onRetry', '() => void', '—', 'Shows a "Try again" button.'], ['title', 'ReactNode', "\"Couldn't load this\"", '']] },
     ] },
 
@@ -704,6 +715,95 @@ export const PAGES: DocPage[] = [
         ['--chart-1 … , --chart-tick, --chart-grid, --chart-axis, --chart-cursor, --chart-tip-*', 'CSS', '', 'Shared with the chart pieces.'],
       ] },
     ] },
+  { slug: 'bar-list', title: 'BarList', group: 'Data & charts', imports: ['BarList'],
+    summary: 'Ranked rows with a proportional bar behind each: top pages, sources, referrers. With onSelect every row is a button (to filter by it) and `active` marks the picked one.',
+    examples: [
+      { id: 'insight/BarListExample', title: 'Clickable, with shares', description: '`share` is the bar length against the longest row; `pct` a second figure; `mono` for paths.' },
+      { id: 'insight/BarListNeutral', title: 'Neutral bars with swatches', description: '`tone="neutral"` for lists that are not the main measure; `color` adds a swatch.' },
+    ],
+    props: [
+      { name: 'BarList', rows: [
+        ['items', 'BarListItem[]', '—', 'Required. `{ key, label, value, share, pct?, sub?, color?, title? }`.'],
+        ['onSelect', '(key) => void', '—', 'Rows become buttons (aria-pressed).'], ['active', 'string | null', '—', ''],
+        ['tone', "'accent' | 'neutral'", "'accent'", ''], ['mono', 'boolean', 'false', ''], ['max', 'number', '—', 'Max height in px, then it scrolls.'],
+        ['label', 'string', '—', 'Accessible name of the list.'], ['empty', 'ReactNode', '—', 'Shown when items is empty.'],
+      ] },
+      { name: 'Tokens', rows: [['--barlist-row-height, --barlist-pad-x, --barlist-bar-inset, --barlist-gap, --barlist-value-width, --barlist-bar, --barlist-bar-hover, --barlist-bar-neutral, --barlist-bar-radius', 'CSS', '34px, 16px, 4px, 12px, 56px, --accent-soft, --accent-border, --surface-3, --r-xs', 'Parts: data-part bar; data-state active on the li.']] },
+    ] },
+  { slug: 'meter', title: 'Meter', group: 'Data & charts', imports: ['Meter', 'MeterStat', 'meterTone'],
+    summary: 'A usage or progress bar with a tone, and MeterStat: the bar with its name, figures and a note, for plan limits, quotas and disk use.',
+    examples: [{ id: 'insight/Meters', title: 'Plan limits and inline meters', description: 'MeterStat picks its tone from the share (meterTone: warn from 80%, bad at 100%). A Meter without `label` is decorative.' }],
+    props: [
+      { name: 'Meter', rows: [
+        ['value', 'number | null', '—', 'Required.'], ['max', 'number', '1', ''], ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'off'", "'accent'", ''],
+        ['label', 'string', '—', 'Makes it a role="meter"; leave it out when figures beside it say it.'], ['size', "'sm'", '—', 'Thin, for table cells.'],
+      ] },
+      { name: 'MeterStat', rows: [
+        ['label', 'ReactNode', '—', 'Required.'], ['value', 'ReactNode', '—', 'Required. The used amount as shown.'], ['bar', '{ value, max }', '—', 'Required.'],
+        ['limit', 'ReactNode', '—', 'After the value, e.g. "/ 100k today".'], ['badge', 'ReactNode', '—', 'Top right, e.g. a Pill.'], ['tone', 'MeterTone', 'meterTone(value / max)', ''], ['note', 'ReactNode', '—', ''],
+      ] },
+      { name: 'meterTone(share, opts?)', rows: [['opts', '{ warnAt?: number; hardLimit?: boolean }', '0.8, true', "Over 1 is 'bad', or 'warn' when going over is allowed (billed)."]] },
+      { name: 'Tokens', rows: [['--meter-height, --meter-sm-height, --meter-radius, --meter-track, --meter-fill, --meter-ok, --meter-warn, --meter-bad, --meter-off, --meter-stat-value-size', 'CSS', '6px, 4px, 999px, --surface-3, --accent, …', 'data-tone on .meter.']] },
+    ] },
+  { slug: 'stacked-bar', title: 'StackedBar', group: 'Data & charts', imports: ['StackedBar', 'Swatch'],
+    summary: 'Shares of a whole in one bar, parted by a thin surface gap, with a legend of shares and values. Swatch is the colour square it (and any legend) uses.',
+    examples: [{ id: 'insight/StackedBars', title: 'Device split and audit results', description: 'Colours default to the series colours; give status colours only for status meanings.' }],
+    props: [
+      { name: 'StackedBar', rows: [
+        ['parts', '{ key, label, value, color? }[]', '—', 'Required, in order.'], ['label', 'string', '—', 'Required; each share is read out after it.'],
+        ['format', '(v) => string', 'toLocaleString', ''], ['legend', 'boolean', 'true', ''], ['size', "'sm' | 'lg'", '—', '6px or 16px; 10px by default.'],
+      ] },
+      { name: 'Swatch', rows: [['color', 'string', '—', 'Required.'], ['shape', "'square' | 'dot'", "'square'", '']] },
+      { name: 'Tokens', rows: [['--stacked-height, --stacked-gap, --stacked-radius, --swatch-size, --swatch-radius', 'CSS', '10px, 2px, 999px, 8px, 2px', 'Parts: data-part segment.']] },
+    ] },
+  { slug: 'heatmap', title: 'Heatmap', group: 'Data & charts', imports: ['Heatmap'],
+    summary: 'A grid of cells shaded on the theme ramp (--ramp-1…5; --ramp-0 for zero), with row labels, a few column labels and a Fewer/More key. Every cell has a tooltip.',
+    examples: [{ id: 'insight/HeatmapExample', title: 'Visitors by weekday and hour' }],
+    props: [
+      { name: 'Heatmap', rows: [
+        ['values', 'number[][]', '—', 'Required. values[row][col].'], ['rows / cols', 'string[]', '—', 'Required. Names, used in labels and tooltips.'], ['label', 'string', '—', 'Required.'],
+        ['describe', '(value, row, col) => string', '"Mon 14 · 120"', 'Cell tooltip.'], ['colTicks', 'number[]', '5 spread evenly', 'Column indexes to label.'],
+        ['legend', '[ReactNode, ReactNode] | false', "['Fewer', 'More']", ''], ['loading', 'boolean', 'false', 'Empty cells while values load.'],
+      ] },
+      { name: 'Tokens', rows: [['--heat-cell-height, --heat-gap, --heat-label-width, --heat-radius, --heat-empty', 'CSS', '20px, 3px, 34px, 3px, --surface-3', 'Cells carry data-level 0–5.']] },
+    ] },
+  { slug: 'timeline', title: 'Timeline', group: 'Data & charts', imports: ['Timeline', 'TimelineItem', 'TimelineDay'],
+    summary: 'A feed of what happened: notes, recorded changes, deploys, audit events, monitor history. Entries have a marker (an Avatar, an icon, or a toned dot), a title, a meta line with the time, a body and actions. `rail` joins the markers with a line.',
+    examples: [
+      { id: 'insight/TimelineExample', title: 'Activity feed', description: 'Full entries with an avatar and actions; `compact` one-line entries for recorded changes; TimelineDay groups by date.' },
+      { id: 'insight/TimelineRail', title: 'History with a rail', description: '`rail` and toned dots for a status history.' },
+    ],
+    props: [
+      { name: 'Timeline', rows: [['label', 'string', '—', 'Required.'], ['rail', 'boolean', 'false', '']] },
+      { name: 'TimelineItem', rows: [
+        ['marker', 'ReactNode', 'a dot', 'Avatar or icon.'], ['tone', "'default' | 'accent' | 'ok' | 'warn' | 'bad'", "'default'", 'Colours the dot.'],
+        ['compact', 'boolean', 'false', 'One line.'], ['title / meta / time', 'ReactNode', '—', ''], ['actions', 'ReactNode', '—', 'Right side, e.g. an ActionMenu.'], ['children', 'ReactNode', '—', 'The body; line breaks kept.'],
+      ] },
+      { name: 'Tokens', rows: [['--tl-pad, --tl-compact-pad, --tl-gap, --tl-marker-width, --tl-dot-size, --tl-dot, --tl-rail, --tl-divider', 'CSS', '12px 18px, 8px 18px, 10px, 28px, 6px, --border-strong, --border, --divider', 'data-tone on .tl-item.']] },
+    ] },
+  { slug: 'tree-rows', title: 'TreeRows', group: 'Lists & tables', imports: ['TreeRows'],
+    summary: 'Nested rows inside a Table: parents get an expand toggle in their first cell and their children are indented under them. Hosts with their containers, zones with their records.',
+    examples: [{ id: 'insight/TreeRowsExample', title: 'Resources by host', description: '`defaultExpanded` opens some at first (`true` for all); `expanded` + `onExpandedChange` control it.' }],
+    props: [
+      { name: 'TreeRows<T>', rows: [
+        ['items', 'T[]', '—', 'Required. Top-level rows.'], ['getId', '(item) => string', '—', 'Required.'], ['getChildren', '(item) => T[] | undefined', '—', 'Required.'],
+        ['renderCells', '(item, { depth, hasChildren, expanded }) => ReactNode[]', '—', 'Required. The first cell gets the toggle and indent.'],
+        ['defaultExpanded', 'string[] | true', '[]', ''], ['expanded / onExpandedChange', 'string[] / (ids) => void', '—', 'Controlled.'],
+        ['rowProps', '(item, ctx) => { onClick?, dim?, className? }', '—', ''],
+      ] },
+      { name: 'Tokens', rows: [['--tree-indent, --tree-child-bg', 'CSS', '20px, transparent', 'Rows carry data-depth and aria-level.']] },
+    ] },
+  { slug: 'json-view', title: 'JsonView', group: 'Data & charts', imports: ['JsonView', 'humanKey'],
+    summary: 'A JSON payload as people read it: keys as words on the left, values on the right, nested objects indented and collapsible. Strings without quotes, lists of plain values as chips, yes/no for booleans, timestamps also in local time. `raw` adds a toggle to the JSON text.',
+    examples: [{ id: 'insight/JsonViewExample', title: 'An audit event payload', description: '`collapseFrom={2}` starts deeper groups closed; `raw` adds Show JSON.' }],
+    props: [
+      { name: 'JsonView', rows: [
+        ['value', 'unknown', '—', 'Required.'], ['keys', "'human' | 'raw'", "'human'", '"client id" or clientId.'], ['collapseFrom', 'number', '—', 'Depth from which groups start closed.'],
+        ['raw', 'boolean', 'false', 'Show JSON toggle.'], ['empty', 'ReactNode', "'No data.'", ''],
+      ] },
+      { name: 'humanKey(k)', rows: [['k', 'string', '', 'intervalSeconds → "interval seconds", client_id → "client id".']] },
+      { name: 'Tokens', rows: [['--json-key-width, --json-row-pad, --json-indent, --json-raw-max-height, --json-divider, --json-key, --json-guide, --json-raw-bg', 'CSS', 'minmax(110px, 180px), 5px 0, 14px, 520px, --divider, --muted, --divider, --surface-sunk', '']] },
+    ] },
   { slug: 'chart-pieces', title: 'Chart pieces', group: 'Data & charts', imports: ['ChartTooltip', 'ChartLegend', 'ChartEmpty', 'Sparkline', 'chartStyle', 'niceMax'],
     summary: 'The parts every chart shares, so the Charts entry, your own recharts charts and hand-drawn SVG charts look the same. Series colours are tokens: --chart-1, --chart-2, --chart-bad and their -fill / -active variants, plus --ramp-0…5 for heatmaps.',
     examples: [{ id: 'data/ChartPieces', title: 'Legend, tooltips, sparkline, empty state' }],
@@ -722,9 +822,10 @@ export const PAGES: DocPage[] = [
     summary: 'Small helpers every app needed its own copy of. useAction keeps busy and error state for anything the user starts, so a view has no try/catch or busy flags of its own; useSearch is on the SearchInput page.',
     examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }],
     props: [
-      { name: 'useAction(fn)', rows: [
+      { name: 'useAction(fn, feedback?)', rows: [
         ['fn', '(...args) => Promise<R> | R', '—', 'The action. Always the latest one is called.'],
         ['returns', '{ run, busy, error, reset }', '', '`run(...args)` resolves to the result, or undefined when fn threw (then `error` holds it).'],
+        ['feedback', '{ success?, error? }', '—', "Toasts: `success` text (or (result, ...args) => text), `error: true` for the error message or text of your own. E.g. useAction(api.remove, { success: 'Deleted', error: true })."],
       ] },
       { name: 'cx(...classes)', rows: [['classes', '(string | false | null | undefined)[]', '', 'Joins the truthy ones into a class name.']] },
       { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },
@@ -736,12 +837,13 @@ export const PAGES: DocPage[] = [
 
   { slug: 'filters', title: 'Filter bar', group: 'Lists & tables',
     imports: ['FilterBar', 'FilterSearch', 'FilterSelect', 'FilterSegment', 'FilterDateRange', 'FilterToggle', 'FilterTokens', 'AddFilter', 'ActiveFilters', 'FilterEmpty', 'filterChips',
-      'useFilters', 'filter', 'urlFilterStore', 'memoryFilterStore', 'resolveRange', 'rangeValue', 'filterRangePresets'],
+      'useFilters', 'filter', 'urlFilterStore', 'memoryFilterStore', 'resolveRange', 'rangeValue', 'filterRangePresets', 'SavedViews', 'useSavedViews', 'localViewStore'],
     summary: 'Everything a list page needs to filter: typed filter state kept in the URL (useFilters), the bar that lays it out, one control per kind of filter, applied filters as chips, and the no-results state.',
     examples: [
       { id: 'filters/EventsBar', title: 'A full filter bar', description: 'Search, tabs, a multi-select, a date range, two more filters behind More filters, actions on the right, chips with Clear all and a result count. State comes from `useFilters`; the example keeps it in memory, an app keeps it in the URL.' },
       { id: 'filters/AddFilterChips', title: 'Add filter and chips', description: 'For pages with many possible filters: pick a field, then a value. `allTime={false}` makes the range required.' },
       { id: 'filters/Controls', title: 'Each control on its own', description: 'Every control works without useFilters too: give it a value and onChange.' },
+      { id: 'insight/SavedViewsExample', title: 'Saved views', description: '`useSavedViews(filters, key)` keeps named sets of filters (in localStorage by default, or your API through a ViewStore); `SavedViews` is the menu for the bar\'s actions. Pick Errors and an app, then Views → Save current filters.' },
       { id: 'filters/Narrow', title: 'Narrow bar', description: 'Under 600px of width the filters fold into one Filters button with a count; the panel holds the same controls.' },
     ],
     props: [

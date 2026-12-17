@@ -1,5 +1,5 @@
 // Filter state for list pages: typed fields kept in the address bar (or anywhere else, through a store).
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
 import { rangePresets, type DatePreset, type DateRange, type ISODate } from './dates.js';
 
 /** How one filter field reads from and writes to the URL. Make them with `filter.*`. */
@@ -99,6 +99,10 @@ export interface Filters<S extends FilterSchema> {
   active: ActiveFilter<keyof S & string>[];
   /** How many fields differ from their initial value (for the narrow-screen Filters button). */
   count: number;
+  /** The filters as a query string (only this schema's fields, sorted), e.g. to save as a view. */
+  query: string;
+  /** Sets every field from a query string like `query` (fields it leaves out go back to initial). */
+  load(query: string): void;
 }
 
 /**
@@ -157,6 +161,15 @@ export function useFilters<S extends FilterSchema>(schema: S, options: { store?:
       isFiltered: keys.some((k) => !isInitial(k)),
       active: active as ActiveFilter<keyof S & string>[],
       count: keys.filter((k) => !isInitial(k)).length,
+      query: (() => {
+        const out = new URLSearchParams();
+        for (const k of [...keys].sort()) for (const v of schema[k]!.format(values[k as keyof S])) out.append(k, v);
+        return out.toString();
+      })(),
+      load: (query) => {
+        const params = new URLSearchParams(query);
+        write(Object.fromEntries(keys.map((k) => [k, schema[k]!.parse(params.getAll(k))])));
+      },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values, write]);
@@ -189,3 +202,58 @@ export function rangeValue(range: DateRange, today: ISODate, presets: readonly R
   const p = presets.find((x) => { const r = x.value(today); return r.start === range.start && r.end === range.end; });
   return p ? p.id : `${range.start}..${range.end}`;
 }
+
+// ---- saved views ----
+
+export interface SavedView {
+  id: string;
+  name: string;
+  /** The filters, as Filters.query. */
+  query: string;
+}
+
+/** Where saved views live. The default keeps them in this browser (localStorage); give your API to share them. */
+export interface ViewStore {
+  read(): SavedView[];
+  write(views: SavedView[]): void;
+}
+
+/** Saved views in localStorage under `pv-views:<key>` (blocked storage keeps them for this page only). */
+export function localViewStore(key: string): ViewStore {
+  let memory: SavedView[] = [];
+  return {
+    read: () => { try { return JSON.parse(localStorage.getItem(`pv-views:${key}`) ?? '[]') as SavedView[]; } catch { return memory; } },
+    write: (views) => { memory = views; try { localStorage.setItem(`pv-views:${key}`, JSON.stringify(views)); } catch { /* storage blocked */ } },
+  };
+}
+
+/**
+ * Named sets of filters for a list page: save what's applied now, apply one, rename or delete it.
+ * `current` is the saved view matching the filters exactly, if any.
+ *
+ *   const f = useFilters(schema);
+ *   const views = useSavedViews(f, 'audit');   // or { store: myApiStore }
+ *   <SavedViews views={views} />
+ */
+export function useSavedViews<S extends FilterSchema>(filters: Filters<S>, key: string | { store: ViewStore }) {
+  const store = useMemo(() => (typeof key === 'string' ? localViewStore(key) : key.store), [key]);
+  const [views, setViews] = useState<SavedView[]>(() => store.read());
+  const save = (next: SavedView[]) => { setViews(next); store.write(next); };
+  return {
+    views,
+    current: views.find((v) => v.query === filters.query) ?? null,
+    isFiltered: filters.isFiltered,
+    apply: (id: string) => { const v = views.find((x) => x.id === id); if (v) filters.load(v.query); },
+    /** Saves the filters applied now under `name` (a view with the same name is replaced). */
+    saveCurrent: (name: string) => {
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      const rest = views.filter((v) => v.name.toLowerCase() !== trimmed.toLowerCase());
+      save([...rest, { id: `v${Date.now().toString(36)}`, name: trimmed, query: filters.query }]);
+    },
+    rename: (id: string, name: string) => save(views.map((v) => (v.id === id ? { ...v, name: name.trim() || v.name } : v))),
+    remove: (id: string) => save(views.filter((v) => v.id !== id)),
+    clear: () => filters.clear(),
+  };
+}
+export type SavedViews = ReturnType<typeof useSavedViews>;

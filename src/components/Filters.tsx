@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { formatRange, todayISO, type ISODate } from '../dates.js';
-import { filterRangePresets, rangeValue, resolveRange, type ActiveFilter, type RangePreset } from '../filters.js';
+import { filterRangePresets, rangeValue, resolveRange, type ActiveFilter, type RangePreset, type SavedViews as SavedViewsState } from '../filters.js';
 import { usePopover } from '../hooks.js';
-import { ICheck, IChevronDown, IFunnel, IPlus, IX } from '../icons.js';
+import { ICheck, IChevronDown, IFunnel, IPlus, ITrash, IX } from '../icons.js';
 import { cx } from '../provider.js';
 import { Button } from './Button.js';
 import { Calendar } from './Calendar.js';
@@ -387,5 +387,58 @@ export function FilterEmpty({ title = 'Nothing matches these filters', onClear, 
     <Empty icon={<IFunnel size={18} />} title={title} action={<Button variant="secondary" size="sm" onClick={onClear}>{clearLabel}</Button>}>
       {children ?? 'Remove a filter or widen the range to see more.'}
     </Empty>
+  );
+}
+
+/**
+ * A Views menu for a filter bar: the saved views (pick one to apply it; the matching one is ticked), "Save
+ * current filters…" and deleting the view in use. State comes from useSavedViews. Put it in FilterBar's actions.
+ */
+export function SavedViews({ views, label = 'Views', align = 'end', className }: { views: SavedViewsState; label?: string; align?: 'start' | 'end'; className?: string }) {
+  const pop = usePopover();
+  const [naming, setNaming] = useState(false);
+  const [name, setName] = useState('');
+  const open = (o: boolean) => { pop.setOpen(o); setNaming(false); setName(''); };
+  const cur = views.current;
+  return (
+    <PopoverAnchor anchor={pop.anchor} className={cx('fviews', className)}>
+      <button type="button" className={cx('ftrig', cur && 'set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
+        <span className="ftrig-label">{label}</span>
+        {cur && <span className="ftrig-value">{cur.name}</span>}
+        <IChevronDown size={14} className="ftrig-caret" />
+      </button>
+      <Popover open={pop.open} align={align} label={naming ? 'Save view' : label} className="fpanel"
+        onSubmit={naming ? (e) => { e.preventDefault(); if (name.trim()) { views.saveCurrent(name); open(false); } } : undefined}>
+        {naming ? (
+          <>
+            <input className="in sm" value={name} onChange={(e) => setName(e.target.value)} placeholder="View name" aria-label="View name" autoFocus maxLength={60} />
+            <Button type="submit" size="sm" disabled={!name.trim()}>Save view</Button>
+          </>
+        ) : (
+          <>
+            <div className="fpanel-list">
+              {views.views.map((v) => (
+                <button key={v.id} type="button" className={cx('popover-item fopt', cur?.id === v.id && 'on')} aria-pressed={cur?.id === v.id} onClick={() => { views.apply(v.id); open(false); }}>
+                  <span className="fopt-check" aria-hidden="true">{cur?.id === v.id && <ICheck size={14} />}</span>
+                  <span className="fopt-label">{v.name}</span>
+                </button>
+              ))}
+              {!views.views.length && <div className="fpanel-empty">No saved views yet.</div>}
+            </div>
+            <PopoverSeparator />
+            <div className="fpanel-list">
+              <button type="button" className="popover-item fopt" disabled={!views.isFiltered || !!cur} onClick={() => setNaming(true)}>
+                <span className="fopt-check" aria-hidden="true"><IPlus size={14} /></span><span className="fopt-label">Save current filters…</span>
+              </button>
+              {cur && (
+                <button type="button" className="popover-item fopt fopt-danger" onClick={() => { views.remove(cur.id); open(false); }}>
+                  <span className="fopt-check" aria-hidden="true"><ITrash size={14} /></span><span className="fopt-label">Delete “{cur.name}”</span>
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </Popover>
+    </PopoverAnchor>
   );
 }
