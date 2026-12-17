@@ -70,9 +70,13 @@ export function SkeletonRows({ rows = 4, pad = '12px 18px' }: { rows?: number; p
  * Placeholder for a list or card with nothing in it: a bold `title` and a muted line under it, or only the
  * muted line (`<Empty>Nothing collected yet.</Empty>`). `icon` and `action` dress it up for a whole page.
  */
-export function Empty({ icon, title, children, action }: { icon?: ReactNode; title?: ReactNode; children?: ReactNode; action?: ReactNode }) {
+export function Empty({ icon, title, children, action, size }: {
+  icon?: ReactNode; title?: ReactNode; children?: ReactNode; action?: ReactNode;
+  /** `sm`: inline, inside a card or table (less padding, no icon tile); `lg`: a whole page. Default sits in a card. */
+  size?: 'sm' | 'lg';
+}) {
   return (
-    <div className="empty">
+    <div className={size ? `empty empty-${size}` : 'empty'}>
       {icon && <span className="empty-icon">{icon}</span>}
       {title && <b>{title}</b>}
       {children && <span>{children}</span>}

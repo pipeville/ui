@@ -43,12 +43,12 @@ export {
 } from './dates.js';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl.js';
 export {
-  FilterBar, FilterSearch, FilterSelect, FilterSegment, FilterToggle, FilterDateRange, FilterTokens, AddFilter, ActiveFilters, FilterEmpty, filterChips,
+  FilterBar, FilterSearch, FilterSelect, FilterSegment, FilterToggle, FilterDateRange, FilterTokens, AddFilter, ActiveFilters, FilterEmpty, filterChips, SavedViews,
   type FilterOption, type AddFilterField, type FilterChip,
 } from './components/Filters.js';
 export {
-  useFilters, filter, urlFilterStore, memoryFilterStore, resolveRange, rangeValue, filterRangePresets,
-  type FilterField, type FilterSchema, type FilterValues, type FilterStore, type Filters, type ActiveFilter, type RangePreset,
+  useFilters, filter, urlFilterStore, memoryFilterStore, resolveRange, rangeValue, filterRangePresets, useSavedViews, localViewStore,
+  type FilterField, type FilterSchema, type FilterValues, type FilterStore, type Filters, type ActiveFilter, type RangePreset, type SavedView, type ViewStore, type SavedViews as SavedViewsState,
 } from './filters.js';
 export { TabNav, Pagination, pageWindow, type TabNavItem } from './components/nav.js';
 export { DigitsInput, CodeInput } from './components/CodeInput.js';
@@ -73,3 +73,4 @@ export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type
 export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';
 export { JsonView, humanKey } from './components/JsonView.js';
 export { QueryView, type QueryLike } from './components/QueryView.js';
+export { TreeRows, type TreeRowContext } from './components/TreeRows.js';

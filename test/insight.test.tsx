@@ -122,3 +122,39 @@ describe('useAction feedback', () => {
     expect(bad.result.current.error).toBeInstanceOf(Error);
   });
 });
+
+describe('TreeRows', () => {
+  type N = { id: string; children?: N[] };
+  const items: N[] = [{ id: 'a', children: [{ id: 'a1' }, { id: 'a2', children: [{ id: 'a2x' }] }] }, { id: 'b' }];
+  it('shows children of open parents and toggles them', async () => {
+    const { Table, TreeRows } = await import('../src/index.js');
+    render(<Table label="T" columns="1fr"><TreeRows items={items} getId={(n) => n.id} getChildren={(n) => n.children} renderCells={(n) => [n.id]} /></Table>);
+    expect(screen.queryByText('a1')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Expand' }));
+    expect(screen.getByText('a1')).toBeTruthy();
+    expect(screen.getByText('a1').closest('[role="row"]')!.getAttribute('aria-level')).toBe('2');
+    expect(screen.queryByText('a2x')).toBeNull();
+  });
+});
+
+describe('saved views', () => {
+  it('saves the applied filters, matches them as current, and applies one', async () => {
+    const { useFilters, useSavedViews, filter, memoryFilterStore } = await import('../src/index.js');
+    const { renderHook, act } = await import('@testing-library/react');
+    localStorage.removeItem('pv-views:t');
+    const store = memoryFilterStore();
+    const { result } = renderHook(() => {
+      const f = useFilters({ kind: filter.one<string>('all'), app: filter.many<string>() }, { store });
+      return { f, v: useSavedViews(f, 't') };
+    });
+    act(() => result.current.f.set({ kind: 'error', app: ['crm'] }));
+    expect(result.current.f.query).toBe('app=crm&kind=error');
+    act(() => result.current.v.saveCurrent('CRM errors'));
+    expect(result.current.v.current?.name).toBe('CRM errors');
+    act(() => result.current.f.clear());
+    expect(result.current.v.current).toBeNull();
+    act(() => result.current.v.apply(result.current.v.views[0]!.id));
+    expect(result.current.f.values).toEqual({ kind: 'error', app: ['crm'] });
+    expect(JSON.parse(localStorage.getItem('pv-views:t')!)).toHaveLength(1);
+  });
+});

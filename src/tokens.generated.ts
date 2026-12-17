@@ -202,6 +202,7 @@ export type ComponentTokenName =
   | '--json-row-pad'
   | '--json-indent'
   | '--json-raw-max-height'
+  | '--tree-indent'
   | '--popover-width'
   | '--popover-form-width'
   | '--popover-pad'
@@ -363,6 +364,9 @@ export type ComponentTokenName =
   | '--empty-color'
   | '--empty-icon-bg'
   | '--dialog-desc-color'
+  | '--empty-sm-pad'
+  | '--empty-lg-pad'
+  | '--empty-lg-icon-size'
   | '--seg-bg'
   | '--seg-size'
   | '--seg-item-color'
@@ -465,6 +469,7 @@ export type ComponentTokenName =
   | '--json-key'
   | '--json-guide'
   | '--json-raw-bg'
+  | '--tree-child-bg'
   | '--table-row-hover-bg'
   | '--popover-radius'
   | '--popover-shadow'
@@ -776,6 +781,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--json-row-pad", "tier": "component", "group": "json", "value": "5px 0" },
   { "name": "--json-indent", "tier": "component", "group": "json", "value": "14px" },
   { "name": "--json-raw-max-height", "tier": "component", "group": "json", "value": "520px" },
+  { "name": "--tree-indent", "tier": "component", "group": "tree", "value": "20px" },
   { "name": "--popover-width", "tier": "component", "group": "popover", "value": "220px" },
   { "name": "--popover-form-width", "tier": "component", "group": "popover", "value": "280px" },
   { "name": "--popover-pad", "tier": "component", "group": "popover", "value": "6px" },
@@ -937,6 +943,9 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--empty-color", "tier": "component", "group": "empty", "fallback": "var(--muted)" },
   { "name": "--empty-icon-bg", "tier": "component", "group": "empty", "fallback": "var(--surface-3)" },
   { "name": "--dialog-desc-color", "tier": "component", "group": "dialog", "fallback": "var(--muted)" },
+  { "name": "--empty-sm-pad", "tier": "component", "group": "empty", "fallback": "16px 16px" },
+  { "name": "--empty-lg-pad", "tier": "component", "group": "empty", "fallback": "72px 24px" },
+  { "name": "--empty-lg-icon-size", "tier": "component", "group": "empty", "fallback": "56px" },
   { "name": "--seg-bg", "tier": "component", "group": "seg", "fallback": "var(--surface-3)" },
   { "name": "--seg-size", "tier": "component", "group": "seg", "fallback": "var(--text-sm)" },
   { "name": "--seg-item-color", "tier": "component", "group": "seg", "fallback": "var(--text-2)" },
@@ -1039,6 +1048,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--json-key", "tier": "component", "group": "json", "fallback": "var(--muted)" },
   { "name": "--json-guide", "tier": "component", "group": "json", "fallback": "var(--divider)" },
   { "name": "--json-raw-bg", "tier": "component", "group": "json", "fallback": "var(--surface-sunk)" },
+  { "name": "--tree-child-bg", "tier": "component", "group": "tree", "fallback": "transparent" },
   { "name": "--table-row-hover-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--popover-radius", "tier": "component", "group": "popover", "fallback": "var(--r-lg)" },
   { "name": "--popover-shadow", "tier": "component", "group": "popover", "fallback": "var(--shadow-pop)" },

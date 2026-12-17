@@ -10,3 +10,5 @@ Data components moved in from the apps: `BarList` (ranked rows with proportional
 Package size budgets raised again (unpacked 540 → 600 kB, tarball 145 → 160 kB). That is npm storage; apps tree-shake the JS and only load what they import.
 
 Also: `JsonView` (payloads as readable fields, collapsible groups, `raw` toggle; `humanKey`), `QueryView` (loading, error with retry, empty and data states of a query in one component; takes a TanStack Query result), and `Disclosure` gains `remember` (keeps its open state in localStorage) and `onToggle`.
+
+Also: `TreeRows` (nested, expandable rows inside a Table), `Empty` gains `size` ('sm' inline, 'lg' whole page), and saved filter views: `useSavedViews(filters, key)` with the `SavedViews` menu (localStorage by default, or your API through a `ViewStore`); `useFilters` now returns `query` and `load(query)`.

@@ -365,9 +365,11 @@ export const PAGES: DocPage[] = [
     examples: [
       { id: 'feedback/EmptyStates', title: 'Empty' },
       { id: 'feedback/LoadErrors', title: 'LoadError', description: 'Retry calls your loader again.' },
+      { id: 'insight/EmptySizes', title: 'Sizes', description: '`size="sm"` inline, default in a card, `size="lg"` for a whole page.' },
     ],
     props: [
       { name: 'Empty', rows: [['title', 'ReactNode', '—', 'Bold line. Leave it out for a single muted line (“Nothing collected yet.”).'], ['icon', 'ReactNode', '—', 'Shown in a soft tile.'], ['action', 'ReactNode', '—', 'A button under the text.'], children] },
+      { name: 'Empty size', rows: [['size', "'sm' | 'lg'", '—', 'sm: one line inside a card or table; lg: a whole empty page. Tokens --empty-sm-pad, --empty-lg-pad, --empty-lg-icon-size.']] },
       { name: 'LoadError', rows: [['error', 'unknown', '—', 'Formatted with errorMessage.'], ['onRetry', '() => void', '—', 'Shows a "Try again" button.'], ['title', 'ReactNode', "\"Couldn't load this\"", '']] },
     ] },
 
@@ -779,6 +781,18 @@ export const PAGES: DocPage[] = [
       ] },
       { name: 'Tokens', rows: [['--tl-pad, --tl-compact-pad, --tl-gap, --tl-marker-width, --tl-dot-size, --tl-dot, --tl-rail, --tl-divider', 'CSS', '12px 18px, 8px 18px, 10px, 28px, 6px, --border-strong, --border, --divider', 'data-tone on .tl-item.']] },
     ] },
+  { slug: 'tree-rows', title: 'TreeRows', group: 'Lists & tables', imports: ['TreeRows'],
+    summary: 'Nested rows inside a Table: parents get an expand toggle in their first cell and their children are indented under them. Hosts with their containers, zones with their records.',
+    examples: [{ id: 'insight/TreeRowsExample', title: 'Resources by host', description: '`defaultExpanded` opens some at first (`true` for all); `expanded` + `onExpandedChange` control it.' }],
+    props: [
+      { name: 'TreeRows<T>', rows: [
+        ['items', 'T[]', '—', 'Required. Top-level rows.'], ['getId', '(item) => string', '—', 'Required.'], ['getChildren', '(item) => T[] | undefined', '—', 'Required.'],
+        ['renderCells', '(item, { depth, hasChildren, expanded }) => ReactNode[]', '—', 'Required. The first cell gets the toggle and indent.'],
+        ['defaultExpanded', 'string[] | true', '[]', ''], ['expanded / onExpandedChange', 'string[] / (ids) => void', '—', 'Controlled.'],
+        ['rowProps', '(item, ctx) => { onClick?, dim?, className? }', '—', ''],
+      ] },
+      { name: 'Tokens', rows: [['--tree-indent, --tree-child-bg', 'CSS', '20px, transparent', 'Rows carry data-depth and aria-level.']] },
+    ] },
   { slug: 'json-view', title: 'JsonView', group: 'Data & charts', imports: ['JsonView', 'humanKey'],
     summary: 'A JSON payload as people read it: keys as words on the left, values on the right, nested objects indented and collapsible. Strings without quotes, lists of plain values as chips, yes/no for booleans, timestamps also in local time. `raw` adds a toggle to the JSON text.',
     examples: [{ id: 'insight/JsonViewExample', title: 'An audit event payload', description: '`collapseFrom={2}` starts deeper groups closed; `raw` adds Show JSON.' }],
@@ -823,12 +837,13 @@ export const PAGES: DocPage[] = [
 
   { slug: 'filters', title: 'Filter bar', group: 'Lists & tables',
     imports: ['FilterBar', 'FilterSearch', 'FilterSelect', 'FilterSegment', 'FilterDateRange', 'FilterToggle', 'FilterTokens', 'AddFilter', 'ActiveFilters', 'FilterEmpty', 'filterChips',
-      'useFilters', 'filter', 'urlFilterStore', 'memoryFilterStore', 'resolveRange', 'rangeValue', 'filterRangePresets'],
+      'useFilters', 'filter', 'urlFilterStore', 'memoryFilterStore', 'resolveRange', 'rangeValue', 'filterRangePresets', 'SavedViews', 'useSavedViews', 'localViewStore'],
     summary: 'Everything a list page needs to filter: typed filter state kept in the URL (useFilters), the bar that lays it out, one control per kind of filter, applied filters as chips, and the no-results state.',
     examples: [
       { id: 'filters/EventsBar', title: 'A full filter bar', description: 'Search, tabs, a multi-select, a date range, two more filters behind More filters, actions on the right, chips with Clear all and a result count. State comes from `useFilters`; the example keeps it in memory, an app keeps it in the URL.' },
       { id: 'filters/AddFilterChips', title: 'Add filter and chips', description: 'For pages with many possible filters: pick a field, then a value. `allTime={false}` makes the range required.' },
       { id: 'filters/Controls', title: 'Each control on its own', description: 'Every control works without useFilters too: give it a value and onChange.' },
+      { id: 'insight/SavedViewsExample', title: 'Saved views', description: '`useSavedViews(filters, key)` keeps named sets of filters (in localStorage by default, or your API through a ViewStore); `SavedViews` is the menu for the bar\'s actions. Pick Errors and an app, then Views → Save current filters.' },
       { id: 'filters/Narrow', title: 'Narrow bar', description: 'Under 600px of width the filters fold into one Filters button with a count; the panel holds the same controls.' },
     ],
     props: [
