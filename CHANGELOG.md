@@ -1,5 +1,23 @@
 # @pipeville/ui
 
+## 0.13.0
+
+### Minor Changes
+
+- fc9fed2: **Visual change:** none for existing views. New series colour tokens (`--series-1` … `--series-6`) only colour the new charts.
+  **Action needed:** none. To use the charts, `npm install recharts` (an optional peer dependency) and import from `@pipeville/ui/charts`.
+
+  Charts in the kit: a new `@pipeville/ui/charts` entry with `BarChart` (grouped, stacked or overlap), `LineChart` (time scale, gaps, low–high band, markers), `AreaChart` (overlapping or stacked) and `PieChart` (donut or pie with a legend of values and shares), on recharts. Every chart follows the theme: series colours, axes, grid, tooltip, bar radius and gap, line width and fills are tokens, and Dusk sets its own (violet first). Each adds a legend for two or more series, a tooltip on every bar or point, round axis ticks (`valueTicks`, `timeTicks`) and, with `table`, a "Show as table" text alternative.
+
+  The size check now budgets the charts entry on its own (9 kB gzipped; 6 kB today) apart from the rest of the JS. The docs' old "Charts" page is now "Chart pieces".
+
+- 1af55b1: **Visual change:** none in existing components.
+  **Action needed:** none.
+
+  Filter bar kit. `useFilters(schema)` keeps typed filter state in the URL (`filter.text/one/many/bool/range`, `urlFilterStore`, `memoryFilterStore`, or your router through a `FilterStore`), with `set`, `remove`, `clear`, `isFiltered`, `active` and `count`. Components: `FilterBar` (search, inline filters, More filters, actions, chips; folds into one Filters button under 600px of its own width), `FilterSearch` (debounced), `FilterSelect` (one or many, searchable), `FilterSegment`, `FilterDateRange` (preset ids such as `last-7-days` stay relative in links; `resolveRange`, `rangeValue`, `filterRangePresets`), `FilterToggle`, `FilterTokens`, `AddFilter`, `ActiveFilters` with `filterChips`, and `FilterEmpty`. Tokens `--fbar-*`, `--ftrig-*`, `--fpanel-*`, `--fchip-*`, `--ftoggle-*`, `--fadd-*`, styled for Porcelain and Dusk.
+
+  Size budgets raised (scripts/check-size.mjs): unpacked 480 → 540 kB, tarball 130 → 145 kB, JS gzipped 62 → 70 kB. The filter kit takes the package to 484 kB unpacked and 61 kB of gzipped JS; the rest is room for the components v0.7 moves into the kit.
+
 ## 0.12.0
 
 ### Minor Changes
