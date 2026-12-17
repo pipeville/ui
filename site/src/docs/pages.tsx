@@ -704,6 +704,72 @@ export const PAGES: DocPage[] = [
         ['--chart-1 … , --chart-tick, --chart-grid, --chart-axis, --chart-cursor, --chart-tip-*', 'CSS', '', 'Shared with the chart pieces.'],
       ] },
     ] },
+  { slug: 'bar-list', title: 'BarList', group: 'Data & charts', imports: ['BarList'],
+    summary: 'Ranked rows with a proportional bar behind each: top pages, sources, referrers. With onSelect every row is a button (to filter by it) and `active` marks the picked one.',
+    examples: [
+      { id: 'insight/BarListExample', title: 'Clickable, with shares', description: '`share` is the bar length against the longest row; `pct` a second figure; `mono` for paths.' },
+      { id: 'insight/BarListNeutral', title: 'Neutral bars with swatches', description: '`tone="neutral"` for lists that are not the main measure; `color` adds a swatch.' },
+    ],
+    props: [
+      { name: 'BarList', rows: [
+        ['items', 'BarListItem[]', '—', 'Required. `{ key, label, value, share, pct?, sub?, color?, title? }`.'],
+        ['onSelect', '(key) => void', '—', 'Rows become buttons (aria-pressed).'], ['active', 'string | null', '—', ''],
+        ['tone', "'accent' | 'neutral'", "'accent'", ''], ['mono', 'boolean', 'false', ''], ['max', 'number', '—', 'Max height in px, then it scrolls.'],
+        ['label', 'string', '—', 'Accessible name of the list.'], ['empty', 'ReactNode', '—', 'Shown when items is empty.'],
+      ] },
+      { name: 'Tokens', rows: [['--barlist-row-height, --barlist-pad-x, --barlist-bar-inset, --barlist-gap, --barlist-value-width, --barlist-bar, --barlist-bar-hover, --barlist-bar-neutral, --barlist-bar-radius', 'CSS', '34px, 16px, 4px, 12px, 56px, --accent-soft, --accent-border, --surface-3, --r-xs', 'Parts: data-part bar; data-state active on the li.']] },
+    ] },
+  { slug: 'meter', title: 'Meter', group: 'Data & charts', imports: ['Meter', 'MeterStat', 'meterTone'],
+    summary: 'A usage or progress bar with a tone, and MeterStat: the bar with its name, figures and a note, for plan limits, quotas and disk use.',
+    examples: [{ id: 'insight/Meters', title: 'Plan limits and inline meters', description: 'MeterStat picks its tone from the share (meterTone: warn from 80%, bad at 100%). A Meter without `label` is decorative.' }],
+    props: [
+      { name: 'Meter', rows: [
+        ['value', 'number | null', '—', 'Required.'], ['max', 'number', '1', ''], ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'off'", "'accent'", ''],
+        ['label', 'string', '—', 'Makes it a role="meter"; leave it out when figures beside it say it.'], ['size', "'sm'", '—', 'Thin, for table cells.'],
+      ] },
+      { name: 'MeterStat', rows: [
+        ['label', 'ReactNode', '—', 'Required.'], ['value', 'ReactNode', '—', 'Required. The used amount as shown.'], ['bar', '{ value, max }', '—', 'Required.'],
+        ['limit', 'ReactNode', '—', 'After the value, e.g. "/ 100k today".'], ['badge', 'ReactNode', '—', 'Top right, e.g. a Pill.'], ['tone', 'MeterTone', 'meterTone(value / max)', ''], ['note', 'ReactNode', '—', ''],
+      ] },
+      { name: 'meterTone(share, opts?)', rows: [['opts', '{ warnAt?: number; hardLimit?: boolean }', '0.8, true', "Over 1 is 'bad', or 'warn' when going over is allowed (billed)."]] },
+      { name: 'Tokens', rows: [['--meter-height, --meter-sm-height, --meter-radius, --meter-track, --meter-fill, --meter-ok, --meter-warn, --meter-bad, --meter-off, --meter-stat-value-size', 'CSS', '6px, 4px, 999px, --surface-3, --accent, …', 'data-tone on .meter.']] },
+    ] },
+  { slug: 'stacked-bar', title: 'StackedBar', group: 'Data & charts', imports: ['StackedBar', 'Swatch'],
+    summary: 'Shares of a whole in one bar, parted by a thin surface gap, with a legend of shares and values. Swatch is the colour square it (and any legend) uses.',
+    examples: [{ id: 'insight/StackedBars', title: 'Device split and audit results', description: 'Colours default to the series colours; give status colours only for status meanings.' }],
+    props: [
+      { name: 'StackedBar', rows: [
+        ['parts', '{ key, label, value, color? }[]', '—', 'Required, in order.'], ['label', 'string', '—', 'Required; each share is read out after it.'],
+        ['format', '(v) => string', 'toLocaleString', ''], ['legend', 'boolean', 'true', ''], ['size', "'sm' | 'lg'", '—', '6px or 16px; 10px by default.'],
+      ] },
+      { name: 'Swatch', rows: [['color', 'string', '—', 'Required.'], ['shape', "'square' | 'dot'", "'square'", '']] },
+      { name: 'Tokens', rows: [['--stacked-height, --stacked-gap, --stacked-radius, --swatch-size, --swatch-radius', 'CSS', '10px, 2px, 999px, 8px, 2px', 'Parts: data-part segment.']] },
+    ] },
+  { slug: 'heatmap', title: 'Heatmap', group: 'Data & charts', imports: ['Heatmap'],
+    summary: 'A grid of cells shaded on the theme ramp (--ramp-1…5; --ramp-0 for zero), with row labels, a few column labels and a Fewer/More key. Every cell has a tooltip.',
+    examples: [{ id: 'insight/HeatmapExample', title: 'Visitors by weekday and hour' }],
+    props: [
+      { name: 'Heatmap', rows: [
+        ['values', 'number[][]', '—', 'Required. values[row][col].'], ['rows / cols', 'string[]', '—', 'Required. Names, used in labels and tooltips.'], ['label', 'string', '—', 'Required.'],
+        ['describe', '(value, row, col) => string', '"Mon 14 · 120"', 'Cell tooltip.'], ['colTicks', 'number[]', '5 spread evenly', 'Column indexes to label.'],
+        ['legend', '[ReactNode, ReactNode] | false', "['Fewer', 'More']", ''], ['loading', 'boolean', 'false', 'Empty cells while values load.'],
+      ] },
+      { name: 'Tokens', rows: [['--heat-cell-height, --heat-gap, --heat-label-width, --heat-radius, --heat-empty', 'CSS', '20px, 3px, 34px, 3px, --surface-3', 'Cells carry data-level 0–5.']] },
+    ] },
+  { slug: 'timeline', title: 'Timeline', group: 'Data & charts', imports: ['Timeline', 'TimelineItem', 'TimelineDay'],
+    summary: 'A feed of what happened: notes, recorded changes, deploys, audit events, monitor history. Entries have a marker (an Avatar, an icon, or a toned dot), a title, a meta line with the time, a body and actions. `rail` joins the markers with a line.',
+    examples: [
+      { id: 'insight/TimelineExample', title: 'Activity feed', description: 'Full entries with an avatar and actions; `compact` one-line entries for recorded changes; TimelineDay groups by date.' },
+      { id: 'insight/TimelineRail', title: 'History with a rail', description: '`rail` and toned dots for a status history.' },
+    ],
+    props: [
+      { name: 'Timeline', rows: [['label', 'string', '—', 'Required.'], ['rail', 'boolean', 'false', '']] },
+      { name: 'TimelineItem', rows: [
+        ['marker', 'ReactNode', 'a dot', 'Avatar or icon.'], ['tone', "'default' | 'accent' | 'ok' | 'warn' | 'bad'", "'default'", 'Colours the dot.'],
+        ['compact', 'boolean', 'false', 'One line.'], ['title / meta / time', 'ReactNode', '—', ''], ['actions', 'ReactNode', '—', 'Right side, e.g. an ActionMenu.'], ['children', 'ReactNode', '—', 'The body; line breaks kept.'],
+      ] },
+      { name: 'Tokens', rows: [['--tl-pad, --tl-compact-pad, --tl-gap, --tl-marker-width, --tl-dot-size, --tl-dot, --tl-rail, --tl-divider', 'CSS', '12px 18px, 8px 18px, 10px, 28px, 6px, --border-strong, --border, --divider', 'data-tone on .tl-item.']] },
+    ] },
   { slug: 'chart-pieces', title: 'Chart pieces', group: 'Data & charts', imports: ['ChartTooltip', 'ChartLegend', 'ChartEmpty', 'Sparkline', 'chartStyle', 'niceMax'],
     summary: 'The parts every chart shares, so the Charts entry, your own recharts charts and hand-drawn SVG charts look the same. Series colours are tokens: --chart-1, --chart-2, --chart-bad and their -fill / -active variants, plus --ramp-0…5 for heatmaps.',
     examples: [{ id: 'data/ChartPieces', title: 'Legend, tooltips, sparkline, empty state' }],

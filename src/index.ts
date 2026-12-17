@@ -67,3 +67,7 @@ export { AppSwitcher, AppLauncher } from './components/AppSwitcher.js';
 export { SettingsLayout, SettingsNav, SettingsNavItem } from './components/Settings.js';
 export { menuApps, type PipevilleApp } from './apps.js';
 export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell.js';
+
+// Data bits moved in from the apps (v0.7)
+export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type MeterTone, type BarListItem, type StackedBarPart } from './components/bars.js';
+export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';

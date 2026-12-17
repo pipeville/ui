@@ -17,11 +17,12 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 
 // Budgets in bytes. Measured at 0.10.0: 419 kB unpacked, 110 kB packed, 18 kB of CSS and 52 kB of JS gzipped.
 // Raised at 0.13.0 for the filter bar kit (484 kB unpacked, 126 kB packed, 61 kB JS gzipped), with room for v0.7's
-// moved-in components. Charts (0.13.0) are their own entry with their own budget, apart from the main JS:
+// moved-in components. Raised again at 0.14.0 (546 kB unpacked, 143 kB packed) for the moved-in data components;
+// unpacked and packed size is what npm stores, not what apps ship (they tree-shake the JS). Charts (0.13.0) are their own entry with their own budget, apart from the main JS:
 // only apps that import @pipeville/ui/charts load them (6 kB gzipped at 0.13.0, plus recharts itself).
 const BUDGET = {
-  'package (unpacked)': 540_000,
-  'package (tarball)': 145_000,
+  'package (unpacked)': 600_000,
+  'package (tarball)': 160_000,
   'styles.css (gzip, all files)': 24_000,
   'JS (gzip, all but charts)': 70_000,
   'JS charts entry (gzip)': 9_000,

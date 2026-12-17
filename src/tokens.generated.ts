@@ -179,6 +179,25 @@ export type ComponentTokenName =
   | '--chart-stack-gap'
   | '--chart-legend-gap'
   | '--pie-legend-width'
+  | '--swatch-size'
+  | '--swatch-radius'
+  | '--meter-height'
+  | '--meter-sm-height'
+  | '--barlist-row-height'
+  | '--barlist-pad-x'
+  | '--barlist-bar-inset'
+  | '--barlist-gap'
+  | '--barlist-value-width'
+  | '--stacked-height'
+  | '--stacked-gap'
+  | '--heat-cell-height'
+  | '--heat-gap'
+  | '--heat-label-width'
+  | '--tl-pad'
+  | '--tl-compact-pad'
+  | '--tl-gap'
+  | '--tl-marker-width'
+  | '--tl-dot-size'
   | '--popover-width'
   | '--popover-form-width'
   | '--popover-pad'
@@ -409,6 +428,25 @@ export type ComponentTokenName =
   | '--chart-tip-shadow'
   | '--chart-empty'
   | '--chart-gap-color'
+  | '--meter-radius'
+  | '--meter-track'
+  | '--meter-fill'
+  | '--meter-ok'
+  | '--meter-warn'
+  | '--meter-bad'
+  | '--meter-off'
+  | '--meter-stat-value-size'
+  | '--barlist-bar-radius'
+  | '--barlist-bar'
+  | '--barlist-bar-neutral'
+  | '--barlist-bar-hover'
+  | '--barlist-bar-neutral-hover'
+  | '--stacked-radius'
+  | '--heat-radius'
+  | '--heat-empty'
+  | '--tl-divider'
+  | '--tl-dot'
+  | '--tl-rail'
   | '--table-row-hover-bg'
   | '--popover-radius'
   | '--popover-shadow'
@@ -696,6 +734,25 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--chart-stack-gap", "tier": "component", "group": "chart", "value": "2px", "note": "surface gap between stacked segments and pie slices" },
   { "name": "--chart-legend-gap", "tier": "component", "group": "chart", "value": "12px" },
   { "name": "--pie-legend-width", "tier": "component", "group": "pie", "value": "240px" },
+  { "name": "--swatch-size", "tier": "component", "group": "swatch", "value": "8px" },
+  { "name": "--swatch-radius", "tier": "component", "group": "swatch", "value": "2px" },
+  { "name": "--meter-height", "tier": "component", "group": "meter", "value": "6px" },
+  { "name": "--meter-sm-height", "tier": "component", "group": "meter", "value": "4px" },
+  { "name": "--barlist-row-height", "tier": "component", "group": "barlist", "value": "34px" },
+  { "name": "--barlist-pad-x", "tier": "component", "group": "barlist", "value": "16px" },
+  { "name": "--barlist-bar-inset", "tier": "component", "group": "barlist", "value": "4px" },
+  { "name": "--barlist-gap", "tier": "component", "group": "barlist", "value": "12px" },
+  { "name": "--barlist-value-width", "tier": "component", "group": "barlist", "value": "56px" },
+  { "name": "--stacked-height", "tier": "component", "group": "stacked", "value": "10px" },
+  { "name": "--stacked-gap", "tier": "component", "group": "stacked", "value": "2px" },
+  { "name": "--heat-cell-height", "tier": "component", "group": "heat", "value": "20px" },
+  { "name": "--heat-gap", "tier": "component", "group": "heat", "value": "3px" },
+  { "name": "--heat-label-width", "tier": "component", "group": "heat", "value": "34px" },
+  { "name": "--tl-pad", "tier": "component", "group": "tl", "value": "12px 18px" },
+  { "name": "--tl-compact-pad", "tier": "component", "group": "tl", "value": "8px 18px" },
+  { "name": "--tl-gap", "tier": "component", "group": "tl", "value": "10px" },
+  { "name": "--tl-marker-width", "tier": "component", "group": "tl", "value": "28px" },
+  { "name": "--tl-dot-size", "tier": "component", "group": "tl", "value": "6px" },
   { "name": "--popover-width", "tier": "component", "group": "popover", "value": "220px" },
   { "name": "--popover-form-width", "tier": "component", "group": "popover", "value": "280px" },
   { "name": "--popover-pad", "tier": "component", "group": "popover", "value": "6px" },
@@ -926,6 +983,25 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--chart-tip-shadow", "tier": "component", "group": "chart", "fallback": "var(--shadow-pop)" },
   { "name": "--chart-empty", "tier": "component", "group": "chart", "fallback": "var(--border-hover)" },
   { "name": "--chart-gap-color", "tier": "component", "group": "chart", "fallback": "var(--card-bg, var(--surface))" },
+  { "name": "--meter-radius", "tier": "component", "group": "meter", "fallback": "999px" },
+  { "name": "--meter-track", "tier": "component", "group": "meter", "fallback": "var(--surface-3)" },
+  { "name": "--meter-fill", "tier": "component", "group": "meter", "fallback": "var(--accent)" },
+  { "name": "--meter-ok", "tier": "component", "group": "meter", "fallback": "var(--ok-dot)" },
+  { "name": "--meter-warn", "tier": "component", "group": "meter", "fallback": "var(--warn)" },
+  { "name": "--meter-bad", "tier": "component", "group": "meter", "fallback": "var(--danger-ring)" },
+  { "name": "--meter-off", "tier": "component", "group": "meter", "fallback": "var(--ghost)" },
+  { "name": "--meter-stat-value-size", "tier": "component", "group": "meter", "fallback": "20px" },
+  { "name": "--barlist-bar-radius", "tier": "component", "group": "barlist", "fallback": "var(--r-xs)" },
+  { "name": "--barlist-bar", "tier": "component", "group": "barlist", "fallback": "var(--accent-soft)" },
+  { "name": "--barlist-bar-neutral", "tier": "component", "group": "barlist", "fallback": "var(--surface-3)" },
+  { "name": "--barlist-bar-hover", "tier": "component", "group": "barlist", "fallback": "var(--accent-border)" },
+  { "name": "--barlist-bar-neutral-hover", "tier": "component", "group": "barlist", "fallback": "var(--border-strong)" },
+  { "name": "--stacked-radius", "tier": "component", "group": "stacked", "fallback": "999px" },
+  { "name": "--heat-radius", "tier": "component", "group": "heat", "fallback": "3px" },
+  { "name": "--heat-empty", "tier": "component", "group": "heat", "fallback": "var(--surface-3)" },
+  { "name": "--tl-divider", "tier": "component", "group": "tl", "fallback": "var(--divider)" },
+  { "name": "--tl-dot", "tier": "component", "group": "tl", "fallback": "var(--border-strong)" },
+  { "name": "--tl-rail", "tier": "component", "group": "tl", "fallback": "var(--border-strong)" },
   { "name": "--table-row-hover-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--popover-radius", "tier": "component", "group": "popover", "fallback": "var(--r-lg)" },
   { "name": "--popover-shadow", "tier": "component", "group": "popover", "fallback": "var(--shadow-pop)" },
