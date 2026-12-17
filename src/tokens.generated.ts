@@ -254,6 +254,9 @@ export type ComponentTokenName =
   | '--menu-pad'
   | '--menu-item-pad'
   | '--menu-item-gap'
+  | '--label-font'
+  | '--label-transform'
+  | '--label-tracking'
   | '--label-size'
   | '--label-weight'
   | '--label-color'
@@ -376,7 +379,10 @@ export type ComponentTokenName =
   | '--switch-track-bg'
   | '--switch-on-bg'
   | '--switch-thumb-on-bg'
+  | '--focus-width'
   | '--switch-focus'
+  | '--focus-color'
+  | '--focus-offset'
   | '--table-stripe-bg'
   | '--table-striped-bg'
   | '--table-border'
@@ -413,9 +419,13 @@ export type ComponentTokenName =
   | '--stats-border'
   | '--stats-radius'
   | '--stats-shadow'
+  | '--stat-label-font'
+  | '--stat-label-transform'
+  | '--stat-label-tracking'
   | '--stat-label-size'
   | '--stat-label-color'
   | '--stat-value-font'
+  | '--font-display'
   | '--stat-value-weight'
   | '--stat-value-tracking'
   | '--stat-value-color'
@@ -547,6 +557,7 @@ export type ComponentTokenName =
   | '--auth-title-weight'
   | '--topbar-bg'
   | '--topbar-border'
+  | '--page-title-font'
   | '--menu-bg'
   | '--menu-border'
   | '--menu-radius'
@@ -817,6 +828,9 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--menu-pad", "tier": "component", "group": "menu", "value": "6px" },
   { "name": "--menu-item-pad", "tier": "component", "group": "menu", "value": "8px 10px" },
   { "name": "--menu-item-gap", "tier": "component", "group": "menu", "value": "10px" },
+  { "name": "--label-font", "tier": "component", "group": "label", "fallback": "inherit" },
+  { "name": "--label-transform", "tier": "component", "group": "label", "fallback": "none" },
+  { "name": "--label-tracking", "tier": "component", "group": "label", "fallback": "normal" },
   { "name": "--label-size", "tier": "component", "group": "label", "fallback": "var(--text-sm)" },
   { "name": "--label-weight", "tier": "component", "group": "label", "fallback": "var(--weight-medium)" },
   { "name": "--label-color", "tier": "component", "group": "label", "fallback": "var(--text)" },
@@ -939,7 +953,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--switch-track-bg", "tier": "component", "group": "switch", "fallback": "var(--border-strong)" },
   { "name": "--switch-on-bg", "tier": "component", "group": "switch", "fallback": "var(--primary-bg)" },
   { "name": "--switch-thumb-on-bg", "tier": "component", "group": "switch", "fallback": "var(--primary-fg)" },
-  { "name": "--switch-focus", "tier": "component", "group": "switch", "fallback": "var(--accent)" },
+  { "name": "--focus-width", "tier": "component", "group": "focus", "fallback": "2px" },
+  { "name": "--switch-focus", "tier": "component", "group": "switch", "fallback": "var(--focus-color, var(--accent))" },
+  { "name": "--focus-color", "tier": "component", "group": "focus", "fallback": "var(--accent)" },
+  { "name": "--focus-offset", "tier": "component", "group": "focus", "fallback": "2px" },
   { "name": "--table-stripe-bg", "tier": "component", "group": "table", "fallback": "transparent" },
   { "name": "--table-striped-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--table-border", "tier": "component", "group": "table", "fallback": "var(--border)" },
@@ -964,7 +981,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--toast-shadow", "tier": "component", "group": "toast", "fallback": "var(--shadow-pop)" },
   { "name": "--toast-swipe-movement-y", "tier": "component", "group": "toast", "fallback": "0" },
   { "name": "--toast-err-bg", "tier": "component", "group": "toast", "fallback": "var(--danger-strong)" },
-  { "name": "--eyebrow-font", "tier": "component", "group": "eyebrow", "fallback": "inherit" },
+  { "name": "--eyebrow-font", "tier": "component", "group": "eyebrow", "fallback": "var(--label-font, inherit)" },
   { "name": "--eyebrow-size", "tier": "component", "group": "eyebrow", "fallback": "var(--text-xs)" },
   { "name": "--eyebrow-color", "tier": "component", "group": "eyebrow", "fallback": "var(--faint)" },
   { "name": "--eyebrow-transform", "tier": "component", "group": "eyebrow", "fallback": "uppercase" },
@@ -976,9 +993,13 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--stats-border", "tier": "component", "group": "stats", "fallback": "var(--card-border, var(--border))" },
   { "name": "--stats-radius", "tier": "component", "group": "stats", "fallback": "var(--card-radius, var(--r-xl))" },
   { "name": "--stats-shadow", "tier": "component", "group": "stats", "fallback": "var(--card-shadow, none)" },
+  { "name": "--stat-label-font", "tier": "component", "group": "stat", "fallback": "var(--label-font, inherit)" },
+  { "name": "--stat-label-transform", "tier": "component", "group": "stat", "fallback": "var(--label-transform, none)" },
+  { "name": "--stat-label-tracking", "tier": "component", "group": "stat", "fallback": "var(--label-tracking, normal)" },
   { "name": "--stat-label-size", "tier": "component", "group": "stat", "fallback": "var(--text-sm)" },
   { "name": "--stat-label-color", "tier": "component", "group": "stat", "fallback": "var(--muted)" },
-  { "name": "--stat-value-font", "tier": "component", "group": "stat", "fallback": "inherit" },
+  { "name": "--stat-value-font", "tier": "component", "group": "stat", "fallback": "var(--font-display, inherit)" },
+  { "name": "--font-display", "tier": "component", "group": "font", "fallback": "inherit" },
   { "name": "--stat-value-weight", "tier": "component", "group": "stat", "fallback": "var(--weight-semibold)" },
   { "name": "--stat-value-tracking", "tier": "component", "group": "stat", "fallback": "-0.02em" },
   { "name": "--stat-value-color", "tier": "component", "group": "stat", "fallback": "var(--text)" },
@@ -1025,7 +1046,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--popover-item-size", "tier": "component", "group": "popover", "fallback": "var(--text-sm)" },
   { "name": "--popover-item-hover-bg", "tier": "component", "group": "popover", "fallback": "var(--surface-3)" },
   { "name": "--popover-sep-color", "tier": "component", "group": "popover", "fallback": "var(--divider)" },
-  { "name": "--heading-font", "tier": "component", "group": "heading", "fallback": "inherit" },
+  { "name": "--heading-font", "tier": "component", "group": "heading", "fallback": "var(--font-display, inherit)" },
   { "name": "--heading-weight", "tier": "component", "group": "heading", "fallback": "var(--weight-semibold)" },
   { "name": "--heading-style", "tier": "component", "group": "heading", "fallback": "normal" },
   { "name": "--heading-tracking", "tier": "component", "group": "heading", "fallback": "-0.02em" },
@@ -1110,6 +1131,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--auth-title-weight", "tier": "component", "group": "auth", "fallback": "var(--weight-semibold)" },
   { "name": "--topbar-bg", "tier": "component", "group": "topbar", "fallback": "var(--surface)" },
   { "name": "--topbar-border", "tier": "component", "group": "topbar", "fallback": "var(--border)" },
+  { "name": "--page-title-font", "tier": "component", "group": "page", "fallback": "var(--font-display, inherit)" },
   { "name": "--menu-bg", "tier": "component", "group": "menu", "fallback": "var(--surface)" },
   { "name": "--menu-border", "tier": "component", "group": "menu", "fallback": "var(--border)" },
   { "name": "--menu-radius", "tier": "component", "group": "menu", "fallback": "var(--r-lg)" },

@@ -101,7 +101,7 @@
 .launcher-tile .app-cell-ext { width: 20px; height: 20px; padding: 4px; top: -5px; right: -5px; }
 .launcher-name { font-size: var(--text-base); line-height: 1.25; font-weight: var(--weight-medium); }
 
-.page-title { font-size: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; }
+.page-title { font-family: var(--page-title-font, var(--font-display, inherit)); font-size: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
 /* Menu (Base UI). Component tokens with zero specificity: set them on :root, a parent or [data-pv="menu"]. */
