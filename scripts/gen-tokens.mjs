@@ -40,7 +40,7 @@ function inner(s, open) {
 
 const BASE_GROUPS = [
   [/^--font-/, 'Type'], [/^--text-(2xs|xs|sm|base|md)$/, 'Type'], [/^--weight-/, 'Type'],
-  [/^--r-/, 'Radii'], [/^--shadow-/, 'Shadows'], [/^--(chart|ramp)-/, 'Data'],
+  [/^--r-/, 'Radii'], [/^--shadow-/, 'Shadows'], [/^--(chart|ramp|series)-/, 'Data'],
 ];
 const baseGroup = (name) => BASE_GROUPS.find(([re]) => re.test(name))?.[1] ?? 'Colours';
 const componentGroup = (name) => name.slice(2).split('-')[0];

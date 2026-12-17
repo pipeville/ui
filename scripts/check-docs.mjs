@@ -21,7 +21,7 @@ const ts = require('typescript');
 
 // ---- What the kit exports (values only), per entry point ----
 // Subpath entries that are not plain re-exports of the main entry: their exports need a page with `from`.
-const ENTRIES = { '@pipeville/ui': 'src/index.ts', '@pipeville/ui/board': 'src/board.ts', '@pipeville/ui/vite': 'src/vite.ts' };
+const ENTRIES = { '@pipeville/ui': 'src/index.ts', '@pipeville/ui/board': 'src/board.ts', '@pipeville/ui/charts': 'src/charts.ts', '@pipeville/ui/vite': 'src/vite.ts' };
 const program = ts.createProgram(Object.values(ENTRIES).map((f) => join(root, f)), { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ES2022, skipLibCheck: true, noEmit: true });
 const checker = program.getTypeChecker();
 const exported = new Map(); // "entry name" -> source file

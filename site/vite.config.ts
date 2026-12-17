@@ -17,6 +17,7 @@ export default defineConfig({
     alias: [
       { find: /^@pipeville\/ui$/, replacement: r('../src/index.ts') },
       { find: /^@pipeville\/ui\/board$/, replacement: r('../src/board.ts') },
+      { find: /^@pipeville\/ui\/charts$/, replacement: r('../src/charts.ts') },
       { find: /^@pipeville\/ui\/theme$/, replacement: r('../src/theme-entry.ts') },
       { find: /^@pipeville\/ui\/vite$/, replacement: r('../src/vite.ts') },
       { find: /^@pipeville\/ui\/styles\.css$/, replacement: r('../src/styles/index.css') },

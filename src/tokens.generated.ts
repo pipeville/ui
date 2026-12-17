@@ -82,6 +82,12 @@ export type BaseTokenName =
   | '--chart-bad'
   | '--chart-bad-fill'
   | '--chart-cursor'
+  | '--series-1'
+  | '--series-2'
+  | '--series-3'
+  | '--series-4'
+  | '--series-5'
+  | '--series-6'
   | '--ramp-0'
   | '--ramp-1'
   | '--ramp-2'
@@ -164,6 +170,15 @@ export type ComponentTokenName =
   | '--toast-err-fg'
   | '--toast-pad'
   | '--toast-enter'
+  | '--chart-bar-radius'
+  | '--chart-bar-gap'
+  | '--chart-line-width'
+  | '--chart-fill-top'
+  | '--chart-fill-bottom'
+  | '--chart-fill-stack'
+  | '--chart-stack-gap'
+  | '--chart-legend-gap'
+  | '--pie-legend-width'
   | '--popover-width'
   | '--popover-form-width'
   | '--popover-pad'
@@ -393,6 +408,7 @@ export type ComponentTokenName =
   | '--popover-bg'
   | '--chart-tip-shadow'
   | '--chart-empty'
+  | '--chart-gap-color'
   | '--table-row-hover-bg'
   | '--popover-radius'
   | '--popover-shadow'
@@ -586,6 +602,12 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--chart-bad", "tier": "base", "group": "Data", "light": "#C2261B", "dark": "#F2655B" },
   { "name": "--chart-bad-fill", "tier": "base", "group": "Data", "light": "rgba(194, 38, 27, 0.07)", "dark": "rgba(242, 101, 91, 0.14)" },
   { "name": "--chart-cursor", "tier": "base", "group": "Data", "light": "rgba(17, 17, 19, 0.04)", "dark": "rgba(255, 255, 255, 0.05)" },
+  { "name": "--series-1", "tier": "base", "group": "Data", "light": "#2B4FE0", "dark": "#7D95FF" },
+  { "name": "--series-2", "tier": "base", "group": "Data", "light": "#F47230", "dark": "#E76624" },
+  { "name": "--series-3", "tier": "base", "group": "Data", "light": "#00B894", "dark": "#00A888" },
+  { "name": "--series-4", "tier": "base", "group": "Data", "light": "#F2A600", "dark": "#D28E05" },
+  { "name": "--series-5", "tier": "base", "group": "Data", "light": "#EE7FAC", "dark": "#E24D8B" },
+  { "name": "--series-6", "tier": "base", "group": "Data", "light": "#008A17", "dark": "#0AAC23" },
   { "name": "--ramp-0", "tier": "base", "group": "Data", "light": "#F1F3FD", "dark": "#15182A" },
   { "name": "--ramp-1", "tier": "base", "group": "Data", "light": "#C9D3FA", "dark": "#222B55" },
   { "name": "--ramp-2", "tier": "base", "group": "Data", "light": "#93A6F2", "dark": "#33448A" },
@@ -665,6 +687,15 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--toast-err-fg", "tier": "component", "group": "toast", "value": "#fff" },
   { "name": "--toast-pad", "tier": "component", "group": "toast", "value": "10px 14px" },
   { "name": "--toast-enter", "tier": "component", "group": "toast", "value": "rise 0.16s ease-out" },
+  { "name": "--chart-bar-radius", "tier": "component", "group": "chart", "value": "4px" },
+  { "name": "--chart-bar-gap", "tier": "component", "group": "chart", "value": "12", "note": "% of each slot left empty between bars" },
+  { "name": "--chart-line-width", "tier": "component", "group": "chart", "value": "2px" },
+  { "name": "--chart-fill-top", "tier": "component", "group": "chart", "value": "0.22", "note": "area fill opacity at the line" },
+  { "name": "--chart-fill-bottom", "tier": "component", "group": "chart", "value": "0", "note": "… and at the baseline" },
+  { "name": "--chart-fill-stack", "tier": "component", "group": "chart", "value": "0.4", "note": "stacked areas: one even fill, so layers read apart" },
+  { "name": "--chart-stack-gap", "tier": "component", "group": "chart", "value": "2px", "note": "surface gap between stacked segments and pie slices" },
+  { "name": "--chart-legend-gap", "tier": "component", "group": "chart", "value": "12px" },
+  { "name": "--pie-legend-width", "tier": "component", "group": "pie", "value": "240px" },
   { "name": "--popover-width", "tier": "component", "group": "popover", "value": "220px" },
   { "name": "--popover-form-width", "tier": "component", "group": "popover", "value": "280px" },
   { "name": "--popover-pad", "tier": "component", "group": "popover", "value": "6px" },
@@ -894,6 +925,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--popover-bg", "tier": "component", "group": "popover", "fallback": "var(--surface)" },
   { "name": "--chart-tip-shadow", "tier": "component", "group": "chart", "fallback": "var(--shadow-pop)" },
   { "name": "--chart-empty", "tier": "component", "group": "chart", "fallback": "var(--border-hover)" },
+  { "name": "--chart-gap-color", "tier": "component", "group": "chart", "fallback": "var(--card-bg, var(--surface))" },
   { "name": "--table-row-hover-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--popover-radius", "tier": "component", "group": "popover", "fallback": "var(--r-lg)" },
   { "name": "--popover-shadow", "tier": "component", "group": "popover", "fallback": "var(--shadow-pop)" },
