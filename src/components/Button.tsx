@@ -1,4 +1,4 @@
-import { useEffect, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { ICheck, ICopy } from '../icons.js';
 import { cx, UILink } from '../provider.js';
 import { Spinner } from './feedback.js';
@@ -66,15 +66,14 @@ export function CopyButton({ value, label = 'Copy', variant = 'secondary', size,
   const [done, setDone] = useState(false);
   const toast = useToast();
   // "Copied" goes back to the label after a moment; the timer is dropped if the button unmounts first.
-  useEffect(() => {
-    if (!done) return;
-    const t = setTimeout(() => setDone(false), 1600);
-    return () => clearTimeout(t);
-  }, [done]);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
       setDone(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setDone(false), 1600);
     } catch {
       toast('Copy failed. Select the text and copy it manually.', 'err');
     }
