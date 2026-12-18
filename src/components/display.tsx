@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { useScrollTabStop } from '../internal/scroll.js';
 import { cx, UILink } from '../provider.js';
 
 export type CardProps = HTMLAttributes<HTMLElement> & {
@@ -146,5 +147,6 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
  * caps the height and scrolls the rest.
  */
 export function CodeBlock({ nowrap, scroll, className, ...rest }: HTMLAttributes<HTMLPreElement> & { nowrap?: boolean; scroll?: boolean }) {
-  return <pre className={cx('code-block', nowrap && 'code-nowrap', scroll && 'code-scroll', className)} {...rest} />;
+  const [setPre, preTab] = useScrollTabStop();
+  return <pre ref={setPre} tabIndex={preTab} className={cx('code-block', nowrap && 'code-nowrap', scroll && 'code-scroll', className)} {...rest} />;
 }

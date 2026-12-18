@@ -26,7 +26,8 @@ export function DocPageView({ page }: { page: DocPage }) {
           {page.props.map((t) => (
             <div key={t.name} className="sb-props">
               <h3 className="mono">{t.name}</h3>
-              <div className="table-wrap">
+              {/* Scrolls sideways on narrow screens: a named tab stop lets the keyboard scroll it. */}
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={`${t.name} props`}>
                 <table>
                   <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
                   <tbody>

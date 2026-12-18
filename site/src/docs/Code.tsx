@@ -32,7 +32,8 @@ export function Code({ code, label, maxHeight, flat }: { code: string; label?: R
           <CopyButton value={text} iconOnly label="Copy code" />
         </div>
       )}
-      <pre style={long && !open ? { maxHeight, overflow: 'hidden' } : undefined}><code>{nodes}</code></pre>
+      {/* Code scrolls sideways: a tab stop lets keyboard users scroll it. */}
+      <pre tabIndex={0} style={long && !open ? { maxHeight, overflow: 'hidden' } : undefined}><code>{nodes}</code></pre>
       {label === undefined && <span className="sb-code-copy"><CopyButton value={text} iconOnly label="Copy code" /></span>}
       {long && (
         <button type="button" className="sb-code-more" onClick={() => setOpen((o) => !o)}>{open ? 'Collapse' : `Show all ${text.split('\n').length} lines`}</button>
