@@ -21,6 +21,6 @@ export const cocoa = defineTheme({
     'icon-btn': { size: '34px', radius: '10px', fg: { light: '#3B2418', dark: '#F3E3D1' }, 'hover-bg': { light: '#EAD7C0', dark: '#33241A' } },
     input: { border: { light: '#3B2418', dark: '#C9A27E' }, bg: { light: '#FFF8EF', dark: '#1A110C' }, radius: '12px' },
     heading: { weight: '800', tracking: '-0.03em' },
-    eyebrow: { color: { light: '#C77B30', dark: '#E8A45F' } },
+    eyebrow: { color: { light: '#945B24', dark: '#E8A45F' } },
   },
 });
