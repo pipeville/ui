@@ -22,10 +22,11 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // only apps that import @pipeville/ui/charts load them (6 kB gzipped at 0.13.0, plus recharts itself).
 // JS raised to 74 kB at the code-review fixes (Dec 18): main sat at 69.6 of 70 kB, and the review adds small
 // shared internal modules (storage, platform). Each file is gzipped on its own, so splitting code costs a little.
-// Package raised to 720 / 185 kB at 0.15.0 for legacy-classes.css (~98 kB, the old unprefixed class names,
-// opt-in and left out of the styles budget); lower them again when that file is removed.
+// Package raised to 760 / 185 kB at 0.15.0 for legacy-classes.css (~98 kB, the old unprefixed class names,
+// opt-in and left out of the styles budget) and the Prettier-formatted CSS sources; lower them when that file goes.
+// From 0.15.0 the CSS is measured without comments and formatting whitespace (19.6 kB), as bundlers ship it.
 const BUDGET = {
-  'package (unpacked)': 720_000,
+  'package (unpacked)': 760_000,
   'package (tarball)': 185_000,
   'styles.css (gzip, all files)': 24_000,
   'JS (gzip, all but charts)': 74_000,
@@ -38,6 +39,9 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 const gz = (files) => gzipSync(Buffer.concat(files.map((f) => readFileSync(f)))).length;
+// CSS is measured as a bundler ships it: comments and formatting whitespace stripped (the sources are Prettier-formatted).
+const cssGz = (files) => gzipSync(files.map((f) => readFileSync(f, 'utf8')).join('\n')
+  .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')).length;
 
 let files;
 try { files = walk(dist); } catch { console.error('No dist/: run `npm run build` first.'); process.exit(1); }
@@ -46,7 +50,7 @@ const pack = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--i
 const sizes = {
   'package (unpacked)': pack.unpackedSize,
   'package (tarball)': pack.size,
-  'styles.css (gzip, all files)': gz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css') && !f.endsWith('legacy-classes.css'))),
+  'styles.css (gzip, all files)': cssGz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css') && !f.endsWith('legacy-classes.css'))),
   'JS (gzip, all but charts)': gz(files.filter((f) => f.endsWith('.js') && !isCharts(f))),
   'JS charts entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isCharts(f))),
 };

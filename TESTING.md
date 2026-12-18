@@ -11,7 +11,7 @@ minutes on GitHub's runners, 10 at most (the job times out after that).
 | Step | What it catches |
 | --- | --- |
 | `npm run typecheck` | Types in the kit, tests and docs site |
-| `npm run lint` | ESLint, React hooks rules, **jsx-a11y (strict)** on `src/`, no static inline styles |
+| `npm run lint` | ESLint (typed rules, React hooks, **jsx-a11y strict** on `src/`, no static inline styles), then stylelint and Prettier on the CSS (`npm run format` fixes both) |
 | `npm run test:coverage` | Vitest: unit tests (Node), component tests (jsdom + Testing Library), **axe on every docs example** (`test/a11y.test.tsx`), and the **coverage floor** in `vitest.config.ts` |
 | `npm run check:docs` | Every export has a docs page; token reference in sync |
 | `npm run build`, `check:package`, `site:build` | The package builds, publint/attw pass, size budgets hold, the docs site builds |
@@ -20,6 +20,7 @@ Run all of it locally with:
 
 ```sh
 npm run typecheck && npm run lint && npm run test:coverage && npm run check:docs
+npm run build && npm run check:package && npm run site:build
 ```
 
 `npm test` is the same tests without coverage (faster while you work); `npx vitest run test/basics.test.tsx`

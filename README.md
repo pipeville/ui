@@ -51,9 +51,13 @@ The docs site has a page for every export. `npm run check:docs` (run by CI) fail
 no page, so a new component needs one before it can be merged.
 
 The CSS classes behind the components (`.pv-card`, `.pv-row`, `.pv-kv`, `.pv-tr`, `.pv-chip`, `.pv-seg`, `.pv-panel`, …)
-are public too, for markup no component covers. Every class starts with `pv-`; markup still on the old
-unprefixed names can import `@pipeville/ui/legacy-classes.css` after styles.css for now (deprecated). Prefer the components: a view should need neither
-inline styles nor raw class names for layout and text.
+are public too, for markup no component covers. Prefer the components: a view should need neither
+inline styles nor raw class names for layout and text. Every class starts with `pv-`. Markup still on the
+unprefixed names from before 0.15 can import `@pipeville/ui/legacy-classes.css` after `styles.css` while it
+migrates (deprecated; the renamed classes are listed in `scripts/legacy-classes.json`).
+
+Apps outside the Pipeville suite set their own name and logo with UIProvider `brand`, their app list with
+`apps`, and their sign-in service with `identity` (default: Pipeville ID).
 
 ## Develop
 
@@ -62,7 +66,9 @@ npm install
 npm run build        # dist/ (ESM + .d.ts) and dist/styles
 npm run dev          # rebuild on change (tsc --watch), for an app linked to this clone
 npm run site:dev     # the docs site against src/, http://localhost:5173/
-npm run typecheck && npm run lint && npm run test:coverage && npm run check:docs   # what CI runs on every PR
+npm run format       # Prettier + stylelint --fix on the CSS
+npm run typecheck && npm run lint && npm run test:coverage && npm run check:docs   # the quick part of CI
+npm run build && npm run check:package && npm run site:build                       # the rest of it
 ```
 
 Checks come in a fast tier (every PR) and a heavy, browser-based tier (labelled PRs, releases, weekly):
@@ -70,20 +76,36 @@ see [TESTING.md](TESTING.md).
 
 ### Working on the kit and an app at once
 
-Point the app at this clone instead of npm, without committing it. In a pnpm app (pipeville-suite):
+Point the app at this clone instead of npm, without committing it:
 
 ```sh
-pnpm add @pipeville/ui@link:../ui            # undo with: git checkout package.json pnpm-lock.yaml && pnpm install
+npm install ../ui                            # an npm app; undo with: git checkout package.json package-lock.json && npm install
+pnpm add @pipeville/ui@link:../ui            # a pnpm app (pipeville-suite); undo with: git checkout package.json pnpm-lock.yaml && pnpm install
 ```
 
 Run `npm run dev` here so the app sees changes as you make them.
+
+### Conventions
+
+- **Components take their root element's props.** Type them `Own & RootProps<'div', Own>` (`src/internal/props.ts`),
+  merge `className` with `cx`, spread the rest and pass `ref` on the root. Where the root isn't the obvious
+  element (a label around an input), the doc comment says where props go. `test/root-props.test.tsx` checks every leaf.
+- **One floating-panel system:** Base UI (Popover, Menu, Dialog, Tooltip). Don't hand-roll portals or positioning.
+- **CSS:** one file per component group in `src/styles/components/` or `shells/`, imported in cascade order
+  by `components.css`/`shells.css`, all inside `@layer pipeville` so any app rule wins. Classes start with `pv-`.
+  Sizes and colours go through tokens (`var(--card-radius, var(--r-md))`); `npm run gen:tokens` rebuilds the
+  token reference, and `check:docs` fails when it is stale.
+- **Logic in hooks:** generic ones in `src/hooks.ts` and `src/filters.ts`; localStorage through `src/internal/storage.ts`.
+- **Every export has a docs page** and a real example module (`site/src/examples/`), axe-checked in tests.
+- **Changesets** start with the Visual change / Action needed lines ([.changeset/README.md](.changeset/README.md)).
 
 ### Releasing
 
 Each PR that changes the package adds a changeset (`npm run changeset`). Merging to `main` keeps a
 "Release" PR open with the next version and the changelog; merging that PR publishes to npm through
 [`.github/workflows/release.yml`](.github/workflows/release.yml) (npm trusted publishing, no token).
-Apps pick the new version up through Dependabot.
+Apps pick the new version up through Dependabot. Run the heavy checks on the Release PR's branch before merging
+it (see [TESTING.md](TESTING.md)).
 
 ### Docs site
 
@@ -94,5 +116,6 @@ module in `site/src/examples/` and the docs show its exact source; the full view
 
 ### History
 
-The kit started here, lived in the suite monorepo (`packages/ui`) from December 2026, and came back
-with that history intact (the last standalone release is 616fb51, "Release 0.2.0").
+The kit started as a standalone repo, lived in the suite monorepo (`packages/ui`) from December 2026, came
+back with that history intact (the last standalone release before that is 616fb51, "Release 0.2.0"), and moved to
+[github.com/pipeville/ui](https://github.com/pipeville/ui) in December 2026.

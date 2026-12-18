@@ -21,7 +21,7 @@ export function App() {
   );
 }`;
 
-const PAGE = `import { Button, Card, PageHeader, SectionHeader, useToast } from '@pipeville/ui';
+const PAGE = `import { Button, Card, CardRow, PageHeader, SectionHeader, useToast } from '@pipeville/ui';
 
 export function Settings() {
   const toast = useToast();
@@ -30,7 +30,7 @@ export function Settings() {
       <PageHeader title="Settings" actions={<Button size="sm" onClick={() => toast('Saved')}>Save</Button>} />
       <Card>
         <SectionHeader title="Notifications" />
-        <div className="row">…</div>
+        <CardRow>…</CardRow>
       </Card>
     </>
   );
@@ -42,10 +42,10 @@ export function GettingStarted() {
       <section className="sb-section">
         <h2 className="sb-h2">Install</h2>
         <Code code="npm install @pipeville/ui" />
-        <p className="sb-p">React 19 or newer is a peer dependency. The package ships ESM with extensionless imports, so use it through a bundler such as Vite.</p>
+        <p className="sb-p">React 19 or newer is a peer dependency. The package ships ESM and plain CSS files; import the CSS through a bundler such as Vite.</p>
       </section>
       <section className="sb-section">
-        <h2 className="sb-h2">Import the styles and apply the theme</h2>
+        <h2 className="sb-h2">Import the styles and apply the colour scheme</h2>
         <Code code={MAIN} />
       </section>
       <section className="sb-section">
@@ -58,6 +58,10 @@ export function GettingStarted() {
         <p className="sb-p">Pick a shell for the area of the app (<Link href="/docs/centered-shell">centered</Link> for sign-in flows, <Link href="/docs/top-bar-shell">top bar</Link> for account pages, <Link href="/docs/sidebar-shell">sidebar</Link> for admin tools), start each view with a header, and compose cards from section headers and rows.</p>
         <Code code={PAGE} />
         <p className="sb-p">To give the app its own look, see <Link href="/docs/theming">Theming</Link>. For complete screens, see the <Link href="/views">full views</Link> from Pipeville ID.</p>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Extend a component</h2>
+        <p className="sb-p">Every component takes the props of its root element: <code>className</code> (added to the kit’s own), <code>style</code>, <code>id</code>, <code>data-*</code>, <code>aria-*</code>, event handlers and <code>ref</code>. Form controls wrapped in a label put <code>className</code> on the label and the rest on the input; the props table says so where the root is not the obvious element. The kit’s own classes all start with <code>pv-</code> and live in <code>@layer pipeville</code>, so a rule in your stylesheet always wins over them. To restyle a part, prefer its tokens (see each page’s Tokens table).</p>
       </section>
     </>
   );

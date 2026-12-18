@@ -1046,7 +1046,7 @@ export const PAGES: DocPage[] = [
       ] },
     ] },
   { slug: 'app-shell', title: 'AppShell', group: 'App shells', imports: ['AppShell', 'AppSignIn', 'AppSignedOut', 'AppNotFound', 'SignInButton', 'useApp', 'useTitle'],
-    summary: 'What every Pipeville app is built on: SidebarShell with the app’s name, the Apps menu, ⌘K search and the account menu already in place. The app passes its nav and pages. AppSignIn, AppSignedOut and AppNotFound are the screens around it.',
+    summary: 'What every Pipeville app is built on: SidebarShell with the app’s name, the Apps menu, ⌘K search and the account menu already in place. The app passes its nav and pages. AppSignIn, AppSignedOut and AppNotFound are the screens around it; they name the sign-in service from UIProvider `identity` (Pipeville ID by default).',
     examples: [
       { id: 'shells/AppShellExample', title: 'AppShell', description: 'Name the app once on UIProvider (`app`); the shell, useApp and useTitle take it from there.', frame: 520 },
       { id: 'shells/AppSignedOutExample', title: 'AppSignedOut with an error', description: 'Your server redirects to /signed-out?error=<code>: access_denied, expired, unreachable, unavailable or failed.', frame: 520 },
@@ -1055,7 +1055,7 @@ export const PAGES: DocPage[] = [
       { name: 'AppShell', rows: [
         ['nav', 'ReactNode', '—', 'Required. NavItem / NavLabel elements.'], ['user', '{ name?, email? }', '—', 'Required. The account menu.'],
         ['pathname', 'string', '—', 'Required. Closes the mobile drawer on navigation.'], ['home', 'string', "'/'", 'Where the app name links.'],
-        ['accountHref', 'string', 'Pipeville ID account', ''], ['menu', 'ReactNode', '—', 'Extra account-menu items.'],
+        ['accountHref', 'string', 'UIProvider accountHref', '“Your account” in the account menu. Neither hides it.'], ['menu', 'ReactNode', '—', 'Extra account-menu items.'],
         ['onSignOut', '() => unknown', '—', 'Shows Sign out; a rejected promise shows an error toast.'],
         ['search', '{ label, palette: (close) => ReactNode }', '—', '⌘K: render a CommandPalette.'], ['label', 'string', 'app name', 'Accessible name of the nav.'], ['layout', "'side' | 'top-side'", "'side'", 'top-side: the app’s name moves into a full-width top bar.'], ['topBar', 'ReactNode', '—', 'Right side of the top bar (top-side layout).'], children,
       ] },
