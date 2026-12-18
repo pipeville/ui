@@ -1,7 +1,7 @@
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { TOKENS, ThemeScope, UIProvider, defineTheme, downloadCsv, isDarkAt, modKey, readToken, useAction, useHotkey, useNow, usePopover, useSearch } from '../src/index.js';
+import { TOKENS, ThemeScope, UIProvider, csvCell, defineTheme, downloadCsv, toCsv, isDarkAt, modKey, readToken, useAction, useHotkey, useNow, usePopover, useSearch } from '../src/index.js';
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -127,6 +127,31 @@ describe('useSearch', () => {
     act(() => result.current.setQuery('ops@'));
     expect(result.current.results.length).toBe(1);
     expect(result.current.active).toBe(true);
+  });
+
+  it('returns the same array while the items and the query stay the same', () => {
+    const items = [{ n: 'Acme' }, { n: 'Globex' }];
+    const { result, rerender } = renderHook(() => useSearch(items, (i) => [i.n]));
+    const all = result.current.results;
+    rerender();
+    expect(result.current.results).toBe(all);
+    act(() => result.current.setQuery('glo'));
+    const some = result.current.results;
+    rerender();
+    expect(result.current.results).toBe(some);
+  });
+});
+
+describe('csvCell and toCsv', () => {
+  it('keeps spreadsheet formulas from running and quotes carriage returns', () => {
+    expect(csvCell('=HYPERLINK("x")')).toBe(`"'=HYPERLINK(""x"")"`);
+    expect(csvCell('+1')).toBe("'+1");
+    expect(csvCell('-cmd')).toBe("'-cmd");
+    expect(csvCell('@SUM(A1)')).toBe("'@SUM(A1)");
+    expect(csvCell(-3)).toBe('-3');
+    expect(csvCell('a\rb')).toBe('"a\rb"');
+    expect(csvCell(false)).toBe('false');
+    expect(toCsv([['a', 1], [null, undefined]])).toBe('a,1\n,');
   });
 });
 

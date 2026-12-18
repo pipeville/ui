@@ -36,6 +36,32 @@ describe('useFilters', () => {
     expect(store.read()).toBe('page=2&ev.status=open');
   });
 
+  it('keeps every change made in one handler', () => {
+    const store = memoryFilterStore();
+    const { result } = renderHook(() => useFilters(schema(), { store }));
+    act(() => {
+      result.current.set({ status: 'lost' });
+      result.current.set({ removed: true });
+      result.current.remove('since');
+    });
+    expect(result.current.values).toMatchObject({ status: 'lost', removed: true, since: 'last-7-days' });
+    act(() => {
+      result.current.set({ app: ['crm', 'id'] });
+      result.current.remove('app', 'crm');
+      result.current.remove('app', 'id');
+    });
+    expect(result.current.values.app).toEqual([]);
+    expect(result.current.values.status).toBe('lost');
+  });
+
+  it('keeps the same result object across renders when nothing changed', () => {
+    const store = memoryFilterStore('status=lost');
+    const { result, rerender } = renderHook(() => useFilters(schema(), { store }));
+    const first = result.current;
+    rerender();
+    expect(result.current).toBe(first);
+  });
+
   it('turns ranges into dates and back', () => {
     expect(resolveRange('last-7-days', '2026-12-16')).toEqual({ start: '2026-12-10', end: '2026-12-16' });
     expect(resolveRange('2026-01-01..2026-01-31', '2026-12-16')).toEqual({ start: '2026-01-01', end: '2026-01-31' });

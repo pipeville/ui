@@ -818,7 +818,7 @@ export const PAGES: DocPage[] = [
       { name: 'chartStyle', rows: [['tick, grid, axis, cursor, dotRing', 'object', '', 'Spread into recharts props: <XAxis tick={chartStyle.tick} />.']] },
       { name: 'niceMax(v)', rows: [['v', 'number', '', 'Returns a round axis maximum at or above v.']] },
     ] },
-  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadCsv', 'modKey', 'isMac', 'cx'],
+  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadCsv', 'csvCell', 'toCsv', 'modKey', 'isMac', 'cx'],
     summary: 'Small helpers every app needed its own copy of. useAction keeps busy and error state for anything the user starts, so a view has no try/catch or busy flags of its own; useSearch is on the SearchInput page.',
     examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }],
     props: [
@@ -831,7 +831,8 @@ export const PAGES: DocPage[] = [
       { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },
       { name: 'useNow(ms?)', rows: [['ms', 'number', '10000', 'Re-renders on this interval and returns Date.now(); for “3 min ago” labels.']] },
       { name: 'usePopover()', rows: [['returns', '{ open, setOpen, anchor }', '', 'See Popover.']] },
-      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Values are quoted when needed.']] },
+      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Cells go through csvCell.']] },
+      { name: 'csvCell(value) / toCsv(rows)', rows: [['value', 'string | number | boolean | null', '', "One escaped cell: quoted when it holds a comma, quote or line break; text starting with = + - @ gets a leading ' so spreadsheets don't run it as a formula. toCsv joins rows into CSV text."]] },
       { name: 'modKey() / isMac()', rows: [['', '', '', "'⌘' on Apple platforms, 'Ctrl' elsewhere; for shortcut hints."]] },
     ] },
 

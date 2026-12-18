@@ -1,5 +1,6 @@
 // Filter state for list pages: typed fields kept in the address bar (or anywhere else, through a store).
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
+import { readStored, writeStored } from './internal/storage.js';
 import { rangePresets, type DatePreset, type DateRange, type ISODate } from './dates.js';
 
 /** How one filter field reads from and writes to the URL. Make them with `filter.*`. */
@@ -116,63 +117,66 @@ export interface Filters<S extends FilterSchema> {
 export function useFilters<S extends FilterSchema>(schema: S, options: { store?: FilterStore; prefix?: string } = {}): Filters<S> {
   const store = options.store ?? urlFilterStore;
   const prefix = options.prefix ? `${options.prefix}.` : '';
+  // The schema is usually a literal written in the component, so it is a new object on every render. Only the
+  // first one counts: changing a page's filter fields while it is mounted is not supported.
+  const [fields] = useState(schema);
   const search = useSyncExternalStore(store.subscribe, store.read, () => '');
 
-  const values = useMemo(() => {
-    const params = new URLSearchParams(search);
-    const out: Record<string, unknown> = {};
-    for (const [k, field] of Object.entries(schema)) out[k] = field.parse(params.getAll(prefix + k));
-    return out as FilterValues<S>;
-    // The schema is a literal in the caller; its fields don't change between renders.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, prefix]);
+  const values = useMemo(() => readValues(fields, search, prefix), [fields, search, prefix]);
 
-  const write = useCallback((next: Record<string, unknown>) => {
-    const params = new URLSearchParams(store.read());
-    for (const [k, field] of Object.entries(schema)) {
+  /**
+   * Writes the next values. `next` gets the values as they are in the store right now, not as they were when
+   * the component last rendered, so two changes in one handler (`set({ a }); set({ b })`) both land.
+   */
+  const update = useCallback((next: (current: FilterValues<S>) => Record<string, unknown>) => {
+    const search = store.read();
+    const values = next(readValues(fields, search, prefix));
+    const params = new URLSearchParams(search);
+    for (const [k, field] of Object.entries(fields)) {
       params.delete(prefix + k);
-      for (const v of field.format(next[k])) params.append(prefix + k, v);
+      for (const v of field.format(values[k])) params.append(prefix + k, v);
     }
     store.write(params.toString());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [store, prefix]);
+  }, [store, fields, prefix]);
 
   return useMemo(() => {
-    const isInitial = (k: string) => schema[k]!.format(values[k as keyof S]).length === 0;
-    const keys = Object.keys(schema);
+    const keys = Object.keys(fields);
+    const isInitial = (k: string) => fields[k]!.format(values[k as keyof S]).length === 0;
     const active: ActiveFilter[] = [];
     for (const k of keys) {
-      if (isInitial(k)) continue;
+      if (isInitial(k) || fields[k]!.kind === 'text') continue; // the search box shows text fields
       const v = values[k as keyof S] as unknown;
-      if (schema[k]!.kind === 'text') continue; // the search box shows it
       if (Array.isArray(v)) v.forEach((x) => active.push({ key: k, value: String(x) }));
-      else if (v === null) active.push({ key: k, value: '' });
-      else active.push({ key: k, value: String(v) });
+      else active.push({ key: k, value: v === null ? '' : String(v) });
     }
+    const query = new URLSearchParams();
+    for (const k of [...keys].sort()) for (const v of fields[k]!.format(values[k as keyof S])) query.append(k, v);
     return {
       values,
-      set: (patch) => write({ ...values, ...patch }),
-      remove: (key, value) => {
-        const cur = values[key] as unknown;
-        if (value !== undefined && Array.isArray(cur)) write({ ...values, [key]: cur.filter((x) => x !== value) });
-        else write({ ...values, [key]: schema[key]!.initial });
-      },
-      clear: () => write(Object.fromEntries(keys.map((k) => [k, schema[k]!.initial]))),
+      set: (patch) => update((cur) => ({ ...cur, ...patch })),
+      remove: (key, value) => update((cur) => {
+        const v = cur[key] as unknown;
+        return { ...cur, [key]: value !== undefined && Array.isArray(v) ? v.filter((x) => x !== value) : fields[key]!.initial };
+      }),
+      clear: () => update(() => Object.fromEntries(keys.map((k) => [k, fields[k]!.initial]))),
       isFiltered: keys.some((k) => !isInitial(k)),
       active: active as ActiveFilter<keyof S & string>[],
       count: keys.filter((k) => !isInitial(k)).length,
-      query: (() => {
-        const out = new URLSearchParams();
-        for (const k of [...keys].sort()) for (const v of schema[k]!.format(values[k as keyof S])) out.append(k, v);
-        return out.toString();
-      })(),
-      load: (query) => {
-        const params = new URLSearchParams(query);
-        write(Object.fromEntries(keys.map((k) => [k, schema[k]!.parse(params.getAll(k))])));
+      query: query.toString(),
+      load: (q) => {
+        const params = new URLSearchParams(q);
+        update(() => Object.fromEntries(keys.map((k) => [k, fields[k]!.parse(params.getAll(k))])));
       },
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values, write]);
+  }, [fields, values, update]);
+}
+
+/** Parses the schema's fields out of a query string. */
+function readValues<S extends FilterSchema>(fields: S, search: string, prefix: string): FilterValues<S> {
+  const params = new URLSearchParams(search);
+  const out: Record<string, unknown> = {};
+  for (const [k, field] of Object.entries(fields)) out[k] = field.parse(params.getAll(prefix + k));
+  return out as FilterValues<S>;
 }
 
 // ---- date range values ----
@@ -218,12 +222,27 @@ export interface ViewStore {
   write(views: SavedView[]): void;
 }
 
+const isSavedView = (v: unknown): v is SavedView => {
+  const o = v as Partial<SavedView> | null;
+  return !!o && typeof o.id === 'string' && typeof o.name === 'string' && typeof o.query === 'string';
+};
+
 /** Saved views in localStorage under `pv-views:<key>` (blocked storage keeps them for this page only). */
 export function localViewStore(key: string): ViewStore {
   let memory: SavedView[] = [];
   return {
-    read: () => { try { return JSON.parse(localStorage.getItem(`pv-views:${key}`) ?? '[]') as SavedView[]; } catch { return memory; } },
-    write: (views) => { memory = views; try { localStorage.setItem(`pv-views:${key}`, JSON.stringify(views)); } catch { /* storage blocked */ } },
+    read: () => {
+      const raw = readStored(`pv-views:${key}`);
+      if (raw === null) return memory;
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        // Keep only entries that look like views, so an edited or corrupted entry can't break the page.
+        return Array.isArray(parsed) ? parsed.filter(isSavedView) : memory;
+      } catch {
+        return memory;
+      }
+    },
+    write: (views) => { memory = views; writeStored(`pv-views:${key}`, JSON.stringify(views)); },
   };
 }
 

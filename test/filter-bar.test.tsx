@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   AddFilter, FilterBar, FilterDateRange, FilterEmpty, FilterSearch, FilterSegment, FilterSelect, FilterToggle, FilterTokens, SavedViews,
-  filter, memoryFilterStore, useFilters, useSavedViews, type ViewStore, type SavedView,
+  filter, localViewStore, memoryFilterStore, useFilters, useSavedViews, type ViewStore, type SavedView,
 } from '../src/index.js';
 
 afterEach(() => vi.useRealTimers());
@@ -236,6 +236,15 @@ describe('SavedViews', () => {
     const { result } = renderHook(() => useSavedViews(useFilters({ status: filter.one<string>() }, { store }), 'audit'));
     act(() => result.current.saveCurrent('Open'));
     expect(JSON.parse(localStorage.getItem('pv-views:audit')!)[0].name).toBe('Open');
+  });
+
+  it('ignores a corrupted or hand-edited localStorage entry', () => {
+    localStorage.setItem('pv-views:bad', '{not json');
+    expect(localViewStore('bad').read()).toEqual([]);
+    localStorage.setItem('pv-views:odd', JSON.stringify([{ id: 'a', name: 'Ok', query: 'x=1' }, { id: 1 }, null, 'v']));
+    expect(localViewStore('odd').read()).toEqual([{ id: 'a', name: 'Ok', query: 'x=1' }]);
+    localStorage.setItem('pv-views:obj', JSON.stringify({ id: 'a' }));
+    expect(localViewStore('obj').read()).toEqual([]);
   });
 });
 

@@ -32,5 +32,14 @@ export default tseslint.config(
       ].map((selector) => ({ selector, message: 'Static inline style: use a class in the kit CSS. Inline styles are for values computed at render time.' }))],
     },
   },
+  {
+    // Promises in the kit are awaited, returned or explicitly voided: a dropped rejection is a silent failure.
+    files: ['src/**/*.{ts,tsx}'],
+    languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
+    },
+  },
   { rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }] } },
 );

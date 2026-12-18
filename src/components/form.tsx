@@ -1,5 +1,6 @@
-import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { ISearch } from '../icons.js';
+import { useStoredFlag } from '../internal/storage.js';
 import { cx } from '../provider.js';
 
 export type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -65,19 +66,6 @@ export function Checkbox({ children, description, className, ...rest }: Omit<Inp
   );
 }
 
-/** Reads and keeps a Disclosure's open state in localStorage (missing or blocked storage just forgets). */
-function useRemembered(key: string | undefined, initial: boolean) {
-  const [open, setOpen] = useState(() => {
-    if (!key) return initial;
-    try { const v = localStorage.getItem(`pv-disclosure:${key}`); return v == null ? initial : v === '1'; } catch { return initial; }
-  });
-  const set = (next: boolean) => {
-    setOpen(next);
-    if (key) try { localStorage.setItem(`pv-disclosure:${key}`, next ? '1' : '0'); } catch { /* storage blocked */ }
-  };
-  return [open, set] as const;
-}
-
 /**
  * Collapsed extra content behind a muted summary line ("Advanced", "Raw JSON"). Native <details>, so it works
  * without JS. `remember` keeps it open or closed across visits under that key; `onToggle` reports changes.
@@ -91,7 +79,7 @@ export function Disclosure({ summary, open, remember, onToggle, className, child
   onToggle?: (open: boolean) => void;
   className?: string; children: ReactNode;
 }) {
-  const [isOpen, setOpen] = useRemembered(remember, !!open);
+  const [isOpen, setOpen] = useStoredFlag(remember ? `pv-disclosure:${remember}` : undefined, !!open);
   return (
     <details className={cx('disclosure', className)} open={remember ? isOpen : open}
       onToggle={(e) => { const next = e.currentTarget.open; if (remember && next !== isOpen) setOpen(next); onToggle?.(next); }}>

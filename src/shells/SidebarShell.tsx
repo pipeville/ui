@@ -3,9 +3,10 @@ import { IconButton } from '../components/Button.js';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
 import { IChevronDown, IChevronUpDown, IMenu, ISearch, IX } from '../icons.js';
+import { isMac } from '../internal/platform.js';
+import { useStoredFlag } from '../internal/storage.js';
 import { UILink } from '../provider.js';
 
-const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 /**
  * App shell with a left sidebar (collapses to a drawer under 900px) and a main content column.
@@ -119,14 +120,6 @@ export function NavItem({ href, icon, count, active, disabled, onClick, children
 
 export const NavLabel = ({ children }: { children: ReactNode }) => <div className="nav-label">{children}</div>;
 
-const readOpen = (key: string | undefined, fallback: boolean) => {
-  if (!key || typeof localStorage === 'undefined') return fallback;
-  try {
-    const v = localStorage.getItem(key);
-    return v === null ? fallback : v === '1';
-  } catch { return fallback; }
-};
-
 /**
  * A labelled group of NavItems. `collapsible` turns the label into a toggle (aria-expanded) that folds the group; the
  * open state is remembered per browser under `storageKey` (default: the label, when it is a string). Without
@@ -143,13 +136,10 @@ export function NavGroup({ label, collapsible, defaultOpen = true, storageKey, c
 }) {
   const key = storageKey === false ? undefined : `pv-nav-group:${storageKey ?? (typeof label === 'string' ? label : '')}`;
   const remember = collapsible && key && key !== 'pv-nav-group:' ? key : undefined;
-  const [open, setOpen] = useState(() => (collapsible ? readOpen(remember, defaultOpen) : true));
+  const [stored, setOpen] = useStoredFlag(remember, defaultOpen);
+  const open = collapsible ? stored : true;
   const id = useId();
-  const toggle = () => {
-    const next = !open;
-    setOpen(next);
-    if (remember) try { localStorage.setItem(remember, next ? '1' : '0'); } catch { /* storage off */ }
-  };
+  const toggle = () => setOpen(!open);
   if (!collapsible) return <div className="nav-group"><div className="nav-label">{label}</div>{children}</div>;
   return (
     <div className="nav-group" data-state={open ? 'open' : 'closed'}>

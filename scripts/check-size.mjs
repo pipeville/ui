@@ -20,11 +20,13 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // moved-in components. Raised again at 0.14.0 (546 kB unpacked, 143 kB packed) for the moved-in data components;
 // unpacked and packed size is what npm stores, not what apps ship (they tree-shake the JS). Charts (0.13.0) are their own entry with their own budget, apart from the main JS:
 // only apps that import @pipeville/ui/charts load them (6 kB gzipped at 0.13.0, plus recharts itself).
+// JS raised to 74 kB at the code-review fixes (Dec 18): main sat at 69.6 of 70 kB, and the review adds small
+// shared internal modules (storage, platform). Each file is gzipped on its own, so splitting code costs a little.
 const BUDGET = {
   'package (unpacked)': 600_000,
   'package (tarball)': 160_000,
   'styles.css (gzip, all files)': 24_000,
-  'JS (gzip, all but charts)': 70_000,
+  'JS (gzip, all but charts)': 74_000,
   'JS charts entry (gzip)': 9_000,
 };
 const isCharts = (f) => /[/\\](charts\.js|components[/\\]Charts\.js)$/.test(f);

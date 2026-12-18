@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from './components/Toast.js';
 import { useUI } from './provider.js';
 
@@ -54,17 +54,27 @@ export function usePopover() {
   return { open, setOpen, anchor };
 }
 
-export const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
-/** The shortcut modifier's name on this platform: "⌘" or "Ctrl". */
-export const modKey = () => (isMac() ? '⌘' : 'Ctrl');
+export { isMac, modKey } from './internal/platform.js';
 
-/** Saves rows as a CSV file (quotes values with commas, quotes or line breaks). */
-export function downloadCsv(filename: string, rows: (string | number | boolean | null | undefined)[][]) {
-  const esc = (v: unknown) => {
-    const s = v === null || v === undefined ? '' : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const blob = new Blob([rows.map((r) => r.map(esc).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+type CsvValue = string | number | boolean | null | undefined;
+
+/**
+ * One CSV cell. Quotes values with commas, quotes or line breaks. Text starting with = + - @ (or a tab or
+ * carriage return) gets a leading apostrophe, so a spreadsheet shows it instead of running it as a formula;
+ * numbers are left alone, negative ones included.
+ */
+export function csvCell(v: CsvValue): string {
+  let s = v === null || v === undefined ? '' : String(v);
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** Rows as CSV text, one line per row. */
+export const toCsv = (rows: CsvValue[][]) => rows.map((r) => r.map(csvCell).join(',')).join('\n');
+
+/** Saves rows as a CSV file. Cells are escaped with `csvCell`. */
+export function downloadCsv(filename: string, rows: CsvValue[][]) {
+  const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
@@ -136,6 +146,12 @@ export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R>
 export function useSearch<T>(items: readonly T[], fields: (item: T) => (string | null | undefined)[], initial = '') {
   const [query, setQuery] = useState(initial);
   const term = query.trim().toLowerCase();
-  const results = term ? items.filter((it) => fields(it).some((f) => f?.toLowerCase().includes(term))) : items.slice();
+  // The same array back while items and query are unchanged, so memoized children don't re-render.
+  // `fields` is usually an inline arrow, so it is left out of the dependencies on purpose.
+  const results = useMemo(
+    () => (term ? items.filter((it) => fields(it).some((f) => f?.toLowerCase().includes(term))) : items.slice()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, term],
+  );
   return { query, setQuery, results, active: term.length > 0, term };
 }

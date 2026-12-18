@@ -9,6 +9,7 @@ import { MenuItem, MenuSeparator, MenuThemeSwitch } from '../components/Menu.js'
 import { IconTile } from '../components/primitives.js';
 import { useToast } from '../components/Toast.js';
 import { IAlert, IBan, ILock, ILogout, IUser } from '../icons.js';
+import { useHotkey } from '../hooks.js';
 import { useUI } from '../provider.js';
 import { AuthCard, CenteredShell } from './CenteredShell.js';
 import { SidebarShell, SidebarUserMenu } from './SidebarShell.js';
@@ -75,19 +76,8 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
   const account = accountHref ?? uiAccount;
   const toast = useToast();
   const [open, setOpen] = useState(false);
-  const hasSearch = !!search;
 
-  useEffect(() => {
-    if (!hasSearch) return;
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [hasSearch]);
+  useHotkey('k', () => setOpen((o) => !o), { mod: true, enabled: !!search });
 
   const signOut = async () => {
     try {
