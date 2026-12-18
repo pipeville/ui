@@ -1,0 +1,41 @@
+name: Heavy checks
+
+# The slow tier (TESTING.md): every docs page in real Chromium, light and dark, through axe (contrast, links
+# told apart from text, scrollable regions). Takes ~5 minutes, so it does NOT run on every PR. It runs:
+#   - on a PR labelled `heavy-checks` (add the label to a PR that changes colours, tokens, themes or CSS);
+#   - by hand (Actions > Heavy checks > Run workflow), e.g. on `changeset-release/main` before merging a
+#     Release PR: the bot opens that PR, so no workflow runs on it by itself;
+#   - when a release lands on main (the merge changes CHANGELOG.md);
+#   - weekly, Monday 06:00 UTC, to catch drift from dependency updates.
+on:
+  pull_request:
+    types: [labeled, synchronize, opened, reopened]
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  browser-a11y:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'heavy-checks')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run site:build
+      - run: npm run test:browser

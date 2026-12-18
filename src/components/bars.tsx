@@ -28,9 +28,11 @@ export function Meter({ value, max = 1, tone = 'accent', label, size, className 
   value: number | null | undefined; max?: number; tone?: MeterTone; label?: string; size?: 'sm'; className?: string;
 }) {
   const share = value == null ? 0 : clamp01(value / max);
-  const a11y = label
-    ? { role: 'meter', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': value ?? undefined }
-    : { 'aria-hidden': true as const };
+  const a11y = !label
+    ? { 'aria-hidden': true as const }
+    : value == null
+      ? { role: 'img', 'aria-label': `${label}: no reading` }
+      : { role: 'meter', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': value };
   return (
     <span className={cx('pv-meter', size && `pv-meter-${size}`, className)} data-pv="meter" data-tone={tone} {...a11y}>
       {share > 0 && <span className="pv-meter-fill" style={{ width: `${share * 100}%` }} />}

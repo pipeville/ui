@@ -18,7 +18,7 @@ const data: Res[] = [
 export default function Example() {
   return (
     <Card>
-      <Table label="Resources" columns="minmax(220px, 2fr) 1fr 90px" bare>
+      <Table label="Resources" columns="minmax(220px, 2fr) 1fr 90px" bare tree>
         <TableHead columns={['Name', 'Kind', 'Status']} />
         <TreeRows
           items={data}

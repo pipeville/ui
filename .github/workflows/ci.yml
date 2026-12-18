@@ -1,7 +1,8 @@
 name: Checks
 
-# Typecheck, lint, tests, the docs check (every export has a docs page) and both builds, on every PR
-# and on main.
+# The fast tier (TESTING.md): typecheck, lint, tests with the coverage floor and the jsdom axe pass, the docs
+# check (every export has a docs page) and both builds, on every PR and on main. Keep it to a few minutes:
+# anything that needs a real browser goes in heavy-checks.yml.
 on:
   pull_request:
   push:
@@ -17,6 +18,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run check:docs
       - run: npm run build
       - run: npm run check:package

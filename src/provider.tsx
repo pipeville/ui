@@ -42,6 +42,7 @@ export interface AppBrandInfo {
   description?: string;
 }
 
+// eslint-disable-next-line jsx-a11y-x/anchor-has-content -- children arrive in props
 const PlainLink: LinkComponent = (props) => <a {...props} />;
 
 export function defaultErrorMessage(error: unknown): string {
