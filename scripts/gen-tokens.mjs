@@ -3,18 +3,20 @@
 // `--check` fails instead of writing when the file is out of date (CI runs it through check:docs).
 //
 // Two kinds of tokens:
-//  - declared on :root (tokens.css) or :where(:root) (components.css, shells.css): base scales, semantic
+//  - declared on :root (tokens.css) or :where(:root) (components/*.css, shells/*.css): base scales, semantic
 //    colours and literal component sizes. Colours are light-dark(light, dark).
 //  - fallback tokens: never declared, read as var(--name, default) where they are used. Their default
 //    points at a semantic token, so overriding that token on any subtree still reaches the component.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cssFiles } from './css-files.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const styles = join(root, 'src/styles');
 const out = join(root, 'src/tokens.generated.ts');
-const files = ['tokens.css', 'components.css', 'shells.css'];
+// tokens.css, then every component and shell file, in cascade order (utilities declare no tokens).
+const files = cssFiles(styles).filter((f) => f === 'tokens.css' || /^(components|shells)[/\\]/.test(f));
 
 /** Splits on commas that are not inside parentheses. */
 function splitTop(s) {
@@ -55,11 +57,11 @@ for (const file of files) {
   const css = readFileSync(join(styles, file), 'utf8');
   const base = file === 'tokens.css';
   // Declared tokens: inside `:root {` / `:where(:root) {` blocks.
-  const blockRe = base ? /(?:^|\n)\s*:root, \[data-theme\] \{\n([\s\S]*?)\n\s*\}/g : /:where\(:root\)\s*\{([\s\S]*?)\}/g;
+  const blockRe = base ? /(?:^|\n)\s*:root,\s*\[data-theme\]\s*\{\n([\s\S]*?)\n\s*\}/g : /:where\(:root\)\s*\{([\s\S]*?)\}/g;
   for (const [, body] of css.matchAll(blockRe)) {
     for (const m of body.matchAll(/(--[\w-]+):\s*([^;]+);[ \t]*(?:\/\*\s*([\s\S]*?)\s*\*\/)?/g)) {
       const [, name, raw, note] = m;
-      const value = raw.trim();
+      const value = raw.trim().replace(/\s+/g, ' '); // one line, however the CSS wraps it
       const ld = /^light-dark\(/.test(value) && inner(value, value.indexOf('('))[1] === value.length ? splitTop(inner(value, value.indexOf('('))[0]) : null;
       add({ name, tier: base ? 'base' : 'component', group: base ? baseGroup(name) : componentGroup(name), ...(ld ? { light: ld[0], dark: ld[1] } : { value }), ...(note ? { note } : {}) });
     }
@@ -72,7 +74,7 @@ for (const file of files) {
     const [args] = inner(css, i + 3);
     const [name, ...rest] = splitTop(args);
     if (!rest.length || tokens.get(name)?.value !== undefined || tokens.get(name)?.light !== undefined) continue;
-    add({ name, tier: 'component', group: componentGroup(name), fallback: rest.join(', ') });
+    add({ name, tier: 'component', group: componentGroup(name), fallback: rest.join(', ').replace(/\s+/g, ' ') });
   }
 }
 

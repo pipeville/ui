@@ -1,13 +1,13 @@
 // Builds legacy-classes.css: the kit's rules again under the class names from before 0.15 (`.card`
 // for `.pv-card`), for apps whose own markup still uses them. Opt-in, and to be removed in a later minor.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { cssFiles } from './css-files.mjs';
 
 const OLD = new Set(JSON.parse(readFileSync(new URL('./legacy-classes.json', import.meta.url), 'utf8')));
-const SKIP = new Set(['index.css', 'tokens.css', 'fonts.css', 'base.css', 'legacy-classes.css']);
-
-const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-  e.isDirectory() ? files(join(dir, e.name)) : e.name.endsWith('.css') && !SKIP.has(e.name) ? [join(dir, e.name)] : []).sort();
+// Tokens and the element defaults hold no kit classes.
+const SKIP = new Set(['tokens.css', 'base.css']);
+const files = (dir) => cssFiles(dir).filter((f) => !SKIP.has(f)).map((f) => join(dir, f));
 
 /** Renames the classes in every selector (the text before each `{`); declarations are left alone. */
 export function toLegacy(css) {

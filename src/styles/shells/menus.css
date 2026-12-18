@@ -1,0 +1,258 @@
+@layer pipeville {
+  /* ---------- Menus: upward placement, theme switch, sidebar user menu ---------- */
+  .pv-menu-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 6px 6px 10px;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+  .pv-menu-pop .pv-menu-theme-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    background: var(--surface-3);
+    border-radius: var(--r-md);
+  }
+  .pv-menu-pop .pv-menu-theme-seg button {
+    width: 28px;
+    height: 24px;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--r-sm);
+    color: var(--muted);
+  }
+  .pv-menu-pop .pv-menu-theme-seg button:hover,
+  .pv-menu-pop .pv-menu-theme-seg [data-highlighted] {
+    background: none;
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-hover);
+  }
+  .pv-menu-pop .pv-menu-theme-seg button[aria-checked='true'][data-highlighted] {
+    box-shadow:
+      var(--shadow-seg),
+      inset 0 0 0 1px var(--border-hover);
+  }
+  .pv-menu-pop .pv-menu-theme-seg button[aria-checked='true'] {
+    background: var(--surface);
+    box-shadow: var(--shadow-seg);
+    color: var(--text);
+  }
+  .pv-side-foot:has(.pv-side-user) {
+    padding: 8px 0 0;
+  }
+  .pv-side-user {
+    flex: 1;
+    min-width: 0;
+  }
+  .pv-side-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 6px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pv-side-user-btn:hover,
+  .pv-side-user-btn[aria-expanded='true'] {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-side-user-btn .pv-who {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+  .pv-side-user-btn .pv-who > :first-child {
+    font-weight: var(--weight-medium);
+  }
+  .pv-side-user-meta {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  /* Sidebar bottom: the Apps menu (AppSwitcher) right above the footer, both under one rule. */
+  .pv-side-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .pv-side-bottom .pv-side-foot {
+    margin-top: 0;
+    border-top: 0;
+    padding: 4px 6px 0;
+  }
+  .pv-side-bottom .pv-side-foot:has(.pv-side-user) {
+    padding: 0;
+  }
+
+  /* App header (AppBrand) and app tiles (AppTile) */
+  .pv-app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 4px;
+    color: var(--text);
+    transition: opacity 0.25s ease;
+  }
+  a.pv-app-brand:hover {
+    color: var(--text);
+    text-decoration: none;
+    opacity: 0.75;
+  }
+  .pv-app-brand-words {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .pv-app-brand-name {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.01em;
+  }
+  .pv-app-brand-suite {
+    font-size: 11.5px;
+    color: var(--faint);
+  }
+  .pv-app-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-md);
+    background: var(--primary-bg);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 1px 2px rgba(17, 17, 19, 0.14);
+  }
+  .pv-app-tile.pv-app-tile-md {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .pv-app-tile-plain {
+    background: var(--surface);
+    color: var(--text-2);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  /* App switcher (AppSwitcher, SidebarShell's `apps`) */
+  .pv-app-switcher {
+    width: 100%;
+  }
+  .pv-app-switcher-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--border);
+    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pv-app-switcher-label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text);
+  }
+  .pv-app-switcher .pv-menu-pop {
+    width: 252px;
+    min-width: 0;
+    padding: 6px;
+  }
+  .pv-app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .pv-menu-pop a.pv-app-cell {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 9px 2px 7px;
+    border-radius: var(--r-md);
+    text-align: center;
+  }
+  .pv-menu-pop a.pv-app-cell[aria-current='page'] {
+    background: var(--accent-tint);
+  }
+  .pv-menu-pop a.pv-app-cell[data-highlighted] {
+    background: var(--menu-item-hover-bg, var(--surface-3));
+  }
+  .pv-app-cell-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-lg);
+  }
+  .pv-app-cell-name {
+    font-size: 11.5px;
+    line-height: 1.2;
+    color: var(--text-2);
+    font-weight: var(--weight-medium);
+  }
+  .pv-menu-pop a.pv-app-cell:hover .pv-app-cell-name,
+  .pv-app-cell[aria-current='page'] .pv-app-cell-name {
+    color: var(--text);
+  }
+  .pv-app-cell[aria-current='page'] .pv-app-cell-name {
+    font-weight: var(--weight-semibold);
+  }
+  .pv-app-cell-ext {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--border);
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-app-brand {
+      transition: none;
+    }
+  }
+
+  /* Inside an app shell, the list sticks where it starts (the main area's padding), so it doesn't shift on long pages. */
+  .pv-main .pv-settings-nav {
+    top: 32px;
+  }
+
+  /* Groups in a SettingsNav (NavLabel between entries): spaced on the side, dropped when it is a row of tabs. */
+  .pv-settings-nav-items .pv-nav-label {
+    margin: 14px 0 4px;
+  }
+  .pv-settings-nav-items .pv-nav-label:first-child {
+    margin-top: 0;
+  }
+  @media (max-width: 860px) {
+    .pv-settings-nav-items .pv-nav-label {
+      display: none;
+    }
+  }
+}

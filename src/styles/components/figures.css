@@ -1,0 +1,144 @@
+@layer pipeville {
+  /* ---------- Figures (Stat, StatGrid) ---------- */
+  .pv-stats {
+    display: grid;
+    grid-template-columns: repeat(var(--stat-cols, 4), minmax(0, 1fr));
+  }
+  .pv-stats-cards {
+    gap: 12px;
+  }
+  .pv-stats-joined {
+    background: var(--stats-bg, var(--card-bg, var(--surface)));
+    border: var(--stats-border-width, var(--card-border-width, 1px)) solid
+      var(--stats-border, var(--card-border, var(--border)));
+    border-radius: var(--stats-radius, var(--card-radius, var(--r-xl)));
+    box-shadow: var(--stats-shadow, var(--card-shadow, none));
+    overflow: hidden;
+  }
+  .pv-stats-joined.pv-stats-bare {
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .pv-stats-joined > .pv-stat {
+    box-shadow: -1px 0 0 var(--divider);
+  }
+  .pv-stats-cards > .pv-stat {
+    background: var(--stats-bg, var(--card-bg, var(--surface)));
+    border: var(--stats-border-width, var(--card-border-width, 1px)) solid
+      var(--stats-border, var(--card-border, var(--border)));
+    border-radius: var(--stats-radius, var(--card-radius, var(--r-xl)));
+    box-shadow: var(--stats-shadow, var(--card-shadow, none));
+  }
+  .pv-stat {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .pv-stat-label {
+    font-family: var(--stat-label-font, var(--label-font, inherit));
+    text-transform: var(--stat-label-transform, var(--label-transform, none));
+    letter-spacing: var(--stat-label-tracking, var(--label-tracking, normal));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--stat-label-size, var(--text-sm));
+    color: var(--stat-label-color, var(--muted));
+  }
+  .pv-stat-label svg {
+    color: var(--faint);
+    flex: none;
+  }
+  .pv-stat-value {
+    font-family: var(--stat-value-font, var(--font-display, inherit));
+    font-weight: var(--stat-value-weight, var(--weight-semibold));
+    letter-spacing: var(--stat-value-tracking, -0.02em);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    color: var(--stat-value-color, var(--text));
+  }
+  .pv-stat-value a {
+    color: inherit;
+  }
+  .pv-stat-value a:hover {
+    color: var(--accent);
+  }
+  .pv-stat-value small {
+    font-size: var(--text-base);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .pv-stat-sm .pv-stat-value {
+    font-size: 22px;
+  }
+  .pv-stat-md .pv-stat-value {
+    font-size: 26px;
+  }
+  .pv-stat-lg .pv-stat-value {
+    font-size: 32px;
+  }
+  .pv-stat-sub {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .pv-stat-foot {
+    font-size: var(--text-xs);
+    color: var(--faint);
+  }
+  .pv-stat-foot a {
+    color: var(--faint);
+  }
+  .pv-stat-foot a:hover {
+    color: var(--accent);
+  }
+  .pv-stat-none .pv-stat-value {
+    color: var(--ghost);
+  }
+  .pv-stat-bad .pv-stat-label,
+  .pv-stat-bad .pv-stat-label svg,
+  .pv-stat-bad .pv-stat-value {
+    color: var(--danger);
+  }
+  .pv-stats-cards > .pv-stat-bad {
+    border-color: var(--danger-border);
+    background: var(--danger-soft);
+  }
+  /* Stat tone="highlight": the one figure that matters, on dark ink (light ink in dark mode). */
+  .pv-stat-highlight {
+    background: var(--stat-highlight-bg, var(--primary-bg));
+    border-radius: var(--stat-highlight-radius, var(--r-xl));
+  }
+  .pv-stats-cards > .pv-stat-highlight {
+    background: var(--stat-highlight-bg, var(--primary-bg));
+    border-color: var(--stat-highlight-bg, var(--primary-bg));
+  }
+  .pv-stat-highlight .pv-stat-value {
+    color: var(--stat-highlight-fg, var(--primary-fg));
+  }
+  .pv-stat-highlight .pv-stat-label,
+  .pv-stat-highlight .pv-stat-label svg,
+  .pv-stat-highlight .pv-stat-sub,
+  .pv-stat-highlight .pv-stat-foot {
+    color: var(--stat-highlight-muted, color-mix(in srgb, var(--primary-fg) 70%, transparent));
+  }
+  @media (max-width: 1100px) {
+    .pv-stats {
+      grid-template-columns: repeat(min(var(--stat-cols, 4), 2), minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 480px) {
+    .pv-stats-cards {
+      gap: 8px;
+    }
+    .pv-stat {
+      padding: 12px;
+    }
+    .pv-stat-value {
+      font-size: 19px !important;
+    }
+  }
+}

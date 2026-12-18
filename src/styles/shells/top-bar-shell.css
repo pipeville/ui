@@ -1,0 +1,37 @@
+@layer pipeville {
+  /* ---------- Top bar shell ---------- */
+  .pv-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: var(--topbar-pad);
+    background: var(--topbar-bg, var(--surface));
+    border-bottom: 1px solid var(--topbar-border, var(--border));
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .pv-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--text-sm);
+    min-width: 0;
+  }
+  .pv-acct {
+    min-height: 100vh;
+    background: var(--bg);
+  }
+  .pv-acct-main {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--page-pad);
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-gap);
+  }
+  .pv-acct-main.pv-acct-wide {
+    max-width: var(--page-width-wide);
+  }
+}

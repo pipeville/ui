@@ -1,0 +1,64 @@
+@layer pipeville {
+  /* ---------- One-time codes ---------- */
+  .pv-digits {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .pv-dg {
+    width: 44px;
+    height: 52px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--text);
+    padding: 0;
+    outline: none;
+    caret-color: var(--accent);
+    min-width: 0;
+    flex: 0 1 44px;
+  }
+  .pv-dg:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .pv-digits .pv-dg[aria-invalid='true'] {
+    border-color: var(--danger-ring);
+  }
+  .pv-digits .pv-sep {
+    width: 10px;
+    height: 2px;
+    background: var(--border-hover);
+    margin: 0 4px;
+    flex: none;
+  }
+  .pv-code-in {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    letter-spacing: 0.18em;
+    color: var(--text);
+    background: var(--surface);
+    outline: none;
+  }
+  .pv-code-in:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .pv-code-in[aria-invalid='true'] {
+    border-color: var(--danger-ring);
+  }
+  .pv-code-in.pv-compact {
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+}

@@ -1,0 +1,57 @@
+@layer pipeville {
+  /* ---------- Popover ---------- */
+  /* Component tokens with zero specificity: set them on :root, a parent or [data-pv="popover"]. */
+  :where(:root) {
+    --popover-width: 220px;
+    --popover-form-width: 280px;
+    --popover-pad: 6px;
+    --popover-form-pad: 12px;
+    --popover-form-gap: 8px;
+    --popover-item-pad: 7px 10px;
+  }
+  .pv-popover-positioner {
+    z-index: 30;
+    outline: none;
+  }
+  .pv-popover {
+    min-width: var(--popover-width);
+    max-height: var(--available-height);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: var(--popover-pad);
+    background: var(--popover-bg, var(--surface));
+    border: 1px solid var(--popover-border, var(--border));
+    border-radius: var(--popover-radius, var(--r-lg));
+    box-shadow: var(--popover-shadow, var(--shadow-pop));
+    outline: none;
+  }
+  .pv-popover-form {
+    gap: var(--popover-form-gap);
+    width: var(--popover-form-width);
+    padding: var(--popover-form-pad);
+  }
+  .pv-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: var(--popover-item-pad);
+    border: 0;
+    border-radius: var(--popover-item-radius, var(--r-sm));
+    background: none;
+    text-align: left;
+    font-size: var(--popover-item-size, var(--text-sm));
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pv-popover-item:hover,
+  .pv-popover-item.pv-on {
+    background: var(--popover-item-hover-bg, var(--surface-3));
+  }
+  .pv-popover-sep {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--popover-sep-color, var(--divider));
+  }
+}

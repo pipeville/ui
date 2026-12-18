@@ -1,0 +1,284 @@
+@layer pipeville {
+  /* ---------- Calendar and date pickers ----------
+   Component tokens: override any of them on .cal / .board (or a parent) to re-theme one part without touching the rest. */
+  .pv-cal {
+    display: flex;
+    gap: 12px;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+  .pv-cal-presets {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: var(--cal-preset-width, 140px);
+    padding-right: 12px;
+    border-right: 1px solid var(--divider);
+  }
+  .pv-cal-preset {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    text-align: left;
+    font: inherit;
+    color: var(--text-2);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pv-cal-preset:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-cal-preset[data-state='on'] {
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-weight: var(--weight-medium);
+  }
+  .pv-cal-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pv-cal-months {
+    display: flex;
+    gap: var(--cal-month-gap, 24px);
+  }
+  .pv-cal-month {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pv-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 28px;
+  }
+  .pv-cal-title {
+    font-weight: var(--weight-semibold);
+  }
+  .pv-cal-nav,
+  .pv-cal-nav-space {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+  }
+  .pv-cal-nav {
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-cal-nav:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-cal-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .pv-cal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cal-gap, 2px);
+  }
+  .pv-cal-row {
+    display: grid;
+    grid-template-columns: repeat(7, var(--cal-cell, 34px));
+  }
+  .pv-cal-wd {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    font-size: var(--text-2xs);
+    color: var(--cal-weekday-color, var(--faint));
+    text-transform: capitalize;
+  }
+  .pv-cal-cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: var(--cal-cell, 34px);
+  }
+  .pv-cal-cell[data-in-range] {
+    background: var(--cal-range-bg, var(--accent-soft));
+  }
+  .pv-cal-cell[data-range-start] {
+    border-top-left-radius: var(--cal-radius, var(--r-sm));
+    border-bottom-left-radius: var(--cal-radius, var(--r-sm));
+  }
+  .pv-cal-cell[data-range-end] {
+    border-top-right-radius: var(--cal-radius, var(--r-sm));
+    border-bottom-right-radius: var(--cal-radius, var(--r-sm));
+  }
+  .pv-cal-row .pv-cal-cell[data-in-range]:first-child {
+    border-top-left-radius: var(--cal-radius, var(--r-sm));
+    border-bottom-left-radius: var(--cal-radius, var(--r-sm));
+  }
+  .pv-cal-row .pv-cal-cell[data-in-range]:last-child {
+    border-top-right-radius: var(--cal-radius, var(--r-sm));
+    border-bottom-right-radius: var(--cal-radius, var(--r-sm));
+  }
+  .pv-cal-day {
+    display: grid;
+    place-items: center;
+    width: var(--cal-cell, 34px);
+    height: var(--cal-cell, 34px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--cal-radius, var(--r-sm));
+    background: none;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--cal-day-color, var(--text));
+    cursor: pointer;
+    transition:
+      background-color 0.12s,
+      color 0.12s;
+  }
+  .pv-cal-day[data-outside] {
+    color: var(--cal-outside-color, var(--ghost));
+    visibility: var(--cal-outside-visibility, hidden);
+    cursor: default;
+  }
+  .pv-cal-day:hover:not(:disabled, [data-selected]) {
+    background: var(--cal-day-hover-bg, var(--surface-3));
+  }
+  .pv-cal-cell[data-in-range] .pv-cal-day:not([data-selected]) {
+    color: var(--cal-range-fg, var(--accent-hover));
+  }
+  .pv-cal-day[data-today] {
+    color: var(--cal-today-color, var(--accent));
+    font-weight: var(--weight-semibold);
+  }
+  .pv-cal-day[data-today]::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+  .pv-cal-day[data-selected] {
+    background: var(--cal-selected-bg, var(--accent));
+    color: var(--cal-selected-fg, light-dark(#fff, var(--primary-fg)));
+    font-weight: var(--weight-semibold);
+  }
+  .pv-cal-day:disabled {
+    color: var(--ghost);
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  .pv-cal-day:focus-visible,
+  .pv-cal-preset:focus-visible,
+  .pv-cal-nav:focus-visible {
+    outline: var(--focus-width, 2px) solid var(--focus-color, var(--accent));
+    outline-offset: var(--focus-offset, 1px);
+  }
+  .pv-cal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 28px;
+    padding-top: 8px;
+    border-top: 1px solid var(--divider);
+  }
+  .pv-cal-hint {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .pv-cal-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    font: inherit;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-cal-clear:hover {
+    background: var(--surface-3);
+    color: var(--danger);
+  }
+  .pv-popover-positioner:has(> .pv-popover-calendar) {
+    z-index: 60;
+  }
+  .pv-popover-calendar {
+    padding: 12px;
+    min-width: 0;
+    max-width: calc(100vw - 16px);
+    animation: rise 0.12s ease-out;
+  }
+  .pv-datepicker {
+    display: inline-flex;
+  }
+  .pv-datepicker-field {
+    display: flex;
+  }
+  .pv-datepicker-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pv-datepicker-trigger[data-empty] .pv-datepicker-text {
+    color: var(--ghost);
+  }
+  .pv-datepicker-icon {
+    flex: none;
+    color: var(--faint);
+  }
+  .pv-datepicker-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: -3px -6px;
+    padding: 3px 6px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+  }
+  .pv-datepicker-inline:hover:not(:disabled),
+  .pv-datepicker-inline[data-state='open'] {
+    background: var(--surface-3);
+  }
+  .pv-datepicker-inline[data-empty] {
+    color: var(--faint);
+  }
+  .pv-datepicker-inline:focus-visible {
+    outline: var(--focus-width, 2px) solid var(--focus-color, var(--accent));
+    outline-offset: var(--focus-offset, 1px);
+  }
+  @media (max-width: 640px) {
+    .pv-cal {
+      flex-direction: column;
+    }
+    .pv-cal-presets {
+      flex-flow: row wrap;
+      width: auto;
+      padding: 0 0 10px;
+      border-right: 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .pv-cal-months {
+      flex-direction: column;
+    }
+  }
+}

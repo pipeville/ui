@@ -1,0 +1,80 @@
+@layer pipeville {
+  /* ---------- Tables (grid rows) ---------- */
+  :where(:root) {
+    --table-row-pad: 11px 16px;
+    --table-gap: 12px;
+    --table-head-pad-y: 10px;
+  }
+  /* Zebra rows: off until a theme sets --table-stripe-bg or the table is `striped`. Zero specificity, so dim
+   and hovered rows keep their own background. */
+  :where(.pv-tr:not(.pv-head):nth-child(even of .pv-tr:not(.pv-head))) {
+    background: var(--table-stripe-bg, transparent);
+  }
+  .pv-table-striped {
+    --table-stripe-bg: var(--table-striped-bg, var(--surface-2));
+  }
+  .pv-table-wrap {
+    border: 1px solid var(--table-border, var(--border));
+    border-radius: var(--table-radius, var(--r-xl));
+    overflow-x: auto;
+    background: var(--table-bg, var(--surface));
+  }
+  .pv-tr {
+    display: grid;
+    grid-template-columns: var(--cols);
+    gap: var(--table-gap);
+    align-items: center;
+    padding: var(--table-row-pad);
+    border-top: 1px solid var(--table-divider, var(--divider));
+    font-size: var(--table-size, var(--text-base));
+  }
+  .pv-tr.pv-head {
+    border-top: 0;
+    background: var(--table-head-bg, var(--surface-2));
+    font-size: var(--table-head-size, var(--text-xs));
+    font-weight: var(--weight-medium);
+    color: var(--table-head-fg, var(--muted));
+    padding-top: var(--table-head-pad-y);
+    padding-bottom: var(--table-head-pad-y);
+    border-bottom: 1px solid var(--table-border, var(--border));
+  }
+  .pv-tr.pv-head + .pv-tr {
+    border-top: 0;
+  }
+  .pv-table-bare {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .pv-tr.pv-link,
+  .pv-tr.pv-link:hover {
+    color: inherit;
+  }
+  .pv-tr.pv-dim {
+    color: var(--table-dim-fg, var(--muted));
+    background: var(--table-dim-bg, var(--surface-2));
+  }
+  .pv-tr a.pv-cell-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    min-width: 0;
+  }
+  .pv-tr a.pv-cell-link:hover .pv-name {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+  }
+}

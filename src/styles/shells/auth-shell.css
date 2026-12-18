@@ -1,0 +1,71 @@
+@layer pipeville {
+  /* ---------- Auth shell (sign-in, 2FA, reset, invite) ---------- */
+  .pv-auth {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--auth-bg, var(--bg));
+    padding: 48px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .pv-auth-card {
+    width: 100%;
+    max-width: var(--auth-card-width);
+    background: var(--auth-card-bg, var(--surface));
+    border: 1px solid var(--auth-card-border, var(--border));
+    border-radius: var(--auth-card-radius, var(--r-2xl));
+    padding: var(--auth-card-pad);
+    box-shadow: var(--auth-card-shadow, var(--shadow-card));
+    display: flex;
+    flex-direction: column;
+    gap: var(--auth-card-gap);
+  }
+  .pv-auth-card.pv-wide {
+    max-width: var(--auth-card-width-wide);
+  }
+  .pv-auth-card.pv-center {
+    align-items: center;
+    text-align: center;
+    padding-top: 32px;
+    gap: 16px;
+  }
+  .pv-auth-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pv-auth-title {
+    font-size: var(--auth-title-size);
+    font-weight: var(--auth-title-weight, var(--weight-semibold));
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .pv-auth-sub {
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .pv-auth-sub b,
+  .pv-auth-sub strong {
+    color: var(--text);
+    font-weight: var(--weight-medium);
+  }
+  .pv-auth-foot {
+    font-size: var(--text-xs);
+    color: var(--faint);
+    font-family: var(--font-mono);
+  }
+  .pv-auth-note {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    text-align: center;
+  }
+  .pv-auth form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+  }
+}

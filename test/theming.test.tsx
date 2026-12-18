@@ -114,7 +114,7 @@ describe('built-in themes', () => {
   it('Porcelain resets every token Dusk changes to the kit default', async () => {
     const { dusk, porcelain } = await import('../src/index.js');
     expect(Object.keys(porcelain.vars).sort()).toEqual(Object.keys(dusk.vars).sort());
-    expect(porcelain.vars['--accent']).toBe('light-dark(#2B4FE0, #8BA0FF)');
+    expect(porcelain.vars['--accent']).toBe('light-dark(#2b4fe0, #8ba0ff)');
     expect(porcelain.vars['--card-border-width']).toBe('1px');
     expect(porcelain.vars['--btn-radius']).toBe('var(--control-radius, var(--r-md))');
   });

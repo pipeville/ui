@@ -1,0 +1,64 @@
+@layer pipeville {
+  /* ---------- Bento grid ---------- */
+  .pv-bento-wrap {
+    container-type: inline-size;
+  }
+  .pv-bento {
+    display: grid;
+    gap: 20px;
+    grid-auto-flow: row dense;
+  }
+  .pv-bento-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pv-bento-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pv-bento-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pv-bento-cell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pv-bento-cell > .pv-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .pv-bento-span-2 {
+    grid-column: span 2;
+  }
+  .pv-bento-span-3 {
+    grid-column: span 3;
+  }
+  .pv-bento-span-4 {
+    grid-column: span 4;
+  }
+  .pv-bento-rows-2 {
+    grid-row: span 2;
+  }
+  .pv-bento-rows-3 {
+    grid-row: span 3;
+  }
+  @container (max-width: 720px) {
+    .pv-bento-3,
+    .pv-bento-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pv-bento-span-3,
+    .pv-bento-span-4 {
+      grid-column: span 2;
+    }
+  }
+  @container (max-width: 480px) {
+    .pv-bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pv-bento-cell {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+}

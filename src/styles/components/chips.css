@@ -1,0 +1,142 @@
+@layer pipeville {
+  /* ---------- Chips / pills / avatars ---------- */
+  :where(:root) {
+    --chip-pad: 1px 7px;
+    --pill-pad: 2px 9px;
+    --avatar-size: 30px;
+    --avatar-size-lg: 48px;
+    --avatar-size-sm: 24px;
+  }
+  .pv-chip {
+    font-family: var(--chip-font, var(--font-mono));
+    font-size: var(--chip-size, var(--text-xs));
+    color: var(--chip-fg, var(--text));
+    background: var(--chip-bg, var(--surface-3));
+    border: 1px solid var(--chip-border, var(--border));
+    border-radius: var(--chip-radius, var(--r-sm));
+    padding: var(--chip-pad);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 18px;
+  }
+  .pv-chip button {
+    border: 0;
+    background: none;
+    padding: 0;
+    margin-right: -2px;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+  }
+  .pv-chip button:hover {
+    color: var(--text);
+  }
+  .pv-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--pill-size, var(--text-xs));
+    font-weight: var(--pill-weight, var(--weight-medium));
+    border-radius: var(--pill-radius, var(--r-pill));
+    padding: var(--pill-pad);
+    white-space: nowrap;
+    justify-self: start;
+    line-height: 18px;
+  }
+  .pv-pill-ok {
+    color: var(--pill-ok-fg, var(--ok));
+    background: var(--pill-ok-bg, var(--ok-soft));
+  }
+  .pv-pill-admin {
+    color: var(--pill-admin-fg, var(--accent-hover));
+    background: var(--pill-admin-bg, var(--accent-soft));
+  }
+  .pv-pill-off {
+    color: var(--pill-off-fg, var(--muted));
+    background: var(--pill-off-bg, var(--surface-3));
+  }
+  .pv-pill-warn {
+    color: var(--pill-warn-fg, var(--warn));
+    background: var(--pill-warn-bg, var(--warn-soft));
+  }
+  .pv-pill-bad {
+    color: var(--pill-bad-fg, var(--danger));
+    background: var(--pill-bad-bg, var(--danger-soft));
+  }
+  .pv-pill-info {
+    color: var(--pill-info-fg, var(--info, var(--accent-hover)));
+    background: var(--pill-info-bg, var(--info-soft, var(--accent-tint)));
+  }
+  .pv-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9px;
+    background: currentcolor;
+    flex: none;
+  }
+  .pv-dot-ok {
+    background: var(--ok-dot);
+  }
+  .pv-dot-off {
+    background: var(--border-hover);
+  }
+  .pv-av {
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    flex: none;
+    border-radius: var(--avatar-radius, var(--r-pill));
+    background: var(--avatar-bg, var(--surface-3));
+    color: var(--avatar-fg, var(--text));
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+  }
+  .pv-av.pv-dark {
+    background: var(--avatar-dark-bg, var(--primary-bg));
+    color: var(--avatar-dark-fg, var(--primary-fg));
+  }
+  .pv-av.pv-lg {
+    width: var(--avatar-size-lg);
+    height: var(--avatar-size-lg);
+    font-size: 16px;
+  }
+  .pv-av.pv-sm {
+    width: var(--avatar-size-sm);
+    height: var(--avatar-size-sm);
+    font-size: 10px;
+  }
+  .pv-app-ini {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    flex: none;
+    overflow: hidden;
+  }
+  .pv-app-ini-lg {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .pv-app-ini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

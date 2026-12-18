@@ -1,32 +1,62 @@
 @layer pipeville {
-/* Pipeville UI: reset and typography. Utility classes are in utilities.css. */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: 1.45;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv11', 'ss01';
-}
-h1, h2, h3, p { margin: 0; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { color: var(--accent-hover); }
-/* A link inside running text is underlined, so it doesn't rely on colour alone (WCAG 1.4.1). Links with a class
+  /* Pipeville UI: reset and typography. Utility classes are in utilities.css. */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    /* stylelint-disable-next-line property-no-vendor-prefix -- iOS Safari still needs the prefix */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent-hover);
+  }
+  /* A link inside running text is underlined, so it doesn't rely on colour alone (WCAG 1.4.1). Links with a class
    (buttons, nav, chips, TextLink) keep their own look. */
-:where(p, li, dd, blockquote) a:not([class]) {
-  text-decoration: var(--prose-link-decoration, underline);
-  text-decoration-color: var(--prose-link-underline, color-mix(in srgb, currentColor 40%, transparent));
-  text-decoration-thickness: from-font;
-  text-underline-offset: 2px;
-}
-:where(p, li, dd, blockquote) a:not([class]):hover { text-decoration-color: currentColor; }
-button { font: inherit; color: inherit; }
-img { max-width: 100%; }
-:focus-visible { outline: var(--focus-width, 2px) solid var(--focus-color, var(--accent)); outline-offset: var(--focus-offset, 2px); }
-::selection { background: var(--accent-soft); }
+  :where(p, li, dd, blockquote) a:not([class]) {
+    text-decoration: var(--prose-link-decoration, underline);
+    text-decoration-color: var(--prose-link-underline, color-mix(in srgb, currentColor 40%, transparent));
+    text-decoration-thickness: from-font;
+    text-underline-offset: 2px;
+  }
+  :where(p, li, dd, blockquote) a:not([class]):hover {
+    text-decoration-color: currentcolor;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: var(--focus-width, 2px) solid var(--focus-color, var(--accent));
+    outline-offset: var(--focus-offset, 2px);
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
 }

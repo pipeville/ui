@@ -1,0 +1,61 @@
+@layer pipeville {
+  /* ---------- Identity (avatar + name + detail) ---------- */
+  .pv-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: inherit;
+  }
+  .pv-identity-lg {
+    gap: 14px;
+  }
+  .pv-identity-sm {
+    gap: 8px;
+  }
+  .pv-identity-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pv-identity-name {
+    font-weight: var(--weight-medium);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-identity-suffix {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .pv-identity-detail {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-identity-sm .pv-identity-text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    font-size: var(--text-sm);
+  }
+  .pv-identity-lg .pv-identity-name {
+    font-size: var(--text-md);
+  }
+  a.pv-identity-link,
+  a.pv-identity-link:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+  a.pv-identity-link:hover .pv-identity-name {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .pv-av-dashed {
+    background: transparent;
+    border: 1px dashed var(--border-hover);
+    color: var(--muted);
+  }
+}

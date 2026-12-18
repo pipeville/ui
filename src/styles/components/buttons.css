@@ -1,0 +1,145 @@
+@layer pipeville {
+  /* ---------- Buttons ----------
+   Tokens per variant and state; Button carries data-pv="button" and data-variant. */
+  :where(:root) {
+    --btn-pad-x: 16px;
+    --btn-gap: 8px;
+    --btn-disabled-opacity: 0.5;
+    --btn-primary-hover-opacity: 0.88;
+    --btn-secondary-pad-x: 14px;
+    --btn-danger-pad-x: 14px;
+    --btn-danger-fg: #fff;
+    --btn-danger-hover-opacity: 0.9;
+    --icon-btn-size: 28px;
+  }
+  .pv-btn,
+  .pv-btn2,
+  .pv-btn-danger,
+  .pv-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--btn-gap);
+    height: var(--btn-height, var(--control-height));
+    padding: 0 var(--btn-pad-x);
+    border-radius: var(--btn-radius, var(--control-radius, var(--r-md)));
+    font: inherit;
+    font-size: var(--btn-size, var(--text-base));
+    font-weight: var(--btn-weight, var(--weight-medium));
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background 0.12s,
+      border-color 0.12s,
+      color 0.12s,
+      opacity 0.12s;
+    font-family: var(--btn-font, inherit);
+    text-transform: var(--btn-transform, none);
+    letter-spacing: var(--btn-tracking, normal);
+    box-shadow: var(--btn-shadow, none);
+  }
+  .pv-btn {
+    border: var(--btn-border-width, 1px) solid var(--btn-primary-border, var(--primary-bg));
+    background: var(--btn-primary-bg, var(--primary-bg));
+    color: var(--btn-primary-fg, var(--primary-fg));
+  }
+  .pv-btn:hover {
+    color: var(--btn-primary-fg, var(--primary-fg));
+    opacity: var(--btn-primary-hover-opacity);
+  }
+  .pv-btn2 {
+    border: var(--btn-border-width, 1px) solid var(--btn-secondary-border, var(--border-strong));
+    background: var(--btn-secondary-bg, var(--surface));
+    color: var(--btn-secondary-fg, var(--text));
+    padding: 0 var(--btn-secondary-pad-x);
+  }
+  .pv-btn2:hover {
+    color: var(--btn-secondary-fg, var(--text));
+    background: var(--btn-secondary-hover-bg, var(--surface-2));
+    border-color: var(--btn-secondary-hover-border, var(--border-hover));
+  }
+  .pv-btn-danger {
+    border: var(--btn-border-width, 1px) solid var(--btn-danger-bg, var(--danger-strong));
+    background: var(--btn-danger-bg, var(--danger-strong));
+    color: var(--btn-danger-fg);
+    padding: 0 var(--btn-danger-pad-x);
+  }
+  .pv-btn-danger:hover {
+    color: var(--btn-danger-fg);
+    opacity: var(--btn-danger-hover-opacity);
+  }
+  .pv-btn2.pv-danger {
+    color: var(--btn-destructive-fg, var(--danger));
+    border-color: var(--btn-destructive-border, var(--danger-border));
+  }
+  .pv-btn2.pv-danger:hover {
+    background: var(--btn-destructive-hover-bg, var(--danger-soft));
+    color: var(--btn-destructive-fg, var(--danger));
+  }
+  .pv-btn-ghost {
+    height: auto;
+    padding: 2px 4px;
+    border: 0;
+    background: none;
+    color: var(--btn-ghost-fg, var(--muted));
+    font-size: var(--btn-ghost-size, var(--text-sm));
+    font-weight: 400;
+  }
+  .pv-btn-ghost:hover {
+    color: var(--btn-ghost-hover-fg, var(--text));
+  }
+  .pv-btn-ghost.pv-danger:hover {
+    color: var(--btn-destructive-fg, var(--danger));
+  }
+  .pv-btn-link {
+    padding: 0;
+    color: var(--btn-link-fg, var(--accent));
+  }
+  .pv-btn-link:hover {
+    color: var(--btn-link-hover-fg, var(--accent-hover));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .pv-btn-block {
+    display: flex;
+    width: 100%;
+  }
+  .pv-sm {
+    height: var(--control-height-sm);
+    font-size: var(--control-size-sm, var(--text-sm));
+    padding: 0 var(--control-pad-sm);
+  }
+  .pv-xs {
+    height: var(--control-height-xs);
+    font-size: var(--control-size-sm, var(--text-sm));
+    padding: 0 var(--control-pad-xs);
+  }
+  .pv-btn:disabled,
+  .pv-btn2:disabled,
+  .pv-btn-danger:disabled {
+    opacity: var(--btn-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .pv-btn[aria-busy='true'],
+  .pv-btn2[aria-busy='true'],
+  .pv-btn-danger[aria-busy='true'] {
+    cursor: progress;
+  }
+  .pv-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-btn-size);
+    height: var(--icon-btn-size);
+    border: 0;
+    border-radius: var(--icon-btn-radius, var(--r-sm));
+    background: transparent;
+    color: var(--icon-btn-fg, var(--muted));
+    cursor: pointer;
+  }
+  .pv-icon-btn:hover {
+    background: var(--icon-btn-hover-bg, var(--surface-3));
+    color: var(--icon-btn-hover-fg, var(--text));
+  }
+}

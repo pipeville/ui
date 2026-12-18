@@ -109,7 +109,7 @@ writeFileSync('public/theme.css', appThemeCss(theme));`;
 
 const READ = `import { readToken } from '@pipeville/ui';
 
-readToken('--accent');                 // '#2B4FE0' (or the dark value in dark mode)
+readToken('--accent');                 // '#2b4fe0' (or the dark value in dark mode)
 readToken('--card-bg', someElement);   // resolves var() fallbacks and light-dark() for that element`;
 
 const brand = defineTheme({

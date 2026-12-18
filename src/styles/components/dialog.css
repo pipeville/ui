@@ -1,0 +1,81 @@
+@layer pipeville {
+  /* ---------- Dialog (Base UI) ----------
+   Component tokens, declared with zero specificity: set any of them on :root, on a parent, or on
+   [data-pv="dialog"] / [data-pv="command-palette"] to re-theme dialogs without touching the rest. */
+  :where(:root) {
+    --dialog-backdrop: rgba(17, 17, 19, 0.36);
+    --dialog-offset: 12vh;
+    --dialog-edge: 16px;
+    --dialog-width: 440px;
+    --dialog-width-wide: 560px;
+    --dialog-max-height: 80vh;
+    --dialog-pad-x: 22px;
+    --dialog-head-pad-top: 20px;
+    --dialog-head-gap: 6px;
+    --dialog-body-pad-y: 16px;
+    --dialog-body-gap: 14px;
+    --dialog-foot-pad-top: 14px;
+    --dialog-foot-pad-bottom: 18px;
+    --dialog-foot-gap: 8px;
+    --dialog-title-size: 17px;
+    --dialog-enter: rise 0.14s ease-out;
+    --dialog-backdrop-enter: fade 0.12s ease-out;
+  }
+  .pv-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--dialog-backdrop);
+    z-index: 50;
+    animation: var(--dialog-backdrop-enter);
+  }
+  .pv-dialog-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--dialog-offset) var(--dialog-edge) var(--dialog-edge);
+  }
+  .pv-dialog {
+    width: 100%;
+    max-width: var(--dialog-width);
+    background: var(--dialog-bg, var(--surface));
+    border: 1px solid var(--dialog-border, var(--border));
+    border-radius: var(--dialog-radius, var(--r-2xl));
+    box-shadow: var(--dialog-shadow, var(--shadow-pop));
+    display: flex;
+    flex-direction: column;
+    max-height: var(--dialog-max-height);
+    animation: var(--dialog-enter);
+    outline: none;
+  }
+  .pv-dialog.pv-wide {
+    max-width: var(--dialog-width-wide);
+  }
+  .pv-dialog-head {
+    padding: var(--dialog-head-pad-top) var(--dialog-pad-x) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dialog-head-gap);
+  }
+  .pv-dialog-head h2 {
+    font-size: var(--dialog-title-size);
+    font-weight: var(--dialog-title-weight, var(--weight-semibold));
+    letter-spacing: -0.015em;
+  }
+  .pv-dialog-body {
+    padding: var(--dialog-body-pad-y) var(--dialog-pad-x);
+    display: flex;
+    flex-direction: column;
+    gap: var(--dialog-body-gap);
+    overflow-y: auto;
+  }
+  .pv-dialog-foot {
+    padding: var(--dialog-foot-pad-top) var(--dialog-pad-x) var(--dialog-foot-pad-bottom);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--dialog-foot-gap);
+    flex-wrap: wrap;
+  }
+}

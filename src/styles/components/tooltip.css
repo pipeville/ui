@@ -1,0 +1,26 @@
+@layer pipeville {
+  /* ---------- Tooltip (Base UI) ----------
+   Tokens with zero specificity; override on :root, a parent or [data-pv="tooltip"]. */
+  :where(:root) {
+    --tooltip-pad: 5px 8px;
+    --tooltip-max-width: 260px;
+  }
+  .pv-tooltip-positioner {
+    z-index: 70;
+  }
+  .pv-tooltip {
+    background: var(--tooltip-bg, var(--primary-bg));
+    color: var(--tooltip-fg, var(--primary-fg));
+    border-radius: var(--tooltip-radius, var(--r-sm));
+    padding: var(--tooltip-pad);
+    font-size: var(--tooltip-size, var(--text-xs));
+    line-height: 1.35;
+    max-width: var(--tooltip-max-width);
+    box-shadow: var(--tooltip-shadow, var(--shadow-pop));
+    transition: opacity 0.12s;
+  }
+  .pv-tooltip[data-starting-style],
+  .pv-tooltip[data-ending-style] {
+    opacity: 0;
+  }
+}

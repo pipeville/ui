@@ -1,0 +1,223 @@
+@layer pipeville {
+  /* ---------- Charts ---------- */
+  .pv-chart {
+    position: relative;
+  }
+  .pv-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pv-chart-axis {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--chart-tick, var(--faint));
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-chart-empty {
+    display: grid;
+    place-items: center;
+    min-height: 80px;
+    height: 100%;
+    padding: 24px 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+    text-align: center;
+  }
+  .pv-chart-tip {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+    max-width: 320px;
+    padding: 8px 12px;
+    border: 1px solid var(--chart-tip-border, var(--popover-border, var(--border)));
+    border-radius: var(--chart-tip-radius, var(--r-md));
+    background: var(--chart-tip-bg, var(--popover-bg, var(--surface)));
+    box-shadow: var(--chart-tip-shadow, var(--shadow-pop));
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .pv-chart-tip-at {
+    position: absolute;
+    top: 0;
+    z-index: 15;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .pv-chart-tip-above {
+    top: -8px;
+  }
+  .pv-chart-tip-title {
+    color: var(--muted);
+  }
+  .pv-chart-tip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pv-chart-tip-row i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex: none;
+  }
+  .pv-chart-tip-row b {
+    margin-left: auto;
+    padding-left: 12px;
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-chart-tip-note {
+    color: var(--faint);
+    white-space: normal;
+  }
+  .pv-chart-tip-error {
+    color: var(--danger);
+    white-space: normal;
+  }
+  .pv-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .pv-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pv-chart-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex: none;
+  }
+  .pv-spark {
+    display: block;
+    overflow: visible;
+  }
+  .pv-spark-empty {
+    display: block;
+    height: 1px;
+    border-top: 1px dashed var(--chart-empty, var(--border-hover));
+  }
+
+  /* Themed charts (@pipeville/ui/charts). Geometry recharts needs as numbers (bar radius, bar gap) is read
+   from the chart element, so these tokens work on any subtree too. */
+  :where(:root) {
+    --chart-bar-radius: 4px;
+    --chart-bar-gap: 12; /* % of each slot left empty between bars */
+    --chart-line-width: 2px;
+    --chart-fill-top: 0.22; /* area fill opacity at the line */
+    --chart-fill-bottom: 0; /* … and at the baseline */
+    --chart-fill-stack: 0.4; /* stacked areas: one even fill, so layers read apart */
+    --chart-stack-gap: 2px; /* surface gap between stacked segments and pie slices */
+    --chart-legend-gap: 12px;
+    --pie-legend-width: 240px;
+  }
+  .pv-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--chart-legend-gap);
+    min-width: 0;
+  }
+  .pv-chart-plot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+  .pv-chart-plot svg {
+    overflow: visible;
+  }
+  .pv-chart-plot :focus {
+    outline: none;
+  }
+  .pv-chart-plot .recharts-surface:focus-visible {
+    outline: var(--focus-width, 2px) solid var(--focus-color, var(--accent));
+    outline-offset: var(--focus-offset, 2px);
+    border-radius: var(--r-sm);
+  }
+  .pv-chart-click .recharts-surface {
+    cursor: pointer;
+  }
+  .pv-chart-line .recharts-line-curve,
+  .pv-chart-area .recharts-area-curve {
+    stroke-width: var(--chart-line-width);
+  }
+  .pv-chart-fill-top {
+    stop-opacity: var(--chart-fill-top);
+  }
+  .pv-chart-fill-bottom {
+    stop-opacity: var(--chart-fill-bottom);
+  }
+  .pv-chart-fill-stack {
+    stop-opacity: var(--chart-fill-stack);
+  }
+  .pv-chart-stacked .recharts-bar-rectangle path,
+  .pv-pie-slices .recharts-pie-sector path {
+    stroke: var(--chart-gap-color, var(--card-bg, var(--surface)));
+    stroke-width: var(--chart-stack-gap);
+  }
+  .pv-chart-table {
+    margin-top: 4px;
+  }
+  .pv-pie {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+  .pv-pie-plot {
+    position: relative;
+    flex: none;
+  }
+  .pv-pie-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    pointer-events: none;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .pv-pie-legend {
+    display: grid;
+    gap: 8px;
+    flex: 1 1 180px;
+    max-width: var(--pie-legend-width);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+  .pv-pie-legend li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto 3.5em;
+    align-items: center;
+    gap: 8px;
+  }
+  .pv-pie-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .pv-pie-label {
+    overflow: hidden;
+    color: var(--text-2);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-pie-legend b {
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-pie-pct {
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
