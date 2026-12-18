@@ -15,7 +15,7 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = false, lab
   const words = (
     <>
       <span className="brand-name">{name}</span>
-      {tag && <span className="brand-tag">{tag}</span>}
+      {tag && <>{' '}<span className="brand-tag">{tag}</span></>}
       {caret && <span className="caret" aria-hidden="true" />}
     </>
   );
@@ -26,14 +26,14 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = false, lab
         {logo}
         {href
           ? <UILink href={href} className="brand-words" aria-label={`${full} home`}>{words}</UILink>
-          : <span className="brand-words" aria-label={full}>{words}</span>}
+          : <span className="brand-words">{words}</span>}
       </div>
     );
   }
   const inner = <><Logo size={small ? 22 : 24} />{words}</>;
   return href
     ? <UILink href={href} className={cls} aria-label={`${full} home`}>{inner}</UILink>
-    : <div className={cls} aria-label={full}>{inner}</div>;
+    : <div className={cls}>{inner}</div>;
 }
 
 /** "Pipeville ID" → "ID": an app's name without the suite's. */
@@ -79,13 +79,14 @@ export function AppBrand({ app, href }: { app: PipevilleApp; href?: string }) {
       <AppTile app={app} />
       <span className="app-brand-words">
         <span className="app-brand-name">{name}</span>
-        {suite && <span className="app-brand-suite">{suite}</span>}
+        {suite && <>{' '}<span className="app-brand-suite">{suite}</span></>}
       </span>
     </>
   );
+  const said = suite ? `${name} ${suite}` : name;
   return href
-    ? <UILink href={href} className="app-brand" aria-label={`${full} home`}>{inner}</UILink>
-    : <div className="app-brand" aria-label={full}>{inner}</div>;
+    ? <UILink href={href} className="app-brand" aria-label={`${said} home`} title={full}>{inner}</UILink>
+    : <div className="app-brand" title={full}>{inner}</div>;
 }
 
 /** Standalone icon button that cycles system → light → dark and remembers the choice (see theme.ts). */

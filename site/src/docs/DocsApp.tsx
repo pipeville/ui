@@ -74,7 +74,8 @@ export function DocsApp({ path }: { path: string }) {
         }
         footer={
           <Menu className="side-user" placement="top-stretch" label="Site menu" trigger={(open) => (
-            <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open} aria-label="Site menu">
+            <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open}>
+              <span className="sr-only">Site menu: </span>
               <span className="who"><span>@pipeville/ui</span><span className="side-user-meta mono">v{VERSION} · MIT</span></span>
               <IChevronUpDown size={14} />
             </button>

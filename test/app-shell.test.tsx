@@ -26,7 +26,8 @@ function shell(props: Partial<Parameters<typeof AppShell>[0]> = {}) {
 
 async function openAccountMenu() {
   // jsdom: Base UI menus open from the keyboard (see components.test.tsx).
-  screen.getByRole('button', { name: 'Account menu' }).focus();
+  // Its name starts with "Account menu", then the visible name and email.
+  screen.getByRole('button', { name: /^Account menu/ }).focus();
   await userEvent.keyboard('{Enter}');
   return screen.findByRole('menu');
 }
@@ -151,8 +152,8 @@ describe('Brand and ThemeToggle', () => {
     expect(screen.getByRole('link', { name: 'Pipeville CRM home' })).toBeTruthy();
     rerender(<Brand tag="id" small logo={<svg />} href="/" caret />);
     expect(screen.getByRole('link', { name: 'Pipeville ID home' }).className).toBe('brand-words');
-    rerender(<Brand name="Summit" logo={<svg />} />);
-    expect(screen.getByLabelText('Summit').className).toBe('brand-words');
+    rerender(<Brand name="Summit" tag="ops" logo={<svg />} />);
+    expect(document.querySelector('.brand-words')!.textContent).toBe('Summit ops');
   });
 
   it('ThemeToggle cycles system → light → dark → system', () => {

@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { useScrollTabStop } from '../internal/scroll.js';
 import { cx, UILink } from '../provider.js';
 import { textClass, type TextSize, type TextStyle } from './text.js';
 
@@ -15,8 +16,11 @@ export function Table({ label, columns, minWidth, bare, striped, tree, className
   tree?: boolean;
   className?: string; children: ReactNode;
 }) {
+  // A table wider than its frame scrolls sideways: the frame becomes a named tab stop so the keyboard can scroll it.
+  const [setFrame, frameTab] = useScrollTabStop();
   return (
-    <div className={cx('table-wrap', bare && 'table-bare', striped && 'table-striped')}>
+    <div className={cx('table-wrap', bare && 'table-bare', striped && 'table-striped')} ref={setFrame} tabIndex={frameTab}
+      role={frameTab === 0 ? 'region' : undefined} aria-label={frameTab === 0 ? label : undefined}>
       <div role={tree ? 'treegrid' : 'table'} aria-label={label} className={className} style={{ '--cols': columns, minWidth } as CSSProperties}>{children}</div>
     </div>
   );
