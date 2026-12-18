@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/szydlovski/pipeville-ui.git"
+    "url": "git+https://github.com/pipeville/ui.git"
   },
   "type": "module",
   "sideEffects": [
@@ -99,7 +99,7 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "homepage": "https://szydlovski.github.io/pipeville-ui/",
+  "homepage": "https://pipeville.github.io/ui/",
   "peerDependenciesMeta": {
     "@dnd-kit/core": {
       "optional": true

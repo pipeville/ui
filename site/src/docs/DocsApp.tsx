@@ -80,7 +80,7 @@ export function DocsApp({ path }: { path: string }) {
             </button>
           )}>
             <MenuItem href={`${location.origin}/`} icon={<IBook size={15} />}>Pipeville docs</MenuItem>
-            <MenuItem href="https://github.com/szydlovski/pipeville-ui" icon={<IExternal size={15} />}>GitHub</MenuItem>
+            <MenuItem href="https://github.com/pipeville/ui" icon={<IExternal size={15} />}>GitHub</MenuItem>
             <MenuSeparator />
             <MenuThemeSwitch />
           </Menu>
