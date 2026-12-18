@@ -11,7 +11,7 @@ import { Link } from './router';
 import { VIEWS } from './views/registry';
 
 const NPM = 'https://www.npmjs.com/package/@pipeville/ui';
-const GITHUB = 'https://github.com/szydlovski/pipeville-ui';
+const GITHUB = 'https://github.com/pipeville/ui';
 const ICON_COUNT = Object.keys(UI).filter((k) => /^I[A-Z]/.test(k)).length;
 const COMPONENT_PAGES = PAGES.filter((p) => !['Overview', 'Foundations'].includes(p.group)).length;
 

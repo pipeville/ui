@@ -4,7 +4,7 @@ The design system for Pipeville apps: design tokens (light + dark), app shells, 
 headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (the default) and **Dusk**
 (`<UIProvider theme={dusk}>`, or `defineTheme({ extends: dusk })` to start your own). Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
 
-**Docs and examples:** <https://szydlovski.github.io/pipeville-ui/> · **Changelog:** [CHANGELOG.md](CHANGELOG.md) (also in the package and on the docs site). Every entry says whether it changes the look and whether apps must act.
+**Docs and examples:** <https://pipeville.github.io/ui/> · **Changelog:** [CHANGELOG.md](CHANGELOG.md) (also in the package and on the docs site). Every entry says whether it changes the look and whether apps must act.
 
 ## Install
 
@@ -69,7 +69,7 @@ npm run typecheck && npm run lint && npm test && npm run check:docs   # what CI 
 Point the app at this clone instead of npm, without committing it. In a pnpm app (pipeville-suite):
 
 ```sh
-pnpm add @pipeville/ui@link:../pipeville-ui   # undo with: git checkout package.json pnpm-lock.yaml && pnpm install
+pnpm add @pipeville/ui@link:../ui            # undo with: git checkout package.json pnpm-lock.yaml && pnpm install
 ```
 
 Run `npm run dev` here so the app sees changes as you make them.

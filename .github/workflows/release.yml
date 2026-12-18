@@ -4,8 +4,8 @@ name: Release
 # Merging that PR publishes to npm and tags the version.
 #
 # Auth is npm trusted publishing (OIDC): no npm token. npm only trusts GitHub-hosted runners. Set up on
-# npmjs.com: @pipeville/ui > Settings > Trusted publishing > GitHub Actions, owner szydlovski, repository
-# pipeville-ui, workflow release.yml, permission "npm publish".
+# npmjs.com: @pipeville/ui > Settings > Trusted publishing > GitHub Actions, owner pipeville, repository
+# ui, workflow release.yml, permission "npm publish".
 on:
   push:
     branches: [main]
