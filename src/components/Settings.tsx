@@ -14,9 +14,9 @@ type SettingsLayoutOwn = {
  */
 export function SettingsLayout({ nav, children, className, ...rest }: SettingsLayoutOwn & RootProps<'div', SettingsLayoutOwn>) {
   return (
-    <div {...rest} className={cx('settings', className)}>
+    <div {...rest} className={cx('pv-settings', className)}>
       {nav}
-      <div className="settings-body">{children}</div>
+      <div className="pv-settings-body">{children}</div>
     </div>
   );
 }
@@ -31,9 +31,9 @@ type SettingsNavOwn = {
 /** The list of sections for SettingsLayout: SettingsNavItem entries (NavLabel works between them for groups). */
 export function SettingsNav({ label = 'Sections', heading, children, className, ...rest }: SettingsNavOwn & RootProps<'nav', SettingsNavOwn>) {
   return (
-    <nav {...rest} aria-label={label} className={cx('settings-nav', className)}>
-      {heading && <div className="settings-nav-head">{heading}</div>}
-      <div className="settings-nav-items">{children}</div>
+    <nav {...rest} aria-label={label} className={cx('pv-settings-nav', className)}>
+      {heading && <div className="pv-settings-nav-head">{heading}</div>}
+      <div className="pv-settings-nav-items">{children}</div>
     </nav>
   );
 }
@@ -42,8 +42,8 @@ export function SettingsNav({ label = 'Sections', heading, children, className, 
 type SettingsNavItemOwn = { href: string; icon?: ReactNode; count?: ReactNode; active?: boolean; children: ReactNode };
 export function SettingsNavItem({ href, icon, count, active, className, children, ...rest }: SettingsNavItemOwn & RootProps<'a', SettingsNavItemOwn>) {
   return (
-    <UILink {...rest} className={cx('nav', 'settings-nav-item', className)} href={href} aria-current={active ? 'page' : undefined}>
-      {icon}{children}{count !== undefined && count !== null && <span className="n">{count}</span>}
+    <UILink {...rest} className={cx('pv-nav', 'pv-settings-nav-item', className)} href={href} aria-current={active ? 'page' : undefined}>
+      {icon}{children}{count !== undefined && count !== null && <span className="pv-n">{count}</span>}
     </UILink>
   );
 }

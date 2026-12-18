@@ -40,7 +40,7 @@ export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded,
   // Focus goes back to whatever had it when the panel opened (normally the trigger that was just clicked).
   const opener = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => { if (open) opener.current = document.activeElement as HTMLElement | null; }, [open]);
-  const cls = cx('popover', (onSubmit || padded) && 'popover-form', className);
+  const cls = cx('pv-popover', (onSubmit || padded) && 'pv-popover-form', className);
   return (
     <>
       {!fromContext && <span hidden data-pv="popover-marker" ref={(n) => setParent(n?.parentElement ?? null)} />}
@@ -54,7 +54,7 @@ export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded,
             (onOpenChange ? () => onOpenChange(false) : closerFor(host))?.();
           }}>
           <Base.Portal container={host}>
-            <Base.Positioner className="popover-positioner" anchor={host} side="bottom" align={align} sideOffset={6} positionMethod="fixed">
+            <Base.Positioner className="pv-popover-positioner" anchor={host} side="bottom" align={align} sideOffset={6} positionMethod="fixed">
               <Base.Popup className={cls} data-pv="popover" data-align={align} aria-label={label} finalFocus={opener}
                 render={onSubmit ? <form onSubmit={onSubmit} /> : undefined}>
                 {children}
@@ -82,7 +82,7 @@ export function PopoverAnchor({ anchor, className, children, ref, ...rest }: Pop
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const refs = useMergedRefs<HTMLDivElement>(setEl, anchor, ref);
   return (
-    <div {...rest} ref={refs} className={cx('relative', className)}>
+    <div {...rest} ref={refs} className={cx('pv-relative', className)}>
       <AnchorContext.Provider value={el}>{children}</AnchorContext.Provider>
     </div>
   );
@@ -91,8 +91,8 @@ export function PopoverAnchor({ anchor, className, children, ref, ...rest }: Pop
 type PopoverItemOwn = { active?: boolean; onClick: () => void; className?: string; children: ReactNode };
 /** A row in a Popover list. `active` marks the current choice. */
 export function PopoverItem({ active, onClick, className, children, ...rest }: PopoverItemOwn & RootProps<'button', PopoverItemOwn>) {
-  return <button {...rest} type="button" className={cx('popover-item', active && 'on', className)} aria-current={active || undefined} onClick={onClick}>{children}</button>;
+  return <button {...rest} type="button" className={cx('pv-popover-item', active && 'pv-on', className)} aria-current={active || undefined} onClick={onClick}>{children}</button>;
 }
 
 type PopoverSeparatorOwn = object;
-export const PopoverSeparator = ({ className, ...rest }: PopoverSeparatorOwn & RootProps<'div', PopoverSeparatorOwn>) => <div {...rest} className={cx('popover-sep', className)} role="separator" />;
+export const PopoverSeparator = ({ className, ...rest }: PopoverSeparatorOwn & RootProps<'div', PopoverSeparatorOwn>) => <div {...rest} className={cx('pv-popover-sep', className)} role="separator" />;

@@ -22,9 +22,11 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // only apps that import @pipeville/ui/charts load them (6 kB gzipped at 0.13.0, plus recharts itself).
 // JS raised to 74 kB at the code-review fixes (Dec 18): main sat at 69.6 of 70 kB, and the review adds small
 // shared internal modules (storage, platform). Each file is gzipped on its own, so splitting code costs a little.
+// Package raised to 720 / 185 kB at 0.15.0 for legacy-classes.css (~98 kB, the old unprefixed class names,
+// opt-in and left out of the styles budget); lower them again when that file is removed.
 const BUDGET = {
-  'package (unpacked)': 600_000,
-  'package (tarball)': 160_000,
+  'package (unpacked)': 720_000,
+  'package (tarball)': 185_000,
   'styles.css (gzip, all files)': 24_000,
   'JS (gzip, all but charts)': 74_000,
   'JS charts entry (gzip)': 9_000,
@@ -44,7 +46,7 @@ const pack = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--i
 const sizes = {
   'package (unpacked)': pack.unpackedSize,
   'package (tarball)': pack.size,
-  'styles.css (gzip, all files)': gz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css'))),
+  'styles.css (gzip, all files)': gz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css') && !f.endsWith('legacy-classes.css'))),
   'JS (gzip, all but charts)': gz(files.filter((f) => f.endsWith('.js') && !isCharts(f))),
   'JS charts entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isCharts(f))),
 };

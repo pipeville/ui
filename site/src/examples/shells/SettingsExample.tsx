@@ -19,7 +19,7 @@ export default function Example() {
       <PageTitle title="Profile" subtitle="How you appear across the suite." />
       <Card as="section" aria-labelledby="ex-set-prof">
         <SectionHeader title="Name" id="ex-set-prof" lg />
-        <CardBody><Field label="Name" defaultValue="Maya Lindqvist" inputClass="md" /></CardBody>
+        <CardBody><Field label="Name" defaultValue="Maya Lindqvist" inputClass="pv-md" /></CardBody>
       </Card>
     </SettingsLayout>
   );

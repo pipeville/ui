@@ -228,7 +228,7 @@ describe('readToken and isDarkAt', () => {
     render(<ThemeScope theme={theme} scheme="dark" className="preview" data-testid="scope">x</ThemeScope>);
     const scope = screen.getByTestId('scope');
     expect(scope.getAttribute('data-theme')).toBe('dark');
-    expect(scope.className).toBe('theme-scope preview');
+    expect(scope.className).toBe('pv-theme-scope preview');
     expect(scope.style.getPropertyValue('--accent')).toBe('#ff0000');
   });
 });

@@ -33,8 +33,8 @@ export function Card({ as = 'div', lg, danger, padded, subtle, elevated, width, 
   const Tag = as as ElementType;
   return (
     <Tag
-      className={cx('card', lg && 'lg', danger && 'danger-card', padded && cx('card-pad', padded !== true && `card-pad-${padded}`), subtle && 'card-subtle',
-        elevated && 'card-elevated', width && `card-w-${width}`, center && 'card-center', className)}
+      className={cx('pv-card', lg && 'pv-lg', danger && 'pv-danger-card', padded && cx('pv-card-pad', padded !== true && `pv-card-pad-${padded}`), subtle && 'pv-card-subtle',
+        elevated && 'pv-card-elevated', width && `pv-card-w-${width}`, center && 'pv-card-center', className)}
       {...rest}
     />
   );
@@ -42,7 +42,7 @@ export function Card({ as = 'div', lg, danger, padded, subtle, elevated, width, 
 
 /** Padded block inside a bare Card, for a form or prose between section rows. `compact` pads 16px (a chart, a loading placeholder). */
 export function CardBody({ compact, className, ...rest }: ComponentPropsWithRef<'div'> & { compact?: boolean }) {
-  return <div className={cx('card-body', compact && 'compact', className)} {...rest} />;
+  return <div className={cx('pv-card-body', compact && 'pv-compact', className)} {...rest} />;
 }
 
 /**
@@ -57,8 +57,8 @@ export function CardRow({ lg, compact, foot, justify, align, wrap, className, ..
 }) {
   return (
     <div
-      className={cx('row', lg && 'lg', compact && 'compact', foot && 'foot', justify === 'between' ? 'justify-between' : justify === 'end' ? 'justify-end' : undefined,
-        align === 'start' ? 'items-start' : align === 'baseline' ? 'items-baseline' : undefined, wrap && 'wrap', className)}
+      className={cx('pv-row', lg && 'pv-lg', compact && 'pv-compact', foot && 'pv-foot', justify === 'between' ? 'pv-justify-between' : justify === 'end' ? 'pv-justify-end' : undefined,
+        align === 'start' ? 'pv-items-start' : align === 'baseline' ? 'pv-items-baseline' : undefined, wrap && 'pv-wrap', className)}
       {...rest}
     />
   );
@@ -70,20 +70,20 @@ export function CardRow({ lg, compact, foot, justify, align, wrap, className, ..
  */
 export function CardFoot({ as = 'div', className, ...rest }: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> } & { as?: 'div' | 'p' }) {
   const Tag = as as ElementType;
-  return <Tag className={cx('card-foot', className)} {...rest} />;
+  return <Tag className={cx('pv-card-foot', className)} {...rest} />;
 }
 
 export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad' | 'info';
 
 type PillOwn = { tone?: PillTone; dot?: boolean; className?: string; children: ReactNode };
 export function Pill({ tone = 'off', dot, className, children, ...rest }: PillOwn & RootProps<'span', PillOwn>) {
-  return <span {...rest} className={cx('pill', `pill-${tone}`, className)}>{dot && <span className="dot" />}{children}</span>;
+  return <span {...rest} className={cx('pv-pill', `pv-pill-${tone}`, className)}>{dot && <span className="pv-dot" />}{children}</span>;
 }
 
 type AvatarOwn = { initials: string; size?: 'sm' | 'lg'; dark?: boolean; className?: string };
 /** Round initials avatar. */
 export function Avatar({ initials, size, dark, className, ...rest }: AvatarOwn & RootProps<'span', AvatarOwn>) {
-  return <span {...rest} className={cx('av', dark && 'dark', size, className)} aria-hidden="true">{initials}</span>;
+  return <span {...rest} className={cx('pv-av', dark && 'pv-dark', size && `pv-${size}`, className)} aria-hidden="true">{initials}</span>;
 }
 
 type AppLogoOwn = { name: string; src?: string | null; size?: 'md' | 'lg'; className?: string };
@@ -95,7 +95,7 @@ export function AppLogo({ name, src, size = 'md', className, ...rest }: AppLogoO
   const words = name.trim().split(/\s+/);
   const letters = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0, 1).toUpperCase();
   return (
-    <span {...rest} className={cx('app-ini', size === 'lg' && 'app-ini-lg', className)} aria-hidden="true">
+    <span {...rest} className={cx('pv-app-ini', size === 'lg' && 'pv-app-ini-lg', className)} aria-hidden="true">
       {src ? <img src={src} alt="" referrerPolicy="no-referrer" /> : letters}
     </span>
   );
@@ -137,15 +137,15 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
   const letters = ini ?? initials(typeof name === 'string' ? name : null, email);
   const body = (
     <>
-      <Avatar initials={letters} dark={avatar === 'dark'} size={size === 'md' ? undefined : size} className={avatar === 'dashed' ? 'av-dashed' : undefined} />
-      <span className="identity-text">
-        <span className="identity-name">{name}{suffix && <span className="identity-suffix"> {suffix}</span>}</span>
-        {detail && <span className="identity-detail">{detail}</span>}
+      <Avatar initials={letters} dark={avatar === 'dark'} size={size === 'md' ? undefined : size} className={avatar === 'dashed' ? 'pv-av-dashed' : undefined} />
+      <span className="pv-identity-text">
+        <span className="pv-identity-name">{name}{suffix && <span className="pv-identity-suffix"> {suffix}</span>}</span>
+        {detail && <span className="pv-identity-detail">{detail}</span>}
       </span>
     </>
   );
-  const cls = cx('identity', `identity-${size}`, grow && 'grow', className);
-  return href ? <UILink {...rest} href={href} className={cx(cls, 'identity-link')}>{body}</UILink> : <span {...rest} className={cls}>{body}</span>;
+  const cls = cx('pv-identity', `pv-identity-${size}`, grow && 'pv-grow', className);
+  return href ? <UILink {...rest} href={href} className={cx(cls, 'pv-identity-link')}>{body}</UILink> : <span {...rest} className={cls}>{body}</span>;
 }
 
 /**
@@ -156,5 +156,5 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
 export function CodeBlock({ nowrap, scroll, className, ref, ...rest }: ComponentPropsWithRef<'pre'> & { nowrap?: boolean; scroll?: boolean }) {
   const [setPre, preTab] = useScrollTabStop();
   const refs = useMergedRefs<HTMLPreElement>(setPre, ref);
-  return <pre tabIndex={preTab} {...rest} ref={refs} className={cx('code-block', nowrap && 'code-nowrap', scroll && 'code-scroll', className)} />;
+  return <pre tabIndex={preTab} {...rest} ref={refs} className={cx('pv-code-block', nowrap && 'pv-code-nowrap', scroll && 'pv-code-scroll', className)} />;
 }

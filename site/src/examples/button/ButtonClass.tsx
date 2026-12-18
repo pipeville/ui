@@ -7,7 +7,7 @@ export default function Example() {
         Choose file
         <input type="file" hidden />
       </label>
-      <span className="mono mut">{buttonClass({ variant: 'secondary', size: 'sm' })}</span>
+      <span className="pv-mono pv-mut">{buttonClass({ variant: 'secondary', size: 'sm' })}</span>
     </>
   );
 }

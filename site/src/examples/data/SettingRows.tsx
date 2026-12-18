@@ -4,7 +4,7 @@ import { Button, Card, SectionHeader, SettingRow, Stack, Switch } from '@pipevil
 export default function Example() {
   const [on, setOn] = useState(true);
   return (
-    <Stack gap={16} className="w-full max-w-md">
+    <Stack gap={16} className="pv-w-full pv-max-w-md">
       <Card>
         <SectionHeader title="Notifications" />
         <SettingRow title="Sign-in alerts" description="Email me when a new device signs in." action={<Switch label="Sign-in alerts" checked={on} onChange={setOn} />} />

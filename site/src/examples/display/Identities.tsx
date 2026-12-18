@@ -2,7 +2,7 @@ import { Identity, Panel, Stack } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <Stack gap={16} className="w-full max-w-sm">
+    <Stack gap={16} className="pv-w-full pv-max-w-sm">
       <Panel row>
         <Identity name="Maya Lindqvist" detail="maya@pipeville.io" avatar="dark" />
       </Panel>

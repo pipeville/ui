@@ -12,7 +12,7 @@ export default function Example() {
   const error = new ApiError('rate_limited');
   return (
     <UIProvider errorMessage={errorMessage}>
-      <Stack className="w-full max-w-md">
+      <Stack className="pv-w-full pv-max-w-md">
         <ErrorAlert error={error} />
         <Card><LoadError error={error} onRetry={() => {}} /></Card>
       </Stack>

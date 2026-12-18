@@ -52,9 +52,9 @@ export function ColorsPage() {
             {g.tokens.map(([name, use]) => (
               <div key={name} className="sb-swatch">
                 <span className="chip-color" style={{ background: `var(${name})` }} />
-                <span className="mono" style={{ fontSize: 12.5 }}>{name}</span>
-                <span className="mono faint" style={{ fontSize: 11.5 }}>{token(name)}</span>
-                {use && <span className="mut" style={{ fontSize: 12 }}>{use}</span>}
+                <span className="pv-mono" style={{ fontSize: 12.5 }}>{name}</span>
+                <span className="pv-mono pv-faint" style={{ fontSize: 11.5 }}>{token(name)}</span>
+                {use && <span className="pv-mut" style={{ fontSize: 12 }}>{use}</span>}
               </div>
             ))}
           </div>
@@ -66,8 +66,8 @@ export function ColorsPage() {
           {['--r-xs', '--r-sm', '--r-md', '--r-lg', '--r-xl', '--r-2xl', '--r-pill'].map((r) => (
             <div key={r} className="sb-swatch">
               <span className="sb-radius" style={{ borderRadius: `var(${r})` }} />
-              <span className="mono" style={{ fontSize: 12.5 }}>{r}</span>
-              <span className="mono faint" style={{ fontSize: 11.5 }}>{token(r)}</span>
+              <span className="pv-mono" style={{ fontSize: 12.5 }}>{r}</span>
+              <span className="pv-mono pv-faint" style={{ fontSize: 11.5 }}>{token(r)}</span>
             </div>
           ))}
         </div>
@@ -78,8 +78,8 @@ export function ColorsPage() {
           {[['--shadow-card', 'Centered cards'], ['--shadow-pop', 'Dialogs, menus, toasts'], ['--shadow-seg', 'Selected segment']].map(([s, use]) => (
             <div key={s} className="sb-swatch">
               <span className="sb-shadow" style={{ boxShadow: `var(${s})` }} />
-              <span className="mono" style={{ fontSize: 12.5 }}>{s}</span>
-              <span className="mut" style={{ fontSize: 12 }}>{use}</span>
+              <span className="pv-mono" style={{ fontSize: 12.5 }}>{s}</span>
+              <span className="pv-mut" style={{ fontSize: 12 }}>{use}</span>
             </div>
           ))}
         </div>
@@ -89,16 +89,16 @@ export function ColorsPage() {
 }
 
 const SCALE: [string, string, React.CSSProperties][] = [
-  ['.page-title', '28 / 600 / -0.025em', { fontSize: 28, fontWeight: 600, letterSpacing: '-0.025em' }],
-  ['.page-head h1', '24 / 600 / -0.02em', { fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }],
-  ['.auth-title', '22 / 600 / -0.02em', { fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }],
-  ['.dialog-head h2', '17 / 600 / -0.015em', { fontSize: 17, fontWeight: 600, letterSpacing: '-0.015em' }],
-  ['.h2.lg', '15 / 600', { fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }],
-  ['.h2', '14 / 600', { fontSize: 14, fontWeight: 600 }],
+  ['.pv-page-title', '28 / 600 / -0.025em', { fontSize: 28, fontWeight: 600, letterSpacing: '-0.025em' }],
+  ['.pv-page-head h1', '24 / 600 / -0.02em', { fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }],
+  ['.pv-auth-title', '22 / 600 / -0.02em', { fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }],
+  ['.pv-dialog-head h2', '17 / 600 / -0.015em', { fontSize: 17, fontWeight: 600, letterSpacing: '-0.015em' }],
+  ['.pv-h2.pv-lg', '15 / 600', { fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }],
+  ['.pv-h2', '14 / 600', { fontSize: 14, fontWeight: 600 }],
   ['body', '14 / 400 / 1.45', { fontSize: 14 }],
-  ['.mut', '13 / muted', { fontSize: 13, color: 'var(--muted)' }],
-  ['.mono', '12 / IBM Plex Mono', { fontSize: 12, fontFamily: 'var(--font-mono)' }],
-  ['.eyebrow', '12 / 500 / uppercase', { fontSize: 12, color: 'var(--faint)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 500 }],
+  ['.pv-mut', '13 / muted', { fontSize: 13, color: 'var(--muted)' }],
+  ['.pv-mono', '12 / IBM Plex Mono', { fontSize: 12, fontFamily: 'var(--font-mono)' }],
+  ['.pv-eyebrow', '12 / 500 / uppercase', { fontSize: 12, color: 'var(--faint)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 500 }],
 ];
 
 export function TypographyPage() {
@@ -107,18 +107,18 @@ export function TypographyPage() {
       <section className="sb-section">
         <h2 className="sb-h2">Families</h2>
         <div className="sb-fonts">
-          <div className="card card-body"><div className="eyebrow">--font-sans</div><div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', margin: '6px 0' }}>Inter Variable</div><div className="mut">Interface text, with the cv11 and ss01 features on.</div></div>
-          <div className="card card-body"><div className="eyebrow">--font-mono</div><div className="mono" style={{ fontSize: 30, margin: '6px 0' }}>IBM Plex Mono</div><div className="mut">Codes, IDs, client IDs, IPs, counts and footers.</div></div>
+          <div className="pv-card pv-card-body"><div className="pv-eyebrow">--font-sans</div><div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', margin: '6px 0' }}>Inter Variable</div><div className="pv-mut">Interface text, with the cv11 and ss01 features on.</div></div>
+          <div className="pv-card pv-card-body"><div className="pv-eyebrow">--font-mono</div><div className="pv-mono" style={{ fontSize: 30, margin: '6px 0' }}>IBM Plex Mono</div><div className="pv-mut">Codes, IDs, client IDs, IPs, counts and footers.</div></div>
         </div>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Scale</h2>
-        <div className="card">
+        <div className="pv-card">
           {SCALE.map(([cls, spec, style]) => (
-            <div key={cls} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
-              <span className="mono faint" style={{ width: 120, flex: 'none', fontSize: 12 }}>{cls}</span>
-              <span className="mono faint" style={{ width: 150, flex: 'none', fontSize: 12 }}>{spec}</span>
-              <span className="grow trunc" style={style}>Two-step verification</span>
+            <div key={cls} className="pv-row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="pv-mono pv-faint" style={{ width: 150, flex: 'none', fontSize: 12 }}>{cls}</span>
+              <span className="pv-mono pv-faint" style={{ width: 150, flex: 'none', fontSize: 12 }}>{spec}</span>
+              <span className="pv-grow pv-trunc" style={style}>Two-step verification</span>
             </div>
           ))}
         </div>
@@ -129,22 +129,22 @@ export function TypographyPage() {
 }
 
 const TYPE_TOKENS: [string, string, string][] = [
-  ['--text-2xs', 'text-2xs', 'Keyboard hints, tags'],
-  ['--text-xs', 'text-xs', 'Meta, captions, chips'],
-  ['--text-sm', 'text-sm', 'Secondary text, dense rows'],
-  ['--text-base', 'text-base', 'Body, inputs, buttons'],
-  ['--text-md', 'text-md', 'Emphasized names'],
+  ['--text-2xs', 'pv-text-2xs', 'Keyboard hints, tags'],
+  ['--text-xs', 'pv-text-xs', 'Meta, captions, chips'],
+  ['--text-sm', 'pv-text-sm', 'Secondary text, dense rows'],
+  ['--text-base', 'pv-text-base', 'Body, inputs, buttons'],
+  ['--text-md', 'pv-text-md', 'Emphasized names'],
 ];
 
 const UTILITIES: [string, string][] = [
-  ['.medium / .semibold / .regular', 'Font weight 500 / 600 / 400 (--weight-medium, --weight-semibold).'],
-  ['.muted / .faint / .text / .warn-text', 'Text colour only. (.mut is muted and 13px.)'],
-  ['.mono', 'IBM Plex Mono.'],
-  ['.block / .min-0 / .grow / .trunc', 'display: block; min-width: 0; flex: 1; one-line ellipsis.'],
-  ['.hstack', 'A row of inline items, centered, 4px apart (a value and its copy button).'],
-  ['.stack', 'A flex column.'],
-  ['.self-start / .self-auto', 'align-self, e.g. to stop a control stretching in a column.'],
-  ['.sr-only / .nowrap', 'Visually hidden but announced; no wrapping.'],
+  ['.pv-medium / .pv-semibold / .pv-regular', 'Font weight 500 / 600 / 400 (--weight-medium, --weight-semibold).'],
+  ['.pv-muted / .pv-faint / .pv-text / .pv-warn-text', 'Text colour only. (.pv-mut is muted and 13px.)'],
+  ['.pv-mono', 'IBM Plex Mono.'],
+  ['.pv-block / .pv-min-0 / .pv-grow / .pv-trunc', 'display: block; min-width: 0; flex: 1; one-line ellipsis.'],
+  ['.pv-hstack', 'A row of inline items, centered, 4px apart (a value and its copy button).'],
+  ['.pv-stack', 'A flex column.'],
+  ['.pv-self-start / .pv-self-auto', 'align-self, e.g. to stop a control stretching in a column.'],
+  ['.pv-sr-only / .pv-nowrap', 'Visually hidden but announced; no wrapping.'],
 ];
 
 export function TypeTokensSection() {
@@ -154,24 +154,24 @@ export function TypeTokensSection() {
       <section className="sb-section">
         <h2 className="sb-h2">Size and weight tokens</h2>
         <p className="sb-p">Every font size in the kit comes from these tokens. Each has a utility class of the same name, so markup doesn’t need inline styles.</p>
-        <div className="card">
+        <div className="pv-card">
           {TYPE_TOKENS.map(([t, cls, use]) => (
-            <div key={t} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
-              <span className="mono faint text-xs" style={{ width: 120, flex: 'none' }}>{t}</span>
-              <span className="mono faint text-xs" style={{ width: 90, flex: 'none' }}>.{cls} · {token(t)}</span>
-              <span className={`grow trunc ${cls}`}>Two-step verification</span>
-              <span className="mut hide-sm">{use}</span>
+            <div key={t} className="pv-row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="pv-mono pv-faint pv-text-xs" style={{ width: 120, flex: 'none' }}>{t}</span>
+              <span className="pv-mono pv-faint pv-text-xs" style={{ width: 150, flex: 'none' }}>.{cls} · {token(t)}</span>
+              <span className={`pv-grow pv-trunc ${cls}`}>Two-step verification</span>
+              <span className="pv-mut pv-hide-sm">{use}</span>
             </div>
           ))}
         </div>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Utility classes</h2>
-        <div className="card">
+        <div className="pv-card">
           {UTILITIES.map(([cls, what]) => (
-            <div key={cls} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
-              <span className="mono text-xs" style={{ width: 260, flex: 'none' }}>{cls}</span>
-              <span className="mut grow">{what}</span>
+            <div key={cls} className="pv-row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="pv-mono pv-text-xs" style={{ width: 320, flex: 'none' }}>{cls}</span>
+              <span className="pv-mut pv-grow">{what}</span>
             </div>
           ))}
         </div>
@@ -189,15 +189,15 @@ export function IconsPage() {
   };
   return (
     <section className="sb-section">
-      <div className="toolbar">
-        <span className="mut">{names.length} icons and the <span className="mono">Logo</span>. Click one to copy its JSX.</span>
-        <label className="search"><span className="sr-only">Filter icons</span><input className="in sm" type="search" placeholder="Filter icons" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      <div className="pv-toolbar">
+        <span className="pv-mut">{names.length} icons and the <span className="pv-mono">Logo</span>. Click one to copy its JSX.</span>
+        <label className="pv-search"><span className="pv-sr-only">Filter icons</span><input className="pv-in pv-sm" type="search" placeholder="Filter icons" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       </div>
       <div className="sb-icons">
-        {!q && <button type="button" className="sb-icon" onClick={() => copy('Logo')}><UI.Logo size={24} /><span className="mono">Logo</span></button>}
+        {!q && <button type="button" className="sb-icon" onClick={() => copy('Logo')}><UI.Logo size={24} /><span className="pv-mono">Logo</span></button>}
         {names.map((n) => {
           const Icon = (UI as unknown as Record<string, (p: { size?: number }) => React.ReactElement>)[n];
-          return <button key={n} type="button" className="sb-icon" onClick={() => copy(n)}><Icon size={20} /><span className="mono">{n}</span></button>;
+          return <button key={n} type="button" className="sb-icon" onClick={() => copy(n)}><Icon size={20} /><span className="pv-mono">{n}</span></button>;
         })}
       </div>
       <p className="sb-p">Icons take every SVG prop plus <code>size</code> (default 16). They are <code>aria-hidden</code>: give the button or link around them an accessible name.</p>
@@ -206,14 +206,14 @@ export function IconsPage() {
 }
 
 const CLASS_EXAMPLES = [
-  { id: 'classes/Rows', title: 'Rows: .row, .row.lg, .row.foot', description: 'List rows inside a card. The first row after a header drops its border.' },
-  { id: 'classes/KeyValue', title: 'Key-value: .kv and .kv-grid', description: '.kv for short label/value pairs, .kv-grid for long mono values (collapses on phones). Component: KeyValue.' },
-  { id: 'classes/Chips', title: 'Chips: .chip, .chips', description: 'Mono tags for group names, scopes and IDs. Component: Chip, ChipList.' },
-  { id: 'classes/Segmented', title: 'Segmented control: .seg', description: 'Use role="tablist" and aria-selected on the buttons. Component: SegmentedControl.' },
-  { id: 'classes/Table', title: 'Grid tables: .table-wrap, .tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .tr, or --cols once on the table. Component: Table.' },
-  { id: 'classes/Panels', title: 'Panels and dividers: .panel, .or, .alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
-  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.dot, .tile (with .tile-round/.tile-square/.tile-row and a tone), .context-pill, .eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
-  { id: 'classes/Layout', title: 'Layout: .toolbar, .cols, .grid-2', description: '.cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
+  { id: 'classes/Rows', title: 'Rows: .pv-row, .pv-row.lg, .pv-row.foot', description: 'List rows inside a card. The first row after a header drops its border.' },
+  { id: 'classes/KeyValue', title: 'Key-value: .pv-kv and .pv-kv-grid', description: '.pv-kv for short label/value pairs, .pv-kv-grid for long mono values (collapses on phones). Component: KeyValue.' },
+  { id: 'classes/Chips', title: 'Chips: .pv-chip, .pv-chips', description: 'Mono tags for group names, scopes and IDs. Component: Chip, ChipList.' },
+  { id: 'classes/Segmented', title: 'Segmented control: .pv-seg', description: 'Use role="tablist" and aria-selected on the buttons. Component: SegmentedControl.' },
+  { id: 'classes/Table', title: 'Grid tables: .pv-table-wrap, .pv-tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .pv-tr, or --cols once on the table. Component: Table.' },
+  { id: 'classes/Panels', title: 'Panels and dividers: .pv-panel, .pv-or, .pv-alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
+  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.pv-dot, .pv-tile (with .pv-tile-round/.tile-square/.tile-row and a tone), .pv-context-pill, .pv-eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
+  { id: 'classes/Layout', title: 'Layout: .pv-toolbar, .pv-cols, .pv-grid-2', description: '.pv-cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
 ];
 
 export function CssClassesPage() {

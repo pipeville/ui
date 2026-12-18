@@ -57,7 +57,7 @@ export const PAGES: DocPage[] = [
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,
     summary: 'Inline stroke icons drawn on a 24px grid with a 1.8px stroke and round caps. They follow currentColor.' },
   { slug: 'css-classes', title: 'CSS classes', group: 'Foundations', render: CssClassesPage,
-    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover.' },
+    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover. Every class starts with `pv-`, so an app’s own `.card` or `.row` never meets the kit’s. Markup still on the names from before 0.15 (`.card`, `.row`) keeps working with `import '@pipeville/ui/legacy-classes.css'` after styles.css; that file is deprecated and goes away in a later minor.' },
 
   // ---------- Buttons ----------
   { slug: 'button', title: 'Button', group: 'Buttons', imports: ['Button'],
@@ -223,7 +223,7 @@ export const PAGES: DocPage[] = [
         ['months, min, max, weekStartsOn, locale', '', '', 'As on Calendar. DateRangePicker shows 2 months by default.'],
         ['id, aria-*', '', '', 'Spread Field’s control props onto it.'],
       ] },
-      { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
+      { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .pv-cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
     ] },
 
   { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'], from: '@pipeville/ui/board',
@@ -241,14 +241,14 @@ export const PAGES: DocPage[] = [
         ['canMove', '(item, to) => boolean', 'any', 'Columns that refuse the held card are dimmed.'],
         ['label', 'string', '—', 'Required. Accessible name.'],
       ] },
-      { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
+      { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .pv-board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
     ] },
 
   { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
     summary: 'A row of pill buttons with one selected. As tabs (Base UI Tabs) it filters a view; as a radio group (Base UI RadioGroup) it picks a form value. Arrow keys and Home/End move between options.',
     examples: [
       { id: 'form/SegmentedTabs', title: 'Filter tabs with counts', description: '`countColor` flags a count that needs attention.' },
-      { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `self-start` stops it stretching in a column.' },
+      { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `pv-self-start` stops it stretching in a column.' },
     ],
     props: [
       { name: 'SegmentedControl<T>', rows: [
@@ -265,7 +265,7 @@ export const PAGES: DocPage[] = [
         ['count', 'ReactNode', '—', 'Small mono count after the label.'], ['countColor', 'string', '—', 'CSS color for the count.'],
       ] },
       { name: 'Tokens', rows: [
-        ['--seg-bg, --seg-pad, --seg-gap, --seg-radius, --seg-size', 'CSS', '--surface-3, 3px, 2px, 9px, --text-sm', 'The track. size="sm" sets its own pad, radius, size and item pad/radius on .seg-sm.'],
+        ['--seg-bg, --seg-pad, --seg-gap, --seg-radius, --seg-size', 'CSS', '--surface-3, 3px, 2px, 9px, --text-sm', 'The track. size="sm" sets its own pad, radius, size and item pad/radius on .pv-seg-sm.'],
         ['--seg-item-pad, --seg-item-radius, --seg-item-color, --seg-count-color', 'CSS', '5px 12px, 7px, --text-2, --muted', 'Options.'],
         ['--seg-selected-bg, --seg-selected-color, --seg-selected-shadow, --seg-selected-weight', 'CSS', '--surface, --text, --shadow-seg, medium', 'The selected option. Set tokens on :root, a parent or [data-pv="segmented"]; options carry data-part="segment".'],
       ] },
@@ -943,7 +943,7 @@ export const PAGES: DocPage[] = [
   { slug: 'option-button', title: 'OptionButton', group: 'Lists & tables', imports: ['OptionButton'],
     summary: 'A full-width bordered button for picking between alternatives, such as other sign-in or verification methods.',
     examples: [{ id: 'data/OptionButtons', title: 'OptionButton' }],
-    props: [{ name: 'OptionButton', rows: [['…rest', 'ButtonHTMLAttributes', '—', 'A <button type="button">. Put a .sub span inside for muted text.']] }] },
+    props: [{ name: 'OptionButton', rows: [['…rest', 'ButtonHTMLAttributes', '—', 'A <button type="button">. Put a .pv-sub span inside for muted text.']] }] },
 
   // ---------- Headers ----------
   { slug: 'page-header', title: 'PageHeader & Breadcrumbs', group: 'View headers', imports: ['PageHeader', 'Breadcrumbs'],

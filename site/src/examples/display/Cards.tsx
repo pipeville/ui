@@ -2,7 +2,7 @@ import { Button, Card, CardRow, Chip, SectionHeader, Text, IPlus } from '@pipevi
 
 export default function Example() {
   return (
-    <Card as="section" className="w-full max-w-lg" aria-labelledby="ex-groups">
+    <Card as="section" className="pv-w-full pv-max-w-lg" aria-labelledby="ex-groups">
       <SectionHeader title="Groups" count={2} id="ex-groups" actions={<Button variant="secondary" size="xs"><IPlus size={13} />Add to group</Button>} />
       <CardRow>
         <Chip>admins</Chip>

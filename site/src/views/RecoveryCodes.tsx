@@ -9,8 +9,8 @@ export default function RecoveryCodes() {
   const [stored, setStored] = useState(false);
   const now = new Date();
   return (
-    <div className="auth gap-20">
-      <Stack className="card-w-md">
+    <div className="pv-auth pv-gap-20">
+      <Stack className="pv-card-w-md">
         <Alert kind="ok" title="Two-step verification is on.">One last step.</Alert>
       </Stack>
       <AuthCard wide>
@@ -25,7 +25,7 @@ export default function RecoveryCodes() {
           <Button variant="secondary" size="sm" onClick={() => window.print()}><IPrinter size={14} />Print</Button>
         </Grid>
         <Meta>generated {fmtDate(now)} {fmtTime(now)} · 10 of 10 unused</Meta>
-        <div className="border-t pt-16">
+        <div className="pv-border-t pv-pt-16">
           <Checkbox checked={stored} onChange={(e) => setStored(e.target.checked)}>I've stored these somewhere safe</Checkbox>
         </div>
         <Button block disabled={!stored}>Done</Button>

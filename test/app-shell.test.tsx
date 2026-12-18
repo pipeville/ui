@@ -163,9 +163,9 @@ describe('Brand and ThemeToggle', () => {
     const { rerender } = render(<Brand tag="crm" href="/" />);
     expect(screen.getByRole('link', { name: 'Pipeville CRM home' })).toBeTruthy();
     rerender(<Brand tag="id" small logo={<svg />} href="/" caret />);
-    expect(screen.getByRole('link', { name: 'Pipeville ID home' }).className).toBe('brand-words');
+    expect(screen.getByRole('link', { name: 'Pipeville ID home' }).className).toBe('pv-brand-words');
     rerender(<Brand name="Summit" tag="ops" logo={<svg />} />);
-    expect(document.querySelector('.brand-words')!.textContent).toBe('Summit ops');
+    expect(document.querySelector('.pv-brand-words')!.textContent).toBe('Summit ops');
   });
 
   it('ThemeToggle cycles system → light → dark → system', () => {

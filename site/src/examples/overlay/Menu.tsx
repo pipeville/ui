@@ -2,7 +2,7 @@ import { MenuItem, MenuSeparator, MenuThemeSwitch, UserMenu, ILogout, IShield, I
 
 export default function Example() {
   return (
-    <Row justify="end" align="start" className="w-full demo-h-260">
+    <Row justify="end" align="start" className="pv-w-full demo-h-260">
       <UserMenu initials="ML" name="Maya Lindqvist" email="maya@pipeville.io">
         <MenuItem href="/docs/menu" icon={<IUser size={15} />}>Account</MenuItem>
         <MenuItem href="/docs/menu" icon={<IShield size={15} />}>Admin</MenuItem>

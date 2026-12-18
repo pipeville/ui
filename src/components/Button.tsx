@@ -8,11 +8,11 @@ import type { RootProps } from '../internal/props.js';
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'xs';
 
-const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'btn', secondary: 'btn2', danger: 'btn-danger', ghost: 'btn-ghost', link: 'btn-ghost btn-link' };
+const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'pv-btn', secondary: 'pv-btn2', danger: 'pv-btn-danger', ghost: 'pv-btn-ghost', link: 'pv-btn-ghost pv-btn-link' };
 
 /** Class list for button-looking elements, e.g. a router link styled as a button. */
 export function buttonClass({ variant = 'primary', size, block, destructive, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; className?: string } = {}) {
-  return cx(VARIANT_CLASS[variant], size, block && 'btn-block', destructive && 'danger', className);
+  return cx(VARIANT_CLASS[variant], size && `pv-${size}`, block && 'pv-btn-block', destructive && 'pv-danger', className);
 }
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
@@ -53,9 +53,9 @@ export function ButtonLink({ variant = 'primary', size, block, destructive, relo
  * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row.
  */
 export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ComponentPropsWithRef<'button'> & { label: string; href?: string; children: ReactNode }) {
-  if (href) return <UILink href={href} className={cx('icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label}>{children}</UILink>;
+  if (href) return <UILink href={href} className={cx('pv-icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label}>{children}</UILink>;
   return (
-    <button type={type} className={cx('icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label} {...rest}>
+    <button type={type} className={cx('pv-icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label} {...rest}>
       {children}
     </button>
   );

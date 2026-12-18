@@ -6,9 +6,9 @@ import type { DocPage } from './pages';
 export function DocPageView({ page }: { page: DocPage }) {
   const Custom = page.render;
   return (
-    <article className={page.wide ? 'sb-article wide' : 'sb-article'}>
+    <article className={page.wide ? 'sb-article pv-wide' : 'sb-article'}>
       <header className="sb-head">
-        <span className="eyebrow">{page.group}</span>
+        <span className="pv-eyebrow">{page.group}</span>
         <h1>{page.title}</h1>
         <p className="sb-lead">{md(page.summary)}</p>
         {page.imports && <Code code={`import { ${page.imports.join(', ')} } from '${page.from ?? '@pipeville/ui'}';`} />}
@@ -25,17 +25,17 @@ export function DocPageView({ page }: { page: DocPage }) {
           <h2 className="sb-h2">Props</h2>
           {page.props.map((t) => (
             <div key={t.name} className="sb-props">
-              <h3 className="mono">{t.name}</h3>
+              <h3 className="pv-mono">{t.name}</h3>
               {/* Scrolls sideways on narrow screens: a named tab stop lets the keyboard scroll it. */}
-              <div className="table-wrap" tabIndex={0} role="region" aria-label={`${t.name} props`}>
+              <div className="pv-table-wrap" tabIndex={0} role="region" aria-label={`${t.name} props`}>
                 <table>
                   <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
                   <tbody>
                     {t.rows.map(([name, type, def, desc]) => (
                       <tr key={name}>
-                        <td className="mono">{name}</td>
+                        <td className="pv-mono">{name}</td>
                         <td><code>{type}</code></td>
-                        <td className="mono mut">{def}</td>
+                        <td className="pv-mono pv-mut">{def}</td>
                         <td>{md(desc)}</td>
                       </tr>
                     ))}

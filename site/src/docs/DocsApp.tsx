@@ -73,10 +73,10 @@ export function DocsApp({ path }: { path: string }) {
           </div>
         }
         footer={
-          <Menu className="side-user" placement="top-stretch" label="Site menu" trigger={(open) => (
-            <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open}>
-              <span className="sr-only">Site menu: </span>
-              <span className="who"><span>@pipeville/ui</span><span className="side-user-meta mono">v{VERSION} · MIT</span></span>
+          <Menu className="pv-side-user" placement="top-stretch" label="Site menu" trigger={(open) => (
+            <button type="button" className="pv-side-user-btn" aria-haspopup="menu" aria-expanded={open}>
+              <span className="pv-sr-only">Site menu: </span>
+              <span className="pv-who"><span>@pipeville/ui</span><span className="pv-side-user-meta pv-mono">v{VERSION} · MIT</span></span>
               <IChevronUpDown size={14} />
             </button>
           )}>
@@ -96,9 +96,9 @@ export function DocsApp({ path }: { path: string }) {
 
 function NotFound({ path }: { path: string }) {
   return (
-    <div className="card">
-      <Empty title="Page not found" action={<Link className="btn sm" href="/docs/getting-started">Getting started</Link>}>
-        <span className="mono">{path}</span>
+    <div className="pv-card">
+      <Empty title="Page not found" action={<Link className="pv-btn pv-sm" href="/docs/getting-started">Getting started</Link>}>
+        <span className="pv-mono">{path}</span>
       </Empty>
     </div>
   );

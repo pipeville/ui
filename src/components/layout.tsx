@@ -7,8 +7,8 @@ export type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32;
 export type FlexAlign = 'start' | 'center' | 'end' | 'baseline' | 'stretch';
 export type FlexJustify = 'start' | 'center' | 'end' | 'between';
 
-const alignClass: Record<FlexAlign, string> = { start: 'items-start', center: 'items-center', end: 'items-end', baseline: 'items-baseline', stretch: 'items-stretch' };
-const justifyClass: Record<FlexJustify, string | undefined> = { start: undefined, center: 'justify-center', end: 'justify-end', between: 'justify-between' };
+const alignClass: Record<FlexAlign, string> = { start: 'pv-items-start', center: 'pv-items-center', end: 'pv-items-end', baseline: 'pv-items-baseline', stretch: 'pv-items-stretch' };
+const justifyClass: Record<FlexJustify, string | undefined> = { start: undefined, center: 'pv-justify-center', end: 'pv-justify-end', between: 'pv-justify-between' };
 
 type FlexProps = HTMLAttributes<HTMLElement> & Pick<FormHTMLAttributes<HTMLFormElement>, 'noValidate'> & {
   gap?: Gap;
@@ -25,7 +25,7 @@ type FlexProps = HTMLAttributes<HTMLElement> & Pick<FormHTMLAttributes<HTMLFormE
 };
 
 function flexClass(dir: 'row' | 'col', { gap, align, justify, wrap, grow, shrink }: Pick<FlexProps, 'gap' | 'align' | 'justify' | 'wrap' | 'grow' | 'shrink'>) {
-  return cx(dir === 'col' ? 'flex col' : 'flex', `gap-${gap}`, align && alignClass[align], justify && justifyClass[justify], wrap && 'wrap', grow && 'grow', shrink && 'min-0');
+  return cx(dir === 'col' ? 'pv-flex pv-col' : 'pv-flex', `pv-gap-${gap}`, align && alignClass[align], justify && justifyClass[justify], wrap && 'pv-wrap', grow && 'pv-grow', shrink && 'pv-min-0');
 }
 
 /** Vertical flex column: children one under another with an even gap (default 12px). */
@@ -42,7 +42,7 @@ export function Row({ gap = 8, align = 'center', justify, wrap, grow, shrink, as
 
 type SpacerOwn = object;
 /** Empty element that takes the free space in a Row or Toolbar, pushing what follows to the end. */
-export const Spacer = ({ className, ...rest }: SpacerOwn & RootProps<'span', SpacerOwn>) => <span {...rest} className={cx('grow', className)} aria-hidden="true" />;
+export const Spacer = ({ className, ...rest }: SpacerOwn & RootProps<'span', SpacerOwn>) => <span {...rest} className={cx('pv-grow', className)} aria-hidden="true" />;
 
 /**
  * Equal-width grid. `columns` is a count (equal columns) or any grid-template-columns value.
@@ -54,7 +54,7 @@ export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...
   const cols = typeof columns === 'number' ? `repeat(${columns}, minmax(0, 1fr))` : columns;
   return (
     <div
-      className={cx('grid', `gap-${gap}`, typeof columns === 'number' && !keep && 'grid-fold', align && alignClass[align], className)}
+      className={cx('pv-grid', `pv-gap-${gap}`, typeof columns === 'number' && !keep && 'pv-grid-fold', align && alignClass[align], className)}
       style={{ gridTemplateColumns: cols, ...style } as CSSProperties}
       {...rest}
     />
@@ -63,12 +63,12 @@ export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...
 
 /** Main + side columns for detail pages. They sit side by side when there is room and stack when narrow. */
 export function Columns({ className, ...rest }: ComponentPropsWithRef<'div'>) {
-  return <div className={cx('cols', className)} {...rest} />;
+  return <div className={cx('pv-cols', className)} {...rest} />;
 }
 
 /** One column inside Columns: the wide main one, or `side` for the narrow one. Children stack 20px apart. */
 export function Column({ side, className, ...rest }: ComponentPropsWithRef<'div'> & { side?: boolean }) {
-  return <div className={cx(side ? 'col-side' : 'col-main', className)} {...rest} />;
+  return <div className={cx(side ? 'pv-col-side' : 'pv-col-main', className)} {...rest} />;
 }
 
 type ToolbarOwn = { gap?: Gap; className?: string; children: ReactNode };
@@ -78,7 +78,7 @@ type ToolbarOwn = { gap?: Gap; className?: string; children: ReactNode };
  * should sit at the end. `gap` tightens it (default 12px) when it holds many controls.
  */
 export function Toolbar({ gap, className, children, ...rest }: ToolbarOwn & RootProps<'div', ToolbarOwn>) {
-  return <div {...rest} className={cx('toolbar', gap !== undefined && `gap-${gap}`, className)}>{children}</div>;
+  return <div {...rest} className={cx('pv-toolbar', gap !== undefined && `pv-gap-${gap}`, className)}>{children}</div>;
 }
 
 type BentoOwn = { columns?: 2 | 3 | 4; children: ReactNode };
@@ -90,8 +90,8 @@ type BentoOwn = { columns?: 2 | 3 | 4; children: ReactNode };
  */
 export function Bento({ columns = 3, className, children, ...rest }: BentoOwn & RootProps<'div', BentoOwn>) {
   return (
-    <div className="bento-wrap">
-      <div {...rest} className={cx('bento', `bento-${columns}`, className)}>{children}</div>
+    <div className="pv-bento-wrap">
+      <div {...rest} className={cx('pv-bento', `pv-bento-${columns}`, className)}>{children}</div>
     </div>
   );
 }
@@ -102,5 +102,5 @@ type BentoCellOwn = { span?: 1 | 2 | 3 | 4; rows?: 1 | 2 | 3; className?: string
  * the cards of a row line up at the bottom.
  */
 export function BentoCell({ span = 1, rows = 1, className, children, ...rest }: BentoCellOwn & RootProps<'div', BentoCellOwn>) {
-  return <div {...rest} className={cx('bento-cell', span > 1 && `bento-span-${span}`, rows > 1 && `bento-rows-${rows}`, className)}>{children}</div>;
+  return <div {...rest} className={cx('pv-bento-cell', span > 1 && `pv-bento-span-${span}`, rows > 1 && `pv-bento-rows-${rows}`, className)}>{children}</div>;
 }

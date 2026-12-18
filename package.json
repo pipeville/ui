@@ -37,6 +37,7 @@
     "./styles.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
+    "./legacy-classes.css": "./dist/styles/legacy-classes.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -63,7 +64,7 @@
     "site:preview": "vite preview --config site/vite.config.ts",
     "changeset": "changeset",
     "prepublishOnly": "npm run build",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css && node scripts/check-size.mjs"
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css legacy-classes.css && node scripts/check-size.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

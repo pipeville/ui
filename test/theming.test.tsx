@@ -40,7 +40,7 @@ describe('ThemeScope', () => {
     const el = container.querySelector<HTMLElement>('[data-pv="theme-scope"]')!;
     expect(el.dataset.theme).toBe('dark');
     expect(el.style.getPropertyValue('--surface')).toBe('rgb(1, 2, 3)');
-    expect(el.className).toBe('theme-scope');
+    expect(el.className).toBe('pv-theme-scope');
   });
 
   it('UIProvider renders the app theme on :root and [data-theme] subtrees', () => {

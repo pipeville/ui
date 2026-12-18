@@ -29,13 +29,13 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
   };
 
   return (
-    <div role="group" {...rest} className={cx('digits', className)} aria-label={label} data-invalid={invalid || undefined}>
+    <div role="group" {...rest} className={cx('pv-digits', className)} aria-label={label} data-invalid={invalid || undefined}>
       {digits.map((d, i) => (
-        <span key={i} className="contents">
-          {i === split && length > 4 && <span className="sep" aria-hidden="true" />}
+        <span key={i} className="pv-contents">
+          {i === split && length > 4 && <span className="pv-sep" aria-hidden="true" />}
           <input
             ref={(el) => { refs.current[i] = el; }}
-            className="dg"
+            className="pv-dg"
             inputMode="numeric"
             autoComplete={i === 0 ? 'one-time-code' : 'off'}
             pattern="[0-9]*"
@@ -80,5 +80,5 @@ export function CodeInput({ invalid, compact, className, ...rest }: ComponentPro
   /** Smaller type and tracking, for long alphanumeric codes. */
   compact?: boolean;
 }) {
-  return <input className={cx('code-in', compact && 'compact', className)} aria-invalid={invalid || undefined} spellCheck={false} {...rest} />;
+  return <input className={cx('pv-code-in', compact && 'pv-compact', className)} aria-invalid={invalid || undefined} spellCheck={false} {...rest} />;
 }

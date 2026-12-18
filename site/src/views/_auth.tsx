@@ -26,9 +26,9 @@ export function AppBanner({ name, uri }: { name: string; uri: string }) {
   return (
     <Row gap={12} className="app-banner">
       <AppLogo name={name} size="lg" />
-      <Stack gap={2} className="min-0">
+      <Stack gap={2} className="pv-min-0">
         <Text size="sm" tone="muted">Sign in to continue to</Text>
-        <span className="v">{name}<span className="host">{hostOf(uri)}</span></span>
+        <span className="pv-v">{name}<span className="host">{hostOf(uri)}</span></span>
       </Stack>
     </Row>
   );

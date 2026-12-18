@@ -5,7 +5,7 @@ export default function Example() {
   const [name, setName] = useState('Hana Kobayashi');
   const [email, setEmail] = useState('ana.sousa@contractor.dev');
   return (
-    <Grid columns="repeat(auto-fit, minmax(220px, 1fr))" gap={16} align="end" className="w-full">
+    <Grid columns="repeat(auto-fit, minmax(220px, 1fr))" gap={16} align="end" className="pv-w-full">
       <Field label="Name" value={name} onChange={(e) => setName(e.target.value)} />
       <Field label="Email (used when the name is empty)" value={email} onChange={(e) => setEmail(e.target.value)} />
       <Row gap={10}>

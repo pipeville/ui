@@ -29,9 +29,9 @@ export function Modal({ onClose, label, labelledBy, describedBy, className, part
   return (
     <Base.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
       <Base.Portal container={scope ?? undefined}>
-        <Base.Backdrop className="dialog-backdrop" data-pv="dialog-backdrop" />
-        <Base.Viewport className="dialog-viewport" data-pv="dialog-viewport">
-          <Base.Popup ref={ref} className={cx('dialog', className)} data-pv={part} aria-label={label}
+        <Base.Backdrop className="pv-dialog-backdrop" data-pv="dialog-backdrop" />
+        <Base.Viewport className="pv-dialog-viewport" data-pv="dialog-viewport">
+          <Base.Popup ref={ref} className={cx('pv-dialog', className)} data-pv={part} aria-label={label}
             aria-labelledby={label ? undefined : labelledBy} aria-describedby={describedBy}
             initialFocus={() => el.current?.querySelector<HTMLElement>(FOCUSABLE) ?? true}>
             <LayerContext.Provider value={popup}>{children}</LayerContext.Provider>

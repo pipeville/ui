@@ -15,19 +15,19 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = false, lab
   const full = label ?? (tag ? `${name} ${tag.toUpperCase()}` : name);
   const words = (
     <>
-      <span className="brand-name">{name}</span>
-      {tag && <>{' '}<span className="brand-tag">{tag}</span></>}
-      {caret && <span className="caret" aria-hidden="true" />}
+      <span className="pv-brand-name">{name}</span>
+      {tag && <>{' '}<span className="pv-brand-tag">{tag}</span></>}
+      {caret && <span className="pv-caret" aria-hidden="true" />}
     </>
   );
-  const cls = cx('brand', small && 'brand-sm', className);
+  const cls = cx('pv-brand', small && 'pv-brand-sm', className);
   if (logo) {
     return (
       <div className={cls}>
         {logo}
         {href
-          ? <UILink href={href} className="brand-words" aria-label={`${full} home`}>{words}</UILink>
-          : <span className="brand-words">{words}</span>}
+          ? <UILink href={href} className="pv-brand-words" aria-label={`${full} home`}>{words}</UILink>
+          : <span className="pv-brand-words">{words}</span>}
       </div>
     );
   }
@@ -53,7 +53,7 @@ export function AppTile({ app, size = 16, box, className, children }: {
 }) {
   const { Icon, color, mark } = app;
   return (
-    <span className={cx('app-tile', box === 'md' && 'app-tile-md', !color && 'app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
+    <span className={cx('pv-app-tile', box === 'md' && 'pv-app-tile-md', !color && 'pv-app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
       {mark ?? <Icon size={size} strokeWidth={size < 18 ? 2 : 1.8} />}
       {children}
     </span>
@@ -78,16 +78,16 @@ export function AppBrand({ app, href, className }: { app: PipevilleApp; href?: s
   const inner = (
     <>
       <AppTile app={app} />
-      <span className="app-brand-words">
-        <span className="app-brand-name">{name}</span>
-        {suite && <>{' '}<span className="app-brand-suite">{suite}</span></>}
+      <span className="pv-app-brand-words">
+        <span className="pv-app-brand-name">{name}</span>
+        {suite && <>{' '}<span className="pv-app-brand-suite">{suite}</span></>}
       </span>
     </>
   );
   const said = suite ? `${name} ${suite}` : name;
   return href
-    ? <UILink href={href} className={cx('app-brand', className)} aria-label={`${said} home`} title={full}>{inner}</UILink>
-    : <div className={cx('app-brand', className)} title={full}>{inner}</div>;
+    ? <UILink href={href} className={cx('pv-app-brand', className)} aria-label={`${said} home`} title={full}>{inner}</UILink>
+    : <div className={cx('pv-app-brand', className)} title={full}>{inner}</div>;
 }
 
 type ThemeToggleOwn = { compact?: boolean };
@@ -99,7 +99,7 @@ export function ThemeToggle({ compact, className, ...rest }: ThemeToggleOwn & Ro
   const Icon = t === 'light' ? ISun : t === 'dark' ? IMoon : IMonitor;
   const cycle = () => setTheme(next[t]);
   return (
-    <button {...rest} type="button" className={cx('icon-btn', className)} onClick={cycle} aria-label={`${label} (click to change)`} title={label} style={compact ? undefined : { width: 32, height: 32 }}>
+    <button {...rest} type="button" className={cx('pv-icon-btn', className)} onClick={cycle} aria-label={`${label} (click to change)`} title={label} style={compact ? undefined : { width: 32, height: 32 }}>
       <Icon size={16} />
     </button>
   );

@@ -20,7 +20,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <Base.Provider limit={3} timeout={3800}>
       <Bridge>{children}</Bridge>
       <Base.Portal>
-        <Base.Viewport className="toasts" data-pv="toasts">
+        <Base.Viewport className="pv-toasts" data-pv="toasts">
           <ToastList />
         </Base.Viewport>
       </Base.Portal>
@@ -43,10 +43,10 @@ function ToastList() {
   const { toasts } = Base.useToastManager();
   // Base UI lists the newest first; show it at the bottom, nearest the edge, like before.
   return [...toasts].reverse().map((t) => (
-    <Base.Root key={t.id} toast={t} swipeDirection="down" className={`toast${t.type === 'err' ? ' err' : ''}`} data-pv="toast" data-kind={t.type}>
-      <Base.Content className="toast-content" data-part="content">
+    <Base.Root key={t.id} toast={t} swipeDirection="down" className={`pv-toast${t.type === 'err' ? ' pv-err' : ''}`} data-pv="toast" data-kind={t.type}>
+      <Base.Content className="pv-toast-content" data-part="content">
         {t.type === 'err' ? <IAlert size={15} /> : <ICheck size={15} />}
-        <Base.Title className="toast-title" data-part="title" />
+        <Base.Title className="pv-toast-title" data-part="title" />
       </Base.Content>
     </Base.Root>
   ));

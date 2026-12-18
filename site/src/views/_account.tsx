@@ -6,7 +6,7 @@ import { ME } from './_data';
 export function AccountShell({ column = true, children }: { column?: boolean; children: ReactNode }) {
   const topBar = (
     <TopBar brand={<Brand tag="id" href="/account" />}>
-      <Text tone="muted" size="sm" truncate className="hide-sm">{ME.email}</Text>
+      <Text tone="muted" size="sm" truncate className="pv-hide-sm">{ME.email}</Text>
       <ThemeToggle />
       <UserMenu initials={initials(ME.name)} name={ME.name} email={ME.email}>
         <MenuItem href="/account" icon={<IUser size={15} />}>Account</MenuItem>

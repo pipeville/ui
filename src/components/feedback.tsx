@@ -6,14 +6,14 @@ import { Button } from './Button.js';
 
 type SpinnerOwn = { label?: string };
 export function Spinner({ label, className, ...rest }: SpinnerOwn & RootProps<'span', SpinnerOwn>) {
-  return <span role={label ? 'status' : undefined} aria-label={label} {...rest} className={cx('spinner', className)} />;
+  return <span role={label ? 'status' : undefined} aria-label={label} {...rest} className={cx('pv-spinner', className)} />;
 }
 
 /** A loading line in place of a page's or a card's content, padded to sit inside the shell or a card. */
 type LoadingOwn = { label?: string };
 export function Loading({ label = 'Loading…', className, ...rest }: LoadingOwn & RootProps<'div', LoadingOwn>) {
   return (
-    <div aria-busy="true" {...rest} className={cx('loading-line p-16', className)}>
+    <div aria-busy="true" {...rest} className={cx('pv-loading-line pv-p-16', className)}>
       <Spinner label="Loading" /> {label}
     </div>
   );
@@ -25,9 +25,9 @@ export type AlertKind = 'error' | 'ok' | 'info' | 'warn';
 type AlertOwn = { kind?: AlertKind; title?: ReactNode; action?: ReactNode; children?: ReactNode };
 export function Alert({ kind = 'error', title, action, children, className, ...rest }: AlertOwn & RootProps<'div', AlertOwn>) {
   return (
-    <div role={kind === 'error' ? 'alert' : 'status'} {...rest} className={cx(`alert alert-${kind}`, !!action && 'items-center', className)}>
+    <div role={kind === 'error' ? 'alert' : 'status'} {...rest} className={cx(`pv-alert pv-alert-${kind}`, !!action && 'pv-items-center', className)}>
       {kind === 'ok' ? <ICheck size={16} /> : <IAlert size={16} />}
-      <span className={action ? 'grow' : undefined}>{title && <b>{title}</b>} {children}</span>
+      <span className={action ? 'pv-grow' : undefined}>{title && <b>{title}</b>} {children}</span>
       {action}
     </div>
   );
@@ -43,7 +43,7 @@ export function ErrorAlert({ error, ...rest }: ErrorAlertOwn & RootProps<'div', 
 
 type InlineErrorOwn = { children: ReactNode };
 export function InlineError({ children, className, ...rest }: InlineErrorOwn & RootProps<'p', InlineErrorOwn>) {
-  return <p role="alert" {...rest} className={cx('inline-error', className)}><IAlert size={16} /><span>{children}</span></p>;
+  return <p role="alert" {...rest} className={cx('pv-inline-error', className)}><IAlert size={16} /><span>{children}</span></p>;
 }
 
 type SkeletonOwn = {
@@ -52,7 +52,7 @@ type SkeletonOwn = {
   card?: boolean;
 };
 export function Skeleton({ w = '100%', h = 14, round, card, className, style, ...rest }: SkeletonOwn & RootProps<'span', SkeletonOwn>) {
-  return <span aria-hidden="true" {...rest} className={cx('skel', round && 'skeleton-avatar', card && 'skel-card', className)} style={{ width: w, height: h, ...style }} />;
+  return <span aria-hidden="true" {...rest} className={cx('pv-skel', round && 'pv-skeleton-avatar', card && 'pv-skel-card', className)} style={{ width: w, height: h, ...style }} />;
 }
 
 /** Placeholder list rows (avatar + two lines) while a list loads. */
@@ -61,9 +61,9 @@ export function SkeletonRows({ rows = 4, pad = '12px 18px', ...rest }: SkeletonR
   return (
     <div role="status" aria-busy="true" aria-label="Loading" {...rest}>
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="skeleton-row" style={{ padding: pad }}>
-          <Skeleton w={30} h={30} className="skeleton-avatar" />
-          <div className="grow flex col gap-6">
+        <div key={i} className="pv-skeleton-row" style={{ padding: pad }}>
+          <Skeleton w={30} h={30} className="pv-skeleton-avatar" />
+          <div className="pv-grow pv-flex pv-col pv-gap-6">
             <Skeleton w={`${40 + ((i * 17) % 30)}%`} h={12} />
             <Skeleton w={`${25 + ((i * 11) % 20)}%`} h={10} />
           </div>
@@ -84,11 +84,11 @@ type EmptyOwn = {
 };
 export function Empty({ icon, title, children, action, size, className, ...rest }: EmptyOwn & RootProps<'div', EmptyOwn>) {
   return (
-    <div {...rest} className={cx('empty', size && `empty-${size}`, className)}>
-      {icon && <span className="empty-icon">{icon}</span>}
+    <div {...rest} className={cx('pv-empty', size && `pv-empty-${size}`, className)}>
+      {icon && <span className="pv-empty-icon">{icon}</span>}
       {title && <b>{title}</b>}
       {children && <span>{children}</span>}
-      {action && <div className="mt-8">{action}</div>}
+      {action && <div className="pv-mt-8">{action}</div>}
     </div>
   );
 }
@@ -98,11 +98,11 @@ type LoadErrorOwn = { error: unknown; onRetry?: () => void; title?: ReactNode };
 export function LoadError({ error, onRetry, title = "Couldn't load this", className, ...rest }: LoadErrorOwn & RootProps<'div', LoadErrorOwn>) {
   const { errorMessage } = useUI();
   return (
-    <div role="alert" {...rest} className={cx('empty', className)}>
-      <span className="empty-icon bad"><IAlert size={18} /></span>
+    <div role="alert" {...rest} className={cx('pv-empty', className)}>
+      <span className="pv-empty-icon pv-bad"><IAlert size={18} /></span>
       <b>{title}</b>
       <span>{errorMessage(error)}</span>
-      {onRetry && <div className="mt-8"><Button variant="secondary" size="sm" onClick={onRetry}><IRefresh size={14} />Try again</Button></div>}
+      {onRetry && <div className="pv-mt-8"><Button variant="secondary" size="sm" onClick={onRetry}><IRefresh size={14} />Try again</Button></div>}
     </div>
   );
 }

@@ -13,7 +13,7 @@ export default function Example() {
     refetch: () => setState('data'),
   };
   return (
-    <Stack gap={12} className="w-full">
+    <Stack gap={12} className="pv-w-full">
       <SegmentedControl label="State" value={state} onChange={setState} options={(['loading', 'error', 'empty', 'data'] as const).map((v) => ({ value: v, label: v }))} />
       <Card>
         <QueryView query={query} empty="No projects yet.">

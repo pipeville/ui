@@ -35,7 +35,7 @@ export default function Example() {
   ), [v, range]);
 
   return (
-    <div className="stack gap-12 w-full">
+    <div className="pv-stack pv-gap-12 pv-w-full">
       <FilterBar label="Filter events" count={f.count}
         search={<FilterSearch label="Search events" placeholder="Type or actor" value={v.q} onChange={(q) => f.set({ q })} />}
         actions={<>

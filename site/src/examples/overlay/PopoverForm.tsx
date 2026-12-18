@@ -9,7 +9,7 @@ export default function Example() {
       <PopoverAnchor anchor={anchor}>
         <Button size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>Save report</Button>
         <Popover open={open} align="end" label="Save report" onSubmit={(e) => { e.preventDefault(); setOpen(false); }}>
-          <Field label="Report name" inputClass="sm" autoFocus value={name} onChange={(e) => setName(e.target.value)} />
+          <Field label="Report name" inputClass="pv-sm" autoFocus value={name} onChange={(e) => setName(e.target.value)} />
           <Text tone="faint" size="xs">Saves as a new report.</Text>
           <Row>
             <Button type="submit" size="sm" disabled={!name.trim()}>Save</Button>

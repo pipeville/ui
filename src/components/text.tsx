@@ -8,7 +8,7 @@ export type TextTone = 'default' | 'secondary' | 'muted' | 'faint' | 'ok' | 'war
 export type TextWeight = 'regular' | 'medium' | 'semibold';
 
 const toneClass: Record<TextTone, string | undefined> = {
-  default: 'text', secondary: 'text-2', muted: 'muted', faint: 'faint', ok: 'ok-text', warn: 'warn-text', bad: 'bad-text', accent: 'accent-text',
+  default: 'pv-text', secondary: 'pv-text-2', muted: 'pv-muted', faint: 'pv-faint', ok: 'pv-ok-text', warn: 'pv-warn-text', bad: 'pv-bad-text', accent: 'pv-accent-text',
 };
 
 export type TextProps = HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> } & {
@@ -40,9 +40,9 @@ export type TextStyle = Pick<TextProps, 'size' | 'tone' | 'weight' | 'mono' | 't
 /** @internal Class list for the Text style props (Text, TextLink, TableCell). */
 export function textClass({ size, tone, weight, mono, truncate, align, block, grow, nowrap, numeric, breakAnywhere }: TextStyle) {
   return cx(
-    size && `text-${size}`, tone && toneClass[tone], weight && (weight === 'regular' ? 'regular' : weight),
-    mono && 'mono', truncate && 'trunc', align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : undefined,
-    block && 'block', grow && 'grow', nowrap && 'nowrap', numeric && 'num', breakAnywhere && 'break-all',
+    size && `pv-text-${size}`, tone && toneClass[tone], weight && `pv-${weight}`,
+    mono && 'pv-mono', truncate && 'pv-trunc', align === 'center' ? 'pv-text-center' : align === 'end' ? 'pv-text-right' : undefined,
+    block && 'pv-block', grow && 'pv-grow', nowrap && 'pv-nowrap', numeric && 'pv-num', breakAnywhere && 'pv-break-all',
   );
 }
 
@@ -70,7 +70,7 @@ export function TextLink({ size, tone, weight, mono, truncate, align, block, gro
 export function ExternalLink({ iconFirst, className, children, ...rest }: ComponentPropsWithRef<'a'> & { href: string; iconFirst?: boolean }) {
   const icon = <IExternal size={iconFirst ? 14 : 13} aria-hidden="true" />;
   return (
-    <a target="_blank" rel="noreferrer noopener" className={cx('ext-link', iconFirst && 'ext-link-lead', className)} {...rest}>
+    <a target="_blank" rel="noreferrer noopener" className={cx('pv-ext-link', iconFirst && 'pv-ext-link-lead', className)} {...rest}>
       {iconFirst && icon}{children}{!iconFirst && icon}
     </a>
   );
@@ -82,12 +82,12 @@ type GlyphOwn = { tone?: TextTone; className?: string; children: ReactNode };
  * OptionButton: `<Glyph tone="ok"><ICheck size={14} /></Glyph>`.
  */
 export function Glyph({ tone, className, children, ...rest }: GlyphOwn & RootProps<'span', GlyphOwn>) {
-  return <span {...rest} className={cx('glyph', tone && toneClass[tone], className)} aria-hidden="true">{children}</span>;
+  return <span {...rest} className={cx('pv-glyph', tone && toneClass[tone], className)} aria-hidden="true">{children}</span>;
 }
 
 /** Small faint monospace line for facts about a view: "12 users · 3 groups", "ref 8f2c41d0", a build version. */
 export function Meta({ align, className, ...rest }: ComponentPropsWithRef<'p'> & { align?: 'start' | 'center' | 'end' }) {
-  return <p className={cx('foot-meta', align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : undefined, className)} {...rest} />;
+  return <p className={cx('pv-foot-meta', align === 'center' ? 'pv-text-center' : align === 'end' ? 'pv-text-right' : undefined, className)} {...rest} />;
 }
 
 export type HeadingSize = 'xl' | 'lg' | 'md' | 'sm' | 'xs';
@@ -102,5 +102,5 @@ export function Heading({ level = 2, size, mono, className, ...rest }: Component
   level?: 1 | 2 | 3 | 4; size?: HeadingSize; mono?: boolean;
 }) {
   const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
-  return <Tag className={cx('heading', `heading-${size ?? defaultSize[level]}`, mono && 'heading-mono', className)} {...rest} />;
+  return <Tag className={cx('pv-heading', `pv-heading-${size ?? defaultSize[level]}`, mono && 'pv-heading-mono', className)} {...rest} />;
 }

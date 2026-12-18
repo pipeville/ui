@@ -8,7 +8,7 @@ const ROWS = [
 
 export default function Example() {
   return (
-    <div className="w-full">
+    <div className="pv-w-full">
       <Table label="Users" columns="minmax(200px, 2fr) minmax(120px, 1.4fr) 1fr" minWidth={520}>
         <TableHead columns={['User', 'Groups', 'Status']} />
         {ROWS.map((r) => (

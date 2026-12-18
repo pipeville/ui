@@ -120,7 +120,7 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
 export type SignInHref = (opts?: { returnTo?: string; another?: boolean }) => string;
 
 const IDP_MARK = (
-  <svg className="idp-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+  <svg className="pv-idp-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
     <rect width="24" height="24" rx="6" fill="currentColor" />
     <rect x="7" y="6" width="3" height="12" rx="1.5" fill="var(--primary-bg)" />
     <rect x="12" y="6" width="6" height="7.5" rx="3" fill="none" stroke="var(--primary-bg)" strokeWidth="2" />
@@ -193,7 +193,7 @@ export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; er
           subtitle={`You're signed in to ${idp.name}, but none of your groups may use this app. Ask a ${idp.name} admin to add you to one that can, then sign in again.`}
         />
         <SignInButton href={signIn({ another: true })} variant="secondary">Sign in with another account</SignInButton>
-        <p className="mono auth-ref">{error}</p>
+        <p className="pv-mono pv-auth-ref">{error}</p>
       </AppAuthShell>
     );
   }
@@ -203,9 +203,9 @@ export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; er
       <AppAuthShell>
         <IconTile shape="square" tone="warn"><IAlert size={20} /></IconTile>
         <CardHeader title={p.title} subtitle={p.text} />
-        {detail && <div className="panel mono small">{detail}</div>}
+        {detail && <div className="pv-panel pv-mono pv-small">{detail}</div>}
         {error !== 'unavailable' && <SignInButton href={signIn()}>Sign in with {idp.name}</SignInButton>}
-        <p className="mono auth-ref">{error}</p>
+        <p className="pv-mono pv-auth-ref">{error}</p>
       </AppAuthShell>
     );
   }

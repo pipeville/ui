@@ -50,8 +50,9 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has
 no page, so a new component needs one before it can be merged.
 
-The CSS classes behind the components (`.card`, `.row`, `.kv`, `.tr`, `.chip`, `.seg`, `.panel`, …)
-are public too, for markup no component covers. Prefer the components: a view should need neither
+The CSS classes behind the components (`.pv-card`, `.pv-row`, `.pv-kv`, `.pv-tr`, `.pv-chip`, `.pv-seg`, `.pv-panel`, …)
+are public too, for markup no component covers. Every class starts with `pv-`; markup still on the old
+unprefixed names can import `@pipeville/ui/legacy-classes.css` after styles.css for now (deprecated). Prefer the components: a view should need neither
 inline styles nor raw class names for layout and text.
 
 ## Develop

@@ -9,7 +9,7 @@ describe('NavItem and NavGroup', () => {
 
   it('renders a disabled item as inert', () => {
     render(<><NavItem href="/a" disabled>Forecast</NavItem><NavItem disabled>Later</NavItem></>);
-    const a = screen.getByText('Forecast').closest('.nav')!;
+    const a = screen.getByText('Forecast').closest('.pv-nav')!;
     expect(a.tagName).toBe('SPAN');
     expect(a.getAttribute('aria-disabled')).toBe('true');
     expect(a.hasAttribute('href')).toBe(false);
@@ -46,12 +46,12 @@ describe('SidebarShell layout="top-side"', () => {
     const { container } = render(
       <SidebarShell layout="top-side" brand={<b>Brand</b>} topBar={<button type="button">Invite</button>} nav={<NavItem href="/a">A</NavItem>}>main</SidebarShell>,
     );
-    const header = container.querySelector('.admin-topbar')!;
+    const header = container.querySelector('.pv-admin-topbar')!;
     expect(header.textContent).toContain('Brand');
     expect(header.textContent).toContain('Invite');
-    expect(container.querySelector('.admin-body .side')).toBeTruthy();
-    expect(container.querySelector('.mobile-bar')).toBeNull();
-    expect(container.querySelector('.side-head')).toBeNull();
+    expect(container.querySelector('.pv-admin-body .pv-side')).toBeTruthy();
+    expect(container.querySelector('.pv-mobile-bar')).toBeNull();
+    expect(container.querySelector('.pv-side-head')).toBeNull();
   });
 });
 
@@ -106,8 +106,8 @@ describe('component options', () => {
       <SectionHeader title="S" bare />
       <Stat label="L" value="1" tone="highlight" />
     </>);
-    expect(container.querySelector('.table-striped')).toBeTruthy();
-    expect(container.querySelector('.sh.sh-bare')).toBeTruthy();
-    expect(container.querySelector('.stat.stat-highlight')).toBeTruthy();
+    expect(container.querySelector('.pv-table-striped')).toBeTruthy();
+    expect(container.querySelector('.pv-sh.pv-sh-bare')).toBeTruthy();
+    expect(container.querySelector('.pv-stat.pv-stat-highlight')).toBeTruthy();
   });
 });

@@ -8,9 +8,9 @@ type TopBarOwn = { brand: ReactNode; children?: ReactNode };
 /** Sticky top bar: brand on the left, anything on the right. */
 export function TopBar({ brand, children, className, ...rest }: TopBarOwn & RootProps<'header', TopBarOwn>) {
   return (
-    <header {...rest} className={cx('topbar', className)}>
+    <header {...rest} className={cx('pv-topbar', className)}>
       {brand}
-      {children && <div className="topbar-right">{children}</div>}
+      {children && <div className="pv-topbar-right">{children}</div>}
     </header>
   );
 }
@@ -24,9 +24,9 @@ type TopBarShellOwn = { topBar?: ReactNode; column?: boolean; wide?: boolean; ch
  */
 export function TopBarShell({ topBar, column = true, wide, children, className, ...rest }: TopBarShellOwn & RootProps<'div', TopBarShellOwn>) {
   return (
-    <div {...rest} className={cx('acct', className)}>
+    <div {...rest} className={cx('pv-acct', className)}>
       {topBar}
-      <main className={column ? (wide ? 'acct-main acct-wide' : 'acct-main') : undefined}>{children}</main>
+      <main className={column ? (wide ? 'pv-acct-main pv-acct-wide' : 'pv-acct-main') : undefined}>{children}</main>
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function UserMenu({ initials, name, email, label = 'Account menu', classN
       label={label}
       header={(name || email) && <><b>{name}</b>{email}</>}
       trigger={(open) => (
-        <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
+        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
           <Avatar initials={initials} dark />
         </button>
       )}

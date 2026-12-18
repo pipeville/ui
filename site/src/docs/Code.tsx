@@ -28,7 +28,7 @@ export function Code({ code, label, maxHeight, flat }: { code: string; label?: R
     <div className={`sb-code${flat ? ' flat' : ''}`}>
       {label !== undefined && (
         <div className="sb-code-head">
-          <span className="mono">{label}</span>
+          <span className="pv-mono">{label}</span>
           <CopyButton value={text} iconOnly label="Copy code" />
         </div>
       )}

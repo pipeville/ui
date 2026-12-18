@@ -8,7 +8,7 @@ export default function Example() {
     setTimeout(() => setLoading(false), 1200);
   };
   return (
-    <Card className="w-full max-w-md">
+    <Card className="pv-w-full pv-max-w-md">
       {loading ? <SkeletonRows rows={2} /> : <LoadError error={new Error('The server took too long to answer.')} onRetry={retry} />}
     </Card>
   );

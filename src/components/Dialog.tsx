@@ -17,13 +17,13 @@ export function Dialog({ title, description, children, footer, onClose, wide, la
   const tid = useId();
   const did = useId();
   return (
-    <Modal part="dialog" onClose={onClose} className={cx(wide && 'wide', className)} labelledBy={labelledBy ?? tid} describedBy={description ? did : undefined}>
-      <div className="dialog-head" data-part="head">
+    <Modal part="dialog" onClose={onClose} className={cx(wide && 'pv-wide', className)} labelledBy={labelledBy ?? tid} describedBy={description ? did : undefined}>
+      <div className="pv-dialog-head" data-part="head">
         <h2 id={tid}>{title}</h2>
-        {description && <p className="dialog-desc" id={did}>{description}</p>}
+        {description && <p className="pv-dialog-desc" id={did}>{description}</p>}
       </div>
-      {children && <div className="dialog-body" data-part="body">{children}</div>}
-      {footer && <div className="dialog-foot" data-part="footer">{footer}</div>}
+      {children && <div className="pv-dialog-body" data-part="body">{children}</div>}
+      {footer && <div className="pv-dialog-foot" data-part="footer">{footer}</div>}
     </Modal>
   );
 }
@@ -48,7 +48,7 @@ export function ConfirmDialog({ title, description, confirmLabel, cancelLabel = 
       </>}>
       {children}
       {password && (
-        <form onSubmit={submit} className="contents">
+        <form onSubmit={submit} className="pv-contents">
           <Field label={passwordLabel} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} required />
         </form>
       )}

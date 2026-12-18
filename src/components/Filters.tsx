@@ -40,33 +40,33 @@ export function FilterBar({ label = 'Filters', search, children, more, moreLabel
   const [showMore, setShowMore] = useState(false);
   const fold = usePopover();
   return (
-    <div className={cx('fbar', className)} role="search" aria-label={label} data-pv="filter-bar">
-      <div className="fbar-row">
-        {search && <div className="fbar-search">{search}</div>}
+    <div className={cx('pv-fbar', className)} role="search" aria-label={label} data-pv="filter-bar">
+      <div className="pv-fbar-row">
+        {search && <div className="pv-fbar-search">{search}</div>}
         {(children || more) && (
-          <div className="fbar-filters">
+          <div className="pv-fbar-filters">
             {children}
             {more && (
-              <button type="button" className={cx('ftrig', showMore && 'on')} aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
+              <button type="button" className={cx('pv-ftrig', showMore && 'pv-on')} aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
                 <IFunnel size={14} />{moreLabel}
               </button>
             )}
           </div>
         )}
         {(children || more) && (
-          <PopoverAnchor anchor={fold.anchor} className="fbar-fold">
-            <button type="button" className={cx('ftrig', count > 0 && 'set')} aria-expanded={fold.open} onClick={() => fold.setOpen(!fold.open)}>
-              <IFunnel size={14} />{label}{count > 0 && <span className="ftrig-count">{count}</span>}
+          <PopoverAnchor anchor={fold.anchor} className="pv-fbar-fold">
+            <button type="button" className={cx('pv-ftrig', count > 0 && 'pv-set')} aria-expanded={fold.open} onClick={() => fold.setOpen(!fold.open)}>
+              <IFunnel size={14} />{label}{count > 0 && <span className="pv-ftrig-count">{count}</span>}
             </button>
-            <Popover open={fold.open} label={label} className="fbar-fold-panel" padded>
+            <Popover open={fold.open} label={label} className="pv-fbar-fold-panel" padded>
               {children}
               {more}
             </Popover>
           </PopoverAnchor>
         )}
-        {actions && <div className="fbar-actions">{actions}</div>}
+        {actions && <div className="pv-fbar-actions">{actions}</div>}
       </div>
-      {more && showMore && <div className="fbar-row fbar-more">{more}</div>}
+      {more && showMore && <div className="pv-fbar-row pv-fbar-more">{more}</div>}
       {active}
     </div>
   );
@@ -141,33 +141,33 @@ export function FilterSelect<T extends string>(props: SelectProps<T>) {
 
   return (
     <PopoverAnchor anchor={pop.anchor} className={cx('fsel', className)}>
-      <button type="button" className={cx('ftrig', picked.length > 0 && !sameAs(picked, initial) && 'set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => { setQ(''); pop.setOpen(!pop.open); }}>
-        <span className="ftrig-label">{label}</span>
+      <button type="button" className={cx('pv-ftrig', picked.length > 0 && !sameAs(picked, initial) && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => { setQ(''); pop.setOpen(!pop.open); }}>
+        <span className="pv-ftrig-label">{label}</span>
         {picked.length > 0
-          ? <span className="ftrig-value">{picked.length === 1 ? names[0] : `${picked.length} selected`}</span>
-          : placeholder && <span className="ftrig-value ftrig-placeholder">{placeholder}</span>}
-        <IChevronDown size={14} className="ftrig-caret" />
+          ? <span className="pv-ftrig-value">{picked.length === 1 ? names[0] : `${picked.length} selected`}</span>
+          : placeholder && <span className="pv-ftrig-value pv-ftrig-placeholder">{placeholder}</span>}
+        <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
-      <Popover open={pop.open} align={align} label={label} className="fpanel">
+      <Popover open={pop.open} align={align} label={label} className="pv-fpanel">
         {searchable && (
-          <div className="fpanel-search">
+          <div className="pv-fpanel-search">
             <SearchInput icon label={`Search ${label.toLowerCase()}`} value={q} onChange={setQ} placeholder="Search" autoFocus />
           </div>
         )}
-        <div className="fpanel-list" role="listbox" aria-multiselectable={props.multiple || undefined} aria-label={label}>
+        <div className="pv-fpanel-list" role="listbox" aria-multiselectable={props.multiple || undefined} aria-label={label}>
           {shown.map((o) => {
             const on = picked.includes(o.value);
             return (
-              <button key={o.value} type="button" role="option" aria-selected={on} disabled={o.disabled} className={cx('popover-item', 'fopt', on && 'on')} onClick={() => pick(o.value)}>
-                <span className="fopt-check" aria-hidden="true">{on && <ICheck size={13} />}</span>
-                <span className="fopt-label">{o.label}</span>
-                {o.count !== undefined && <span className="fopt-count">{o.count}</span>}
+              <button key={o.value} type="button" role="option" aria-selected={on} disabled={o.disabled} className={cx('pv-popover-item', 'pv-fopt', on && 'pv-on')} onClick={() => pick(o.value)}>
+                <span className="pv-fopt-check" aria-hidden="true">{on && <ICheck size={13} />}</span>
+                <span className="pv-fopt-label">{o.label}</span>
+                {o.count !== undefined && <span className="pv-fopt-count">{o.count}</span>}
               </button>
             );
           })}
-          {!shown.length && <div className="fpanel-empty">No matches</div>}
+          {!shown.length && <div className="pv-fpanel-empty">No matches</div>}
         </div>
-        {picked.length > 0 && (<><PopoverSeparator /><button type="button" className="popover-item fpanel-clear" onClick={clear}>Clear</button></>)}
+        {picked.length > 0 && (<><PopoverSeparator /><button type="button" className="pv-popover-item pv-fpanel-clear" onClick={clear}>Clear</button></>)}
       </Popover>
     </PopoverAnchor>
   );
@@ -177,14 +177,14 @@ export function FilterSelect<T extends string>(props: SelectProps<T>) {
 export function FilterSegment<T extends string | number>({ label, value, onChange, options, className }: {
   label: string; value: T; onChange: (value: T) => void; options: SegmentOption<T>[]; className?: string;
 }) {
-  return <SegmentedControl label={label} value={value} onChange={onChange} options={options} className={cx('fseg', className)} />;
+  return <SegmentedControl label={label} value={value} onChange={onChange} options={options} className={cx('pv-fseg', className)} />;
 }
 
 /** An on/off filter as a pressable chip ("Removed too", "Only errors"). */
 export function FilterToggle({ label, value, onChange, className }: { label: ReactNode; value: boolean; onChange: (value: boolean) => void; className?: string }) {
   return (
-    <button type="button" className={cx('ftrig', 'ftoggle', value && 'set', className)} aria-pressed={value} onClick={() => onChange(!value)}>
-      <span className="ftoggle-box" aria-hidden="true">{value && <ICheck size={11} />}</span>{label}
+    <button type="button" className={cx('pv-ftrig', 'ftoggle', value && 'pv-set', className)} aria-pressed={value} onClick={() => onChange(!value)}>
+      <span className="pv-ftoggle-box" aria-hidden="true">{value && <ICheck size={11} />}</span>{label}
     </button>
   );
 }
@@ -215,12 +215,12 @@ export function FilterDateRange({ label = 'Date', value, onChange, presets = fil
   const text = preset ? preset.label : range ? formatRange(range) : allTime || 'Pick dates';
   return (
     <PopoverAnchor anchor={pop.anchor} className={cx('fdate', className)}>
-      <button type="button" className={cx('ftrig', value !== initial && 'set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
-        <span className="ftrig-label">{label}</span>
-        <span className="ftrig-value">{text}</span>
-        <IChevronDown size={14} className="ftrig-caret" />
+      <button type="button" className={cx('pv-ftrig', value !== initial && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
+        <span className="pv-ftrig-label">{label}</span>
+        <span className="pv-ftrig-value">{text}</span>
+        <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
-      <Popover open={pop.open} align={align} label={label} className="fpanel fpanel-cal">
+      <Popover open={pop.open} align={align} label={label} className="pv-fpanel pv-fpanel-cal">
         <Calendar mode="range" value={range} months={months} today={today} label={label} presets={presets}
           onChange={(r) => { onChange(r ? rangeValue(r, today, presets) : null); pop.setOpen(false); }}
           footer={allTime && value ? <Button variant="ghost" size="sm" onClick={() => { onChange(null); pop.setOpen(false); }}>{allTime}</Button> : undefined} />
@@ -246,26 +246,26 @@ export function FilterTokens({ label, value, onChange, suggestions = [], placeho
   const offered = suggestions.filter((s) => !value.includes(s) && (!t || s.toLowerCase().includes(t))).slice(0, 8);
   return (
     <PopoverAnchor anchor={pop.anchor} className={cx('ftokens', className)}>
-      <button type="button" className={cx('ftrig', value.length > 0 && 'set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
-        <span className="ftrig-label">{label}</span>
-        {value.length > 0 && <span className="ftrig-value">{value.length === 1 ? value[0] : `${value[0]} +${value.length - 1}`}</span>}
-        <IChevronDown size={14} className="ftrig-caret" />
+      <button type="button" className={cx('pv-ftrig', value.length > 0 && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
+        <span className="pv-ftrig-label">{label}</span>
+        {value.length > 0 && <span className="pv-ftrig-value">{value.length === 1 ? value[0] : `${value[0]} +${value.length - 1}`}</span>}
+        <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
-      <Popover open={pop.open} align={align} label={label} className="fpanel" onSubmit={submit}>
-        <input className="in sm" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} aria-label={label} autoFocus />
+      <Popover open={pop.open} align={align} label={label} className="pv-fpanel" onSubmit={submit}>
+        <input className="pv-in pv-sm" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} aria-label={label} autoFocus />
         {value.length > 0 && (
-          <div className="ftoken-list">
+          <div className="pv-ftoken-list">
             {value.map((v) => (
-              <span key={v} className="fchip">
-                <span className="fchip-value">{v}</span>
+              <span key={v} className="pv-fchip">
+                <span className="pv-fchip-value">{v}</span>
                 <button type="button" aria-label={`Remove ${v}`} onClick={() => onChange(value.filter((x) => x !== v))}><IX size={12} /></button>
               </span>
             ))}
           </div>
         )}
         {offered.length > 0 && (
-          <div className="fpanel-list">
-            {offered.map((s) => <button key={s} type="button" className="popover-item fopt" onClick={() => add(s)}><IPlus size={13} />{s}</button>)}
+          <div className="pv-fpanel-list">
+            {offered.map((s) => <button key={s} type="button" className="pv-popover-item pv-fopt" onClick={() => add(s)}><IPlus size={13} />{s}</button>)}
           </div>
         )}
       </Popover>
@@ -291,37 +291,37 @@ export function AddFilter({ fields, onAdd, label = 'Add filter', align, classNam
   const opts = field?.options?.filter((o) => !t || (textOf(o.label) || o.value).toLowerCase().includes(t));
   return (
     <PopoverAnchor anchor={pop.anchor} className={cx('fadd', className)}>
-      <button type="button" className="ftrig fadd-trig" aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
+      <button type="button" className="pv-ftrig pv-fadd-trig" aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
         <IPlus size={14} />{label}
       </button>
-      <Popover open={pop.open} align={align} label={field ? field.label : label} className="fpanel"
+      <Popover open={pop.open} align={align} label={field ? field.label : label} className="pv-fpanel"
         onSubmit={field && !field.options ? (e) => { e.preventDefault(); done(q); } : undefined}>
         {!field && (
-          <div className="fpanel-list">
-            {fields.map((f) => <button key={f.key} type="button" className="popover-item fopt" onClick={() => setField(f)}>{f.label}</button>)}
+          <div className="pv-fpanel-list">
+            {fields.map((f) => <button key={f.key} type="button" className="pv-popover-item pv-fopt" onClick={() => setField(f)}>{f.label}</button>)}
           </div>
         )}
         {field && (
           <>
-            <div className="fpanel-head">
-              <button type="button" className="fpanel-back" onClick={() => { setField(null); setQ(''); }} aria-label="Back to fields">‹</button>
+            <div className="pv-fpanel-head">
+              <button type="button" className="pv-fpanel-back" onClick={() => { setField(null); setQ(''); }} aria-label="Back to fields">‹</button>
               <span>{field.label}</span>
             </div>
             {field.options ? (
               <>
-                {field.options.length > 8 && <div className="fpanel-search"><SearchInput icon label={`Search ${field.label.toLowerCase()}`} value={q} onChange={setQ} placeholder="Search" autoFocus /></div>}
-                <div className="fpanel-list">
+                {field.options.length > 8 && <div className="pv-fpanel-search"><SearchInput icon label={`Search ${field.label.toLowerCase()}`} value={q} onChange={setQ} placeholder="Search" autoFocus /></div>}
+                <div className="pv-fpanel-list">
                   {opts!.map((o) => (
-                    <button key={o.value} type="button" className="popover-item fopt" onClick={() => done(o.value)}>
-                      <span className="fopt-label">{o.label}</span>{o.count !== undefined && <span className="fopt-count">{o.count}</span>}
+                    <button key={o.value} type="button" className="pv-popover-item pv-fopt" onClick={() => done(o.value)}>
+                      <span className="pv-fopt-label">{o.label}</span>{o.count !== undefined && <span className="pv-fopt-count">{o.count}</span>}
                     </button>
                   ))}
-                  {!opts!.length && <div className="fpanel-empty">No matches</div>}
+                  {!opts!.length && <div className="pv-fpanel-empty">No matches</div>}
                 </div>
               </>
             ) : (
               <>
-                <input className="in sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder={field.placeholder ?? 'Value'} aria-label={field.label} autoFocus />
+                <input className="pv-in pv-sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder={field.placeholder ?? 'Value'} aria-label={field.label} autoFocus />
                 <Button type="submit" size="sm">Add</Button>
               </>
             )}
@@ -345,20 +345,20 @@ export function ActiveFilters({ chips, onClear, summary, clearLabel = 'Clear all
 }) {
   if (!chips.length && !summary) return null;
   return (
-    <div className={cx('factive', className)} data-pv="active-filters">
+    <div className={cx('pv-factive', className)} data-pv="active-filters">
       {chips.length > 0 && (
-        <ul className="factive-list" aria-label="Applied filters">
+        <ul className="pv-factive-list" aria-label="Applied filters">
           {chips.map((c, i) => (
-            <li key={`${c.key}-${i}`} className="fchip">
-              <span className="fchip-label">{c.label}</span>
-              {c.value !== undefined && <span className="fchip-value">{c.value}</span>}
+            <li key={`${c.key}-${i}`} className="pv-fchip">
+              <span className="pv-fchip-label">{c.label}</span>
+              {c.value !== undefined && <span className="pv-fchip-value">{c.value}</span>}
               <button type="button" aria-label={`Remove filter ${textOf(c.label)}${c.value !== undefined ? ` ${textOf(c.value)}` : ''}`} onClick={c.onRemove}><IX size={12} /></button>
             </li>
           ))}
         </ul>
       )}
-      {chips.length > 1 && onClear && <button type="button" className="factive-clear" onClick={onClear}>{clearLabel}</button>}
-      {summary && <span className="factive-summary">{summary}</span>}
+      {chips.length > 1 && onClear && <button type="button" className="pv-factive-clear" onClick={onClear}>{clearLabel}</button>}
+      {summary && <span className="pv-factive-summary">{summary}</span>}
     </div>
   );
 }
@@ -402,37 +402,37 @@ export function SavedViews({ views, label = 'Views', align = 'end', className }:
   const cur = views.current;
   return (
     <PopoverAnchor anchor={pop.anchor} className={cx('fviews', className)}>
-      <button type="button" className={cx('ftrig', cur && 'set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
-        <span className="ftrig-label">{label}</span>
-        {cur && <span className="ftrig-value">{cur.name}</span>}
-        <IChevronDown size={14} className="ftrig-caret" />
+      <button type="button" className={cx('pv-ftrig', cur && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
+        <span className="pv-ftrig-label">{label}</span>
+        {cur && <span className="pv-ftrig-value">{cur.name}</span>}
+        <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
-      <Popover open={pop.open} align={align} label={naming ? 'Save view' : label} className="fpanel"
+      <Popover open={pop.open} align={align} label={naming ? 'Save view' : label} className="pv-fpanel"
         onSubmit={naming ? (e) => { e.preventDefault(); if (name.trim()) { views.saveCurrent(name); open(false); } } : undefined}>
         {naming ? (
           <>
-            <input className="in sm" value={name} onChange={(e) => setName(e.target.value)} placeholder="View name" aria-label="View name" autoFocus maxLength={60} />
+            <input className="pv-in pv-sm" value={name} onChange={(e) => setName(e.target.value)} placeholder="View name" aria-label="View name" autoFocus maxLength={60} />
             <Button type="submit" size="sm" disabled={!name.trim()}>Save view</Button>
           </>
         ) : (
           <>
-            <div className="fpanel-list">
+            <div className="pv-fpanel-list">
               {views.views.map((v) => (
-                <button key={v.id} type="button" className={cx('popover-item fopt', cur?.id === v.id && 'on')} aria-pressed={cur?.id === v.id} onClick={() => { views.apply(v.id); open(false); }}>
-                  <span className="fopt-check" aria-hidden="true">{cur?.id === v.id && <ICheck size={14} />}</span>
-                  <span className="fopt-label">{v.name}</span>
+                <button key={v.id} type="button" className={cx('pv-popover-item pv-fopt', cur?.id === v.id && 'pv-on')} aria-pressed={cur?.id === v.id} onClick={() => { views.apply(v.id); open(false); }}>
+                  <span className="pv-fopt-check" aria-hidden="true">{cur?.id === v.id && <ICheck size={14} />}</span>
+                  <span className="pv-fopt-label">{v.name}</span>
                 </button>
               ))}
-              {!views.views.length && <div className="fpanel-empty">No saved views yet.</div>}
+              {!views.views.length && <div className="pv-fpanel-empty">No saved views yet.</div>}
             </div>
             <PopoverSeparator />
-            <div className="fpanel-list">
-              <button type="button" className="popover-item fopt" disabled={!views.isFiltered || !!cur} onClick={() => setNaming(true)}>
-                <span className="fopt-check" aria-hidden="true"><IPlus size={14} /></span><span className="fopt-label">Save current filters…</span>
+            <div className="pv-fpanel-list">
+              <button type="button" className="pv-popover-item pv-fopt" disabled={!views.isFiltered || !!cur} onClick={() => setNaming(true)}>
+                <span className="pv-fopt-check" aria-hidden="true"><IPlus size={14} /></span><span className="pv-fopt-label">Save current filters…</span>
               </button>
               {cur && (
-                <button type="button" className="popover-item fopt fopt-danger" onClick={() => { views.remove(cur.id); open(false); }}>
-                  <span className="fopt-check" aria-hidden="true"><ITrash size={14} /></span><span className="fopt-label">Delete “{cur.name}”</span>
+                <button type="button" className="pv-popover-item pv-fopt pv-fopt-danger" onClick={() => { views.remove(cur.id); open(false); }}>
+                  <span className="pv-fopt-check" aria-hidden="true"><ITrash size={14} /></span><span className="pv-fopt-label">Delete “{cur.name}”</span>
                 </button>
               )}
             </div>

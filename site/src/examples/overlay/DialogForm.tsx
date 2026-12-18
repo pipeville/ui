@@ -20,8 +20,8 @@ export default function Example() {
             <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
             <Button disabled={!name.trim()} onClick={() => save()}>Save</Button>
           </>}>
-          <form onSubmit={save} className="flex col gap-14">
-            <Field label="Name" inputClass="mono" placeholder="ops" value={name} onChange={(e) => setName(e.target.value)}
+          <form onSubmit={save} className="pv-flex pv-col pv-gap-14">
+            <Field label="Name" inputClass="pv-mono" placeholder="ops" value={name} onChange={(e) => setName(e.target.value)}
               hint="Lowercase works best. Apps receive it in the groups claim." />
             <Field label="Description" placeholder="Infrastructure on-call" />
             <button type="submit" hidden />

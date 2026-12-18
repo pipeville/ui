@@ -48,53 +48,53 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
   const hint = searchHint === undefined ? (isMac() ? '⌘K' : 'Ctrl K') : searchHint;
   const top = layout === 'top-side';
   const menuButton = <IconButton label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>;
-  const searchButton = onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="icon-slot" />;
+  const searchButton = onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="pv-icon-slot" />;
   const side = (
     <>
       {/* Tapping the scrim is a pointer shortcut; keyboard users have the Close button. */}
       {/* eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions */}
-      {open && <div className="side-scrim" onClick={() => setOpen(false)} />}
-      <nav aria-label={label} className={`side${open ? ' open' : ''}`}>
+      {open && <div className="pv-side-scrim" onClick={() => setOpen(false)} />}
+      <nav aria-label={label} className={`pv-side${open ? ' pv-open' : ''}`}>
         {(!top || open) && (
-          <div className="side-head">
+          <div className="pv-side-head">
             {top ? <span /> : brand}
             {open && <IconButton label="Close navigation" onClick={() => setOpen(false)}><IX size={16} /></IconButton>}
           </div>
         )}
         {onSearch && (
-          <button type="button" className="side-search" onClick={onSearch}>
-            <ISearch size={14} /><span>{searchLabel}</span>{hint && <span className="mono text-2xs">{hint}</span>}
+          <button type="button" className="pv-side-search" onClick={onSearch}>
+            <ISearch size={14} /><span>{searchLabel}</span>{hint && <span className="pv-mono pv-text-2xs">{hint}</span>}
           </button>
         )}
-        <div className="navs">{nav}</div>
+        <div className="pv-navs">{nav}</div>
         {(apps || footer) && (
-          <div className="side-bottom">
+          <div className="pv-side-bottom">
             {apps}
-            {footer && <div className="side-foot">{footer}</div>}
+            {footer && <div className="pv-side-foot">{footer}</div>}
           </div>
         )}
       </nav>
-      <main className="main" id="main">{children}</main>
+      <main className="pv-main" id="main">{children}</main>
     </>
   );
   if (top) {
     return (
-      <div className={cx('admin admin-top', wide && 'admin-wide', className)}>
-        <header className="admin-topbar">
-          <span className="admin-topbar-menu">{menuButton}</span>
+      <div className={cx('pv-admin pv-admin-top', wide && 'pv-admin-wide', className)}>
+        <header className="pv-admin-topbar">
+          <span className="pv-admin-topbar-menu">{menuButton}</span>
           {brand}
-          <div className="admin-topbar-right">
+          <div className="pv-admin-topbar-right">
             {topBar}
-            <span className="admin-topbar-menu">{onSearch && searchButton}</span>
+            <span className="pv-admin-topbar-menu">{onSearch && searchButton}</span>
           </div>
         </header>
-        <div className="admin-body">{side}</div>
+        <div className="pv-admin-body">{side}</div>
       </div>
     );
   }
   return (
-    <div className={cx('admin', wide && 'admin-wide', className)}>
-      <div className="mobile-bar">
+    <div className={cx('pv-admin', wide && 'pv-admin-wide', className)}>
+      <div className="pv-mobile-bar">
         {menuButton}
         {brand}
         {searchButton}
@@ -114,15 +114,15 @@ export function NavItem({ href, icon, count, active, disabled, onClick, classNam
   disabled?: boolean;
   onClick?: () => void; children: ReactNode;
 }) {
-  const inner = <>{icon}{children}{count !== undefined && count !== null && <span className="n">{count}</span>}</>;
-  if (disabled) return href ? <span className={cx('nav', className)} aria-disabled="true">{inner}</span> : <button type="button" className={cx('nav', className)} aria-disabled="true" disabled>{inner}</button>;
+  const inner = <>{icon}{children}{count !== undefined && count !== null && <span className="pv-n">{count}</span>}</>;
+  if (disabled) return href ? <span className={cx('pv-nav', className)} aria-disabled="true">{inner}</span> : <button type="button" className={cx('pv-nav', className)} aria-disabled="true" disabled>{inner}</button>;
   return href
-    ? <UILink className={cx('nav', className)} href={href} onClick={onClick} aria-current={active ? 'page' : undefined}>{inner}</UILink>
-    : <button type="button" className={cx('nav', className)} onClick={onClick}>{inner}</button>;
+    ? <UILink className={cx('pv-nav', className)} href={href} onClick={onClick} aria-current={active ? 'page' : undefined}>{inner}</UILink>
+    : <button type="button" className={cx('pv-nav', className)} onClick={onClick}>{inner}</button>;
 }
 
 type NavLabelOwn = { children: ReactNode };
-export const NavLabel = ({ children, className, ...rest }: NavLabelOwn & RootProps<'div', NavLabelOwn>) => <div {...rest} className={cx('nav-label', className)}>{children}</div>;
+export const NavLabel = ({ children, className, ...rest }: NavLabelOwn & RootProps<'div', NavLabelOwn>) => <div {...rest} className={cx('pv-nav-label', className)}>{children}</div>;
 
 /**
  * A labelled group of NavItems. `collapsible` turns the label into a toggle (aria-expanded) that folds the group; the
@@ -145,14 +145,14 @@ export function NavGroup({ label, collapsible, defaultOpen = true, storageKey, c
   const open = collapsible ? stored : true;
   const id = useId();
   const toggle = () => setOpen(!open);
-  if (!collapsible) return <div className={cx('nav-group', className)}><div className="nav-label">{label}</div>{children}</div>;
+  if (!collapsible) return <div className={cx('pv-nav-group', className)}><div className="pv-nav-label">{label}</div>{children}</div>;
   return (
-    <div className={cx('nav-group', className)} data-state={open ? 'open' : 'closed'}>
-      <button type="button" className="nav-label nav-group-toggle" aria-expanded={open} aria-controls={id} onClick={toggle}>
+    <div className={cx('pv-nav-group', className)} data-state={open ? 'open' : 'closed'}>
+      <button type="button" className="pv-nav-label pv-nav-group-toggle" aria-expanded={open} aria-controls={id} onClick={toggle}>
         <span className="nav-group-label">{label}</span>
-        <IChevronDown size={12} className="nav-group-chevron" aria-hidden />
+        <IChevronDown size={12} className="pv-nav-group-chevron" aria-hidden />
       </button>
-      <div className="nav-group-items" id={id} hidden={!open}>{children}</div>
+      <div className="pv-nav-group-items" id={id} hidden={!open}>{children}</div>
     </div>
   );
 }
@@ -162,9 +162,9 @@ export function SidebarUser({ initials, name, meta, actions }: { initials: strin
   return (
     <>
       <Avatar initials={initials} dark />
-      <div className="who">
-        <div className="trunc">{name}</div>
-        {meta && <div className="mono text-2xs muted">{meta}</div>}
+      <div className="pv-who">
+        <div className="pv-trunc">{name}</div>
+        {meta && <div className="pv-mono pv-text-2xs pv-muted">{meta}</div>}
       </div>
       {actions}
     </>
@@ -183,17 +183,17 @@ export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', 
 }) {
   return (
     <Menu
-      className={cx('side-user', className)}
+      className={cx('pv-side-user', className)}
       placement={down ? 'bottom-stretch' : 'top-stretch'}
       label={label}
       trigger={(open) => (
-        <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open}>
+        <button type="button" className="pv-side-user-btn" aria-haspopup="menu" aria-expanded={open}>
           {/* The visible name stays part of the button's name (speech input users say what they see). */}
-          <span className="sr-only">{label}: </span>
+          <span className="pv-sr-only">{label}: </span>
           <Avatar initials={initials} dark />
-          <span className="who">
-            <span className="trunc">{name}</span>
-            {meta && <span className="trunc side-user-meta">{meta}</span>}
+          <span className="pv-who">
+            <span className="pv-trunc">{name}</span>
+            {meta && <span className="pv-trunc pv-side-user-meta">{meta}</span>}
           </span>
           <IChevronUpDown size={14} />
         </button>

@@ -73,7 +73,7 @@ export function ThemeScope({ theme, scheme, style, className, children, ...rest 
       ref={setEl}
       data-pv="theme-scope"
       data-pv-scope={sheet ? id : undefined}
-      className={className ? `theme-scope ${className}` : 'theme-scope'}
+      className={className ? `pv-theme-scope ${className}` : 'pv-theme-scope'}
       data-theme={scheme ?? theme?.scheme}
       style={(theme && !sheet) || style ? { ...(sheet ? undefined : theme?.style()), ...style } as CSSProperties : undefined}
     >

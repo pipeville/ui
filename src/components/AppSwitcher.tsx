@@ -28,32 +28,32 @@ export function AppSwitcher({ current, apps: list, external: ext, label = 'Apps'
   const external = ext ?? split.external;
   return (
     <Menu
-      className={cx('app-switcher', className)}
+      className={cx('pv-app-switcher', className)}
       placement="top-start"
       label="Pipeville apps"
       trigger={(open) => (
-        <button type="button" className="side-user-btn app-switcher-btn" aria-haspopup="menu" aria-expanded={open}>
-          <span className="app-switcher-icon"><IDots size={14} /></span>
-          <span className="app-switcher-label">{label}</span>
+        <button type="button" className="pv-side-user-btn app-switcher-btn" aria-haspopup="menu" aria-expanded={open}>
+          <span className="pv-app-switcher-icon"><IDots size={14} /></span>
+          <span className="pv-app-switcher-label">{label}</span>
         </button>
       )}
     >
-      <div className="app-grid">
+      <div className="pv-app-grid">
         {apps.map((app) => {
           const here = app.id === current;
           return (
-            <MenuLinkItem key={app.id} href={app.url} className="app-cell" title={app.description} aria-current={here ? 'page' : undefined}>
-              <AppTile app={app} className="app-cell-tile" size={18} />
-              <span className="app-cell-name">{shortAppName(app.name)}</span>
+            <MenuLinkItem key={app.id} href={app.url} className="pv-app-cell" title={app.description} aria-current={here ? 'page' : undefined}>
+              <AppTile app={app} className="pv-app-cell-tile" size={18} />
+              <span className="pv-app-cell-name">{shortAppName(app.name)}</span>
             </MenuLinkItem>
           );
         })}
         {external.map((app) => (
-          <MenuLinkItem key={app.id} href={app.url} className="app-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
-            <AppTile app={app} className="app-cell-tile" size={18}>
-              <IExternal className="app-cell-ext" size={10} strokeWidth={2.2} aria-hidden />
+          <MenuLinkItem key={app.id} href={app.url} className="pv-app-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
+            <AppTile app={app} className="pv-app-cell-tile" size={18}>
+              <IExternal className="pv-app-cell-ext" size={10} strokeWidth={2.2} aria-hidden />
             </AppTile>
-            <span className="app-cell-name">{app.name}</span>
+            <span className="pv-app-cell-name">{app.name}</span>
           </MenuLinkItem>
         ))}
       </div>
@@ -80,22 +80,22 @@ export function AppLauncher({ apps: list, external: ext, label = 'Apps', classNa
   const apps = split.apps;
   const external = ext ?? split.external;
   return (
-    <ul className={cx('launcher', className)} aria-label={label}>
+    <ul className={cx('pv-launcher', className)} aria-label={label}>
       {apps.map((app) => (
         <li key={app.id}>
-          <a href={app.url} className="launcher-cell" title={app.description}>
-            <AppTile app={app} className="launcher-tile" size={28} />
-            <span className="launcher-name">{shortAppName(app.name)}</span>
+          <a href={app.url} className="pv-launcher-cell" title={app.description}>
+            <AppTile app={app} className="pv-launcher-tile" size={28} />
+            <span className="pv-launcher-name">{shortAppName(app.name)}</span>
           </a>
         </li>
       ))}
       {external.map((app) => (
         <li key={app.id}>
-          <a href={app.url} className="launcher-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
-            <AppTile app={app} className="launcher-tile" size={28}>
-              <IExternal className="app-cell-ext" size={12} strokeWidth={2.2} aria-hidden />
+          <a href={app.url} className="pv-launcher-cell" title={`${app.description} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
+            <AppTile app={app} className="pv-launcher-tile" size={28}>
+              <IExternal className="pv-app-cell-ext" size={12} strokeWidth={2.2} aria-hidden />
             </AppTile>
-            <span className="launcher-name">{app.name}</span>
+            <span className="pv-launcher-name">{app.name}</span>
           </a>
         </li>
       ))}

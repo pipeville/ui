@@ -8,7 +8,7 @@ type BreadcrumbsOwn = { items: Crumb[] };
 /** Breadcrumb trail: links back up the hierarchy, then the current page. PageHeader renders one from `crumbs`; use it alone for loading and error states. */
 export function Breadcrumbs({ items, className, ...rest }: BreadcrumbsOwn & RootProps<'nav', BreadcrumbsOwn>) {
   return (
-    <nav {...rest} className={cx('crumbs', className)} aria-label="Breadcrumb">
+    <nav {...rest} className={cx('pv-crumbs', className)} aria-label="Breadcrumb">
       {items.map((c, i) => (
         <Fragment key={i}>
           {i > 0 && <span aria-hidden="true">/</span>}
@@ -28,13 +28,13 @@ type PageHeaderOwn = { title: ReactNode; description?: ReactNode; actions?: Reac
 export function PageHeader({ title, description, actions, crumbs, className, ...rest }: PageHeaderOwn & RootProps<'div', PageHeaderOwn>) {
   return (
     <>
-      {Array.isArray(crumbs) ? <Breadcrumbs items={crumbs as Crumb[]} /> : crumbs && <nav className="crumbs" aria-label="Breadcrumb">{crumbs}</nav>}
-      <div {...rest} className={cx('page-head', className)}>
+      {Array.isArray(crumbs) ? <Breadcrumbs items={crumbs as Crumb[]} /> : crumbs && <nav className="pv-crumbs" aria-label="Breadcrumb">{crumbs}</nav>}
+      <div {...rest} className={cx('pv-page-head', className)}>
         <div>
           <h1>{title}</h1>
           {description && <p>{description}</p>}
         </div>
-        {actions && <div className="page-head-actions">{actions}</div>}
+        {actions && <div className="pv-page-head-actions">{actions}</div>}
       </div>
     </>
   );
@@ -44,8 +44,8 @@ type PageTitleOwn = { title: ReactNode; subtitle?: ReactNode };
 /** Large title for a single-column page (top bar shell). */
 export function PageTitle({ title, subtitle, className, ...rest }: PageTitleOwn & RootProps<'div', PageTitleOwn>) {
   return (
-    <div {...rest} className={cx('page-title-block', className)}>
-      <h1 className="page-title">{title}</h1>
+    <div {...rest} className={cx('pv-page-title-block', className)}>
+      <h1 className="pv-page-title">{title}</h1>
       {subtitle && <p>{subtitle}</p>}
     </div>
   );
@@ -55,10 +55,10 @@ type CardHeaderOwn = { title: ReactNode; subtitle?: ReactNode; above?: ReactNode
 /** Title block of a centered card (sign-in, reset, consent…). `above` sits over the title, e.g. a context pill. */
 export function CardHeader({ title, subtitle, above, className, ...rest }: CardHeaderOwn & RootProps<'div', CardHeaderOwn>) {
   return (
-    <div {...rest} className={cx('auth-head', className)}>
+    <div {...rest} className={cx('pv-auth-head', className)}>
       {above}
-      <h1 className="auth-title">{title}</h1>
-      {subtitle && <div className="auth-sub">{subtitle}</div>}
+      <h1 className="pv-auth-title">{title}</h1>
+      {subtitle && <div className="pv-auth-sub">{subtitle}</div>}
     </div>
   );
 }
@@ -72,8 +72,8 @@ type SectionHeaderOwn = {
  */
 export function SectionHeader({ title, count, actions, id, as: H = 'h2', lg, bare, className, ...rest }: SectionHeaderOwn & RootProps<'div', SectionHeaderOwn>) {
   return (
-    <div {...rest} className={cx(cx('sh', lg && 'lg', bare && 'sh-bare'), className)}>
-      <H className={cx('h2', lg && 'lg')} id={id}>{title}{count !== undefined && <> <span className="count">{count}</span></>}</H>
+    <div {...rest} className={cx(cx('pv-sh', lg && 'pv-lg', bare && 'pv-sh-bare'), className)}>
+      <H className={cx('pv-h2', lg && 'pv-lg')} id={id}>{title}{count !== undefined && <> <span className="pv-count">{count}</span></>}</H>
       {actions}
     </div>
   );

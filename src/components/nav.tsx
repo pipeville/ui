@@ -26,10 +26,10 @@ type TabNavOwn = {
  */
 export function TabNav({ label, items, flush, className, ...rest }: TabNavOwn & RootProps<'nav', TabNavOwn>) {
   return (
-    <nav {...rest} aria-label={label} className={cx('tab-nav', flush && 'tab-nav-flush', className)}>
+    <nav {...rest} aria-label={label} className={cx('pv-tab-nav', flush && 'pv-tab-nav-flush', className)}>
       {items.map((t) => (
-        <UILink key={t.href} href={t.href} className="tab-nav-item" aria-current={t.current ? 'page' : undefined}>
-          {t.label}{t.count !== undefined && t.count !== null && t.count !== '' && <span className="n">{t.count}</span>}
+        <UILink key={t.href} href={t.href} className="pv-tab-nav-item" aria-current={t.current ? 'page' : undefined}>
+          {t.label}{t.count !== undefined && t.count !== null && t.count !== '' && <span className="pv-n">{t.count}</span>}
         </UILink>
       ))}
     </nav>
@@ -68,14 +68,14 @@ export function Pagination({ page, pageSize, total, onChange, label = 'Pages', c
   const last = Math.min(total, page * pageSize);
   const fmt = (n: number) => n.toLocaleString('en-US');
   return (
-    <nav {...rest} aria-label={label} className={cx('pager', className)}>
-      <span className="pager-range">{fmt(first)}–{fmt(last)} of {fmt(total)}</span>
-      <span className="pager-pages">
-        <button type="button" className="pager-btn" aria-label="Previous page" disabled={page <= 1} onClick={() => onChange(page - 1)}><IChevronLeft size={14} /></button>
+    <nav {...rest} aria-label={label} className={cx('pv-pager', className)}>
+      <span className="pv-pager-range">{fmt(first)}–{fmt(last)} of {fmt(total)}</span>
+      <span className="pv-pager-pages">
+        <button type="button" className="pv-pager-btn" aria-label="Previous page" disabled={page <= 1} onClick={() => onChange(page - 1)}><IChevronLeft size={14} /></button>
         {pageWindow(page, pages).map((p, i) => p == null
-          ? <span key={`gap${i}`} className="pager-gap" aria-hidden="true">…</span>
-          : <button key={p} type="button" className="pager-btn" aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => onChange(p)}>{fmt(p)}</button>)}
-        <button type="button" className="pager-btn" aria-label="Next page" disabled={page >= pages} onClick={() => onChange(page + 1)}><IChevronRight size={14} /></button>
+          ? <span key={`gap${i}`} className="pv-pager-gap" aria-hidden="true">…</span>
+          : <button key={p} type="button" className="pv-pager-btn" aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => onChange(p)}>{fmt(p)}</button>)}
+        <button type="button" className="pv-pager-btn" aria-label="Next page" disabled={page >= pages} onClick={() => onChange(page + 1)}><IChevronRight size={14} /></button>
       </span>
     </nav>
   );

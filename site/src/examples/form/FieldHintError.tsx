@@ -5,8 +5,8 @@ export default function Example() {
   const [name, setName] = useState('Ops');
   const error = /[A-Z]/.test(name) ? 'Use lowercase letters, digits and dashes.' : undefined;
   return (
-    <div className="w-full max-w-sm">
-      <Field label="Group name" inputClass="mono" value={name} onChange={(e) => setName(e.target.value)}
+    <div className="pv-w-full pv-max-w-sm">
+      <Field label="Group name" inputClass="pv-mono" value={name} onChange={(e) => setName(e.target.value)}
         error={error} hint="Apps receive it in the groups claim." />
     </div>
   );

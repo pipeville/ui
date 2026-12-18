@@ -4,7 +4,7 @@ import { Field, Input, Text } from '@pipeville/ui';
 export default function Example() {
   const [pw, setPw] = useState('');
   return (
-    <div className="w-full max-w-sm">
+    <div className="pv-w-full pv-max-w-sm">
       <Field label="New password" control={(p) => (
         <>
           <Input {...p} type="password" value={pw} onChange={(e) => setPw(e.target.value)} />

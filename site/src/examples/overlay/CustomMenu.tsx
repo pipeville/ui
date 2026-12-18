@@ -2,7 +2,7 @@ import { Menu, MenuItem, MenuLabel, MenuSeparator, IconButton, ICopy, IEdit, IMo
 
 export default function Example() {
   return (
-    <Row justify="end" align="start" className="w-full demo-h-200">
+    <Row justify="end" align="start" className="pv-w-full demo-h-200">
       <Menu label="Row actions" trigger={(open) => (
         <IconButton label="Row actions" aria-haspopup="menu" aria-expanded={open}><IMore size={16} /></IconButton>
       )}>

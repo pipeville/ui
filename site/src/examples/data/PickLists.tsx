@@ -10,7 +10,7 @@ const PEOPLE = [
 export default function Example() {
   const [members, setMembers] = useState<string[]>(['1']);
   return (
-    <div className="w-full max-w-md">
+    <div className="pv-w-full pv-max-w-md">
       <PickList>
         {PEOPLE.map((p) => (
           <PickItem key={p.id} disabled={members.includes(p.id)} onClick={() => setMembers((m) => [...m, p.id])}>
