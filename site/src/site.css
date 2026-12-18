@@ -4,13 +4,13 @@
   --tk-s: #17603C;
   --tk-t: #2B4FE0;
   --tk-n: #9A5B00;
-  --tk-c: #8A8A92;
+  --tk-c: #6B6B73;
   --stage-dot: rgba(17, 17, 19, 0.07);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --tk-k: #C9A6FF; --tk-s: #6FD39B; --tk-t: #8BA0FF; --tk-n: #F2B862; --tk-c: #75757E; --stage-dot: rgba(255, 255, 255, 0.06); }
+  :root:not([data-theme='light']) { --tk-k: #C9A6FF; --tk-s: #6FD39B; --tk-t: #8BA0FF; --tk-n: #F2B862; --tk-c: #8E8E97; --stage-dot: rgba(255, 255, 255, 0.06); }
 }
-:root[data-theme='dark'] { --tk-k: #C9A6FF; --tk-s: #6FD39B; --tk-t: #8BA0FF; --tk-n: #F2B862; --tk-c: #75757E; --stage-dot: rgba(255, 255, 255, 0.06); }
+:root[data-theme='dark'] { --tk-k: #C9A6FF; --tk-s: #6FD39B; --tk-t: #8BA0FF; --tk-n: #F2B862; --tk-c: #8E8E97; --stage-dot: rgba(255, 255, 255, 0.06); }
 
 code { font-family: var(--font-mono); font-size: 0.92em; }
 p code, td code, li code { background: var(--surface-3); border-radius: var(--r-xs); padding: 1px 5px; }

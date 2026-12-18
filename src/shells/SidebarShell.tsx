@@ -192,7 +192,9 @@ export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', 
       placement={down ? 'bottom-stretch' : 'top-stretch'}
       label={label}
       trigger={(open) => (
-        <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
+        <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open}>
+          {/* The visible name stays part of the button's name (speech input users say what they see). */}
+          <span className="sr-only">{label}: </span>
           <Avatar initials={initials} dark />
           <span className="who">
             <span className="trunc">{name}</span>

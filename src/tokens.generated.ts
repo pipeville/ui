@@ -498,6 +498,7 @@ export type ComponentTokenName =
   | '--cal-radius'
   | '--cal-day-color'
   | '--cal-outside-color'
+  | '--cal-outside-visibility'
   | '--cal-day-hover-bg'
   | '--cal-range-fg'
   | '--cal-today-color'
@@ -1077,11 +1078,12 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--cal-radius", "tier": "component", "group": "cal", "fallback": "var(--r-sm)" },
   { "name": "--cal-day-color", "tier": "component", "group": "cal", "fallback": "var(--text)" },
   { "name": "--cal-outside-color", "tier": "component", "group": "cal", "fallback": "var(--ghost)" },
+  { "name": "--cal-outside-visibility", "tier": "component", "group": "cal", "fallback": "hidden" },
   { "name": "--cal-day-hover-bg", "tier": "component", "group": "cal", "fallback": "var(--surface-3)" },
   { "name": "--cal-range-fg", "tier": "component", "group": "cal", "fallback": "var(--accent-hover)" },
   { "name": "--cal-today-color", "tier": "component", "group": "cal", "fallback": "var(--accent)" },
   { "name": "--cal-selected-bg", "tier": "component", "group": "cal", "fallback": "var(--accent)" },
-  { "name": "--cal-selected-fg", "tier": "component", "group": "cal", "fallback": "#fff" },
+  { "name": "--cal-selected-fg", "tier": "component", "group": "cal", "fallback": "light-dark(#fff, var(--primary-fg))" },
   { "name": "--board-col-width", "tier": "component", "group": "board", "fallback": "minmax(232px, 1fr)" },
   { "name": "--board-col-bg", "tier": "component", "group": "board", "fallback": "var(--surface-sunk)" },
   { "name": "--board-col-border", "tier": "component", "group": "board", "fallback": "var(--border)" },
@@ -1132,7 +1134,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--fchip-fg", "tier": "component", "group": "fchip", "fallback": "var(--accent-hover)" },
   { "name": "--fchip-size", "tier": "component", "group": "fchip", "fallback": "var(--text-xs)" },
   { "name": "--fchip-label-fg", "tier": "component", "group": "fchip", "fallback": "inherit" },
-  { "name": "--fchip-label-opacity", "tier": "component", "group": "fchip", "fallback": "0.75" },
+  { "name": "--fchip-label-opacity", "tier": "component", "group": "fchip", "fallback": "0.85" },
   { "name": "--auth-bg", "tier": "component", "group": "auth", "fallback": "var(--bg)" },
   { "name": "--auth-card-bg", "tier": "component", "group": "auth", "fallback": "var(--surface)" },
   { "name": "--auth-card-border", "tier": "component", "group": "auth", "fallback": "var(--border)" },
