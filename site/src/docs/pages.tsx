@@ -736,7 +736,7 @@ export const PAGES: DocPage[] = [
     props: [
       { name: 'Meter', rows: [
         ['value', 'number | null', '—', 'Required.'], ['max', 'number', '1', ''], ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'off'", "'accent'", ''],
-        ['label', 'string', '—', 'Makes it a role="meter"; leave it out when figures beside it say it.'], ['size', "'sm'", '—', 'Thin, for table cells.'],
+        ['label', 'string', '—', 'Makes it a role="meter" (with no value, an image named "<label>: no reading"); leave it out when figures beside it say it.'], ['size', "'sm'", '—', 'Thin, for table cells.'],
       ] },
       { name: 'MeterStat', rows: [
         ['label', 'ReactNode', '—', 'Required.'], ['value', 'ReactNode', '—', 'Required. The used amount as shown.'], ['bar', '{ value, max }', '—', 'Required.'],
@@ -782,7 +782,7 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [['--tl-pad, --tl-compact-pad, --tl-gap, --tl-marker-width, --tl-dot-size, --tl-dot, --tl-rail, --tl-divider', 'CSS', '12px 18px, 8px 18px, 10px, 28px, 6px, --border-strong, --border, --divider', 'data-tone on .tl-item.']] },
     ] },
   { slug: 'tree-rows', title: 'TreeRows', group: 'Lists & tables', imports: ['TreeRows'],
-    summary: 'Nested rows inside a Table: parents get an expand toggle in their first cell and their children are indented under them. Hosts with their containers, zones with their records.',
+    summary: 'Nested rows inside a Table (give it `tree`): parents get an expand toggle in their first cell and their children are indented under them. Hosts with their containers, zones with their records.',
     examples: [{ id: 'insight/TreeRowsExample', title: 'Resources by host', description: '`defaultExpanded` opens some at first (`true` for all); `expanded` + `onExpandedChange` control it.' }],
     props: [
       { name: 'TreeRows<T>', rows: [
@@ -898,7 +898,7 @@ export const PAGES: DocPage[] = [
       { id: 'data/TableInCard', title: 'Inside a Card, with link rows', description: '`bare` drops the frame so the Card’s border is the only one. TableLinkRow makes the whole row a link; `align` right-aligns a header over a numeric column.' },
     ],
     props: [
-      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['bare', 'boolean', 'false', 'No border, radius or background: for a table inside a Card.'], ['striped', 'boolean', 'false', 'Zebra rows.'], ['className', 'string', '—', ''], children] },
+      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['bare', 'boolean', 'false', 'No border, radius or background: for a table inside a Card.'], ['striped', 'boolean', 'false', 'Zebra rows.'], ['tree', 'boolean', 'false', 'Role treegrid, for a table of TreeRows.'], ['className', 'string', '—', ''], children] },
       { name: 'TableHead', rows: [['columns', 'ReactNode[]', '—', 'Required. One header per column; use an sr-only span for icon columns.'], ['align', "Record<number, 'start' | 'end' | 'center'>", '—', "By column index, e.g. { 3: 'end' }."], ['className', 'string', '—', ''], ['style', 'CSSProperties', '—', '']] },
       { name: 'TableLinkRow', rows: [['href', 'string', '—', 'Required. Goes through UIProvider’s link.'], ['dim', 'boolean', 'false', ''], ['title', 'string', '—', ''], ['className', 'string', '—', ''], children] },
       { name: 'TableRow', rows: [['dim', 'boolean', 'false', 'Greyed out (disabled users, expired invites).'], ['size', "'2xs' | 'xs' | 'sm' | 'base' | 'md'", '—', 'Text size of every cell, e.g. xs for a dense log.'], ['…rest', 'HTMLAttributes', '—', 'E.g. key, style.']] },

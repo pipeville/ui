@@ -26,7 +26,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
   };
 
   return (
-    <div className="digits" role="group" aria-label={label} aria-invalid={invalid || undefined}>
+    <div className="digits" role="group" aria-label={label} data-invalid={invalid || undefined}>
       {digits.map((d, i) => (
         <span key={i} className="contents">
           {i === split && length > 4 && <span className="sep" aria-hidden="true" />}
@@ -38,6 +38,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
             pattern="[0-9]*"
             maxLength={i === 0 ? length : 1}
             aria-label={`Digit ${i + 1}`}
+            aria-invalid={invalid || undefined}
             value={d}
             disabled={disabled}
             onFocus={(e) => e.target.select()}

@@ -128,7 +128,8 @@ describe('TreeRows', () => {
   const items: N[] = [{ id: 'a', children: [{ id: 'a1' }, { id: 'a2', children: [{ id: 'a2x' }] }] }, { id: 'b' }];
   it('shows children of open parents and toggles them', async () => {
     const { Table, TreeRows } = await import('../src/index.js');
-    render(<Table label="T" columns="1fr"><TreeRows items={items} getId={(n) => n.id} getChildren={(n) => n.children} renderCells={(n) => [n.id]} /></Table>);
+    render(<Table label="T" columns="1fr" tree><TreeRows items={items} getId={(n) => n.id} getChildren={(n) => n.children} renderCells={(n) => [n.id]} /></Table>);
+    expect(screen.getByRole('treegrid', { name: 'T' })).toBeTruthy();
     expect(screen.queryByText('a1')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Expand' }));
     expect(screen.getByText('a1')).toBeTruthy();

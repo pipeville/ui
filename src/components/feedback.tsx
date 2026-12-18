@@ -52,7 +52,7 @@ export function Skeleton({ w = '100%', h = 14, round, card, className, style }: 
 /** Placeholder list rows (avatar + two lines) while a list loads. */
 export function SkeletonRows({ rows = 4, pad = '12px 18px' }: { rows?: number; pad?: string }) {
   return (
-    <div aria-busy="true" aria-label="Loading">
+    <div role="status" aria-busy="true" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="skeleton-row" style={{ padding: pad }}>
           <Skeleton w={30} h={30} className="skeleton-avatar" />

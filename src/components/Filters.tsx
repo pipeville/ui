@@ -236,7 +236,7 @@ export function FilterTokens({ label, value, onChange, suggestions = [], placeho
   const pop = usePopover();
   const [draft, setDraft] = useState('');
   const add = (v: string) => {
-    const parts = v.split(',').map((x) => x.trim()).filter((x) => x && !value.includes(x));
+    const parts = [...new Set(v.split(',').map((x) => x.trim()))].filter((x) => x && !value.includes(x));
     if (parts.length) onChange([...value, ...parts]);
     setDraft('');
   };

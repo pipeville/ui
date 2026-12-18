@@ -154,6 +154,8 @@ export function Calendar(props: CalendarProps) {
         </div>
       )}
       <div className="cal-main" data-part="main">
+        {/* Arrow keys for the day grid are handled once here; each day is a real button. */}
+        {/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions */}
         <div className="cal-months" data-part="months" ref={grid} onKeyDown={onKey} onMouseLeave={() => anchor && setHover(null)}>
           {shown.map((m, i) => {
             const days = monthGrid(m, weekStartsOn);
@@ -306,6 +308,8 @@ function PickerShell({ text, empty, base, children }: {
 
   return (
     <span className={cx('datepicker', `datepicker-${variant}`, base.className)}>
+      {/* aria-invalid: a Field's invalid state, forwarded to the button that stands in for its input. */}
+      {/* eslint-disable-next-line jsx-a11y-x/role-supports-aria-props */}
       <button ref={trigger} type="button" id={base.id} className={cx(variant === 'field' ? 'in datepicker-trigger' : 'datepicker-inline')} data-pv="date-trigger" data-state={open ? 'open' : 'closed'}
         data-empty={empty ? '' : undefined} disabled={base.disabled} aria-haspopup="dialog" aria-expanded={open}
         aria-label={base.label ? `${base.label}: ${text}` : undefined} aria-describedby={base['aria-describedby']} aria-invalid={base['aria-invalid']}
@@ -314,6 +318,7 @@ function PickerShell({ text, empty, base, children }: {
         <span className="datepicker-text">{text}</span>
       </button>
       {open && createPortal(
+        // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- onBlur closes the panel when focus leaves it
         <div ref={panel} className="popover popover-calendar" data-pv="date-popover" role="dialog" aria-label={base.label ?? 'Calendar'}
           style={{ top: pos?.top ?? 0, left: pos?.left ?? 0, visibility: pos ? 'visible' : 'hidden' }}
           onBlur={(e) => {

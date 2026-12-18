@@ -49,5 +49,5 @@ export function TimelineItem({ marker, tone = 'default', compact, title, meta, t
 
 /** A date heading between groups of entries ("Today", "12 December"). */
 export function TimelineDay({ children }: { children: ReactNode }) {
-  return <li className="pv-tl-day" role="presentation"><span>{children}</span></li>;
+  return <li className="pv-tl-day"><span>{children}</span></li>;
 }

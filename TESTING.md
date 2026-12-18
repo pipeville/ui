@@ -1,0 +1,63 @@
+# Testing
+
+Checks come in two tiers so everyday PRs stay quick (a few minutes) and the slow, browser-based checks run
+only when they matter.
+
+## Fast tier: every PR and every push to main
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) ("Checks"). Must pass to merge. Budget: about 3
+minutes on GitHub's runners, 10 at most (the job times out after that).
+
+| Step | What it catches |
+| --- | --- |
+| `npm run typecheck` | Types in the kit, tests and docs site |
+| `npm run lint` | ESLint, React hooks rules, **jsx-a11y (strict)** on `src/`, no static inline styles |
+| `npm run test:coverage` | Vitest: unit tests (Node), component tests (jsdom + Testing Library), **axe on every docs example** (`test/a11y.test.tsx`), and the **coverage floor** in `vitest.config.ts` |
+| `npm run check:docs` | Every export has a docs page; token reference in sync |
+| `npm run build`, `check:package`, `site:build` | The package builds, publint/attw pass, size budgets hold, the docs site builds |
+
+Run all of it locally with:
+
+```sh
+npm run typecheck && npm run lint && npm run test:coverage && npm run check:docs
+```
+
+`npm test` is the same tests without coverage (faster while you work); `npx vitest run test/basics.test.tsx`
+runs one file. The coverage report is in `coverage/index.html`.
+
+### Rules for this tier
+
+- Nothing that starts a browser, a server or a network call. jsdom only.
+- New components come with tests and a docs example (the example is axe-checked automatically).
+- Coverage floors only go up. If a change drops coverage under a floor, add tests; don't lower the floor.
+- jsdom can't open Base UI menus with user-event clicks: open them from the keyboard (`{Enter}`) or with
+  `fireEvent`. It has no layout, so colour contrast and sizes aren't checked here.
+
+## Heavy tier: at critical times only
+
+[`.github/workflows/heavy-checks.yml`](.github/workflows/heavy-checks.yml) ("Heavy checks"). About 5
+minutes. Runs every docs page in real Chromium, in the light and the dark scheme, through axe: colour
+contrast, links told apart from text, scrollable regions, anything that needs real layout.
+
+It runs only:
+
+- on a PR labelled **`heavy-checks`**. Add the label when a PR changes colours, tokens, themes, CSS or
+  focus behaviour;
+- **before a release**: run it by hand (Actions > Heavy checks > Run workflow, branch
+  `changeset-release/main`) before merging the Release PR. The bot opens that PR, so nothing runs on it by itself;
+- when a release lands on `main` (the merge changes `CHANGELOG.md`);
+- weekly (Monday 06:00 UTC), to catch drift from dependency updates.
+
+Locally: `npm run site:build && npm run test:browser` (needs Playwright's Chromium:
+`npx playwright install chromium`). `-- --page=calendar` checks one page, `-- --report` lists every problem.
+
+Known problems are in [`scripts/a11y-baseline.json`](scripts/a11y-baseline.json) (rule, page and scheme →
+how many elements fail). The check fails only on **new** ones. When you fix one, run
+`npm run test:browser -- --update-baseline` and commit the smaller file. Never grow the baseline to get a
+PR through, except with the owner's OK.
+
+## Adding a heavy check
+
+Anything slower than a few seconds, or that needs a browser, a server or the network (visual snapshots,
+end-to-end flows, bundle analysis), goes in `heavy-checks.yml` as its own job with the same `if:` and
+triggers, never in `ci.yml`.

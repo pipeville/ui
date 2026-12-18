@@ -61,8 +61,11 @@ npm install
 npm run build        # dist/ (ESM + .d.ts) and dist/styles
 npm run dev          # rebuild on change (tsc --watch), for an app linked to this clone
 npm run site:dev     # the docs site against src/, http://localhost:5173/
-npm run typecheck && npm run lint && npm test && npm run check:docs   # what CI runs
+npm run typecheck && npm run lint && npm run test:coverage && npm run check:docs   # what CI runs on every PR
 ```
+
+Checks come in a fast tier (every PR) and a heavy, browser-based tier (labelled PRs, releases, weekly):
+see [TESTING.md](TESTING.md).
 
 ### Working on the kit and an app at once
 

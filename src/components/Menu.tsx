@@ -67,6 +67,7 @@ export function MenuLinkItem({ href, className, children, ...rest }: { href: str
 /** A "More" (⋯) icon button that opens a Menu of row actions. Clicks inside don't reach a clickable parent row. */
 export function ActionMenu({ label, children }: { label: string; children: ReactNode }) {
   return (
+    // eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions -- only stops clicks reaching a clickable row
     <div className="contents" onClick={(e) => e.stopPropagation()}>
       <Menu label={label} trigger={(open) => (
         <IconButton label={label} title={label} aria-haspopup="menu" aria-expanded={open}><IMore size={16} /></IconButton>

@@ -43,6 +43,7 @@ export function ButtonLink({ variant = 'primary', size, block, destructive, relo
 }) {
   const cls = buttonClass({ variant, size, block, destructive, className });
   const attrs = { 'data-pv': 'button', 'data-variant': variant, 'data-size': size };
+  // eslint-disable-next-line jsx-a11y-x/anchor-has-content -- children arrive in rest
   return reload ? <a className={cls} {...attrs} {...rest} /> : <UILink className={cls} {...attrs} {...rest} />;
 }
 

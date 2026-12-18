@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -15,6 +16,10 @@ export default tseslint.config(
     plugins: { 'react-hooks': reactHooks },
     rules: reactHooks.configs.recommended.rules,
   },
+  // Accessibility lint (strict) for the kit's own components.
+  { ...jsxA11y.configs.strict, files: ['src/**/*.tsx'] },
+  // Filter popovers focus their input as they open, on purpose (focus would otherwise stay on the trigger).
+  { files: ['src/components/Filters.tsx'], rules: { 'jsx-a11y-x/no-autofocus': 'off' } },
   {
     // The kit's own components style through classes and tokens; an inline style may only carry values
     // computed at render time (a bar's width, a series color). The docs site's examples are exempt.

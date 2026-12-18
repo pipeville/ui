@@ -47,6 +47,8 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
   const searchButton = onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="icon-slot" />;
   const side = (
     <>
+      {/* Tapping the scrim is a pointer shortcut; keyboard users have the Close button. */}
+      {/* eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions */}
       {open && <div className="side-scrim" onClick={() => setOpen(false)} />}
       <nav aria-label={label} className={`side${open ? ' open' : ''}`}>
         {(!top || open) && (
