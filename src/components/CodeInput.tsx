@@ -1,14 +1,17 @@
-import { useEffect, useRef, type InputHTMLAttributes } from 'react';
+import { type ComponentPropsWithRef, useEffect, useRef } from 'react';
 import { cx } from '../provider.js';
+import type { RootProps } from '../internal/props.js';
 
 /**
  * One-time-code boxes (default 6, split in two halves) that behave like one field: typing advances,
  * paste and autofill fill every box, Backspace steps back. Calls onComplete once all digits are present.
  */
-export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, autoFocus, disabled, label = 'Authentication code' }: {
+type DigitsInputOwn = {
   value: string; onChange: (v: string) => void; onComplete?: (v: string) => void; length?: number;
   invalid?: boolean; autoFocus?: boolean; disabled?: boolean; label?: string;
-}) {
+};
+/** `className`, `ref` and the other root props go on the group around the digit boxes. */
+export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, autoFocus, disabled, label = 'Authentication code', className, ...rest }: DigitsInputOwn & RootProps<'div', DigitsInputOwn>) {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const last = length - 1;
   const split = Math.ceil(length / 2);
@@ -26,7 +29,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
   };
 
   return (
-    <div className="digits" role="group" aria-label={label} data-invalid={invalid || undefined}>
+    <div role="group" {...rest} className={cx('digits', className)} aria-label={label} data-invalid={invalid || undefined}>
       {digits.map((d, i) => (
         <span key={i} className="contents">
           {i === split && length > 4 && <span className="sep" aria-hidden="true" />}
@@ -72,7 +75,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
 }
 
 /** Single large monospace input for codes that don't fit DigitsInput (recovery codes, spaced TOTP). */
-export function CodeInput({ invalid, compact, className, ...rest }: InputHTMLAttributes<HTMLInputElement> & {
+export function CodeInput({ invalid, compact, className, ...rest }: ComponentPropsWithRef<'input'> & {
   invalid?: boolean;
   /** Smaller type and tracking, for long alphanumeric codes. */
   compact?: boolean;

@@ -1,9 +1,9 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { type ComponentPropsWithRef, type ReactNode, type Ref, useId } from 'react';
 import { ISearch } from '../icons.js';
 import { useStoredFlag } from '../internal/storage.js';
 import { cx } from '../provider.js';
 
-export type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
+export type FieldProps = ComponentPropsWithRef<'input'> & {
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
@@ -43,17 +43,19 @@ export function Field({ label, hint, error, aside, id, inputClass, control, ...r
   );
 }
 
-export function Switch({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
+type SwitchOwn = { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean };
+/** An on/off switch. Like the other form controls, `className` goes on the outer label and the other props (and `ref`) on the input. */
+export function Switch({ checked, onChange, label, disabled, className, ...rest }: SwitchOwn & Omit<ComponentPropsWithRef<'input'>, keyof SwitchOwn | 'type'>) {
   return (
-    <label className="switch">
-      <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} aria-label={label} />
+    <label className={cx('switch', className)}>
+      <input {...rest} type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} aria-label={label} />
       <span className="track" aria-hidden="true" />
       <span className="thumb" aria-hidden="true" />
     </label>
   );
 }
 
-export function Checkbox({ children, description, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+export function Checkbox({ children, description, className, ...rest }: Omit<ComponentPropsWithRef<'input'>, 'type'> & {
   children: ReactNode;
   /** Muted line under the label that explains the option. */
   description?: ReactNode;
@@ -105,7 +107,7 @@ export function Fieldset({ legend, hint, className, children }: { legend: ReactN
  * at the right end. `onChange` gets the text. `shortcut` shows a key hint inside it while it's empty
  * (`<Kbd>/</Kbd>`); wire the key itself with useHotkey and `ref`. `icon` puts a magnifier in front.
  */
-export function SearchInput({ label, value, onChange, shortcut, icon, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'> & {
+export function SearchInput({ label, value, onChange, shortcut, icon, className, ...rest }: Omit<ComponentPropsWithRef<'input'>, 'onChange' | 'value' | 'type'> & {
   /** Accessible name (not shown). */
   label: string; value: string; onChange: (value: string) => void;
   shortcut?: ReactNode;
@@ -129,7 +131,7 @@ export interface SelectOption<T extends string> { value: T; label: ReactNode; di
  * A native select in the kit's input style. Give `options`, or <option> children. `label` puts a short
  * muted label in front of it on the same line (for toolbars); in a form, label it like any input.
  */
-export function Select<T extends string>({ options, value, onChange, label, size, className, children, ...rest }: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange' | 'value' | 'size'> & {
+export function Select<T extends string>({ options, value, onChange, label, size, className, children, ...rest }: Omit<ComponentPropsWithRef<'select'>, 'onChange' | 'value' | 'size'> & {
   options?: SelectOption<T>[]; value: T; onChange: (value: T) => void;
   label?: ReactNode; size?: 'sm' | 'md';
 }) {
@@ -146,11 +148,11 @@ export function Select<T extends string>({ options, value, onChange, label, size
  * A bare text input in the kit's style, for a Field `control` that adds something under the input (a strength
  * meter) or an input outside a form row. Most inputs should be a Field.
  */
-export function Input({ size, mono, invalid, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & { size?: 'sm' | 'md'; mono?: boolean; invalid?: boolean }) {
+export function Input({ size, mono, invalid, className, ...rest }: Omit<ComponentPropsWithRef<'input'>, 'size'> & { size?: 'sm' | 'md'; mono?: boolean; invalid?: boolean }) {
   return <input className={cx('in', size, mono && 'mono', className)} aria-invalid={invalid || rest['aria-invalid'] || undefined} {...rest} />;
 }
 
 /** Multi-line text input in the kit's input style. `mono` for keys, JSON and other machine text. */
-export function Textarea({ mono, invalid, className, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { mono?: boolean; invalid?: boolean }) {
+export function Textarea({ mono, invalid, className, ...rest }: ComponentPropsWithRef<'textarea'> & { mono?: boolean; invalid?: boolean }) {
   return <textarea className={cx('in', mono && 'mono', className)} aria-invalid={invalid || undefined} {...rest} />;
 }

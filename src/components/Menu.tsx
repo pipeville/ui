@@ -52,11 +52,16 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
 }
 
 /** Menu entry: a link when `href` is set, otherwise a button. `danger` draws a destructive action in red. Picking it closes the menu. */
-export function MenuItem({ href, icon, onClick, danger, children }: { href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean; children: ReactNode }) {
-  const className = danger ? 'danger' : undefined;
+export function MenuItem({ href, icon, onClick, danger, disabled, className: extra, children }: {
+  href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean;
+  /** Shown but not pickable (a button entry only). */
+  disabled?: boolean;
+  className?: string; children: ReactNode;
+}) {
+  const className = cx(danger && 'danger', extra) || undefined;
   return href
     ? <Base.LinkItem closeOnClick className={className} onClick={onClick} render={(props) => <UILink {...props} href={href} />}>{icon}{children}</Base.LinkItem>
-    : <Base.Item className={className} onClick={onClick} nativeButton render={<button type="button" />}>{icon}{children}</Base.Item>;
+    : <Base.Item className={className} onClick={onClick} disabled={disabled} nativeButton render={<button type="button" />}>{icon}{children}</Base.Item>;
 }
 
 /** A link entry for menus laid out by hand (AppSwitcher's grid): a plain <a>, reachable with the arrow keys. */
@@ -78,10 +83,10 @@ export function ActionMenu({ label, children }: { label: string; children: React
   );
 }
 
-export const MenuSeparator = () => <Base.Separator className="sep" />;
+export const MenuSeparator = ({ className }: { className?: string }) => <Base.Separator className={cx('sep', className)} />;
 
 /** A small uppercase heading over a group of MenuItems ("Service", "Source"), or a quiet note in a Menu ("No saved views yet"). */
-export const MenuLabel = ({ children }: { children: ReactNode }) => <div className="menu-label" role="presentation">{children}</div>;
+export const MenuLabel = ({ className, children }: { className?: string; children: ReactNode }) => <div className={cx('menu-label', className)} role="presentation">{children}</div>;
 
 const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
   { value: 'system', label: 'System', Icon: IMonitor },
@@ -90,10 +95,10 @@ const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
 ];
 
 /** Theme row for a menu: a System / Light / Dark segmented switch. Picking one keeps the menu open. */
-export function MenuThemeSwitch({ label = 'Theme' }: { label?: string }) {
+export function MenuThemeSwitch({ label = 'Theme', className }: { label?: string; className?: string }) {
   const [theme, setTheme] = useTheme();
   return (
-    <div className="menu-theme" data-part="theme">
+    <div className={cx('menu-theme', className)} data-part="theme">
       <span>{label}</span>
       <Base.RadioGroup className="menu-theme-seg" aria-label={label} value={theme} onValueChange={(v: Theme) => setTheme(v)}>
         {THEMES.map(({ value, label: l, Icon }) => (

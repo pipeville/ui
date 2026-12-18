@@ -2,6 +2,7 @@ import { Popover as Base } from '@base-ui/react/popover';
 import { createContext, useContext, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { closerFor } from '../internal/popover-registry.js';
 import { cx } from '../provider.js';
+import { useMergedRefs, type RootProps } from '../internal/props.js';
 
 /** The element a Popover positions against and treats as "inside" (set by PopoverAnchor). */
 const AnchorContext = createContext<HTMLElement | null>(null);
@@ -76,18 +77,22 @@ function insideAnchor(host: HTMLElement, event: Event): boolean {
  * The wrapper a Popover positions against: holds its trigger and the Popover, and takes `anchor` from
  * `usePopover()` so the Popover can close itself and clicks inside don't count as outside.
  */
-export function PopoverAnchor({ anchor, className, children }: { anchor: (el: HTMLElement | null) => void; className?: string; children: ReactNode }) {
+type PopoverAnchorOwn = { anchor: (el: HTMLElement | null) => void; children: ReactNode };
+export function PopoverAnchor({ anchor, className, children, ref, ...rest }: PopoverAnchorOwn & RootProps<'div', PopoverAnchorOwn>) {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const refs = useMergedRefs<HTMLDivElement>(setEl, anchor, ref);
   return (
-    <div ref={(n) => { setEl(n); anchor(n); }} className={cx('relative', className)}>
+    <div {...rest} ref={refs} className={cx('relative', className)}>
       <AnchorContext.Provider value={el}>{children}</AnchorContext.Provider>
     </div>
   );
 }
 
+type PopoverItemOwn = { active?: boolean; onClick: () => void; className?: string; children: ReactNode };
 /** A row in a Popover list. `active` marks the current choice. */
-export function PopoverItem({ active, onClick, className, children }: { active?: boolean; onClick: () => void; className?: string; children: ReactNode }) {
-  return <button type="button" className={cx('popover-item', active && 'on', className)} aria-current={active || undefined} onClick={onClick}>{children}</button>;
+export function PopoverItem({ active, onClick, className, children, ...rest }: PopoverItemOwn & RootProps<'button', PopoverItemOwn>) {
+  return <button {...rest} type="button" className={cx('popover-item', active && 'on', className)} aria-current={active || undefined} onClick={onClick}>{children}</button>;
 }
 
-export const PopoverSeparator = () => <div className="popover-sep" role="separator" />;
+type PopoverSeparatorOwn = object;
+export const PopoverSeparator = ({ className, ...rest }: PopoverSeparatorOwn & RootProps<'div', PopoverSeparatorOwn>) => <div {...rest} className={cx('popover-sep', className)} role="separator" />;

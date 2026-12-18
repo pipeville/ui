@@ -1,5 +1,6 @@
-import type { CSSProperties, ElementType, FormHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, ElementType, FormHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
 import { cx } from '../provider.js';
+import type { RootProps } from '../internal/props.js';
 
 /** Spacing steps, in pixels. They match the `gap-*` utility classes. */
 export type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32;
@@ -39,14 +40,15 @@ export function Row({ gap = 8, align = 'center', justify, wrap, grow, shrink, as
   return <Tag className={cx(flexClass('row', { gap, align, justify, wrap, grow, shrink }), className)} {...rest} />;
 }
 
+type SpacerOwn = object;
 /** Empty element that takes the free space in a Row or Toolbar, pushing what follows to the end. */
-export const Spacer = () => <span className="grow" aria-hidden="true" />;
+export const Spacer = ({ className, ...rest }: SpacerOwn & RootProps<'span', SpacerOwn>) => <span {...rest} className={cx('grow', className)} aria-hidden="true" />;
 
 /**
  * Equal-width grid. `columns` is a count (equal columns) or any grid-template-columns value.
  * Counted grids fold into one column under 640px unless `keep` is set.
  */
-export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...rest }: HTMLAttributes<HTMLDivElement> & {
+export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...rest }: ComponentPropsWithRef<'div'> & {
   columns?: number | string; gap?: Gap; keep?: boolean; align?: FlexAlign;
 }) {
   const cols = typeof columns === 'number' ? `repeat(${columns}, minmax(0, 1fr))` : columns;
@@ -60,41 +62,45 @@ export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...
 }
 
 /** Main + side columns for detail pages. They sit side by side when there is room and stack when narrow. */
-export function Columns({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+export function Columns({ className, ...rest }: ComponentPropsWithRef<'div'>) {
   return <div className={cx('cols', className)} {...rest} />;
 }
 
 /** One column inside Columns: the wide main one, or `side` for the narrow one. Children stack 20px apart. */
-export function Column({ side, className, ...rest }: HTMLAttributes<HTMLDivElement> & { side?: boolean }) {
+export function Column({ side, className, ...rest }: ComponentPropsWithRef<'div'> & { side?: boolean }) {
   return <div className={cx(side ? 'col-side' : 'col-main', className)} {...rest} />;
 }
 
+type ToolbarOwn = { gap?: Gap; className?: string; children: ReactNode };
 /**
  * The row of controls above a list or table: filters on the left; a SearchInput inside moves to the
  * right end (and to its own full-width line on phones). Put a Spacer before anything else that
  * should sit at the end. `gap` tightens it (default 12px) when it holds many controls.
  */
-export function Toolbar({ gap, className, children }: { gap?: Gap; className?: string; children: ReactNode }) {
-  return <div className={cx('toolbar', gap !== undefined && `gap-${gap}`, className)}>{children}</div>;
+export function Toolbar({ gap, className, children, ...rest }: ToolbarOwn & RootProps<'div', ToolbarOwn>) {
+  return <div {...rest} className={cx('toolbar', gap !== undefined && `gap-${gap}`, className)}>{children}</div>;
 }
 
+type BentoOwn = { columns?: 2 | 3 | 4; children: ReactNode };
 /**
  * Bento grid: cards of different widths and heights in one grid, for dashboards and overview pages.
  * Put each card in a BentoCell. `columns` applies when there is room; it drops to two columns when the
  * grid itself is narrower than 720px and to one under 480px (container width, not the window).
+ * `className` and the other root props go on the grid (inside its container-query wrapper).
  */
-export function Bento({ columns = 3, className, children }: { columns?: 2 | 3 | 4; className?: string; children: ReactNode }) {
+export function Bento({ columns = 3, className, children, ...rest }: BentoOwn & RootProps<'div', BentoOwn>) {
   return (
     <div className="bento-wrap">
-      <div className={cx('bento', `bento-${columns}`, className)}>{children}</div>
+      <div {...rest} className={cx('bento', `bento-${columns}`, className)}>{children}</div>
     </div>
   );
 }
 
+type BentoCellOwn = { span?: 1 | 2 | 3 | 4; rows?: 1 | 2 | 3; className?: string; children: ReactNode };
 /**
  * One tile of a Bento: `span` columns wide and `rows` rows tall. A Card inside fills the tile, so
  * the cards of a row line up at the bottom.
  */
-export function BentoCell({ span = 1, rows = 1, className, children }: { span?: 1 | 2 | 3 | 4; rows?: 1 | 2 | 3; className?: string; children: ReactNode }) {
-  return <div className={cx('bento-cell', span > 1 && `bento-span-${span}`, rows > 1 && `bento-rows-${rows}`, className)}>{children}</div>;
+export function BentoCell({ span = 1, rows = 1, className, children, ...rest }: BentoCellOwn & RootProps<'div', BentoCellOwn>) {
+  return <div {...rest} className={cx('bento-cell', span > 1 && `bento-span-${span}`, rows > 1 && `bento-rows-${rows}`, className)}>{children}</div>;
 }

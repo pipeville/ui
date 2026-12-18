@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cx, UILink } from '../provider.js';
 import { IChevronLeft, IChevronRight } from '../icons.js';
+import type { RootProps } from '../internal/props.js';
 
 export interface TabNavItem {
   href: string;
@@ -11,20 +12,21 @@ export interface TabNavItem {
   count?: ReactNode;
 }
 
-/**
- * A row of page tabs that are links (each tab its own address), underlined when open, as under a site's
- * or a host's header. For switching what one list shows in place, use SegmentedControl.
- */
-export function TabNav({ label, items, flush, className }: {
+type TabNavOwn = {
   /** Accessible name of the <nav>. */
   label: string;
   items: TabNavItem[];
   /** No rule under the row: when the header above draws its own. */
   flush?: boolean;
   className?: string;
-}) {
+};
+/**
+ * A row of page tabs that are links (each tab its own address), underlined when open, as under a site's
+ * or a host's header. For switching what one list shows in place, use SegmentedControl.
+ */
+export function TabNav({ label, items, flush, className, ...rest }: TabNavOwn & RootProps<'nav', TabNavOwn>) {
   return (
-    <nav aria-label={label} className={cx('tab-nav', flush && 'tab-nav-flush', className)}>
+    <nav {...rest} aria-label={label} className={cx('tab-nav', flush && 'tab-nav-flush', className)}>
       {items.map((t) => (
         <UILink key={t.href} href={t.href} className="tab-nav-item" aria-current={t.current ? 'page' : undefined}>
           {t.label}{t.count !== undefined && t.count !== null && t.count !== '' && <span className="n">{t.count}</span>}
@@ -46,11 +48,7 @@ export function pageWindow(page: number, pages: number): (number | null)[] {
   return out;
 }
 
-/**
- * Numbered pages under a table: where this page sits ("51–100 of 1,234"), Previous / Next and the page
- * numbers around the current one. Shows nothing when everything fits on one page.
- */
-export function Pagination({ page, pageSize, total, onChange, label = 'Pages', className }: {
+type PaginationOwn = {
   /** The current page, from 1. */
   page: number;
   pageSize: number;
@@ -58,14 +56,19 @@ export function Pagination({ page, pageSize, total, onChange, label = 'Pages', c
   onChange: (page: number) => void;
   label?: string;
   className?: string;
-}) {
+};
+/**
+ * Numbered pages under a table: where this page sits ("51–100 of 1,234"), Previous / Next and the page
+ * numbers around the current one. Shows nothing when everything fits on one page.
+ */
+export function Pagination({ page, pageSize, total, onChange, label = 'Pages', className, ...rest }: PaginationOwn & RootProps<'nav', PaginationOwn>) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (pages <= 1) return null;
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(total, page * pageSize);
   const fmt = (n: number) => n.toLocaleString('en-US');
   return (
-    <nav aria-label={label} className={cx('pager', className)}>
+    <nav {...rest} aria-label={label} className={cx('pager', className)}>
       <span className="pager-range">{fmt(first)}–{fmt(last)} of {fmt(total)}</span>
       <span className="pager-pages">
         <button type="button" className="pager-btn" aria-label="Previous page" disabled={page <= 1} onClick={() => onChange(page - 1)}><IChevronLeft size={14} /></button>

@@ -10,6 +10,7 @@ import { Empty } from './feedback.js';
 import { SearchInput } from './form.js';
 import { Popover, PopoverAnchor, PopoverSeparator } from './Popover.js';
 import { SegmentedControl, type SegmentOption } from './SegmentedControl.js';
+import type { RootProps } from '../internal/props.js';
 
 // ---------- layout ----------
 
@@ -380,11 +381,10 @@ export function filterChips<K extends string>(
 }
 
 /** The empty state for a filtered list with no results, with a Clear filters button. */
-export function FilterEmpty({ title = 'Nothing matches these filters', onClear, children, clearLabel = 'Clear filters' }: {
-  title?: ReactNode; onClear: () => void; children?: ReactNode; clearLabel?: string;
-}) {
+type FilterEmptyOwn = { title?: ReactNode; onClear: () => void; children?: ReactNode; clearLabel?: string };
+export function FilterEmpty({ title = 'Nothing matches these filters', onClear, children, clearLabel = 'Clear filters', ...rest }: FilterEmptyOwn & RootProps<'div', FilterEmptyOwn>) {
   return (
-    <Empty icon={<IFunnel size={18} />} title={title} action={<Button variant="secondary" size="sm" onClick={onClear}>{clearLabel}</Button>}>
+    <Empty {...rest} icon={<IFunnel size={18} />} title={title} action={<Button variant="secondary" size="sm" onClick={onClear}>{clearLabel}</Button>}>
       {children ?? 'Remove a filter or widen the range to see more.'}
     </Empty>
   );

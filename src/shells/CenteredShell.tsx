@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { Card } from '../components/display.js';
 import { Spinner } from '../components/feedback.js';
 import { cx } from '../provider.js';
+import type { RootProps } from '../internal/props.js';
 
-/** Centered single-column layout for sign-in style flows: brand on top, cards in the middle, a footer line. */
-export function CenteredShell({ brand, tools, top, footer, children }: {
+type CenteredShellOwn = {
   brand: ReactNode;
   /** Right side of the brand row (e.g. <ThemeToggle compact />). Empty by default. */
   tools?: ReactNode;
@@ -12,9 +12,11 @@ export function CenteredShell({ brand, tools, top, footer, children }: {
   top?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
-}) {
+};
+/** Centered single-column layout for sign-in style flows: brand on top, cards in the middle, a footer line. */
+export function CenteredShell({ brand, tools, top, footer, children, className, ...rest }: CenteredShellOwn & RootProps<'div', CenteredShellOwn>) {
   return (
-    <div className="auth">
+    <div {...rest} className={cx('auth', className)}>
       <div className="centered-top">
         {brand}
         {tools && <span className="centered-tools">{tools}</span>}
@@ -38,10 +40,11 @@ export function AuthCard({ wide, center, className, children }: { wide?: boolean
   );
 }
 
+type FullPageLoaderOwn = { label?: string };
 /** Whole-page loading state. */
-export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
+export function FullPageLoader({ label = 'Loading…', className, ...rest }: FullPageLoaderOwn & RootProps<'div', FullPageLoaderOwn>) {
   return (
-    <div className="auth justify-center" aria-busy="true">
+    <div {...rest} className={cx('auth justify-center', className)} aria-busy="true">
       <span className="loading-line">
         <Spinner label="Loading" /> {label}
       </span>
@@ -49,10 +52,11 @@ export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   );
 }
 
+type CardLoaderOwn = { label?: string };
 /** Card-sized loading placeholder that keeps the layout stable. */
-export function CardLoader({ label = 'Loading…' }: { label?: string }) {
+export function CardLoader({ label = 'Loading…', className, ...rest }: CardLoaderOwn & RootProps<'div', CardLoaderOwn>) {
   return (
-    <div className="auth-card card-loader" aria-busy="true">
+    <div {...rest} className={cx('auth-card card-loader', className)} aria-busy="true">
       <span className="loading-line"><Spinner label={label} />{label}</span>
     </div>
   );

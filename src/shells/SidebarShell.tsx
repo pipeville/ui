@@ -5,7 +5,8 @@ import { Menu } from '../components/Menu.js';
 import { IChevronDown, IChevronUpDown, IMenu, ISearch, IX } from '../icons.js';
 import { isMac } from '../internal/platform.js';
 import { useStoredFlag } from '../internal/storage.js';
-import { UILink } from '../provider.js';
+import { cx, UILink } from '../provider.js';
+import type { RootProps } from '../internal/props.js';
 
 
 /**
@@ -14,7 +15,7 @@ import { UILink } from '../provider.js';
  * `wide`: the docs variant, a wider sidebar with denser entries for long, grouped navigation.
  * `layout="top-side"`: a top bar across the full width (brand on the left, `topBar` on the right) with the sidebar below it.
  */
-export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, layout = 'side', topBar, children }: {
+export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', wide, layout = 'side', topBar, className, children }: {
   brand: ReactNode;
   /** Sidebar navigation: NavItem / NavLabel elements. */
   nav: ReactNode;
@@ -36,6 +37,8 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
   layout?: 'side' | 'top-side';
   /** Right side of the top bar in the `top-side` layout (search, account, actions). */
   topBar?: ReactNode;
+  /** Extra classes on the shell's root. */
+  className?: string;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -76,7 +79,7 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
   );
   if (top) {
     return (
-      <div className={`admin admin-top${wide ? ' admin-wide' : ''}`}>
+      <div className={cx('admin admin-top', wide && 'admin-wide', className)}>
         <header className="admin-topbar">
           <span className="admin-topbar-menu">{menuButton}</span>
           {brand}
@@ -90,7 +93,7 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
     );
   }
   return (
-    <div className={`admin${wide ? ' admin-wide' : ''}`}>
+    <div className={cx('admin', wide && 'admin-wide', className)}>
       <div className="mobile-bar">
         {menuButton}
         {brand}
@@ -105,33 +108,35 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel =
  * Sidebar entry: a link when `href` is set, otherwise a button. `count` shows at the right (`--nav-count-*` tokens style it);
  * `disabled` keeps it in place but inert (aria-disabled, `--nav-disabled-opacity`).
  */
-export function NavItem({ href, icon, count, active, disabled, onClick, children }: {
-  href?: string; icon?: ReactNode; count?: ReactNode; active?: boolean;
+export function NavItem({ href, icon, count, active, disabled, onClick, className, children }: {
+  href?: string; icon?: ReactNode; count?: ReactNode; active?: boolean; className?: string;
   /** Shown but not usable: no link, no click, dimmed. */
   disabled?: boolean;
   onClick?: () => void; children: ReactNode;
 }) {
   const inner = <>{icon}{children}{count !== undefined && count !== null && <span className="n">{count}</span>}</>;
-  if (disabled) return href ? <span className="nav" aria-disabled="true">{inner}</span> : <button type="button" className="nav" aria-disabled="true" disabled>{inner}</button>;
+  if (disabled) return href ? <span className={cx('nav', className)} aria-disabled="true">{inner}</span> : <button type="button" className={cx('nav', className)} aria-disabled="true" disabled>{inner}</button>;
   return href
-    ? <UILink className="nav" href={href} onClick={onClick} aria-current={active ? 'page' : undefined}>{inner}</UILink>
-    : <button type="button" className="nav" onClick={onClick}>{inner}</button>;
+    ? <UILink className={cx('nav', className)} href={href} onClick={onClick} aria-current={active ? 'page' : undefined}>{inner}</UILink>
+    : <button type="button" className={cx('nav', className)} onClick={onClick}>{inner}</button>;
 }
 
-export const NavLabel = ({ children }: { children: ReactNode }) => <div className="nav-label">{children}</div>;
+type NavLabelOwn = { children: ReactNode };
+export const NavLabel = ({ children, className, ...rest }: NavLabelOwn & RootProps<'div', NavLabelOwn>) => <div {...rest} className={cx('nav-label', className)}>{children}</div>;
 
 /**
  * A labelled group of NavItems. `collapsible` turns the label into a toggle (aria-expanded) that folds the group; the
  * open state is remembered per browser under `storageKey` (default: the label, when it is a string). Without
  * `collapsible` it is a NavLabel followed by its items.
  */
-export function NavGroup({ label, collapsible, defaultOpen = true, storageKey, children }: {
+export function NavGroup({ label, collapsible, defaultOpen = true, storageKey, className, children }: {
   label: ReactNode;
   collapsible?: boolean;
   /** Open on first visit. Default true. */
   defaultOpen?: boolean;
   /** localStorage key for the remembered state; pass `false` to not remember. */
   storageKey?: string | false;
+  className?: string;
   children: ReactNode;
 }) {
   const key = storageKey === false ? undefined : `pv-nav-group:${storageKey ?? (typeof label === 'string' ? label : '')}`;
@@ -140,9 +145,9 @@ export function NavGroup({ label, collapsible, defaultOpen = true, storageKey, c
   const open = collapsible ? stored : true;
   const id = useId();
   const toggle = () => setOpen(!open);
-  if (!collapsible) return <div className="nav-group"><div className="nav-label">{label}</div>{children}</div>;
+  if (!collapsible) return <div className={cx('nav-group', className)}><div className="nav-label">{label}</div>{children}</div>;
   return (
-    <div className="nav-group" data-state={open ? 'open' : 'closed'}>
+    <div className={cx('nav-group', className)} data-state={open ? 'open' : 'closed'}>
       <button type="button" className="nav-label nav-group-toggle" aria-expanded={open} aria-controls={id} onClick={toggle}>
         <span className="nav-group-label">{label}</span>
         <IChevronDown size={12} className="nav-group-chevron" aria-hidden />
@@ -170,15 +175,15 @@ export function SidebarUser({ initials, name, meta, actions }: { initials: strin
  * Signed-in user block for the sidebar footer that opens a menu upwards (account links, sign out, MenuThemeSwitch…).
  * Use it as the whole `footer` of SidebarShell.
  */
-export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', down, children }: {
-  initials: string; name: ReactNode; meta?: ReactNode; label?: string;
+export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', down, className, children }: {
+  initials: string; name: ReactNode; meta?: ReactNode; label?: string; className?: string;
   /** Open the menu downwards: for the block at the top of a SettingsNav rather than a sidebar footer. */
   down?: boolean;
   children: ReactNode;
 }) {
   return (
     <Menu
-      className="side-user"
+      className={cx('side-user', className)}
       placement={down ? 'bottom-stretch' : 'top-stretch'}
       label={label}
       trigger={(open) => (
