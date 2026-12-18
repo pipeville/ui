@@ -442,7 +442,7 @@ export const PAGES: DocPage[] = [
       { id: 'overlay/ActionMenuExample', title: 'ActionMenu', description: 'A ⋯ button with row actions, for the end of a table row. Clicks inside it don’t reach a clickable row.' },
     ],
     props: [
-      { name: 'UserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Heading of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", 'Accessible name of the button.'], children] },
+      { name: 'UserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Heading of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", 'Start of the button’s accessible name; the initials follow ("Account menu: ML").'], children] },
       { name: 'AppSwitcher', rows: [['current', 'string', '—', 'The id of your app.'], ['apps', 'PipevilleApp[]', 'UIProvider apps', ''], ['external', 'PipevilleApp[]', 'the external entries of apps', 'Last in the grid, open in a new tab. [] leaves them out.'], ['label', 'string', "'Apps'", 'The button’s text.']] },
       { name: 'SidebarUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Muted line under the name, e.g. the email.'], ['down', 'boolean', 'false', 'Opens downwards: the account block at the top of a SettingsNav.'], ['label', 'string', "'Account menu'", ''], children] },
       { name: 'Menu', rows: [

@@ -551,7 +551,7 @@ describe('centered and top bar shells', () => {
     </TopBar>}>body</TopBarShell>);
     expect(screen.getByRole('banner').textContent).toContain('Pipeville');
     expect(screen.getByRole('main').className).toBe('pv-acct-main');
-    const trigger = screen.getByRole('button', { name: 'Account menu' });
+    const trigger = screen.getByRole('button', { name: 'Account menu: MN' });
     trigger.focus();
     await userEvent.keyboard('{Enter}');
     const item = await screen.findByRole('menuitem', { name: 'Sign out' });

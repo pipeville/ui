@@ -219,7 +219,7 @@ function Blueprint() {
         <Stack gap={12}>
           <Row gap={8} justify="between"><Stack gap={2}><Eyebrow>Rev. C · sheet 3/7</Eyebrow><Heading size="sm">Deploy queue</Heading></Stack><StatusDot tone="ok" live label="Runner online" /></Row>
           <Board label="Deploy queue" columns={[{ id: 'queued', title: 'Queued' }, { id: 'building', title: 'Build' }, { id: 'live', title: 'Live' }]}
-            items={jobs} getId={(j) => j.id} getColumn={(j) => j.col} getLabel={(j) => j.name}
+            items={jobs} getId={(j) => j.id} getColumn={(j) => j.col} getLabel={(j) => `${j.name} #${j.rev}`}
             onMove={(j, to) => setJobs((all) => all.map((x) => (x.id === j.id ? { ...x, col: to } : x)))}
             renderItem={(j) => <Stack gap={2}><Text size="xs" weight="semibold">{j.name}</Text><Text size="xs" tone="muted">#{j.rev}</Text></Stack>} />
         </Stack>

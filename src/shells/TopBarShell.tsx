@@ -41,7 +41,8 @@ export function UserMenu({ initials, name, email, label = 'Account menu', classN
       label={label}
       header={(name || email) && <><b>{name}</b>{email}</>}
       trigger={(open) => (
-        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
+        // The visible initials stay part of the button's name (speech input users say what they see).
+        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`${label}: ${initials}`}>
           <Avatar initials={initials} dark />
         </button>
       )}
