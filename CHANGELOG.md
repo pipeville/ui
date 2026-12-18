@@ -1,5 +1,91 @@
 # @pipeville/ui
 
+## 0.15.0
+
+### Minor Changes
+
+- d3d371e: **Visual change:** none
+  **Action needed:** only if your app's markup or CSS uses the kit's class names directly. Rename them with the `pv-` prefix (`card` → `pv-card`, `row` → `pv-row`, `mono` → `pv-mono`, …), or import `@pipeville/ui/legacy-classes.css` after `styles.css` while you migrate. CSS that overrides a kit class (`.card { … }`) must use the new name; better, use the component tokens.
+
+  Every class the kit renders and styles now starts with `pv-`. The old names were generic (`.in`, `.panel`, `.side`, `.row`), so an app's own rule for `.row` restyled the kit's rows, and the kit's `.row` styled the app's. The full list of renamed classes is in `scripts/legacy-classes.json`.
+
+  `legacy-classes.css` repeats the kit's rules under the old names. It is opt-in, deprecated, and will be removed in a later minor.
+
+- d3d371e: **Visual change:** none
+  **Action needed:** only for TypeScript users of the renamed names below. Nothing breaks at runtime.
+
+  Clearer names, and the sign-in service is no longer hard-coded:
+
+  - **Component tokens are grouped by component.** `defineTheme({ components })` now types `--icon-btn-*` as `'icon-btn': { size, radius, fg, 'hover-bg', … }` (it was `icon: { 'btn-size', … }`), and the same for `section-head` and `admin-topbar`. The CSS variables are the same, so an old theme still works; TypeScript now asks for the new shape. The new `ComponentTokenGroups` type lists every component and its tokens.
+  - **Light and dark helpers are named for what they do.** `src/theme.ts` is now `color-scheme.ts`: `useColorScheme`, `getColorScheme`, `applyColorScheme` and `SchemePreference`. The old names (`useTheme`, `getTheme`, `applyTheme`, `Theme`) still work and are marked deprecated, so they no longer get confused with `defineTheme` themes.
+  - **UIProvider `identity`** names the sign-in service on AppSignIn, AppSignedOut, SignInButton and the "Signs in through …" line: `identity={{ name: 'Acme SSO', appId: 'sso', mark: <AcmeLogo /> }}`. The default is Pipeville ID, so Pipeville apps change nothing.
+
+- d3d371e: **Visual change:** none
+  **Action needed:** only if you call `usePopover()` for a panel that is not the kit's `Popover`: it no longer listens to the whole document itself, so close such a panel yourself (or render it in a `Popover`). Every kit Popover, and every suite app, is unaffected.
+
+  One way to do floating panels, all on Base UI:
+
+  - `Popover` closes itself through Base UI's dismissal (outside press, Escape, focus leaving), and reports it to the `usePopover()` that owns its anchor. `usePopover` no longer adds its own document `mousedown`/`keydown` listeners, so there is one dismissal system instead of two. A press or focus move onto the trigger isn't a dismissal, so toggling triggers keep working.
+  - New `Popover` prop `onOpenChange`, for a Popover whose state doesn't come from `usePopover`.
+  - `PopoverAnchor` hands its element to the Popover through context. The hidden marker is only used for a Popover inside an app's own `<div ref={anchor}>`.
+  - `DatePicker` and `DateRangePicker` open on Base UI Popover instead of a hand-written portal, positioning, scroll/resize listeners and Escape handler (about 70 fewer lines). The behaviour is the same: below the trigger or above it when there's no room, focus on the current day, focus back on the trigger after a pick or Escape, and Escape closes only the calendar inside a Dialog.
+
+- d3d371e: **Visual change:** none
+  **Action needed:** none (additive). Small type change: `TableHead` no longer declares `style` as its own prop. It now comes with the other root props, so it works the same way.
+
+  Every component now takes the props of its root element:
+
+  - **Leaf components with one root element** (Alert, Empty, Pill, Avatar, Chip, IconTile, Stat, Meter, BarList, Timeline, the headers, TabNav, Pagination, TopBar, and about 70 more) accept `className` (merged with the kit's own), `style` (merged), `id`, `data-*`, `aria-*`, event handlers and `ref`, all on that element. Components that already spread props (Stack, Card, Text, Button…) now also type `ref` (React 19 passes it as a prop).
+  - **Form controls** wrapped in a label (Switch, Checkbox, SearchInput) put `className` on the wrapper and everything else, `ref` included, on the input.
+  - **Composite components** (shells, menus, dialogs, Brand, AppSwitcher) accept `className`. Where the root element is not the obvious one, the docs comment says where it goes (Table: the table inside its frame; Bento: the grid; PageHeader: the header row; DigitsInput: the group).
+  - New `MenuItem` `disabled`.
+  - `test/root-props.test.tsx` checks the rule for every leaf component, so new components follow it.
+
+### Patch Changes
+
+- 5b13190: **Visual change:** none
+  **Action needed:** none (optional: give a Table of TreeRows the new `tree` prop)
+
+  Accessibility fixes found by the new test suite (axe on every docs example, jsx-a11y lint):
+
+  - `Table` takes `tree`: role `treegrid`, so TreeRows' `aria-level` and `aria-expanded` are valid. Without it
+    the rows keep working as before.
+  - `DigitsInput`: `aria-invalid` moves from the group to each digit box (a group can't be invalid). The
+    red-border selector follows (`.digits .dg[aria-invalid='true']`); the group carries `data-invalid` for themes.
+  - `Meter` with a `label` and no value is an image named "<label>: no reading" instead of a meter without a
+    value.
+  - `SkeletonRows` is a named `status` region (an `aria-label` needs a role).
+  - `TimelineDay` stays a list item (a presentational `<li>` broke the list for screen readers).
+  - `FilterTokens` no longer adds the same value twice when it is typed twice in one go.
+
+- 6a2be56: **Visual change:** a highlighted Stat in a `cards` StatGrid shows again (its background was lost, leaving the text invisible); links inside running text (`p`, `li`, `dd`, `blockquote` anchors without a class) get a soft underline (`--prose-link-decoration`, `--prose-link-underline`); calendar days from the neighbouring months are blank (`--cal-outside-visibility: visible` brings them back); a selected calendar day uses dark text in dark mode; filter chip labels are slightly darker.
+  **Action needed:** none
+
+  Accessibility fixes from the browser check (axe on every docs page, light and dark):
+
+  - Brand and AppBrand: visible words and the accessible name match (speech input).
+  - SidebarUserMenu: the button's name is "Account menu: <name> <email>" instead of hiding the visible name.
+  - Table and CodeBlock become a keyboard tab stop while their content overflows, so it can be scrolled without a mouse.
+
+- d3d371e: **Visual change:** none
+  **Action needed:** none
+
+  Fixes from the code review:
+
+  - `useFilters`: `set`, `remove`, `clear` and `load` now start from the filters in the store, not from the last render, so several changes in one handler all land (before, `set({ a }); set({ b })` lost `a`). The returned object keeps its identity while nothing changes.
+  - `useSearch`: `results` is the same array while the items and the query are unchanged, so memoized children no longer re-render on every render.
+  - `CopyButton`: the "Copied" timer is cleared when the button unmounts.
+  - `downloadCsv`: cells with a carriage return are quoted, and text starting with `=`, `+`, `-` or `@` gets a leading `'` so spreadsheets don't run it as a formula. New `csvCell` and `toCsv` helpers expose the same escaping.
+  - `localViewStore` ignores corrupted or hand-edited entries in localStorage instead of crashing the page.
+  - AppShell's ⌘K uses `useHotkey`; one internal helper now handles localStorage for the theme, NavGroup, Disclosure and saved views.
+
+  The JS size budget goes from 70 to 74 kB (gzip, summed per file): main was at 69.6 kB and the new internal helper modules add about 0.4 kB. Apps tree-shake, so what they ship barely changes.
+
+- d3d371e: **Visual change:** none
+  **Action needed:** none
+
+  The stylesheets are split into one file per component group (`src/styles/components/*.css`, `src/styles/shells/*.css`), formatted with Prettier and checked with stylelint (`npm run lint` runs both; `npm run format` fixes). `styles.css` imports them in the same order, so the cascade is unchanged. The token reference now shows colours in lower case, as the stylesheets write them.
+
 ## 0.14.0
 
 ### Minor Changes
