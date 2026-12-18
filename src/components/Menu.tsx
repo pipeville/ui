@@ -3,7 +3,7 @@ import { isValidElement, useRef, useState, type ReactElement, type ReactNode } f
 import { IMonitor, IMore, IMoon, ISun } from '../icons.js';
 import { IconButton } from './Button.js';
 import { cx, UILink } from '../provider.js';
-import { useTheme, type Theme } from '../theme.js';
+import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 
 type Placement = 'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start';
 const PLACE: Record<Placement, { side: 'top' | 'bottom'; align: 'start' | 'end'; stretch?: boolean }> = {
@@ -88,7 +88,7 @@ export const MenuSeparator = ({ className }: { className?: string }) => <Base.Se
 /** A small uppercase heading over a group of MenuItems ("Service", "Source"), or a quiet note in a Menu ("No saved views yet"). */
 export const MenuLabel = ({ className, children }: { className?: string; children: ReactNode }) => <div className={cx('menu-label', className)} role="presentation">{children}</div>;
 
-const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
+const THEMES: { value: SchemePreference; label: string; Icon: typeof ISun }[] = [
   { value: 'system', label: 'System', Icon: IMonitor },
   { value: 'light', label: 'Light', Icon: ISun },
   { value: 'dark', label: 'Dark', Icon: IMoon },
@@ -96,11 +96,11 @@ const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
 
 /** Theme row for a menu: a System / Light / Dark segmented switch. Picking one keeps the menu open. */
 export function MenuThemeSwitch({ label = 'Theme', className }: { label?: string; className?: string }) {
-  const [theme, setTheme] = useTheme();
+  const [theme, setTheme] = useColorScheme();
   return (
     <div className={cx('menu-theme', className)} data-part="theme">
       <span>{label}</span>
-      <Base.RadioGroup className="menu-theme-seg" aria-label={label} value={theme} onValueChange={(v: Theme) => setTheme(v)}>
+      <Base.RadioGroup className="menu-theme-seg" aria-label={label} value={theme} onValueChange={(v: SchemePreference) => setTheme(v)}>
         {THEMES.map(({ value, label: l, Icon }) => (
           <Base.RadioItem key={value} value={value} label={l} aria-label={`${l} theme`} title={l} nativeButton render={<button type="button" />}>
             <Icon size={14} />

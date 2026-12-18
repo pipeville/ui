@@ -17,9 +17,9 @@ const COMPONENT_PAGES = PAGES.filter((p) => !['Overview', 'Foundations'].include
 
 const QUICK = `import '@pipeville/ui/fonts.css';
 import '@pipeville/ui/styles.css';
-import { UIProvider, applyTheme, getTheme } from '@pipeville/ui';
+import { UIProvider, applyColorScheme, getColorScheme } from '@pipeville/ui';
 
-applyTheme(getTheme());
+applyColorScheme(getColorScheme());
 
 root.render(
   <UIProvider link={RouterLink} apps={myApps} errorMessage={toMessage}>

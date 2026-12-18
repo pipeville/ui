@@ -43,7 +43,10 @@ const BASE_GROUPS = [
   [/^--r-/, 'Radii'], [/^--shadow-/, 'Shadows'], [/^--(chart|ramp|series)-/, 'Data'],
 ];
 const baseGroup = (name) => BASE_GROUPS.find(([re]) => re.test(name))?.[1] ?? 'Colours';
-const componentGroup = (name) => name.slice(2).split('-')[0];
+// A component's tokens share its prefix, usually one word (--btn-*, --card-*). These components have two-word
+// names; without the list, --icon-btn-radius would be filed under an "icon" component as "btn-radius".
+const COMPOUND = ['icon-btn', 'section-head', 'admin-topbar'];
+const componentGroup = (name) => COMPOUND.find((c) => name.startsWith(`--${c}-`)) ?? name.slice(2).split('-')[0];
 
 const tokens = new Map();
 const add = (t) => { if (!tokens.has(t.name)) tokens.set(t.name, t); };
@@ -71,6 +74,14 @@ for (const file of files) {
     if (!rest.length || tokens.get(name)?.value !== undefined || tokens.get(name)?.light !== undefined) continue;
     add({ name, tier: 'component', group: componentGroup(name), fallback: rest.join(', ') });
   }
+}
+
+/** One line per component: its prefix and the rest of each of its token names. */
+function groups() {
+  const by = new Map();
+  for (const t of list) if (t.tier === 'component') by.set(t.group, [...(by.get(t.group) ?? []), t.name.slice(t.group.length + 3)]);
+  const key = (g) => (/^[a-z][a-z0-9]*$/.test(g) ? g : `'${g}'`);
+  return [...by].map(([g, parts]) => `  ${key(g)}: ${parts.map((p) => `'${p}'`).join(' | ')};`).join('\n');
 }
 
 const list = [...tokens.values()].sort((a, b) => (a.tier === b.tier ? 0 : a.tier === 'base' ? -1 : 1));
@@ -103,6 +114,11 @@ ${list.filter((t) => t.tier === 'component').map((t) => `  | '${t.name}'`).join(
 
 /** Every token the kit reads. */
 export type TokenName = BaseTokenName | ComponentTokenName;
+
+/** Component tokens by component: the part of each name after the component's prefix (defineTheme \`components\`). */
+export interface ComponentTokenGroups {
+${groups()}
+}
 
 export const TOKENS: readonly TokenInfo[] = ${JSON.stringify(list, null, 1).replace(/\n\s*/g, ' ').replace(/\}, \{/g, '},\n  {').replace(/^\[ /, '[\n  ').replace(/ \]$/, ',\n]')};
 `;

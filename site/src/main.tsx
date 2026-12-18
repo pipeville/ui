@@ -4,10 +4,10 @@ import '@pipeville/ui/fonts.css';
 import '@pipeville/ui/styles.css';
 import './views/views.css';
 import './site.css';
-import { applyTheme, getTheme } from '@pipeville/ui';
+import { applyColorScheme, getColorScheme } from '@pipeville/ui';
 import { App } from './App';
 
-applyTheme(getTheme());
+applyColorScheme(getColorScheme());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -4,9 +4,9 @@ import { Link } from '../router';
 const MAIN = `// main.tsx
 import '@pipeville/ui/fonts.css';   // Inter + IBM Plex Mono (skip if the app ships its own)
 import '@pipeville/ui/styles.css';  // tokens, base, components, shells
-import { applyTheme, getTheme } from '@pipeville/ui';
+import { applyColorScheme, getColorScheme } from '@pipeville/ui';
 
-applyTheme(getTheme()); // before the first render: no flash of the wrong theme`;
+applyColorScheme(getColorScheme()); // before the first render: no flash of the wrong scheme`;
 
 const APP = `// App.tsx
 import { UIProvider } from '@pipeville/ui';

@@ -6,7 +6,7 @@ import { appThemeCss, firstFontFamily, themeId, type ColorScheme, type Pipeville
 export { TOKENS } from './tokens.generated.js';
 export {
   defineTheme, themeId, appThemeCss,
-  type TokenInfo, type TokenName, type BaseTokenName, type ComponentTokenName, type TokenValue, type ComponentTokens, type ColorScheme,
+  type TokenInfo, type TokenName, type BaseTokenName, type ComponentTokenName, type ComponentTokenGroups, type TokenValue, type ComponentTokens, type ColorScheme,
   type ThemeTokens, type ThemeDefinition, type PipevilleTheme,
 } from './theme-core.js';
 

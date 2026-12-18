@@ -138,6 +138,18 @@ describe('sign-in screens', () => {
     expect(document.title).toBe('Signed out · Pipeville ID');
   });
 
+  it('names and draws the sign-in service from UIProvider identity', () => {
+    const identity = { name: 'Acme SSO', appId: 'sso', mark: <svg data-testid="sso-mark" /> };
+    const { rerender } = render(<UIProvider app="crm" apps={suite} identity={identity}><AppSignIn signIn={signIn} /></UIProvider>);
+    expect(screen.getByRole('link', { name: 'Sign in with Acme SSO' })).toBeTruthy();
+    expect(screen.getByTestId('sso-mark')).toBeTruthy();
+    expect(screen.getByText('Signs in through Acme SSO')).toBeTruthy();
+    rerender(<UIProvider app="crm" apps={suite} identity={identity}><AppSignedOut signIn={signIn} error="unreachable" /></UIProvider>);
+    expect(screen.getByRole('heading', { name: "Couldn't reach Acme SSO" })).toBeTruthy();
+    rerender(<UIProvider app="sso" brand={{ name: 'Acme SSO' }} identity={identity}><AppSignedOut signIn={signIn} /></UIProvider>);
+    expect(screen.queryByText('Signs in through Acme SSO')).toBeNull();
+  });
+
   it('AppNotFound links home; an outside brand gets its own wordmark', () => {
     render(<UIProvider app="summit" brand={{ name: 'Summit', suite: null, mark: <svg data-testid="mark" /> }}><AppNotFound home="/start" /></UIProvider>);
     expect(screen.getByRole('link', { name: 'Go to the start page' }).getAttribute('href')).toBe('/start');

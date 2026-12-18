@@ -601,6 +601,71 @@ export type ComponentTokenName =
 /** Every token the kit reads. */
 export type TokenName = BaseTokenName | ComponentTokenName;
 
+/** Component tokens by component: the part of each name after the component's prefix (defineTheme `components`). */
+export interface ComponentTokenGroups {
+  control: 'height' | 'height-md' | 'height-sm' | 'height-xs' | 'pad-sm' | 'pad-xs' | 'radius' | 'size-sm';
+  label: 'gap' | 'font' | 'transform' | 'tracking' | 'size' | 'weight' | 'color';
+  field: 'error-size' | 'error-color';
+  input: 'pad-x' | 'ring-width' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'placeholder' | 'focus-border' | 'focus-ring' | 'invalid-border' | 'invalid-ring' | 'disabled-bg' | 'disabled-fg';
+  textarea: 'min-height' | 'pad-y';
+  check: 'size' | 'accent';
+  btn: 'pad-x' | 'gap' | 'disabled-opacity' | 'primary-hover-opacity' | 'secondary-pad-x' | 'danger-pad-x' | 'danger-fg' | 'danger-hover-opacity' | 'height' | 'radius' | 'size' | 'weight' | 'font' | 'transform' | 'tracking' | 'shadow' | 'border-width' | 'primary-border' | 'primary-bg' | 'primary-fg' | 'secondary-border' | 'secondary-bg' | 'secondary-fg' | 'secondary-hover-bg' | 'secondary-hover-border' | 'danger-bg' | 'destructive-fg' | 'destructive-border' | 'destructive-hover-bg' | 'ghost-fg' | 'ghost-size' | 'ghost-hover-fg' | 'link-fg' | 'link-hover-fg';
+  'icon-btn': 'size' | 'radius' | 'fg' | 'hover-bg' | 'hover-fg';
+  chip: 'pad' | 'font' | 'size' | 'fg' | 'bg' | 'border' | 'radius';
+  pill: 'pad' | 'size' | 'weight' | 'radius' | 'ok-fg' | 'ok-bg' | 'admin-fg' | 'admin-bg' | 'off-fg' | 'off-bg' | 'warn-fg' | 'warn-bg' | 'bad-fg' | 'bad-bg' | 'info-fg' | 'info-bg';
+  avatar: 'size' | 'size-lg' | 'size-sm' | 'radius' | 'bg' | 'fg' | 'dark-bg' | 'dark-fg';
+  card: 'pad-x' | 'pad-x-lg' | 'head-pad-y' | 'head-pad-y-lg' | 'row-pad-y' | 'row-pad-y-lg' | 'row-gap' | 'bg' | 'border-width' | 'border' | 'radius' | 'shadow' | 'radius-lg' | 'divider' | 'title-size' | 'title-weight' | 'title-size-lg' | 'foot-bg';
+  kv: 'key-width' | 'key-color';
+  panel: 'pad' | 'bg' | 'border' | 'radius';
+  empty: 'pad' | 'icon-size' | 'color' | 'icon-bg' | 'sm-pad' | 'lg-pad' | 'lg-icon-size';
+  seg: 'pad' | 'gap' | 'radius' | 'item-pad' | 'item-radius' | 'bg' | 'size' | 'item-color' | 'selected-bg' | 'selected-shadow' | 'selected-weight' | 'selected-color' | 'count-color' | 'sm-pad' | 'sm-radius' | 'sm-size' | 'sm-item-pad' | 'sm-item-radius';
+  switch: 'width' | 'height' | 'thumb' | 'inset' | 'thumb-bg' | 'track-bg' | 'on-bg' | 'thumb-on-bg' | 'focus';
+  table: 'row-pad' | 'gap' | 'head-pad-y' | 'stripe-bg' | 'striped-bg' | 'border' | 'radius' | 'bg' | 'divider' | 'size' | 'head-bg' | 'head-size' | 'head-fg' | 'dim-fg' | 'dim-bg' | 'row-hover-bg';
+  dialog: 'backdrop' | 'offset' | 'edge' | 'width' | 'width-wide' | 'max-height' | 'pad-x' | 'head-pad-top' | 'head-gap' | 'body-pad-y' | 'body-gap' | 'foot-pad-top' | 'foot-pad-bottom' | 'foot-gap' | 'title-size' | 'enter' | 'backdrop-enter' | 'desc-color' | 'bg' | 'border' | 'radius' | 'shadow' | 'title-weight';
+  toast: 'offset' | 'gap' | 'err-fg' | 'pad' | 'enter' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow' | 'swipe-movement-y' | 'err-bg';
+  chart: 'bar-radius' | 'bar-gap' | 'line-width' | 'fill-top' | 'fill-bottom' | 'fill-stack' | 'stack-gap' | 'legend-gap' | 'tick' | 'tip-border' | 'tip-radius' | 'tip-bg' | 'tip-shadow' | 'empty' | 'gap-color';
+  pie: 'legend-width';
+  swatch: 'size' | 'radius';
+  meter: 'height' | 'sm-height' | 'radius' | 'track' | 'fill' | 'ok' | 'warn' | 'bad' | 'off' | 'stat-value-size';
+  barlist: 'row-height' | 'pad-x' | 'bar-inset' | 'gap' | 'value-width' | 'bar-radius' | 'bar' | 'bar-neutral' | 'bar-hover' | 'bar-neutral-hover';
+  stacked: 'height' | 'gap' | 'radius';
+  heat: 'cell-height' | 'gap' | 'label-width' | 'radius' | 'empty';
+  tl: 'pad' | 'compact-pad' | 'gap' | 'marker-width' | 'dot-size' | 'divider' | 'dot' | 'rail';
+  json: 'key-width' | 'row-pad' | 'indent' | 'raw-max-height' | 'divider' | 'key' | 'guide' | 'raw-bg';
+  tree: 'indent' | 'child-bg';
+  popover: 'width' | 'form-width' | 'pad' | 'form-pad' | 'form-gap' | 'item-pad' | 'border' | 'bg' | 'radius' | 'shadow' | 'item-radius' | 'item-size' | 'item-hover-bg' | 'sep-color';
+  tooltip: 'pad' | 'max-width' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow';
+  fbar: 'gap' | 'search-width' | 'pad' | 'bg' | 'radius';
+  ftrig: 'pad-x' | 'gap' | 'value-max' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'hover-border' | 'hover-fg' | 'open-bg' | 'set-bg' | 'set-border' | 'set-fg' | 'label-weight' | 'value-weight' | 'count-bg' | 'count-fg';
+  fpanel: 'width' | 'list-height' | 'cal-pad';
+  fchip: 'height' | 'pad' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'label-fg' | 'label-opacity';
+  auth: 'card-width' | 'card-width-wide' | 'card-pad' | 'card-gap' | 'title-size' | 'bg' | 'card-bg' | 'card-border' | 'card-radius' | 'card-shadow' | 'title-weight';
+  topbar: 'pad' | 'bg' | 'border';
+  page: 'width' | 'width-wide' | 'pad' | 'gap' | 'title-size' | 'title-font' | 'title-weight' | 'sub-color';
+  settings: 'nav-width' | 'gap';
+  side: 'width' | 'width-wide' | 'pad' | 'gap' | 'bg' | 'border';
+  nav: 'height' | 'height-dense' | 'pad-x' | 'active-bar-width' | 'active-bar-inset-y' | 'active-bar-x' | 'active-bar-radius' | 'count-pad' | 'disabled-opacity' | 'radius' | 'size' | 'fg' | 'hover-bg' | 'hover-fg' | 'active-bg' | 'active-ring' | 'active-fg' | 'active-weight' | 'count-fg' | 'count-bg' | 'count-radius' | 'active-count-fg' | 'active-count-bg' | 'active-bar-color' | 'label-hover-color' | 'label-color';
+  'admin-topbar': 'height' | 'pad-x';
+  main: 'pad' | 'pad-mobile' | 'gap';
+  menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color';
+  hint: 'size' | 'color';
+  select: 'arrow-color';
+  alert: 'radius' | 'pad';
+  info: 'soft' | 'border' | '';
+  'section-head': 'pad' | 'divider' | 'bare-pad' | 'bare-divider';
+  focus: 'width' | 'color' | 'offset';
+  eyebrow: 'font' | 'size' | 'color' | 'transform' | 'tracking' | 'weight';
+  stat: 'cols' | 'label-font' | 'label-transform' | 'label-tracking' | 'label-size' | 'label-color' | 'value-font' | 'value-weight' | 'value-tracking' | 'value-color' | 'highlight-bg' | 'highlight-radius' | 'highlight-fg' | 'highlight-muted';
+  stats: 'bg' | 'border-width' | 'border' | 'radius' | 'shadow';
+  font: 'display';
+  heading: 'font' | 'weight' | 'style' | 'tracking' | 'transform' | 'leading' | 'color' | 'xl-size' | 'lg-size' | 'md-size' | 'sm-size' | 'xs-size';
+  cal: 'preset-width' | 'month-gap' | 'gap' | 'cell' | 'weekday-color' | 'range-bg' | 'radius' | 'day-color' | 'outside-color' | 'outside-visibility' | 'day-hover-bg' | 'range-fg' | 'today-color' | 'selected-bg' | 'selected-fg';
+  board: 'col-width' | 'col-bg' | 'col-border' | 'col-radius' | 'col-over-bg' | 'col-over-border' | 'card-gap' | 'card-bg' | 'card-border' | 'card-radius' | 'card-shadow' | 'card-lift-shadow' | 'card-lift-rotate' | 'col-width-narrow';
+  ftoggle: 'radius' | 'on-bg' | 'on-fg';
+  fadd: 'border-style' | 'fg';
+  app: 'bg';
+}
+
 export const TOKENS: readonly TokenInfo[] = [
   { "name": "--font-sans", "tier": "base", "group": "Type", "value": "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" },
   { "name": "--font-mono", "tier": "base", "group": "Type", "value": "'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" },
@@ -698,7 +763,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--btn-danger-pad-x", "tier": "component", "group": "btn", "value": "14px" },
   { "name": "--btn-danger-fg", "tier": "component", "group": "btn", "value": "#fff" },
   { "name": "--btn-danger-hover-opacity", "tier": "component", "group": "btn", "value": "0.9" },
-  { "name": "--icon-btn-size", "tier": "component", "group": "icon", "value": "28px" },
+  { "name": "--icon-btn-size", "tier": "component", "group": "icon-btn", "value": "28px" },
   { "name": "--chip-pad", "tier": "component", "group": "chip", "value": "1px 7px" },
   { "name": "--pill-pad", "tier": "component", "group": "pill", "value": "2px 9px" },
   { "name": "--avatar-size", "tier": "component", "group": "avatar", "value": "30px" },
@@ -825,8 +890,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--nav-active-bar-radius", "tier": "component", "group": "nav", "value": "2px" },
   { "name": "--nav-count-pad", "tier": "component", "group": "nav", "value": "0" },
   { "name": "--nav-disabled-opacity", "tier": "component", "group": "nav", "value": "0.45" },
-  { "name": "--admin-topbar-height", "tier": "component", "group": "admin", "value": "56px" },
-  { "name": "--admin-topbar-pad-x", "tier": "component", "group": "admin", "value": "20px" },
+  { "name": "--admin-topbar-height", "tier": "component", "group": "admin-topbar", "value": "56px" },
+  { "name": "--admin-topbar-pad-x", "tier": "component", "group": "admin-topbar", "value": "20px" },
   { "name": "--main-pad", "tier": "component", "group": "main", "value": "32px 40px 48px" },
   { "name": "--main-pad-mobile", "tier": "component", "group": "main", "value": "20px 16px 40px" },
   { "name": "--main-gap", "tier": "component", "group": "main", "value": "20px" },
@@ -887,10 +952,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--btn-ghost-hover-fg", "tier": "component", "group": "btn", "fallback": "var(--text)" },
   { "name": "--btn-link-fg", "tier": "component", "group": "btn", "fallback": "var(--accent)" },
   { "name": "--btn-link-hover-fg", "tier": "component", "group": "btn", "fallback": "var(--accent-hover)" },
-  { "name": "--icon-btn-radius", "tier": "component", "group": "icon", "fallback": "var(--r-sm)" },
-  { "name": "--icon-btn-fg", "tier": "component", "group": "icon", "fallback": "var(--muted)" },
-  { "name": "--icon-btn-hover-bg", "tier": "component", "group": "icon", "fallback": "var(--surface-3)" },
-  { "name": "--icon-btn-hover-fg", "tier": "component", "group": "icon", "fallback": "var(--text)" },
+  { "name": "--icon-btn-radius", "tier": "component", "group": "icon-btn", "fallback": "var(--r-sm)" },
+  { "name": "--icon-btn-fg", "tier": "component", "group": "icon-btn", "fallback": "var(--muted)" },
+  { "name": "--icon-btn-hover-bg", "tier": "component", "group": "icon-btn", "fallback": "var(--surface-3)" },
+  { "name": "--icon-btn-hover-fg", "tier": "component", "group": "icon-btn", "fallback": "var(--text)" },
   { "name": "--alert-radius", "tier": "component", "group": "alert", "fallback": "var(--r-md)" },
   { "name": "--alert-pad", "tier": "component", "group": "alert", "fallback": "10px 12px" },
   { "name": "--info-soft", "tier": "component", "group": "info", "fallback": "var(--accent-tint)" },
@@ -928,11 +993,11 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--card-radius", "tier": "component", "group": "card", "fallback": "var(--r-xl)" },
   { "name": "--card-shadow", "tier": "component", "group": "card", "fallback": "none" },
   { "name": "--card-radius-lg", "tier": "component", "group": "card", "fallback": "var(--r-2xl)" },
-  { "name": "--section-head-pad", "tier": "component", "group": "section", "fallback": "var(--card-head-pad-y) var(--card-pad-x)" },
-  { "name": "--section-head-divider", "tier": "component", "group": "section", "fallback": "var(--card-divider, var(--divider))" },
+  { "name": "--section-head-pad", "tier": "component", "group": "section-head", "fallback": "var(--card-head-pad-y) var(--card-pad-x)" },
+  { "name": "--section-head-divider", "tier": "component", "group": "section-head", "fallback": "var(--card-divider, var(--divider))" },
   { "name": "--card-divider", "tier": "component", "group": "card", "fallback": "var(--divider)" },
-  { "name": "--section-head-bare-pad", "tier": "component", "group": "section", "fallback": "0 0 10px" },
-  { "name": "--section-head-bare-divider", "tier": "component", "group": "section", "fallback": "0" },
+  { "name": "--section-head-bare-pad", "tier": "component", "group": "section-head", "fallback": "0 0 10px" },
+  { "name": "--section-head-bare-divider", "tier": "component", "group": "section-head", "fallback": "0" },
   { "name": "--card-title-size", "tier": "component", "group": "card", "fallback": "var(--text-base)" },
   { "name": "--card-title-weight", "tier": "component", "group": "card", "fallback": "var(--weight-semibold)" },
   { "name": "--card-title-size-lg", "tier": "component", "group": "card", "fallback": "var(--text-md)" },

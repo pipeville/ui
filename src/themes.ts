@@ -96,7 +96,7 @@ export const dusk: PipevilleTheme = defineTheme({
     label: { weight: '600' },
     input: { radius: 'var(--r-md)', border: ld('#E6E1F8', '#2E2850'), bg: ld('#FAF9FF', '#191530'), 'pad-x': '16px' },
     btn: { radius: '999px', 'pad-x': '18px', 'secondary-pad-x': '16px', 'danger-pad-x': '16px', 'secondary-border': 'transparent', 'secondary-bg': 'var(--surface-3)', 'secondary-hover-bg': 'var(--border-strong)', 'secondary-hover-border': 'transparent', weight: '600', 'danger-bg': ld('#C2441F', '#FF9E80'), 'danger-fg': ld('#FFFFFF', '#2A0F07') },
-    'icon': { 'btn-radius': '999px' },
+    'icon-btn': { radius: '999px' },
     chip: { radius: '999px', border: 'transparent', pad: '1px 9px' },
     card: { 'border-width': '0px', shadow: 'var(--shadow-card)', 'pad-x': '22px', 'pad-x-lg': '28px', 'head-pad-y': '18px', 'head-pad-y-lg': '22px', 'row-pad-y': '14px', 'foot-bg': 'var(--surface-2)' },
     stats: { 'border-width': '0px' },

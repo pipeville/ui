@@ -22,8 +22,8 @@ a board or charts don't install them.
 // main.tsx
 import '@pipeville/ui/fonts.css';   // Inter + IBM Plex Mono (optional if the app ships its own)
 import '@pipeville/ui/styles.css';  // tokens, base, components, shells
-import { applyTheme, getTheme } from '@pipeville/ui';
-applyTheme(getTheme());
+import { applyColorScheme, getColorScheme } from '@pipeville/ui';
+applyColorScheme(getColorScheme());
 
 // App.tsx: hand the kit your router's link and error formatter. Includes the toast host.
 <UIProvider link={Link} errorMessage={errorMessage}>…</UIProvider>

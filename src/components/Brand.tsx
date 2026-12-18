@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { PipevilleApp } from '../apps.js';
 import { IMonitor, IMoon, ISun, Logo } from '../icons.js';
 import { cx, UILink } from '../provider.js';
-import { useTheme, type Theme } from '../theme.js';
+import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 import type { RootProps } from '../internal/props.js';
 
 /**
@@ -91,10 +91,10 @@ export function AppBrand({ app, href, className }: { app: PipevilleApp; href?: s
 }
 
 type ThemeToggleOwn = { compact?: boolean };
-/** Standalone icon button that cycles system → light → dark and remembers the choice (see theme.ts). */
+/** Standalone icon button that cycles system → light → dark and remembers the choice (see color-scheme.ts). */
 export function ThemeToggle({ compact, className, ...rest }: ThemeToggleOwn & RootProps<'button', ThemeToggleOwn>) {
-  const [t, setTheme] = useTheme();
-  const next: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
+  const [t, setTheme] = useColorScheme();
+  const next: Record<SchemePreference, SchemePreference> = { system: 'light', light: 'dark', dark: 'system' };
   const label = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' }[t];
   const Icon = t === 'light' ? ISun : t === 'dark' ? IMoon : IMonitor;
   const cycle = () => setTheme(next[t]);
