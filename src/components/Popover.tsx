@@ -1,17 +1,27 @@
 import { Popover as Base } from '@base-ui/react/popover';
-import { useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { closerFor } from '../internal/popover-registry.js';
 import { cx } from '../provider.js';
+
+/** The element a Popover positions against and treats as "inside" (set by PopoverAnchor). */
+const AnchorContext = createContext<HTMLElement | null>(null);
 
 /**
  * A floating panel under a trigger, for content a Menu can't hold: forms, pickers, custom items.
- * Pair it with `usePopover()`: wrap the trigger and the Popover in a PopoverAnchor given `anchor`, toggle with `setOpen`. Outside clicks and Escape close it. Give `onSubmit` to make the
- * panel a padded form (inputs and buttons in a column); `padded` gives a plain panel the same layout.
- * Positioned by Base UI against its parent element (the anchor): it flips above when there is no room below,
- * shifts to stay on screen, moves focus inside when it opens and gives it back when it closes. It renders
- * inside the anchor, so the anchor's outside-click check and your CSS selectors still see it.
+ * Pair it with `usePopover()`: wrap the trigger and the Popover in a PopoverAnchor given `anchor`, toggle with
+ * `setOpen`. Give `onSubmit` to make the panel a padded form (inputs and buttons in a column); `padded` gives a
+ * plain panel the same layout.
+ *
+ * Base UI does the rest: it positions the panel against the anchor (flipping above when there is no room below,
+ * shifting to stay on screen), moves focus inside when it opens and gives it back when it closes, and reports
+ * dismissals (outside click, Escape, focus leaving), which close it through `usePopover` or `onOpenChange`.
+ * A press inside the anchor is not a dismissal, so the trigger's own toggle keeps working. It renders inside
+ * the anchor, so your CSS selectors still see it.
  */
-export function Popover({ open, align = 'start', onSubmit, padded, label, className, children }: {
+export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded, label, className, children }: {
   open: boolean;
+  /** Called with false when the person dismisses the panel. Not needed with usePopover, which closes it for you. */
+  onOpenChange?: (open: boolean) => void;
   /** start: left edges line up with the trigger. end: right edges do. */
   align?: 'start' | 'end';
   onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
@@ -21,18 +31,27 @@ export function Popover({ open, align = 'start', onSubmit, padded, label, classN
   className?: string;
   children: ReactNode;
 }) {
-  const [host, setHost] = useState<HTMLElement | null>(null);
+  // The anchor: the PopoverAnchor around it, else the element this Popover is rendered in (an app's own
+  // `<div ref={anchor}>`), found through a hidden marker.
+  const fromContext = useContext(AnchorContext);
+  const [parent, setParent] = useState<HTMLElement | null>(null);
+  const host = fromContext ?? parent;
   // Focus goes back to whatever had it when the panel opened (normally the trigger that was just clicked).
   const opener = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => { if (open) opener.current = document.activeElement as HTMLElement | null; }, [open]);
   const cls = cx('popover', (onSubmit || padded) && 'popover-form', className);
   return (
     <>
-      <span hidden data-pv="popover-marker" ref={(n) => setHost(n?.parentElement ?? null)} />
+      {!fromContext && <span hidden data-pv="popover-marker" ref={(n) => setParent(n?.parentElement ?? null)} />}
       {host && (
-        // usePopover owns open/close (outside click, Escape): let Base UI's dismiss events reach its listeners.
-        // Base UI positions, manages focus and wires ARIA.
-        <Base.Root open={open} modal={false} onOpenChange={(next, details) => { if (!next) details.allowPropagation(); }}>
+        <Base.Root open={open} modal={false}
+          onOpenChange={(next, details) => {
+            if (next) return;
+            // The trigger lives in the anchor, outside the popup: pressing it (or focus moving to it) is not a
+            // dismissal, its own click toggles the panel.
+            if ((details.reason === 'outside-press' || details.reason === 'focus-out') && insideAnchor(host, details.event)) return;
+            (onOpenChange ? () => onOpenChange(false) : closerFor(host))?.();
+          }}>
           <Base.Portal container={host}>
             <Base.Positioner className="popover-positioner" anchor={host} side="bottom" align={align} sideOffset={6} positionMethod="fixed">
               <Base.Popup className={cls} data-pv="popover" data-align={align} aria-label={label} finalFocus={opener}
@@ -47,12 +66,23 @@ export function Popover({ open, align = 'start', onSubmit, padded, label, classN
   );
 }
 
+/** Whether a dismissing press or focus move lands inside the anchor (the trigger and its neighbours). */
+function insideAnchor(host: HTMLElement, event: Event): boolean {
+  const to = event instanceof FocusEvent ? event.relatedTarget : event.target;
+  return to instanceof Node && host.contains(to);
+}
+
 /**
  * The wrapper a Popover positions against: holds its trigger and the Popover, and takes `anchor` from
- * `usePopover()` so clicks inside don't close it.
+ * `usePopover()` so the Popover can close itself and clicks inside don't count as outside.
  */
 export function PopoverAnchor({ anchor, className, children }: { anchor: (el: HTMLElement | null) => void; className?: string; children: ReactNode }) {
-  return <div ref={anchor} className={cx('relative', className)}>{children}</div>;
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  return (
+    <div ref={(n) => { setEl(n); anchor(n); }} className={cx('relative', className)}>
+      <AnchorContext.Provider value={el}>{children}</AnchorContext.Provider>
+    </div>
+  );
 }
 
 /** A row in a Popover list. `active` marks the current choice. */

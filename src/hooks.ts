@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from './components/Toast.js';
+import { registerAnchor } from './internal/popover-registry.js';
 import { useUI } from './provider.js';
 
 /**
@@ -34,23 +35,16 @@ export function useNow(ms = 10_000) {
   return now;
 }
 
-/** Open state for a popover; put `anchor` (a ref callback) on the element that holds the trigger and the popover. Outside clicks and Escape close it. */
+/**
+ * Open state for a Popover. Put `anchor` (a ref callback) on the element that holds the trigger and the
+ * Popover, usually a PopoverAnchor. The Popover closes itself through it on an outside click, Escape or focus
+ * leaving; clicks anywhere inside the anchor (the trigger included) don't count as outside.
+ */
 export function usePopover() {
   const [open, setOpen] = useState(false);
-  const [el, anchor] = useState<HTMLElement | null>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (el && !el.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open, el]);
+  const anchor = useCallback((el: HTMLElement | null) => {
+    if (el) registerAnchor(el, () => setOpen(false));
+  }, []);
   return { open, setOpen, anchor };
 }
 

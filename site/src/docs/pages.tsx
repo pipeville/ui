@@ -467,7 +467,7 @@ export const PAGES: DocPage[] = [
     ] },
 
   { slug: 'popover', title: 'Popover', group: 'Overlays', imports: ['Popover', 'PopoverAnchor', 'PopoverItem', 'PopoverSeparator', 'usePopover'],
-    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover, which closes it on outside click or Escape. Base UI positions it against its parent (the anchor): it flips above when there is no room below, stays on screen, takes focus when it opens and gives it back when it closes.',
+    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover; the Popover closes itself through it on an outside click, Escape or focus leaving (a press on the trigger is not outside). Base UI positions it against its parent (the anchor): it flips above when there is no room below, stays on screen, takes focus when it opens and gives it back when it closes.',
     examples: [
       { id: 'overlay/PopoverPicker', title: 'Picker', description: '`active` marks the current choice. Wrap the trigger and the Popover in a PopoverAnchor given `anchor`.' },
       { id: 'overlay/PopoverForm', title: 'Form', description: 'With `onSubmit` the panel is a padded form. `align="end"` lines it up with the trigger’s right edge.' },
@@ -475,6 +475,7 @@ export const PAGES: DocPage[] = [
     props: [
       { name: 'Popover', rows: [
         ['open', 'boolean', '—', 'Required. Renders nothing when false.'],
+        ['onOpenChange', '(open: boolean) => void', '—', 'Called with false on a dismissal. Only for a Popover whose state is not from usePopover.'],
         ['align', "'start' | 'end'", "'start'", 'Which edge lines up with the trigger.'],
         ['onSubmit', '(e: FormEvent) => void', '—', 'Makes the panel a <form>, 280px wide, in a padded column.'],
         ['padded', 'boolean', 'false', 'The same layout without a <form>, e.g. one input that applies on change.'],
@@ -488,7 +489,7 @@ export const PAGES: DocPage[] = [
       ] },
       { name: 'PopoverAnchor', rows: [['anchor', '(el: HTMLElement | null) => void', '—', 'Required. From usePopover().'], ['className', 'string', '—', ''], children] },
       { name: 'PopoverItem', rows: [['onClick', '() => void', '—', 'Required.'], ['active', 'boolean', 'false', 'The current choice.'], ['className', 'string', '—', ''], children] },
-      { name: 'usePopover()', rows: [['open', 'boolean', '', ''], ['setOpen', 'Dispatch<SetStateAction<boolean>>', '', ''], ['anchor', 'ref callback', '', 'Clicks outside this element close the popover.']] },
+      { name: 'usePopover()', rows: [['open', 'boolean', '', ''], ['setOpen', 'Dispatch<SetStateAction<boolean>>', '', ''], ['anchor', 'ref callback', '', 'On the PopoverAnchor (or the element around the trigger and the Popover). Presses inside it are not outside presses.']] },
     ] },
 
   // ---------- Display ----------

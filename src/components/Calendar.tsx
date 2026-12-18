@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Popover as Base } from '@base-ui/react/popover';
 import { useLayer } from '../internal/layer.js';
 import {
   addDays, addMonths, clampDate, datePresets as defaultDatePresets, formatDate, formatRange, inRange, longDate, monthGrid, monthTitle, orderedRange, parseISODate,
@@ -231,104 +231,39 @@ interface PickerBase extends CalendarBase {
 }
 
 /**
- * The trigger and its floating calendar. The panel is portalled to <body> with fixed positioning, so a
- * scrolling container (a Dialog's body) can't clip it; it opens below the trigger, or above when there's
- * no room, and stays inside the window. Escape closes only the calendar, not a Dialog around it.
+ * The trigger and its floating calendar, on Base UI Popover. The panel is portalled (to <body>, or into the
+ * Dialog around it) with fixed positioning, so a scrolling container can't clip it; it opens below the trigger,
+ * or above when there's no room, and stays inside the window. Opening focuses the calendar's current day;
+ * closing after a pick or Escape gives focus back to the trigger. Escape closes only the calendar, not a
+ * Dialog around it.
  */
 function PickerShell({ text, empty, base, children }: {
   text: string; empty: boolean; base: PickerBase;
   children: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const layer = useLayer();
-  const panel = useRef<HTMLDivElement>(null);
   const variant = base.variant ?? 'field';
-
-  // Closing after a pick or Escape returns focus to the trigger (an outside click leaves it where it went).
-  const [refocus, setRefocus] = useState(false);
-  const close = (back = true) => {
-    setOpen(false);
-    setPos(null);
-    setRefocus(back);
-  };
-  useEffect(() => {
-    if (open || !refocus) return;
-    trigger.current?.focus();
-    setRefocus(false); // eslint-disable-line react-hooks/set-state-in-effect -- one-shot flag
-  }, [open, refocus]);
-
-  // Place the panel against the trigger, and again when the page scrolls or resizes.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const place = () => {
-      const t = trigger.current?.getBoundingClientRect();
-      const el = panel.current;
-      if (!t || !el) return;
-      const w = el.offsetWidth, h = el.offsetHeight, gap = 6, margin = 8;
-      const below = t.bottom + gap + h <= window.innerHeight - margin || t.top - gap - h < margin;
-      const top = below ? t.bottom + gap : t.top - gap - h;
-      const left = Math.min(Math.max(margin, base.align === 'end' ? t.right - w : t.left), window.innerWidth - w - margin);
-      setPos({ top, left });
-    };
-    place();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', place, true);
-    return () => {
-      window.removeEventListener('resize', place);
-      window.removeEventListener('scroll', place, true);
-    };
-  }, [open, base.align]);
-
-  // Outside clicks close it; Escape closes it before anything else hears the key (a Dialog would close too).
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      const n = e.target as Node;
-      if (!panel.current?.contains(n) && !trigger.current?.contains(n)) close(false);
-    };
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      e.stopPropagation();
-      close();
-    };
-    document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey, true);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey, true);
-    };
-  }, [open]);
-
-  // Opening moves focus into the calendar, to its current day.
-  useEffect(() => {
-    if (open && pos) panel.current?.querySelector<HTMLElement>('.cal-day[tabindex="0"]')?.focus({ preventScroll: true });
-  }, [open, !!pos]); // eslint-disable-line react-hooks/exhaustive-deps
-
+  const popup = useRef<HTMLDivElement>(null);
+  const close = () => setOpen(false);
   return (
     <span className={cx('datepicker', `datepicker-${variant}`, base.className)}>
-      {/* aria-invalid: a Field's invalid state, forwarded to the button that stands in for its input. */}
-      {/* eslint-disable-next-line jsx-a11y-x/role-supports-aria-props */}
-      <button ref={trigger} type="button" id={base.id} className={cx(variant === 'field' ? 'in datepicker-trigger' : 'datepicker-inline')} data-pv="date-trigger" data-state={open ? 'open' : 'closed'}
-        data-empty={empty ? '' : undefined} disabled={base.disabled} aria-haspopup="dialog" aria-expanded={open}
-        aria-label={base.label ? `${base.label}: ${text}` : undefined} aria-describedby={base['aria-describedby']} aria-invalid={base['aria-invalid']}
-        onClick={() => (open ? close() : setOpen(true))}>
-        {variant === 'field' && <ICalendar size={15} className="datepicker-icon" />}
-        <span className="datepicker-text">{text}</span>
-      </button>
-      {open && createPortal(
-        // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- onBlur closes the panel when focus leaves it
-        <div ref={panel} className="popover popover-calendar" data-pv="date-popover" role="dialog" aria-label={base.label ?? 'Calendar'}
-          style={{ top: pos?.top ?? 0, left: pos?.left ?? 0, visibility: pos ? 'visible' : 'hidden' }}
-          onBlur={(e) => {
-            const to = e.relatedTarget as Node | null;
-            if (to && !panel.current?.contains(to) && !trigger.current?.contains(to)) close(false);
-          }}>
-          {children(() => close())}
-        </div>,
-        layer ?? document.body,
-      )}
+      <Base.Root open={open} onOpenChange={setOpen} modal={false}>
+        <Base.Trigger type="button" id={base.id} className={cx(variant === 'field' ? 'in datepicker-trigger' : 'datepicker-inline')} data-pv="date-trigger"
+          data-state={open ? 'open' : 'closed'} data-empty={empty ? '' : undefined} disabled={base.disabled} aria-haspopup="dialog"
+          aria-label={base.label ? `${base.label}: ${text}` : undefined} aria-describedby={base['aria-describedby']} aria-invalid={base['aria-invalid']}>
+          {variant === 'field' && <ICalendar size={15} className="datepicker-icon" />}
+          <span className="datepicker-text">{text}</span>
+        </Base.Trigger>
+        <Base.Portal container={layer ?? undefined}>
+          <Base.Positioner className="popover-positioner" side="bottom" align={base.align ?? 'start'} sideOffset={6} collisionPadding={8} positionMethod="fixed">
+            <Base.Popup ref={popup} className="popover popover-calendar" data-pv="date-popover" aria-label={base.label ?? 'Calendar'}
+              initialFocus={() => popup.current?.querySelector<HTMLElement>('.cal-day[tabindex="0"]') ?? true}>
+              {children(close)}
+            </Base.Popup>
+          </Base.Positioner>
+        </Base.Portal>
+      </Base.Root>
     </span>
   );
 }

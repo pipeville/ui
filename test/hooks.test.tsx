@@ -1,7 +1,8 @@
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { TOKENS, ThemeScope, UIProvider, csvCell, defineTheme, downloadCsv, toCsv, isDarkAt, modKey, readToken, useAction, useHotkey, useNow, usePopover, useSearch } from '../src/index.js';
+import { Popover, TOKENS, ThemeScope, UIProvider, csvCell, defineTheme, downloadCsv, toCsv, isDarkAt, modKey, readToken, useAction, useHotkey, useNow, usePopover, useSearch } from '../src/index.js';
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -56,21 +57,43 @@ describe('usePopover', () => {
   function Host() {
     const p = usePopover();
     return <>
-      <div ref={p.anchor}><button type="button" onClick={() => p.setOpen(true)}>Open</button>{p.open && <span>Panel</span>}</div>
+      <div ref={p.anchor}>
+        <button type="button" onClick={() => p.setOpen((o) => !o)}>Open</button>
+        <Popover open={p.open} label="Panel"><button type="button">Inside</button></Popover>
+      </div>
       <button type="button">Outside</button>
     </>;
   }
+  const panel = () => screen.queryByRole('dialog', { name: 'Panel' });
 
-  it('closes on an outside click and on Escape, not on a click inside', () => {
+  it('the Popover closes itself through it: outside press and Escape, not a press inside or on the trigger', async () => {
     render(<Host />);
     fireEvent.click(screen.getByText('Open'));
-    fireEvent.mouseDown(screen.getByText('Panel'));
-    expect(screen.getByText('Panel')).toBeTruthy();
-    fireEvent.mouseDown(screen.getByText('Outside'));
-    expect(screen.queryByText('Panel')).toBeNull();
+    await waitFor(() => expect(panel()).toBeTruthy());
+    const user = userEvent.setup();
+    await user.click(screen.getByText('Inside'));
+    expect(panel()).toBeTruthy();
+    await user.click(screen.getByText('Outside'));
+    await waitFor(() => expect(panel()).toBeNull());
     fireEvent.click(screen.getByText('Open'));
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByText('Panel')).toBeNull();
+    await waitFor(() => expect(panel()).toBeTruthy());
+    fireEvent.keyDown(screen.getByText('Inside'), { key: 'Escape' });
+    await waitFor(() => expect(panel()).toBeNull());
+    // The trigger toggles: pressing it while open closes it once (no outside-press close + reopen).
+    fireEvent.click(screen.getByText('Open'));
+    await waitFor(() => expect(panel()).toBeTruthy());
+    await user.click(screen.getByText('Open'));
+    await waitFor(() => expect(panel()).toBeNull());
+    await user.click(screen.getByText('Open'));
+    await waitFor(() => expect(panel()).toBeTruthy());
+  });
+
+  it('Popover onOpenChange works without usePopover', async () => {
+    const onOpenChange = vi.fn();
+    render(<div><Popover open onOpenChange={onOpenChange} label="Panel"><button type="button">Inside</button></Popover></div>);
+    await waitFor(() => expect(panel()).toBeTruthy());
+    fireEvent.keyDown(screen.getByText('Inside'), { key: 'Escape' });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });
 
