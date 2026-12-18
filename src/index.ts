@@ -1,16 +1,19 @@
 // Pipeville UI: the design system for Pipeville apps, with two built-in themes (Porcelain, the default, and Dusk).
 // Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
-export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo } from './provider.js';
-export { getTheme, applyTheme, useTheme, type Theme } from './theme.js';
+export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo, type IdentityInfo } from './provider.js';
+export {
+  getColorScheme, applyColorScheme, useColorScheme, type SchemePreference,
+  getTheme, applyTheme, useTheme, type Theme, // deprecated names
+} from './color-scheme.js';
 export {
   defineTheme, ThemeScope, ThemeStyle, readToken, isDarkAt, themeId, appThemeCss, useThemeScope, TOKENS,
   type PipevilleTheme, type ThemeDefinition, type ThemeTokens, type ThemeScopeProps, type ComponentTokens, type TokenValue, type ColorScheme,
-  type TokenInfo, type TokenName, type BaseTokenName, type ComponentTokenName,
+  type TokenInfo, type TokenName, type BaseTokenName, type ComponentTokenName, type ComponentTokenGroups,
 } from './theming.js';
 export { porcelain, dusk, themes, type ThemeName } from './themes.js';
 export * from './icons.js';
-export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, type Action, type ActionFeedback } from './hooks.js';
+export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, csvCell, toCsv, type Action, type ActionFeedback } from './hooks.js';
 
 // Buttons
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button.js';

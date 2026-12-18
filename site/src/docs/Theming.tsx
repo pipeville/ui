@@ -109,7 +109,7 @@ writeFileSync('public/theme.css', appThemeCss(theme));`;
 
 const READ = `import { readToken } from '@pipeville/ui';
 
-readToken('--accent');                 // '#2B4FE0' (or the dark value in dark mode)
+readToken('--accent');                 // '#2b4fe0' (or the dark value in dark mode)
 readToken('--card-bg', someElement);   // resolves var() fallbacks and light-dark() for that element`;
 
 const brand = defineTheme({
@@ -179,7 +179,7 @@ export function ThemingPage() {
           <ThemeScope theme={dusk}><Sample /></ThemeScope>
           <ThemeScope theme={dusk} scheme="dark"><Sample /></ThemeScope>
         </div>
-        <p className="sb-p mut">The same card in Porcelain, Dusk, and Dusk dark.</p>
+        <p className="sb-p pv-mut">The same card in Porcelain, Dusk, and Dusk dark.</p>
         <Code code={BUILT_IN} />
       </section>
       <section className="sb-section">
@@ -192,7 +192,7 @@ export function ThemingPage() {
           <ThemeScope theme={brand}><Sample /></ThemeScope>
           <ThemeScope scheme="dark"><Sample /></ThemeScope>
         </div>
-        <p className="sb-p mut">The same card with no theme, inside <code>&lt;ThemeScope theme=&#123;brand&#125;&gt;</code>, and inside <code>&lt;ThemeScope scheme="dark"&gt;</code>.</p>
+        <p className="sb-p pv-mut">The same card with no theme, inside <code>&lt;ThemeScope theme=&#123;brand&#125;&gt;</code>, and inside <code>&lt;ThemeScope scheme="dark"&gt;</code>.</p>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">An app theme</h2>
@@ -213,7 +213,7 @@ export function ThemingPage() {
         <p className="sb-p">A scope forced to dark resolves every <code>light-dark()</code> to its dark side, whatever the app around it is doing, and CSS has no way to read the outer scheme from inside. <code>outer</code> fills that gap: tokens in <code>outer.light</code> apply while the app is light, those in <code>outer.dark</code> while it is dark. ThemeScope writes them as rules keyed on the root's <code>data-theme</code> (and the system preference when the app follows the system).</p>
         <Code code={OUTER} />
         <div className="sb-theme-pair"><OuterDemo /></div>
-        <p className="sb-p mut">Switch the site between light and dark: the panel stays dark, but its shade follows the site.</p>
+        <p className="sb-p pv-mut">Switch the site between light and dark: the panel stays dark, but its shade follows the site.</p>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Fonts</h2>
@@ -270,7 +270,7 @@ export function TokensPage() {
       <section className="sb-section">
         <p className="sb-p">Generated from the stylesheets, so it is always complete: {TOKENS.length} tokens. <b>Value</b> is declared on <code>:root</code>; <b>light / dark</b> is a <code>light-dark()</code> colour; <b>default</b> is the fallback of a token that is not declared until you set it.</p>
         <Row gap={12} wrap>
-          <SearchInput label="Filter tokens" placeholder="Filter by name or value" value={q} onChange={setQ} icon className="grow" />
+          <SearchInput label="Filter tokens" placeholder="Filter by name or value" value={q} onChange={setQ} icon className="pv-grow" />
           <SegmentedControl label="Tier" value={tier} onChange={setTier} options={[{ value: 'all', label: 'All' }, { value: 'base', label: 'Base' }, { value: 'component', label: 'Component' }]} />
         </Row>
         <Text size="sm" tone="muted">{count} shown</Text>
@@ -359,7 +359,7 @@ export function InspectorPage() {
             const hex = toHex(edits[t.name] ?? current);
             return (
               <CardRow key={t.name}>
-                <Stack gap={4} className="grow">
+                <Stack gap={4} className="pv-grow">
                   <Text mono size="xs">{t.name}</Text>
                   <Row gap={6}>
                     {hex && <input type="color" aria-label={`${t.name} colour`} className="sb-color-input" value={hex} onChange={(e) => set(t.name, e.target.value)} />}

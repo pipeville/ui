@@ -2,7 +2,7 @@ import { Button, Pill, Row, Spacer, Stack, Text } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <Stack gap={16} className="w-full max-w-md">
+    <Stack gap={16} className="pv-w-full pv-max-w-md">
       <Stack gap={4}>
         <Text weight="medium">Stack</Text>
         <Text tone="muted" size="sm">Children one under another, 12px apart unless `gap` says otherwise.</Text>

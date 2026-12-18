@@ -24,8 +24,8 @@ export function Tooltip({ content, side = 'top', align = 'center', delay = 500, 
       {/* An empty title stops the browser's own tooltip (IconButton sets one) from showing on top of this one. */}
       <Base.Trigger render={cloneElement(children, { title: '' })} delay={delay} />
       <Base.Portal container={scope ?? undefined}>
-        <Base.Positioner className="tooltip-positioner" side={side} align={align} sideOffset={6}>
-          <Base.Popup className={cx('tooltip', className)} data-pv="tooltip">{content}</Base.Popup>
+        <Base.Positioner className="pv-tooltip-positioner" side={side} align={align} sideOffset={6}>
+          <Base.Popup className={cx('pv-tooltip', className)} data-pv="tooltip">{content}</Base.Popup>
         </Base.Positioner>
       </Base.Portal>
     </Base.Root>

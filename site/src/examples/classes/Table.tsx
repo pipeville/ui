@@ -9,15 +9,15 @@ const ROWS = [
 
 export default function Example() {
   return (
-    <div className="table-wrap" style={{ width: '100%' }}>
+    <div className="pv-table-wrap" style={{ width: '100%' }}>
       <div role="table" aria-label="Users" style={{ minWidth: 520 }}>
-        <div role="row" className="tr head" style={COLS}>
+        <div role="row" className="pv-tr pv-head" style={COLS}>
           <span role="columnheader">User</span><span role="columnheader">Last sign-in</span><span role="columnheader">Status</span>
         </div>
         {ROWS.map((r) => (
-          <div key={r.email} role="row" className={`tr${r.dim ? ' dim' : ''}`} style={COLS}>
-            <span role="cell"><b style={{ fontWeight: 500 }}>{r.name}</b> <span className="mut">{r.email}</span></span>
-            <span role="cell" className="mut">{r.seen}</span>
+          <div key={r.email} role="row" className={`pv-tr${r.dim ? ' pv-dim' : ''}`} style={COLS}>
+            <span role="cell"><b style={{ fontWeight: 500 }}>{r.name}</b> <span className="pv-mut">{r.email}</span></span>
+            <span role="cell" className="pv-mut">{r.seen}</span>
             <span role="cell">{r.status}</span>
           </div>
         ))}

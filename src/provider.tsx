@@ -25,6 +25,18 @@ export interface UIConfig {
   apps?: PipevilleApp[];
   /** "Your account" in AppShell's account menu (e.g. your sign-in service's account page). None: no item. */
   accountHref?: string;
+  /** The sign-in service the sign-in screens name and draw. Default: Pipeville ID. */
+  identity?: IdentityInfo;
+}
+
+/** UIProvider `identity`: the sign-in service your apps use (AppSignIn, AppSignedOut, SignInButton). */
+export interface IdentityInfo {
+  /** Its name in the sign-in copy ("Sign in with …"). Default: "Pipeville ID". */
+  name?: string;
+  /** The `apps` id of the sign-in service itself: its own screens skip "Signs in through …". Default: 'id'. */
+  appId?: string;
+  /** Mark drawn on SignInButton (18px, inherits the button's text colour). Default: the Pipeville ID mark. */
+  mark?: ReactNode;
 }
 
 /** UIProvider `brand`: what the kit shows for an app outside the Pipeville suite. */
@@ -56,14 +68,14 @@ const UICtx = createContext<UIConfig>({ link: PlainLink, errorMessage: defaultEr
 export const useUI = () => useContext(UICtx);
 
 /** Root provider: names the app and wires its router link and error formatting into the kit; hosts toasts. */
-export function UIProvider({ app, link, errorMessage, brand, apps, accountHref, theme, children }: Partial<UIConfig> & {
+export function UIProvider({ app, link, errorMessage, brand, apps, accountHref, identity, theme, children }: Partial<UIConfig> & {
   /** The app's theme (defineTheme), applied to the whole document. */
   theme?: PipevilleTheme;
   children: ReactNode;
 }) {
   const value = useMemo<UIConfig>(
-    () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage, brand, apps, accountHref }),
-    [app, link, errorMessage, brand, apps, accountHref],
+    () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage, brand, apps, accountHref, identity }),
+    [app, link, errorMessage, brand, apps, accountHref, identity],
   );
   return (
     <UICtx.Provider value={value}>

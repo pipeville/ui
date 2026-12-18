@@ -39,7 +39,7 @@ describe('BarChart', () => {
 
   it('has no legend for one series and shows the empty state without rows', () => {
     const { container, rerender } = render(<BarChart label="Visits" data={rows} x="day" series={[{ key: 'views', label: 'Views' }]} />);
-    expect(container.querySelector('.chart-legend')).toBeNull();
+    expect(container.querySelector('.pv-chart-legend')).toBeNull();
     rerender(<BarChart label="Visits" data={[]} x="day" series={[{ key: 'views', label: 'Views' }]} empty="Nothing yet" />);
     expect(screen.getByText('Nothing yet')).toBeTruthy();
     expect(screen.queryByRole('img')).toBeNull();

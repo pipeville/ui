@@ -11,7 +11,7 @@ export default function Example() {
     }
   };
   return (
-    <Stack gap={10} align="start" className="w-full max-w-md">
+    <Stack gap={10} align="start" className="pv-w-full pv-max-w-md">
       <ErrorAlert error={error} />
       <Row>
         <Button size="sm" onClick={save}>Save</Button>

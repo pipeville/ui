@@ -1,0 +1,142 @@
+@layer pipeville {
+  /* ---------- JsonView ---------- */
+  :where(:root) {
+    --json-key-width: minmax(110px, 180px);
+    --json-row-pad: 5px 0;
+    --json-indent: 14px;
+    --json-raw-max-height: 520px;
+  }
+  .pv-json {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-sm);
+  }
+  .pv-json-row {
+    display: grid;
+    grid-template-columns: var(--json-key-width) minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: var(--json-row-pad);
+    border-bottom: 1px solid var(--json-divider, var(--divider));
+  }
+  .pv-json-group {
+    padding: var(--json-row-pad);
+    border-bottom: 1px solid var(--json-divider, var(--divider));
+  }
+  .pv-json > :last-child,
+  .pv-json-nested > :last-child {
+    border-bottom: 0;
+  }
+  .pv-json-key {
+    overflow: hidden;
+    color: var(--json-key, var(--muted));
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  summary.pv-json-key {
+    cursor: pointer;
+    font-weight: var(--weight-medium);
+    color: var(--text-2);
+  }
+  summary.pv-json-key:hover {
+    color: var(--text);
+  }
+  .pv-json-nested {
+    margin: 2px 0 0 2px;
+    padding-left: var(--json-indent);
+    border-left: 2px solid var(--json-guide, var(--divider));
+  }
+  .pv-json-val {
+    min-width: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .pv-json-faint {
+    color: var(--faint);
+  }
+  .pv-json-yes {
+    color: var(--ok);
+  }
+  .pv-json-num,
+  .pv-json-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  .pv-json-list {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pv-json-empty {
+    color: var(--muted);
+  }
+  .pv-json-toggle {
+    align-self: flex-end;
+    margin-bottom: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--text-xs);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .pv-json-raw {
+    max-height: var(--json-raw-max-height);
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    border-radius: var(--r-md);
+    background: var(--json-raw-bg, var(--surface-sunk));
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  :where(:root) {
+    --tree-indent: 20px;
+  }
+  .pv-tree-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pv-tree-toggle,
+  .pv-tree-spacer {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+  }
+  .pv-tree-toggle {
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-xs);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-tree-toggle:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-tree-toggle svg {
+    transition: transform 0.12s;
+  }
+  .pv-tree-toggle[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  .pv-tree-content {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-tree-row[data-depth]:not([data-depth='0']) {
+    background: var(--tree-child-bg, transparent);
+  }
+}

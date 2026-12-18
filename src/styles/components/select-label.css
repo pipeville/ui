@@ -1,0 +1,172 @@
+@layer pipeville {
+  /* ---------- Select with an inline label (Select label) ---------- */
+  .pv-select-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  /* CodeBlock */
+  .pv-code-block {
+    margin: 0;
+    padding: 10px 12px;
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .pv-code-block.pv-code-nowrap {
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+  .pv-code-block.pv-code-scroll {
+    max-height: 420px;
+    overflow: auto;
+  }
+  .pv-menu-label {
+    padding: 6px 10px 2px;
+    font-size: var(--text-2xs);
+    color: var(--faint);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* SearchInput shortcut hint */
+  .pv-search-hinted {
+    position: relative;
+  }
+  .pv-search-hinted input {
+    padding-right: 34px;
+  }
+  .pv-search-hint {
+    position: absolute;
+    right: 8px;
+    top: 7px;
+  }
+
+  /* SearchInput icon */
+  .pv-search-icon {
+    position: relative;
+    display: block;
+  }
+  .pv-search-icon > svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--faint);
+    pointer-events: none;
+  }
+  .pv-search-icon input {
+    padding-left: 33px;
+  }
+
+  /* ExternalLink */
+  .pv-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pv-ext-link-lead {
+    gap: 8px;
+  }
+
+  /* TabNav: page tabs that are links, underlined when open. */
+  .pv-tab-nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--divider);
+    scrollbar-width: none;
+  }
+  .pv-tab-nav-flush {
+    border-bottom: 0;
+    margin-bottom: -1px;
+  }
+  .pv-tab-nav-item {
+    padding: 8px 12px 10px;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .pv-tab-nav-item:hover {
+    color: var(--text);
+  }
+  .pv-tab-nav-item[aria-current='page'] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+  .pv-tab-nav-item .pv-n {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--faint);
+  }
+
+  /* Pagination: numbered pages under a table. */
+  .pv-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    border-top: 1px solid var(--divider);
+    font-size: var(--text-sm);
+  }
+  .pv-pager-range {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-pager-pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .pv-pager-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-pager-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-pager-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .pv-pager-btn[aria-current='page'] {
+    background: var(--surface-3);
+    color: var(--text);
+    font-weight: var(--weight-medium);
+  }
+  .pv-pager-gap {
+    color: var(--muted);
+    padding: 0 4px;
+  }
+}

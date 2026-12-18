@@ -2,31 +2,32 @@ import type { ReactNode } from 'react';
 import type { PipevilleApp } from '../apps.js';
 import { IMonitor, IMoon, ISun, Logo } from '../icons.js';
 import { cx, UILink } from '../provider.js';
-import { useTheme, type Theme } from '../theme.js';
+import { useColorScheme, type SchemePreference } from '../color-scheme.js';
+import type { RootProps } from '../internal/props.js';
 
 /**
  * The Pipeville wordmark: logo, name and an optional product tag ("id", "dash"…). Fades softly on hover when it is a link.
  * `logo` replaces the mark; then only the name and tag link to `href`. Inside an app's sidebar, use AppBrand.
  */
-export function Brand({ name = 'Pipeville', tag, small, href, caret = false, label, logo }: {
-  name?: string; tag?: string; small?: boolean; href?: string; caret?: boolean; label?: string; logo?: ReactNode;
+export function Brand({ name = 'Pipeville', tag, small, href, caret = false, label, logo, className }: {
+  name?: string; tag?: string; small?: boolean; href?: string; caret?: boolean; label?: string; logo?: ReactNode; className?: string;
 }) {
   const full = label ?? (tag ? `${name} ${tag.toUpperCase()}` : name);
   const words = (
     <>
-      <span className="brand-name">{name}</span>
-      {tag && <>{' '}<span className="brand-tag">{tag}</span></>}
-      {caret && <span className="caret" aria-hidden="true" />}
+      <span className="pv-brand-name">{name}</span>
+      {tag && <>{' '}<span className="pv-brand-tag">{tag}</span></>}
+      {caret && <span className="pv-caret" aria-hidden="true" />}
     </>
   );
-  const cls = `brand${small ? ' brand-sm' : ''}`;
+  const cls = cx('pv-brand', small && 'pv-brand-sm', className);
   if (logo) {
     return (
       <div className={cls}>
         {logo}
         {href
-          ? <UILink href={href} className="brand-words" aria-label={`${full} home`}>{words}</UILink>
-          : <span className="brand-words">{words}</span>}
+          ? <UILink href={href} className="pv-brand-words" aria-label={`${full} home`}>{words}</UILink>
+          : <span className="pv-brand-words">{words}</span>}
       </div>
     );
   }
@@ -52,7 +53,7 @@ export function AppTile({ app, size = 16, box, className, children }: {
 }) {
   const { Icon, color, mark } = app;
   return (
-    <span className={cx('app-tile', box === 'md' && 'app-tile-md', !color && 'app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
+    <span className={cx('pv-app-tile', box === 'md' && 'pv-app-tile-md', !color && 'pv-app-tile-plain', className)} style={color ? { background: color } : undefined} aria-hidden="true">
       {mark ?? <Icon size={size} strokeWidth={size < 18 ? 2 : 1.8} />}
       {children}
     </span>
@@ -70,34 +71,35 @@ export function appFullName(app: Pick<PipevilleApp, 'name' | 'suite'>) {
  * The top of an app's sidebar: the app's coloured tile, its name, and its suite ("Pipeville") under it. A home link when
  * `href` is set. AppShell renders it; apps built on SidebarShell pass it as `brand`.
  */
-export function AppBrand({ app, href }: { app: PipevilleApp; href?: string }) {
+export function AppBrand({ app, href, className }: { app: PipevilleApp; href?: string; className?: string }) {
   const suite = app.suite === undefined ? 'Pipeville' : app.suite;
   const name = suite && app.name.startsWith(`${suite} `) ? app.name.slice(suite.length + 1) : app.name;
   const full = appFullName(app);
   const inner = (
     <>
       <AppTile app={app} />
-      <span className="app-brand-words">
-        <span className="app-brand-name">{name}</span>
-        {suite && <>{' '}<span className="app-brand-suite">{suite}</span></>}
+      <span className="pv-app-brand-words">
+        <span className="pv-app-brand-name">{name}</span>
+        {suite && <>{' '}<span className="pv-app-brand-suite">{suite}</span></>}
       </span>
     </>
   );
   const said = suite ? `${name} ${suite}` : name;
   return href
-    ? <UILink href={href} className="app-brand" aria-label={`${said} home`} title={full}>{inner}</UILink>
-    : <div className="app-brand" title={full}>{inner}</div>;
+    ? <UILink href={href} className={cx('pv-app-brand', className)} aria-label={`${said} home`} title={full}>{inner}</UILink>
+    : <div className={cx('pv-app-brand', className)} title={full}>{inner}</div>;
 }
 
-/** Standalone icon button that cycles system → light → dark and remembers the choice (see theme.ts). */
-export function ThemeToggle({ compact }: { compact?: boolean }) {
-  const [t, setTheme] = useTheme();
-  const next: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
+type ThemeToggleOwn = { compact?: boolean };
+/** Standalone icon button that cycles system → light → dark and remembers the choice (see color-scheme.ts). */
+export function ThemeToggle({ compact, className, ...rest }: ThemeToggleOwn & RootProps<'button', ThemeToggleOwn>) {
+  const [t, setTheme] = useColorScheme();
+  const next: Record<SchemePreference, SchemePreference> = { system: 'light', light: 'dark', dark: 'system' };
   const label = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' }[t];
   const Icon = t === 'light' ? ISun : t === 'dark' ? IMoon : IMonitor;
   const cycle = () => setTheme(next[t]);
   return (
-    <button type="button" className="icon-btn" onClick={cycle} aria-label={`${label} (click to change)`} title={label} style={compact ? undefined : { width: 32, height: 32 }}>
+    <button {...rest} type="button" className={cx('pv-icon-btn', className)} onClick={cycle} aria-label={`${label} (click to change)`} title={label} style={compact ? undefined : { width: 32, height: 32 }}>
       <Icon size={16} />
     </button>
   );

@@ -5,7 +5,7 @@ export default function Example() {
   const [tab, setTab] = useState('all');
   const [q, setQ] = useState('');
   return (
-    <Toolbar className="w-full">
+    <Toolbar className="pv-w-full">
       <SegmentedControl label="Filter users" value={tab} onChange={setTab} options={[
         { value: 'all', label: 'All', count: 7 },
         { value: 'nofa', label: '2FA off', count: 2, countColor: 'var(--warn)' },

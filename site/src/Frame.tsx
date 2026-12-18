@@ -36,7 +36,7 @@ export function Frame({ path }: { path: string }) {
   }, []);
   const [, , kind, ...rest] = path.split('/');
   const id = rest.join('/');
-  let body: React.ReactNode = <p style={{ padding: 24 }}>Nothing at <span className="mono">{path}</span></p>;
+  let body: React.ReactNode = <p style={{ padding: 24 }}>Nothing at <span className="pv-mono">{path}</span></p>;
   if (kind === 'example') {
     const ex = getExample(id);
     if (ex) body = <ex.Component />;

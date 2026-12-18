@@ -9,6 +9,7 @@ import { MenuItem, MenuSeparator, MenuThemeSwitch } from '../components/Menu.js'
 import { IconTile } from '../components/primitives.js';
 import { useToast } from '../components/Toast.js';
 import { IAlert, IBan, ILock, ILogout, IUser } from '../icons.js';
+import { useHotkey } from '../hooks.js';
 import { useUI } from '../provider.js';
 import { AuthCard, CenteredShell } from './CenteredShell.js';
 import { SidebarShell, SidebarUserMenu } from './SidebarShell.js';
@@ -42,7 +43,7 @@ export interface AppShellUser {
 
 /**
  * The signed-in chrome every Pipeville app uses: SidebarShell with the app's name on top, the Apps menu above the account, the app's
- * navigation, ⌘K search, and the account menu (Pipeville ID account, sign out, theme). Apps pass their
+ * navigation, ⌘K search, and the account menu (your account, sign out, theme). Apps pass their
  * nav items and, optionally, a palette; everything else is the same in every app.
  */
 export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, layout, topBar, children }: {
@@ -75,19 +76,8 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
   const account = accountHref ?? uiAccount;
   const toast = useToast();
   const [open, setOpen] = useState(false);
-  const hasSearch = !!search;
 
-  useEffect(() => {
-    if (!hasSearch) return;
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [hasSearch]);
+  useHotkey('k', () => setOpen((o) => !o), { mod: true, enabled: !!search });
 
   const signOut = async () => {
     try {
@@ -129,26 +119,38 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
 /** Builds the URL that starts a sign-in at the app's server (a full page load, not a router link). */
 export type SignInHref = (opts?: { returnTo?: string; another?: boolean }) => string;
 
+const IDP_MARK = (
+  <svg className="pv-idp-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+    <rect width="24" height="24" rx="6" fill="currentColor" />
+    <rect x="7" y="6" width="3" height="12" rx="1.5" fill="var(--primary-bg)" />
+    <rect x="12" y="6" width="6" height="7.5" rx="3" fill="none" stroke="var(--primary-bg)" strokeWidth="2" />
+  </svg>
+);
+
+/** The sign-in service from UIProvider `identity`, with the Pipeville ID defaults filled in. */
+function useIdentity() {
+  const { identity } = useUI();
+  return { name: identity?.name ?? 'Pipeville ID', appId: identity?.appId ?? 'id', mark: identity?.mark ?? IDP_MARK };
+}
+
 function AppAuthShell({ children }: { children: ReactNode }) {
   const app = useApp();
   const { brand } = useUI();
+  const idp = useIdentity();
   const mark = brand ? <Brand name={app.name} tag={app.tag || undefined} label={app.fullName} logo={<AppTile app={app} />} /> : <Brand tag={app.tag} label={app.fullName} />;
   return (
-    <CenteredShell brand={mark} footer={app.id === 'id' ? undefined : <>Signs in through Pipeville ID</>}>
+    <CenteredShell brand={mark} footer={app.id === idp.appId ? undefined : <>Signs in through {idp.name}</>}>
       <AuthCard>{children}</AuthCard>
     </CenteredShell>
   );
 }
 
-/** The Pipeville ID mark on a block button: starts the sign-in at the app's server (a full page load). */
+/** The sign-in service's mark (UIProvider `identity`) on a block button: starts the sign-in at the app's server (a full page load). */
 export function SignInButton({ href, children, variant = 'primary' }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' }) {
+  const idp = useIdentity();
   return (
     <a className={buttonClass({ variant, block: true })} href={href}>
-      <svg className="idp-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-        <rect width="24" height="24" rx="6" fill="currentColor" />
-        <rect x="7" y="6" width="3" height="12" rx="1.5" fill="var(--primary-bg)" />
-        <rect x="12" y="6" width="6" height="7.5" rx="3" fill="none" stroke="var(--primary-bg)" strokeWidth="2" />
-      </svg>
+      {idp.mark}
       {children}
     </a>
   );
@@ -157,27 +159,29 @@ export function SignInButton({ href, children, variant = 'primary' }: { href: st
 /** Shown in place of the app while nobody is signed in (the API answered 401). */
 export function AppSignIn({ signIn, returnTo, text }: { signIn: SignInHref; returnTo?: string; text?: ReactNode }) {
   const app = useApp();
+  const idp = useIdentity();
   useTitle('Sign in');
   return (
     <AppAuthShell>
       <IconTile shape="square" tone="neutral"><ILock size={20} /></IconTile>
-      <CardHeader title={`Sign in to ${app.fullName}`} subtitle={text ?? `${app.description}. Sign in with your Pipeville ID account.`} />
-      <SignInButton href={signIn({ returnTo })}>Sign in with Pipeville ID</SignInButton>
+      <CardHeader title={`Sign in to ${app.fullName}`} subtitle={text ?? `${app.description}. Sign in with your ${idp.name} account.`} />
+      <SignInButton href={signIn({ returnTo })}>Sign in with {idp.name}</SignInButton>
     </AppAuthShell>
   );
 }
 
 /** Sign-in failures the app's server reports as `/signed-out?error=<code>`. */
-const PROBLEMS: Record<string, { title: string; text: string }> = {
+const problems = (idp: string): Record<string, { title: string; text: string }> => ({
   expired: { title: 'That sign-in took too long', text: 'The sign-in started more than ten minutes ago, or in another tab or browser. Start again.' },
-  unreachable: { title: "Couldn't reach Pipeville ID", text: 'The sign-in service did not answer. Try again in a moment.' },
-  unavailable: { title: 'Sign-in is not set up', text: "This server has no Pipeville ID client configured (OIDC_* variables), so nobody can sign in yet." },
-  failed: { title: "Couldn't sign you in", text: 'Pipeville ID answered, but the sign-in could not be completed. Try again.' },
-};
+  unreachable: { title: `Couldn't reach ${idp}`, text: 'The sign-in service did not answer. Try again in a moment.' },
+  unavailable: { title: 'Sign-in is not set up', text: `This server has no ${idp} client configured (OIDC_* variables), so nobody can sign in yet.` },
+  failed: { title: "Couldn't sign you in", text: `${idp} answered, but the sign-in could not be completed. Try again.` },
+});
 
 /** `/signed-out`: after signing out, or when the sign-in came back with `?error=<code>` (and maybe `&detail=`). */
 export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; error?: string | null; detail?: string | null }) {
   const app = useApp();
+  const idp = useIdentity();
   useTitle(error ? 'Sign-in problem' : 'Signed out');
 
   if (error === 'access_denied') {
@@ -186,29 +190,29 @@ export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; er
         <IconTile shape="square" tone="bad"><IBan size={20} /></IconTile>
         <CardHeader
           title={`You don't have access to ${app.fullName}`}
-          subtitle="You're signed in to Pipeville ID, but none of your groups may use this app. Ask a Pipeville ID admin to add you to one that can, then sign in again."
+          subtitle={`You're signed in to ${idp.name}, but none of your groups may use this app. Ask a ${idp.name} admin to add you to one that can, then sign in again.`}
         />
         <SignInButton href={signIn({ another: true })} variant="secondary">Sign in with another account</SignInButton>
-        <p className="mono auth-ref">{error}</p>
+        <p className="pv-mono pv-auth-ref">{error}</p>
       </AppAuthShell>
     );
   }
   if (error) {
-    const p = PROBLEMS[error] ?? { title: "Couldn't sign you in", text: 'Pipeville ID sent the sign-in back with an error.' };
+    const p = problems(idp.name)[error] ?? { title: "Couldn't sign you in", text: `${idp.name} sent the sign-in back with an error.` };
     return (
       <AppAuthShell>
         <IconTile shape="square" tone="warn"><IAlert size={20} /></IconTile>
         <CardHeader title={p.title} subtitle={p.text} />
-        {detail && <div className="panel mono small">{detail}</div>}
-        {error !== 'unavailable' && <SignInButton href={signIn()}>Sign in with Pipeville ID</SignInButton>}
-        <p className="mono auth-ref">{error}</p>
+        {detail && <div className="pv-panel pv-mono pv-small">{detail}</div>}
+        {error !== 'unavailable' && <SignInButton href={signIn()}>Sign in with {idp.name}</SignInButton>}
+        <p className="pv-mono pv-auth-ref">{error}</p>
       </AppAuthShell>
     );
   }
   return (
     <AppAuthShell>
-      <CardHeader title="You're signed out" subtitle={`You've left ${app.fullName} and Pipeville ID in this browser.`} />
-      <SignInButton href={signIn()}>Sign in with Pipeville ID</SignInButton>
+      <CardHeader title="You're signed out" subtitle={`You've left ${app.fullName} and ${idp.name} in this browser.`} />
+      <SignInButton href={signIn()}>Sign in with {idp.name}</SignInButton>
     </AppAuthShell>
   );
 }

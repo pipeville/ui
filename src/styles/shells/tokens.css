@@ -1,0 +1,37 @@
+@layer pipeville {
+  /* Pipeville UI: app shells (centered, top bar, sidebar) and view headers. */
+  /* Shell tokens (zero specificity): set them on :root, a parent, or the shell's [data-pv] element. */
+  :where(:root) {
+    --auth-card-width: 392px;
+    --auth-card-width-wide: 408px;
+    --auth-card-pad: 28px;
+    --auth-card-gap: 20px;
+    --auth-title-size: 22px;
+    --topbar-pad: 14px 32px;
+    --page-width: 760px;
+    --page-width-wide: 1180px;
+    --page-pad: 40px 24px 56px;
+    --page-gap: 20px;
+    --settings-nav-width: 208px;
+    --settings-gap: 40px;
+    --side-width: 224px;
+    --side-width-wide: 280px;
+    --side-pad: 20px 14px;
+    --side-gap: 18px;
+    --nav-height: 34px;
+    --nav-height-dense: 30px;
+    --nav-pad-x: 10px;
+    --nav-active-bar-width: 0px;
+    --nav-active-bar-inset-y: 7px;
+    --nav-active-bar-x: 0px;
+    --nav-active-bar-radius: 2px;
+    --nav-count-pad: 0;
+    --nav-disabled-opacity: 0.45;
+    --admin-topbar-height: 56px;
+    --admin-topbar-pad-x: 20px;
+    --main-pad: 32px 40px 48px;
+    --main-pad-mobile: 20px 16px 40px;
+    --main-gap: 20px;
+    --page-title-size: 24px;
+  }
+}

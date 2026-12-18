@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from './components/Toast.js';
+import { registerAnchor } from './internal/popover-registry.js';
 import { useUI } from './provider.js';
 
 /**
@@ -34,37 +35,40 @@ export function useNow(ms = 10_000) {
   return now;
 }
 
-/** Open state for a popover; put `anchor` (a ref callback) on the element that holds the trigger and the popover. Outside clicks and Escape close it. */
+/**
+ * Open state for a Popover. Put `anchor` (a ref callback) on the element that holds the trigger and the
+ * Popover, usually a PopoverAnchor. The Popover closes itself through it on an outside click, Escape or focus
+ * leaving; clicks anywhere inside the anchor (the trigger included) don't count as outside.
+ */
 export function usePopover() {
   const [open, setOpen] = useState(false);
-  const [el, anchor] = useState<HTMLElement | null>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (el && !el.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open, el]);
+  const anchor = useCallback((el: HTMLElement | null) => {
+    if (el) registerAnchor(el, () => setOpen(false));
+  }, []);
   return { open, setOpen, anchor };
 }
 
-export const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
-/** The shortcut modifier's name on this platform: "⌘" or "Ctrl". */
-export const modKey = () => (isMac() ? '⌘' : 'Ctrl');
+export { isMac, modKey } from './internal/platform.js';
 
-/** Saves rows as a CSV file (quotes values with commas, quotes or line breaks). */
-export function downloadCsv(filename: string, rows: (string | number | boolean | null | undefined)[][]) {
-  const esc = (v: unknown) => {
-    const s = v === null || v === undefined ? '' : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const blob = new Blob([rows.map((r) => r.map(esc).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+type CsvValue = string | number | boolean | null | undefined;
+
+/**
+ * One CSV cell. Quotes values with commas, quotes or line breaks. Text starting with = + - @ (or a tab or
+ * carriage return) gets a leading apostrophe, so a spreadsheet shows it instead of running it as a formula;
+ * numbers are left alone, negative ones included.
+ */
+export function csvCell(v: CsvValue): string {
+  let s = v === null || v === undefined ? '' : String(v);
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** Rows as CSV text, one line per row. */
+export const toCsv = (rows: CsvValue[][]) => rows.map((r) => r.map(csvCell).join(',')).join('\n');
+
+/** Saves rows as a CSV file. Cells are escaped with `csvCell`. */
+export function downloadCsv(filename: string, rows: CsvValue[][]) {
+  const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
@@ -136,6 +140,12 @@ export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R>
 export function useSearch<T>(items: readonly T[], fields: (item: T) => (string | null | undefined)[], initial = '') {
   const [query, setQuery] = useState(initial);
   const term = query.trim().toLowerCase();
-  const results = term ? items.filter((it) => fields(it).some((f) => f?.toLowerCase().includes(term))) : items.slice();
+  // The same array back while items and query are unchanged, so memoized children don't re-render.
+  // `fields` is usually an inline arrow, so it is left out of the dependencies on purpose.
+  const results = useMemo(
+    () => (term ? items.filter((it) => fields(it).some((f) => f?.toLowerCase().includes(term))) : items.slice()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, term],
+  );
   return { query, setQuery, results, active: term.length > 0, term };
 }

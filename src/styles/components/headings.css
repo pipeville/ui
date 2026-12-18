@@ -1,0 +1,37 @@
+@layer pipeville {
+  /* ---------- Headings (Heading) ---------- */
+  .pv-heading {
+    margin: 0;
+    font-family: var(--heading-font, var(--font-display, inherit));
+    font-weight: var(--heading-weight, var(--weight-semibold));
+    font-style: var(--heading-style, normal);
+    letter-spacing: var(--heading-tracking, -0.02em);
+    text-transform: var(--heading-transform, none);
+    line-height: var(--heading-leading, 1.25);
+    color: var(--heading-color, var(--text));
+  }
+  .pv-heading-xl {
+    font-size: var(--heading-xl-size, 28px);
+    letter-spacing: var(--heading-tracking, -0.025em);
+  }
+  .pv-heading-lg {
+    font-size: var(--heading-lg-size, 24px);
+  }
+  .pv-heading-md {
+    font-size: var(--heading-md-size, 20px);
+    letter-spacing: var(--heading-tracking, -0.015em);
+  }
+  .pv-heading-sm {
+    font-size: var(--heading-sm-size, var(--text-md));
+    letter-spacing: var(--heading-tracking, -0.01em);
+  }
+  .pv-heading-xs {
+    font-size: var(--heading-xs-size, var(--text-base));
+    letter-spacing: var(--heading-tracking, -0.005em);
+  }
+  .pv-heading-mono {
+    font-family: var(--font-mono);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+  }
+}

@@ -9,7 +9,7 @@ export default function Example() {
   const toast = useToast();
   const action = useAction(async (fail: boolean) => { await save(fail); toast('Saved'); });
   return (
-    <Stack className="w-full max-w-sm">
+    <Stack className="pv-w-full pv-max-w-sm">
       <ErrorAlert error={action.error} />
       <Row>
         <Button busy={action.busy} onClick={() => action.run(false)}>Save</Button>

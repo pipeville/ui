@@ -23,7 +23,7 @@ export default function Apps() {
                 <StatusDot tone={c.enabled ? 'ok' : 'off'} label={c.enabled ? 'Enabled' : 'Disabled'} />
               </Row>
               <ChipList empty={<Text tone="warn">No groups allowed yet</Text>}>{gs.map((g) => <Chip key={g.id}>{g.name}</Chip>)}</ChipList>
-              <span className="foot"><Text mono truncate>{c.clientId}</Text><Text nowrap>{c.enabled ? `${c.type} · ${fmtAgo(c.createdAt).toLowerCase()}` : 'disabled'}</Text></span>
+              <span className="pv-foot"><Text mono truncate>{c.clientId}</Text><Text nowrap>{c.enabled ? `${c.type} · ${fmtAgo(c.createdAt).toLowerCase()}` : 'disabled'}</Text></span>
             </a>
           );
         })}

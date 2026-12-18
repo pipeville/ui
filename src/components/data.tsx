@@ -1,32 +1,30 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cx } from '../provider.js';
+import type { RootProps } from '../internal/props.js';
 
 /* ---------- Figures ---------- */
 
-/**
- * A row of figures. `joined`: one bordered box with dividers (a KPI strip, or inside a Card with
- * `bare`); `cards`: one card per figure with a gap. Wraps to two columns on narrow screens.
- */
-export function StatGrid({ variant = 'joined', columns = 4, bare, className, children }: {
+type StatGridOwn = {
   variant?: 'joined' | 'cards';
   columns?: number;
   /** Joined, without its own border (when it sits inside a Card). */
   bare?: boolean;
   className?: string;
   children: ReactNode;
-}) {
+};
+/**
+ * A row of figures. `joined`: one bordered box with dividers (a KPI strip, or inside a Card with
+ * `bare`); `cards`: one card per figure with a gap. Wraps to two columns on narrow screens.
+ */
+export function StatGrid({ variant = 'joined', columns = 4, bare, className, children, style, ...rest }: StatGridOwn & RootProps<'div', StatGridOwn>) {
   return (
-    <div className={cx('stats', `stats-${variant}`, bare && 'stats-bare', className)} style={{ '--stat-cols': columns } as CSSProperties}>
+    <div {...rest} className={cx('pv-stats', `pv-stats-${variant}`, bare && 'pv-stats-bare', className)} style={{ '--stat-cols': columns, ...style } as CSSProperties}>
       {children}
     </div>
   );
 }
 
-/**
- * One figure: a label, the value, and up to two lines under it. Put the value's unit in <small>.
- * `tone="bad"` marks something wrong (red tile in `cards` grids).
- */
-export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, className }: {
+type StatOwn = {
   label: ReactNode;
   value: ReactNode;
   /** Small icon at the label's right end. */
@@ -42,13 +40,18 @@ export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, c
   /** Columns the tile spans. */
   span?: number;
   className?: string;
-}) {
+};
+/**
+ * One figure: a label, the value, and up to two lines under it. Put the value's unit in <small>.
+ * `tone="bad"` marks something wrong (red tile in `cards` grids).
+ */
+export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, className, style, ...rest }: StatOwn & RootProps<'div', StatOwn>) {
   return (
-    <div className={cx('stat', `stat-${size}`, tone && `stat-${tone}`, className)} style={span ? { gridColumn: `span ${span}` } : undefined}>
-      <div className="stat-label"><span className="trunc">{label}</span>{icon}</div>
-      <div className="stat-value">{value}</div>
-      {sub != null && <div className="stat-sub">{sub}</div>}
-      {foot != null && <div className="stat-foot">{foot}</div>}
+    <div {...rest} className={cx('pv-stat', `pv-stat-${size}`, tone && `pv-stat-${tone}`, className)} style={span ? { gridColumn: `span ${span}`, ...style } : style}>
+      <div className="pv-stat-label"><span className="pv-trunc">{label}</span>{icon}</div>
+      <div className="pv-stat-value">{value}</div>
+      {sub != null && <div className="pv-stat-sub">{sub}</div>}
+      {foot != null && <div className="pv-stat-foot">{foot}</div>}
     </div>
   );
 }
@@ -57,13 +60,14 @@ export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, c
 
 export type DotTone = 'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info';
 
+type StatusDotOwn = { tone?: DotTone; live?: boolean; size?: 'sm' | 'lg'; label?: string; className?: string };
 /**
  * A status light. `live` adds a soft ping (it stops for reduced motion). Give `label` when the dot is
  * the only sign of the status; otherwise it is hidden from assistive tech.
  */
-export function StatusDot({ tone = 'off', live, size, label, className }: { tone?: DotTone; live?: boolean; size?: 'sm' | 'lg'; label?: string; className?: string }) {
+export function StatusDot({ tone = 'off', live, size, label, className, ...rest }: StatusDotOwn & RootProps<'span', StatusDotOwn>) {
   return (
-    <span className={cx('sdot', `sdot-${tone}`, live && 'live', size && `sdot-${size}`, className)}
+    <span {...rest} className={cx('pv-sdot', `pv-sdot-${tone}`, live && 'pv-live', size && `pv-sdot-${size}`, className)}
       role={label ? 'img' : undefined} aria-label={label} title={label} aria-hidden={label ? undefined : true} />
   );
 }
@@ -93,62 +97,66 @@ export interface ChartTooltipRow {
   color?: string;
 }
 
-/**
- * The tooltip every chart uses: a title, rows with a swatch, label and value, and an optional note.
- * As recharts `content` it sits where recharts puts it; `at` positions it over a custom chart instead
- * (x as a fraction of the width; it flips to the left past the middle).
- */
-export function ChartTooltip({ title, rows = [], note, error, at }: {
+type ChartTooltipOwn = {
   title?: ReactNode;
   rows?: ChartTooltipRow[];
   note?: ReactNode;
   /** A failure to show in the danger color. */
   error?: ReactNode;
   at?: { x: number; above?: boolean };
-}) {
+};
+/**
+ * The tooltip every chart uses: a title, rows with a swatch, label and value, and an optional note.
+ * As recharts `content` it sits where recharts puts it; `at` positions it over a custom chart instead
+ * (x as a fraction of the width; it flips to the left past the middle).
+ */
+export function ChartTooltip({ title, rows = [], note, error, at, className, style: own, ...rest }: ChartTooltipOwn & RootProps<'div', ChartTooltipOwn>) {
   const style: CSSProperties | undefined = at
     ? { left: `${at.x * 100}%`, transform: at.above ? 'translate(-50%, -100%)' : `translateX(${at.x > 0.5 ? '-106%' : '6%'})` }
     : undefined;
   return (
-    <div className={cx('chart-tip', at && 'chart-tip-at', at?.above && 'chart-tip-above')} style={style}>
-      {title != null && <div className="chart-tip-title">{title}</div>}
+    <div {...rest} className={cx(cx('pv-chart-tip', at && 'pv-chart-tip-at', at?.above && 'pv-chart-tip-above'), className)} style={{ ...style, ...own }}>
+      {title != null && <div className="pv-chart-tip-title">{title}</div>}
       {rows.map((r, i) => (
-        <div key={i} className="chart-tip-row">
+        <div key={i} className="pv-chart-tip-row">
           {r.color && <i style={{ background: r.color }} />}
           <span>{r.label}</span>
           {r.value != null && <b>{r.value}</b>}
         </div>
       ))}
-      {error != null && <div className="chart-tip-error">{error}</div>}
-      {note != null && <div className="chart-tip-note">{note}</div>}
+      {error != null && <div className="pv-chart-tip-error">{error}</div>}
+      {note != null && <div className="pv-chart-tip-note">{note}</div>}
     </div>
   );
 }
 
+type ChartLegendOwn = { items: { label: ReactNode; color: string }[]; className?: string };
 /** Series names with their swatches, above or below a chart. */
-export function ChartLegend({ items, className }: { items: { label: ReactNode; color: string }[]; className?: string }) {
+export function ChartLegend({ items, className, ...rest }: ChartLegendOwn & RootProps<'div', ChartLegendOwn>) {
   return (
-    <div className={cx('chart-legend', className)}>
+    <div {...rest} className={cx('pv-chart-legend', className)}>
       {items.map((it, i) => <span key={i}><i style={{ background: it.color }} />{it.label}</span>)}
     </div>
   );
 }
 
+type ChartEmptyOwn = { children?: ReactNode };
 /** Stands in for a chart with nothing to draw. */
-export const ChartEmpty = ({ children = 'No data in this range.' }: { children?: ReactNode }) => <div className="chart-empty">{children}</div>;
+export const ChartEmpty = ({ children = 'No data in this range.', className, ...rest }: ChartEmptyOwn & RootProps<'div', ChartEmptyOwn>) => <div {...rest} className={cx('pv-chart-empty', className)}>{children}</div>;
 
-/** A tiny trend line with its area and an end dot (no axes), e.g. in a table row. */
-export function Sparkline({ values, label, width = 120, height = 28, color = 'var(--chart-1)', fill = 'var(--chart-1-fill)' }: {
+type SparklineOwn = {
   values: number[]; label: string; width?: number; height?: number; color?: string; fill?: string;
-}) {
-  if (values.length < 2) return <span className="spark-empty" style={{ width }} />;
+};
+/** A tiny trend line with its area and an end dot (no axes), e.g. in a table row. */
+export function Sparkline({ values, label, width = 120, height = 28, color = 'var(--chart-1)', fill = 'var(--chart-1-fill)', className, ...rest }: SparklineOwn & RootProps<'svg', SparklineOwn>) {
+  if (values.length < 2) return <span className={cx('pv-spark-empty', className)} style={{ width }} />;
   const max = Math.max(1, ...values) * 1.05;
   const n = values.length - 1;
   const pts = values.map((v, i) => [+((i * width) / n).toFixed(1), +(height - 3 - (v / max) * (height - 7)).toFixed(1)] as const);
   const line = 'M' + pts.map((p) => p.join(',')).join('L');
   const endY = pts[pts.length - 1]![1];
   return (
-    <svg className="spark" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+    <svg {...rest} className={cx('pv-spark', className)} width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <path d={`${line}L${width},${height}L0,${height}Z`} fill={fill} />
       <path d={line} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
       <circle cx={width} cy={endY} r={2.5} fill={color} stroke="var(--chart-dot-ring, var(--surface))" strokeWidth={1.5} />

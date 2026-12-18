@@ -98,19 +98,19 @@ export function Board<T, C extends string>({ columns, items, getId, getColumn, g
   return (
     <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActive(null)}
       accessibility={{ announcements, screenReaderInstructions: { draggable: 'To move this card, press Space or Enter. Use the arrow keys to move it to another column, Space or Enter to drop it, Escape to cancel.' } }}>
-      <div className={cx('board', className)} data-pv="board" data-state={active ? 'dragging' : undefined} role="list" aria-label={label}>
+      <div className={cx('pv-board', className)} data-pv="board" data-state={active ? 'dragging' : undefined} role="list" aria-label={label}>
         {columns.map((col) => {
           const colItems = items.filter((it) => colOf(it) === col.id);
           return (
             <BoardColumnView key={col.id} col={col} accepts={activeItem ? allowed(activeItem, col.id) : true} held={!!activeItem} home={!!activeItem && colOf(activeItem) === col.id}>
               {colItems.map((it) => <BoardCard key={getId(it)} id={getId(it)} label={getLabel(it)}>{(dragging) => renderItem(it, { dragging: false, placeholder: dragging })}</BoardCard>)}
-              {!colItems.length && col.empty ? <div className="board-empty" data-part="empty">{col.empty}</div> : null}
+              {!colItems.length && col.empty ? <div className="pv-board-empty" data-part="empty">{col.empty}</div> : null}
             </BoardColumnView>
           );
         })}
         {/* Inside the board, so the lifted card inherits the board's tokens (and any app's overrides of them). */}
         <DragOverlay dropAnimation={dropAnimation}>
-          {activeItem ? <div className="board-card board-card-overlay" data-part="card" data-state="dragging">{renderItem(activeItem, { dragging: true, placeholder: false })}</div> : null}
+          {activeItem ? <div className="pv-board-card pv-board-card-overlay" data-part="card" data-state="dragging">{renderItem(activeItem, { dragging: true, placeholder: false })}</div> : null}
         </DragOverlay>
       </div>
     </DndContext>
@@ -126,9 +126,9 @@ function BoardColumnView({ col, accepts, held, home, children }: { col: BoardCol
   const { setNodeRef, isOver } = useDroppable({ id: col.id, disabled: !accepts });
   const state = isOver && accepts ? 'over' : held && !accepts && !home ? 'blocked' : undefined;
   return (
-    <section ref={setNodeRef} className="board-col" data-part="column" data-state={state} role="listitem" aria-label={col.title}>
-      <div className="board-head" data-part="column-head">{col.header ?? <span className="board-title">{col.title}</span>}</div>
-      <div className="board-cards" data-part="cards">{children}</div>
+    <section ref={setNodeRef} className="pv-board-col" data-part="column" data-state={state} role="listitem" aria-label={col.title}>
+      <div className="pv-board-head" data-part="column-head">{col.header ?? <span className="pv-board-title">{col.title}</span>}</div>
+      <div className="pv-board-cards" data-part="cards">{children}</div>
     </section>
   );
 }
@@ -141,7 +141,7 @@ function BoardCard({ id, label, children }: { id: string; label: string; childre
     setActivatorNodeRef(el);
   };
   return (
-    <div ref={ref} className="board-card" data-part="card" data-state={isDragging ? 'placeholder' : undefined} {...attributes} {...listeners}
+    <div ref={ref} className="pv-board-card" data-part="card" data-state={isDragging ? 'placeholder' : undefined} {...attributes} {...listeners}
       aria-roledescription="Movable card" aria-label={label}>
       {children(isDragging)}
     </div>

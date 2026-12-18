@@ -27,7 +27,7 @@ export default function UserDetail() {
       <PageHead crumbs={[{ label: 'Users', href: '/admin/users' }, { label: u.name }]} title={u.name} />
       <Row gap={14} wrap>
         <Avatar size="lg" initials={initials(u.name)} />
-        <Stack gap={4} align="start" className="min-0">
+        <Stack gap={4} align="start" className="pv-min-0">
           <UserStatus u={{ ...u, locked }} showAdmin={false} />
           <Text tone="muted" size="sm">{u.email}</Text>
         </Stack>
@@ -93,7 +93,7 @@ export default function UserDetail() {
             <KeyValue label="Last sign-in">{fmtAgo(u.lastLoginAt)}</KeyValue>
             <KeyValue label="Password">changed 12 days ago</KeyValue>
             <KeyValue label="Email verified">Yes</KeyValue>
-            <KeyValue label="Administrator" className="items-center">
+            <KeyValue label="Administrator" className="pv-items-center">
               <Switch label="Administrator" checked={false} onChange={() => setDlg('admin')} />
             </KeyValue>
           </Card>

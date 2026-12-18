@@ -2,7 +2,7 @@ import { Card, Chip, ChipList, CopyButton, KeyValue, Row, Text } from '@pipevill
 
 export default function Example() {
   return (
-    <Card className="w-full">
+    <Card className="pv-w-full">
       <KeyValue layout="grid" label="Client ID">
         <Row gap={4}>grafana<CopyButton value="grafana" iconOnly ariaLabel="Copy client ID" /></Row>
       </KeyValue>

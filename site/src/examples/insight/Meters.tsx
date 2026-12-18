@@ -2,7 +2,7 @@ import { Card, CardBody, Grid, Meter, MeterStat, Pill, Row, Stack, Text } from '
 
 export default function Example() {
   return (
-    <Stack gap={16} className="w-full">
+    <Stack gap={16} className="pv-w-full">
       <Card>
         <CardBody>
           <Grid columns="repeat(auto-fill, minmax(200px, 1fr))" gap={24}>
@@ -15,12 +15,12 @@ export default function Example() {
       </Card>
       <Row gap={16} align="center">
         <Text size="sm" tone="muted">Disk</Text>
-        <div className="w-full"><Meter value={0.42} label="Disk used" /></div>
+        <div className="pv-w-full"><Meter value={0.42} label="Disk used" /></div>
         <Text size="sm" numeric>42%</Text>
       </Row>
       <Row gap={16} align="center">
         <Text size="sm" tone="muted">In a table cell</Text>
-        <div className="w-full"><Meter value={0.73} size="sm" tone="warn" /></div>
+        <div className="pv-w-full"><Meter value={0.73} size="sm" tone="warn" /></div>
       </Row>
     </Stack>
   );

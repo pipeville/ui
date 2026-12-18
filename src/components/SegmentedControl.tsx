@@ -28,10 +28,10 @@ export function SegmentedControl<T extends string | number>({ value, onChange, o
   labelledBy?: string;
   className?: string;
 }) {
-  const cls = cx('seg', size === 'sm' && 'seg-sm', className);
+  const cls = cx('pv-seg', size === 'sm' && 'pv-seg-sm', className);
   const body = (o: SegmentOption<T>) => <>
     {o.label}
-    {o.count !== undefined && <span className="n" data-part="count" style={o.countColor ? { color: o.countColor } : undefined}>{o.count}</span>}
+    {o.count !== undefined && <span className="pv-n" data-part="count" style={o.countColor ? { color: o.countColor } : undefined}>{o.count}</span>}
   </>;
   // Base UI: roving focus with arrow keys and Home/End; tabs activate on Enter/Space or click, radios on arrow keys.
   if (kind === 'radio') {
@@ -45,7 +45,7 @@ export function SegmentedControl<T extends string | number>({ value, onChange, o
     );
   }
   return (
-    <Tabs.Root value={value} onValueChange={(v) => onChange(v as T)} className="contents">
+    <Tabs.Root value={value} onValueChange={(v) => onChange(v as T)} className="pv-contents">
       <Tabs.List className={cls} data-pv="segmented" data-kind="tabs" aria-label={label} aria-labelledby={labelledBy}>
         {options.map((o) => (
           <Tabs.Tab key={String(o.value)} value={o.value} data-part="segment">{body(o)}</Tabs.Tab>

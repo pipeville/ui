@@ -3,18 +3,20 @@
 // `--check` fails instead of writing when the file is out of date (CI runs it through check:docs).
 //
 // Two kinds of tokens:
-//  - declared on :root (tokens.css) or :where(:root) (components.css, shells.css): base scales, semantic
+//  - declared on :root (tokens.css) or :where(:root) (components/*.css, shells/*.css): base scales, semantic
 //    colours and literal component sizes. Colours are light-dark(light, dark).
 //  - fallback tokens: never declared, read as var(--name, default) where they are used. Their default
 //    points at a semantic token, so overriding that token on any subtree still reaches the component.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cssFiles } from './css-files.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const styles = join(root, 'src/styles');
 const out = join(root, 'src/tokens.generated.ts');
-const files = ['tokens.css', 'components.css', 'shells.css'];
+// tokens.css, then every component and shell file, in cascade order (utilities declare no tokens).
+const files = cssFiles(styles).filter((f) => f === 'tokens.css' || /^(components|shells)[/\\]/.test(f));
 
 /** Splits on commas that are not inside parentheses. */
 function splitTop(s) {
@@ -43,7 +45,10 @@ const BASE_GROUPS = [
   [/^--r-/, 'Radii'], [/^--shadow-/, 'Shadows'], [/^--(chart|ramp|series)-/, 'Data'],
 ];
 const baseGroup = (name) => BASE_GROUPS.find(([re]) => re.test(name))?.[1] ?? 'Colours';
-const componentGroup = (name) => name.slice(2).split('-')[0];
+// A component's tokens share its prefix, usually one word (--btn-*, --card-*). These components have two-word
+// names; without the list, --icon-btn-radius would be filed under an "icon" component as "btn-radius".
+const COMPOUND = ['icon-btn', 'section-head', 'admin-topbar'];
+const componentGroup = (name) => COMPOUND.find((c) => name.startsWith(`--${c}-`)) ?? name.slice(2).split('-')[0];
 
 const tokens = new Map();
 const add = (t) => { if (!tokens.has(t.name)) tokens.set(t.name, t); };
@@ -52,11 +57,11 @@ for (const file of files) {
   const css = readFileSync(join(styles, file), 'utf8');
   const base = file === 'tokens.css';
   // Declared tokens: inside `:root {` / `:where(:root) {` blocks.
-  const blockRe = base ? /(?:^|\n)\s*:root, \[data-theme\] \{\n([\s\S]*?)\n\s*\}/g : /:where\(:root\)\s*\{([\s\S]*?)\}/g;
+  const blockRe = base ? /(?:^|\n)\s*:root,\s*\[data-theme\]\s*\{\n([\s\S]*?)\n\s*\}/g : /:where\(:root\)\s*\{([\s\S]*?)\}/g;
   for (const [, body] of css.matchAll(blockRe)) {
     for (const m of body.matchAll(/(--[\w-]+):\s*([^;]+);[ \t]*(?:\/\*\s*([\s\S]*?)\s*\*\/)?/g)) {
       const [, name, raw, note] = m;
-      const value = raw.trim();
+      const value = raw.trim().replace(/\s+/g, ' '); // one line, however the CSS wraps it
       const ld = /^light-dark\(/.test(value) && inner(value, value.indexOf('('))[1] === value.length ? splitTop(inner(value, value.indexOf('('))[0]) : null;
       add({ name, tier: base ? 'base' : 'component', group: base ? baseGroup(name) : componentGroup(name), ...(ld ? { light: ld[0], dark: ld[1] } : { value }), ...(note ? { note } : {}) });
     }
@@ -69,8 +74,16 @@ for (const file of files) {
     const [args] = inner(css, i + 3);
     const [name, ...rest] = splitTop(args);
     if (!rest.length || tokens.get(name)?.value !== undefined || tokens.get(name)?.light !== undefined) continue;
-    add({ name, tier: 'component', group: componentGroup(name), fallback: rest.join(', ') });
+    add({ name, tier: 'component', group: componentGroup(name), fallback: rest.join(', ').replace(/\s+/g, ' ') });
   }
+}
+
+/** One line per component: its prefix and the rest of each of its token names. */
+function groups() {
+  const by = new Map();
+  for (const t of list) if (t.tier === 'component') by.set(t.group, [...(by.get(t.group) ?? []), t.name.slice(t.group.length + 3)]);
+  const key = (g) => (/^[a-z][a-z0-9]*$/.test(g) ? g : `'${g}'`);
+  return [...by].map(([g, parts]) => `  ${key(g)}: ${parts.map((p) => `'${p}'`).join(' | ')};`).join('\n');
 }
 
 const list = [...tokens.values()].sort((a, b) => (a.tier === b.tier ? 0 : a.tier === 'base' ? -1 : 1));
@@ -103,6 +116,11 @@ ${list.filter((t) => t.tier === 'component').map((t) => `  | '${t.name}'`).join(
 
 /** Every token the kit reads. */
 export type TokenName = BaseTokenName | ComponentTokenName;
+
+/** Component tokens by component: the part of each name after the component's prefix (defineTheme \`components\`). */
+export interface ComponentTokenGroups {
+${groups()}
+}
 
 export const TOKENS: readonly TokenInfo[] = ${JSON.stringify(list, null, 1).replace(/\n\s*/g, ' ').replace(/\}, \{/g, '},\n  {').replace(/^\[ /, '[\n  ').replace(/ \]$/, ',\n]')};
 `;

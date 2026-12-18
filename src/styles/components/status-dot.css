@@ -1,0 +1,69 @@
+@layer pipeville {
+  /* ---------- Status dot ---------- */
+  .pv-sdot {
+    position: relative;
+    display: inline-flex;
+    width: 8px;
+    height: 8px;
+    flex: none;
+  }
+  .pv-sdot::before,
+  .pv-sdot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-pill);
+    background: var(--sdot);
+  }
+  .pv-sdot::before {
+    opacity: 0;
+  }
+  .pv-sdot.pv-live::before {
+    animation: sdot-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .pv-sdot-bad.pv-live::before {
+    animation-duration: 1.2s;
+  }
+  .pv-sdot-sm {
+    width: 6px;
+    height: 6px;
+  }
+  .pv-sdot-lg {
+    width: 12px;
+    height: 12px;
+  }
+  .pv-sdot-ok {
+    --sdot: var(--ok-dot);
+  }
+  .pv-sdot-bad {
+    --sdot: var(--danger-ring);
+  }
+  .pv-sdot-warn {
+    --sdot: var(--warn);
+  }
+  .pv-sdot-off {
+    --sdot: var(--border-hover);
+  }
+  .pv-sdot-accent {
+    --sdot: var(--accent);
+  }
+  .pv-sdot-info {
+    --sdot: var(--info, var(--accent-hover));
+  }
+  @keyframes sdot-ping {
+    0% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-sdot.pv-live::before {
+      animation: none;
+    }
+  }
+}

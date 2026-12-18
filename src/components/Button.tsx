@@ -1,20 +1,21 @@
-import { useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { type ComponentPropsWithRef, type ReactNode, useEffect, useRef, useState } from 'react';
 import { ICheck, ICopy } from '../icons.js';
 import { cx, UILink } from '../provider.js';
 import { Spinner } from './feedback.js';
 import { useToast } from './Toast.js';
+import type { RootProps } from '../internal/props.js';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'xs';
 
-const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'btn', secondary: 'btn2', danger: 'btn-danger', ghost: 'btn-ghost', link: 'btn-ghost btn-link' };
+const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'pv-btn', secondary: 'pv-btn2', danger: 'pv-btn-danger', ghost: 'pv-btn-ghost', link: 'pv-btn-ghost pv-btn-link' };
 
 /** Class list for button-looking elements, e.g. a router link styled as a button. */
 export function buttonClass({ variant = 'primary', size, block, destructive, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; className?: string } = {}) {
-  return cx(VARIANT_CLASS[variant], size, block && 'btn-block', destructive && 'danger', className);
+  return cx(VARIANT_CLASS[variant], size && `pv-${size}`, block && 'pv-btn-block', destructive && 'pv-danger', className);
 }
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ComponentPropsWithRef<'button'> & {
   /** Shows a spinner and disables the button while an action runs. */
   busy?: boolean;
   variant?: ButtonVariant;
@@ -38,7 +39,7 @@ export function Button({ busy, variant = 'primary', size, block, destructive, cl
  * A link that looks like a button. Navigates with the app's link component; `reload` makes it a plain
  * <a> for a full page load (a server-rendered route outside the app, like /login after an OIDC logout).
  */
-export function ButtonLink({ variant = 'primary', size, block, destructive, reload, className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & {
+export function ButtonLink({ variant = 'primary', size, block, destructive, reload, className, ...rest }: ComponentPropsWithRef<'a'> & {
   href: string; variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; reload?: boolean;
 }) {
   const cls = buttonClass({ variant, size, block, destructive, className });
@@ -51,38 +52,41 @@ export function ButtonLink({ variant = 'primary', size, block, destructive, relo
  * Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip.
  * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row.
  */
-export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; href?: string; children: ReactNode }) {
-  if (href) return <UILink href={href} className={cx('icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label}>{children}</UILink>;
+export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ComponentPropsWithRef<'button'> & { label: string; href?: string; children: ReactNode }) {
+  if (href) return <UILink href={href} className={cx('pv-icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label}>{children}</UILink>;
   return (
-    <button type={type} className={cx('icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label} {...rest}>
+    <button type={type} className={cx('pv-icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label} {...rest}>
       {children}
     </button>
   );
 }
 
-export function CopyButton({ value, label = 'Copy', variant = 'secondary', size, iconOnly, ariaLabel }: {
-  value: string; label?: string; variant?: 'primary' | 'secondary'; size?: ButtonSize; iconOnly?: boolean; ariaLabel?: string;
-}) {
+type CopyButtonOwn = { value: string; label?: string; variant?: 'primary' | 'secondary'; size?: ButtonSize; iconOnly?: boolean; ariaLabel?: string };
+export function CopyButton({ value, label = 'Copy', variant = 'secondary', size, iconOnly, ariaLabel, ...rest }: CopyButtonOwn & Omit<RootProps<'button', CopyButtonOwn>, 'onClick' | 'children'>) {
   const [done, setDone] = useState(false);
   const toast = useToast();
+  // "Copied" goes back to the label after a moment; the timer is dropped if the button unmounts first.
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
       setDone(true);
-      setTimeout(() => setDone(false), 1600);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setDone(false), 1600);
     } catch {
       toast('Copy failed. Select the text and copy it manually.', 'err');
     }
   };
   if (iconOnly) {
     return (
-      <IconButton onClick={copy} label={ariaLabel ?? label} title={done ? 'Copied' : label}>
+      <IconButton {...rest} onClick={copy} label={ariaLabel ?? label} title={done ? 'Copied' : label}>
         {done ? <ICheck size={14} /> : <ICopy size={14} />}
       </IconButton>
     );
   }
   return (
-    <Button variant={variant} size={size} onClick={copy} aria-label={ariaLabel}>
+    <Button {...rest} variant={variant} size={size} onClick={copy} aria-label={ariaLabel}>
       {done ? <ICheck size={14} /> : <ICopy size={14} />}
       {done ? 'Copied' : label}
     </Button>

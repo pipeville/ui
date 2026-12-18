@@ -6,7 +6,7 @@ import {
 export default function Example() {
   const topBar = (
     <TopBar brand={<Brand tag="id" href="/account" />}>
-      <Text tone="muted" size="sm" className="hide-sm">maya@pipeville.io</Text>
+      <Text tone="muted" size="sm" className="pv-hide-sm">maya@pipeville.io</Text>
       <ThemeToggle />
       <UserMenu initials="ML" name="Maya Lindqvist" email="maya@pipeville.io">
         <MenuItem href="/account" icon={<IUser size={15} />}>Account</MenuItem>
@@ -22,8 +22,8 @@ export default function Example() {
         <SectionHeader title="Profile" lg actions={<Button size="sm" disabled>Save</Button>} />
         <CardBody>
           <Grid columns={2} gap={16}>
-            <Field label="Name" defaultValue="Maya Lindqvist" inputClass="md" />
-            <Field label="Email" value="maya@pipeville.io" readOnly inputClass="md" />
+            <Field label="Name" defaultValue="Maya Lindqvist" inputClass="pv-md" />
+            <Field label="Email" value="maya@pipeville.io" readOnly inputClass="pv-md" />
           </Grid>
         </CardBody>
       </Card>

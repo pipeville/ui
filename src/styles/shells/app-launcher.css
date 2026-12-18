@@ -1,0 +1,188 @@
+@layer pipeville {
+  /* ---------- App launcher (the app menu's tiles on a page) ---------- */
+  .pv-launcher {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 8px;
+  }
+  .pv-launcher-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 6px;
+    border-radius: var(--r-lg);
+    text-align: center;
+    color: var(--text-2);
+    transition: background 0.12s;
+  }
+  .pv-launcher-cell:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-launcher-cell:hover .pv-launcher-tile {
+    transform: translateY(-1px);
+  }
+  .pv-app-tile.pv-launcher-tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    transition: transform 0.12s;
+  }
+  .pv-launcher-tile .pv-app-cell-ext {
+    width: 20px;
+    height: 20px;
+    padding: 4px;
+    top: -5px;
+    right: -5px;
+  }
+  .pv-launcher-name {
+    font-size: var(--text-base);
+    line-height: 1.25;
+    font-weight: var(--weight-medium);
+  }
+
+  .pv-page-title {
+    font-family: var(--page-title-font, var(--font-display, inherit));
+    font-size: 28px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.025em;
+  }
+  .pv-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pv-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  /* Menu (Base UI). Component tokens with zero specificity: set them on :root, a parent or [data-pv="menu"]. */
+  :where(:root) {
+    --menu-width: 200px;
+    --menu-pad: 6px;
+    --menu-item-pad: 8px 10px;
+    --menu-item-gap: 10px;
+  }
+  .pv-menu {
+    position: relative;
+  }
+  .pv-menu-positioner {
+    z-index: 40;
+    outline: none;
+  }
+  .pv-menu-pop {
+    min-width: var(--menu-width);
+    background: var(--menu-bg, var(--surface));
+    border: 1px solid var(--menu-border, var(--border));
+    border-radius: var(--menu-radius, var(--r-lg));
+    box-shadow: var(--menu-shadow, var(--shadow-pop));
+    padding: var(--menu-pad);
+    display: flex;
+    flex-direction: column;
+    outline: none;
+    max-height: var(--available-height);
+    overflow-y: auto;
+  }
+  .pv-menu-pop-stretch {
+    width: var(--anchor-width);
+    min-width: 0;
+  }
+  .pv-menu-pop a,
+  .pv-menu-pop button,
+  .pv-menu-pop [role='menuitem'] {
+    display: flex;
+    align-items: center;
+    gap: var(--menu-item-gap);
+    padding: var(--menu-item-pad);
+    border-radius: var(--menu-item-radius, var(--r-sm));
+    border: 0;
+    background: none;
+    color: var(--menu-item-color, var(--text));
+    font: inherit;
+    font-size: var(--menu-item-size, var(--text-sm));
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+  .pv-menu-pop a:hover,
+  .pv-menu-pop button:hover,
+  .pv-menu-pop [data-highlighted] {
+    background: var(--menu-item-hover-bg, var(--surface-3));
+    color: var(--menu-item-color, var(--text));
+  }
+  .pv-menu-pop .pv-danger {
+    color: var(--menu-danger-color, var(--danger));
+  }
+  .pv-menu-pop .pv-danger:hover,
+  .pv-menu-pop .pv-danger[data-highlighted] {
+    color: var(--menu-danger-color, var(--danger));
+    background: var(--menu-danger-hover-bg, var(--danger-soft));
+  }
+  .pv-menu-pop .pv-sep {
+    height: 1px;
+    background: var(--menu-sep-color, var(--divider));
+    margin: 4px 0;
+  }
+  .pv-menu-pop .pv-who {
+    padding: 8px 10px 10px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    border-bottom: 1px solid var(--menu-sep-color, var(--divider));
+    margin-bottom: 4px;
+  }
+  .pv-menu-pop .pv-who b {
+    display: block;
+    color: var(--text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+  .pv-avatar-btn {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: var(--r-pill);
+  }
+  @media (max-width: 640px) {
+    .pv-topbar {
+      padding: 12px 16px;
+    }
+    .pv-acct-main {
+      padding: 28px 16px 48px;
+    }
+    .pv-settings-nav-items {
+      margin: 0 -16px;
+      padding: 0 16px 2px;
+    }
+    .pv-grid-2,
+    .pv-grid-3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pv-card-body {
+      padding: 16px;
+    }
+    .pv-sh.pv-lg,
+    .pv-row.pv-lg {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .pv-auth {
+      padding: 32px 16px 24px;
+    }
+    .pv-auth-card {
+      padding: 22px 18px;
+    }
+    .pv-page-title {
+      font-size: 24px;
+    }
+    .pv-hide-sm {
+      display: none !important;
+    }
+  }
+}

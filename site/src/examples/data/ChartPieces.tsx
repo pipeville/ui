@@ -2,7 +2,7 @@ import { Card, ChartEmpty, ChartLegend, ChartTooltip, Row, Sparkline, Stack, Tex
 
 export default function Example() {
   return (
-    <Stack gap={16} className="w-full">
+    <Stack gap={16} className="pv-w-full">
       <ChartLegend items={[{ label: 'Visitors', color: 'var(--chart-1)' }, { label: 'Previous period', color: 'var(--chart-2)' }, { label: 'Errors', color: 'var(--chart-bad)' }]} />
       <Row gap={24} wrap align="start">
         <ChartTooltip

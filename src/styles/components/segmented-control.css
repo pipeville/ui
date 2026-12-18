@@ -1,0 +1,52 @@
+@layer pipeville {
+  /* ---------- Segmented control ---------- */
+  /* SegmentedControl (Base UI Tabs / RadioGroup). Tokens with zero specificity; override on :root, a parent or [data-pv="segmented"]. */
+  :where(:root) {
+    --seg-pad: 3px;
+    --seg-gap: 2px;
+    --seg-radius: 9px;
+    --seg-item-pad: 5px 12px;
+    --seg-item-radius: 7px;
+  }
+  .pv-seg {
+    display: inline-flex;
+    gap: var(--seg-gap);
+    padding: var(--seg-pad);
+    background: var(--seg-bg, var(--surface-3));
+    border-radius: var(--seg-radius);
+    font-size: var(--seg-size, var(--text-sm));
+    flex-wrap: wrap;
+  }
+  .pv-seg button {
+    border: 0;
+    background: transparent;
+    border-radius: var(--seg-item-radius);
+    padding: var(--seg-item-pad);
+    color: var(--seg-item-color, var(--text-2));
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .pv-seg button[aria-selected='true'],
+  .pv-seg button[aria-checked='true'] {
+    background: var(--seg-selected-bg, var(--surface));
+    box-shadow: var(--seg-selected-shadow, var(--shadow-seg));
+    font-weight: var(--seg-selected-weight, var(--weight-medium));
+    color: var(--seg-selected-color, var(--text));
+  }
+  .pv-seg .pv-n {
+    font-family: var(--font-mono);
+    color: var(--seg-count-color, var(--muted));
+    font-size: var(--text-xs);
+  }
+  .pv-seg-sm {
+    --seg-pad: var(--seg-sm-pad, 2px);
+    --seg-radius: var(--seg-sm-radius, 8px);
+    --seg-size: var(--seg-sm-size, var(--text-xs));
+    --seg-item-pad: var(--seg-sm-item-pad, 3px 9px);
+    --seg-item-radius: var(--seg-sm-item-radius, 6px);
+  }
+}

@@ -1,0 +1,130 @@
+@layer pipeville {
+  /* ---------- Form controls ----------
+   Component tokens (zero specificity): set them on :root, a parent, or a [data-pv] element to re-theme. */
+  :where(:root) {
+    --control-height: 40px;
+    --control-height-md: 38px;
+    --control-height-sm: 34px;
+    --control-height-xs: 30px;
+    --control-pad-sm: 12px;
+    --control-pad-xs: 10px;
+    --label-gap: 6px;
+    --field-error-size: 12.5px;
+    --input-pad-x: 12px;
+    --input-ring-width: 3px;
+    --textarea-min-height: 84px;
+    --textarea-pad-y: 9px;
+    --check-size: 16px;
+  }
+  .pv-lbl {
+    display: block;
+    font-family: var(--label-font, inherit);
+    text-transform: var(--label-transform, none);
+    letter-spacing: var(--label-tracking, normal);
+    font-size: var(--label-size, var(--text-sm));
+    font-weight: var(--label-weight, var(--weight-medium));
+    color: var(--label-color, var(--text));
+    margin: 0 0 var(--label-gap);
+  }
+  .pv-field {
+    display: flex;
+    flex-direction: column;
+  }
+  .pv-field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .pv-field-row .pv-lbl {
+    margin-bottom: var(--label-gap);
+  }
+  .pv-hint {
+    font-size: var(--hint-size, var(--text-xs));
+    color: var(--hint-color, var(--muted));
+    margin-top: var(--label-gap);
+  }
+  .pv-field-error {
+    font-size: var(--field-error-size);
+    color: var(--field-error-color, var(--danger));
+    margin-top: var(--label-gap);
+  }
+  .pv-in {
+    display: block;
+    width: 100%;
+    height: var(--input-height, var(--control-height));
+    padding: 0 var(--input-pad-x);
+    border: 1px solid var(--input-border, var(--border-strong));
+    border-radius: var(--input-radius, var(--control-radius, var(--r-md)));
+    background: var(--input-bg, var(--surface));
+    color: var(--input-fg, var(--text));
+    font: inherit;
+    font-size: var(--input-size, var(--text-base));
+    outline: none;
+    transition:
+      border-color 0.12s,
+      box-shadow 0.12s;
+  }
+  .pv-in::placeholder {
+    color: var(--input-placeholder, var(--ghost));
+  }
+  .pv-in:focus {
+    border-color: var(--input-focus-border, var(--accent));
+    box-shadow: 0 0 0 var(--input-ring-width) var(--input-focus-ring, var(--focus-ring));
+  }
+  .pv-in[aria-invalid='true'] {
+    border-color: var(--input-invalid-border, var(--danger-ring));
+    box-shadow: 0 0 0 var(--input-ring-width) var(--input-invalid-ring, var(--danger-focus));
+  }
+  .pv-in[readonly],
+  .pv-in:disabled {
+    background: var(--input-disabled-bg, var(--surface-sunk));
+    color: var(--input-disabled-fg, var(--muted));
+  }
+  .pv-in.pv-sm {
+    height: var(--control-height-sm);
+    font-size: var(--control-size-sm, var(--text-sm));
+  }
+  .pv-in.pv-md {
+    height: var(--control-height-md);
+  }
+  textarea.pv-in {
+    height: auto;
+    min-height: var(--textarea-min-height);
+    padding: var(--textarea-pad-y) var(--input-pad-x);
+    line-height: 1.5;
+    resize: vertical;
+  }
+  textarea.pv-in.pv-mono,
+  .pv-in.pv-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  select.pv-in {
+    appearance: none;
+    padding-right: 32px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--select-arrow-color, var(--muted)) 50%),
+      linear-gradient(135deg, var(--select-arrow-color, var(--muted)) 50%, transparent 50%);
+    background-position:
+      calc(100% - 16px) 50%,
+      calc(100% - 11px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .pv-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: var(--text-base);
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .pv-check input {
+    width: var(--check-size);
+    height: var(--check-size);
+    margin: 2px 0 0;
+    accent-color: var(--check-accent, var(--primary-bg));
+    flex: none;
+  }
+}

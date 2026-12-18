@@ -2,7 +2,7 @@ import { Button, Card, CardRow, Text, TextLink } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <Card className="w-full max-w-md">
+    <Card className="pv-w-full pv-max-w-md">
       {[['Grafana', 'grafana'], ['Pipeville Analytics', 'analytics']].map(([name, id]) => (
         <CardRow key={id}>
           <TextLink href="#" weight="medium" grow>{name}</TextLink>

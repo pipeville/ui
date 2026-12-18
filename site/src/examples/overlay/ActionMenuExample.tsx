@@ -3,7 +3,7 @@ import { ActionMenu, MenuItem, MenuSeparator, Table, TableCell, TableHead, Table
 export default function Example() {
   const toast = useToast();
   return (
-    <div className="w-full max-w-md demo-h-200">
+    <div className="pv-w-full pv-max-w-md demo-h-200">
       <Table label="Sites" columns="minmax(0, 1fr) 32px">
         <TableHead columns={['Site', '']} />
         <TableRow onClick={() => toast('Row opened')}>

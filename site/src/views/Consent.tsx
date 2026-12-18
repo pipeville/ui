@@ -17,7 +17,7 @@ export default function Consent() {
       <AuthCard>
         <AppBanner name="Pipeville CMS" uri="https://cms.pipeville.io" />
         <CardHeader title="Allow Pipeville CMS?" subtitle={<>Pipeville CMS is asking to use your Pipeville ID as <b>maya@pipeville.io</b>. It will be able to see:</>} />
-        <Panel className="gap-10">
+        <Panel className="pv-gap-10">
           {SCOPES.map(([s, text]) => (
             <Row key={s} gap={10}>
               <Glyph tone="ok"><ICheck size={14} /></Glyph>

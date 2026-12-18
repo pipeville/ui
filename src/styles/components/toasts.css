@@ -1,0 +1,56 @@
+@layer pipeville {
+  /* ---------- Toasts ---------- */
+  /* Toasts (Base UI). Component tokens with zero specificity: set them on :root, a parent or [data-pv="toasts"]. */
+  :where(:root) {
+    --toast-offset: 16px;
+    --toast-gap: 8px;
+    --toast-err-fg: #fff;
+    --toast-pad: 10px 14px;
+    --toast-enter: rise 0.16s ease-out;
+  }
+  .pv-toasts {
+    position: fixed;
+    bottom: var(--toast-offset);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--toast-gap);
+    z-index: 60;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--toast-offset));
+    outline: none;
+  }
+  .pv-toast {
+    background: var(--toast-bg, var(--primary-bg));
+    color: var(--toast-fg, var(--primary-fg));
+    border-radius: var(--toast-radius, var(--r-lg));
+    padding: var(--toast-pad);
+    font-size: var(--toast-size, var(--text-sm));
+    box-shadow: var(--toast-shadow, var(--shadow-pop));
+    animation: var(--toast-enter);
+    transform: translateY(var(--toast-swipe-movement-y, 0));
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+  .pv-toast[data-ending-style] {
+    opacity: 0;
+  }
+  .pv-toast[data-limited] {
+    display: none;
+  }
+  .pv-toast.pv-err {
+    background: var(--toast-err-bg, var(--danger-strong));
+    color: var(--toast-err-fg);
+  }
+  .pv-toast-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pv-toast-title {
+    font: inherit;
+    margin: 0;
+  }
+}

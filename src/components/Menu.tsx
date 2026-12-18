@@ -3,7 +3,7 @@ import { isValidElement, useRef, useState, type ReactElement, type ReactNode } f
 import { IMonitor, IMore, IMoon, ISun } from '../icons.js';
 import { IconButton } from './Button.js';
 import { cx, UILink } from '../provider.js';
-import { useTheme, type Theme } from '../theme.js';
+import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 
 type Placement = 'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start';
 const PLACE: Record<Placement, { side: 'top' | 'bottom'; align: 'start' | 'end'; stretch?: boolean }> = {
@@ -18,7 +18,7 @@ const PLACE: Record<Placement, { side: 'top' | 'bottom'; align: 'start' | 'end';
  * Dropdown menu on Base UI. `trigger` renders the button (given the open state); it must be one element that
  * takes a ref and spreads props, like a <button>, Button or IconButton. Arrow keys, Home/End and typing move
  * between items; Escape, an outside click or picking a MenuItem closes it and focus returns to the trigger.
- * The popup renders inside the `.menu` wrapper, so `className` selectors still reach it.
+ * The popup renders inside the `.pv-menu` wrapper, so `className` selectors still reach it.
  */
 export function Menu({ trigger, header, placement = 'bottom-end', className, label, children }: {
   trigger: (open: boolean) => ReactNode;
@@ -35,13 +35,13 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   const t = trigger(open);
   const place = PLACE[placement];
   return (
-    <div className={cx('menu', className)} ref={wrap} data-pv="menu">
+    <div className={cx('pv-menu', className)} ref={wrap} data-pv="menu">
       <Base.Root open={open} onOpenChange={setOpen} modal={false}>
         {isValidElement(t) ? <Base.Trigger render={t as ReactElement<Record<string, unknown>>} /> : <Base.Trigger>{t}</Base.Trigger>}
         <Base.Portal container={wrap}>
-          <Base.Positioner className="menu-positioner" side={place.side} align={place.align} sideOffset={6} positionMethod="fixed">
-            <Base.Popup className={cx('menu-pop', place.stretch && 'menu-pop-stretch')} aria-label={label} data-placement={placement}>
-              {header && <div className="who" data-part="header">{header}</div>}
+          <Base.Positioner className="pv-menu-positioner" side={place.side} align={place.align} sideOffset={6} positionMethod="fixed">
+            <Base.Popup className={cx('pv-menu-pop', place.stretch && 'pv-menu-pop-stretch')} aria-label={label} data-placement={placement}>
+              {header && <div className="pv-who" data-part="header">{header}</div>}
               {children}
             </Base.Popup>
           </Base.Positioner>
@@ -52,11 +52,16 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
 }
 
 /** Menu entry: a link when `href` is set, otherwise a button. `danger` draws a destructive action in red. Picking it closes the menu. */
-export function MenuItem({ href, icon, onClick, danger, children }: { href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean; children: ReactNode }) {
-  const className = danger ? 'danger' : undefined;
+export function MenuItem({ href, icon, onClick, danger, disabled, className: extra, children }: {
+  href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean;
+  /** Shown but not pickable (a button entry only). */
+  disabled?: boolean;
+  className?: string; children: ReactNode;
+}) {
+  const className = cx(danger && 'pv-danger', extra) || undefined;
   return href
     ? <Base.LinkItem closeOnClick className={className} onClick={onClick} render={(props) => <UILink {...props} href={href} />}>{icon}{children}</Base.LinkItem>
-    : <Base.Item className={className} onClick={onClick} nativeButton render={<button type="button" />}>{icon}{children}</Base.Item>;
+    : <Base.Item className={className} onClick={onClick} disabled={disabled} nativeButton render={<button type="button" />}>{icon}{children}</Base.Item>;
 }
 
 /** A link entry for menus laid out by hand (AppSwitcher's grid): a plain <a>, reachable with the arrow keys. */
@@ -68,7 +73,7 @@ export function MenuLinkItem({ href, className, children, ...rest }: { href: str
 export function ActionMenu({ label, children }: { label: string; children: ReactNode }) {
   return (
     // eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions -- only stops clicks reaching a clickable row
-    <div className="contents" onClick={(e) => e.stopPropagation()}>
+    <div className="pv-contents" onClick={(e) => e.stopPropagation()}>
       <Menu label={label} trigger={(open) => (
         <IconButton label={label} title={label} aria-haspopup="menu" aria-expanded={open}><IMore size={16} /></IconButton>
       )}>
@@ -78,24 +83,24 @@ export function ActionMenu({ label, children }: { label: string; children: React
   );
 }
 
-export const MenuSeparator = () => <Base.Separator className="sep" />;
+export const MenuSeparator = ({ className }: { className?: string }) => <Base.Separator className={cx('pv-sep', className)} />;
 
 /** A small uppercase heading over a group of MenuItems ("Service", "Source"), or a quiet note in a Menu ("No saved views yet"). */
-export const MenuLabel = ({ children }: { children: ReactNode }) => <div className="menu-label" role="presentation">{children}</div>;
+export const MenuLabel = ({ className, children }: { className?: string; children: ReactNode }) => <div className={cx('pv-menu-label', className)} role="presentation">{children}</div>;
 
-const THEMES: { value: Theme; label: string; Icon: typeof ISun }[] = [
+const THEMES: { value: SchemePreference; label: string; Icon: typeof ISun }[] = [
   { value: 'system', label: 'System', Icon: IMonitor },
   { value: 'light', label: 'Light', Icon: ISun },
   { value: 'dark', label: 'Dark', Icon: IMoon },
 ];
 
 /** Theme row for a menu: a System / Light / Dark segmented switch. Picking one keeps the menu open. */
-export function MenuThemeSwitch({ label = 'Theme' }: { label?: string }) {
-  const [theme, setTheme] = useTheme();
+export function MenuThemeSwitch({ label = 'Theme', className }: { label?: string; className?: string }) {
+  const [theme, setTheme] = useColorScheme();
   return (
-    <div className="menu-theme" data-part="theme">
+    <div className={cx('pv-menu-theme', className)} data-part="theme">
       <span>{label}</span>
-      <Base.RadioGroup className="menu-theme-seg" aria-label={label} value={theme} onValueChange={(v: Theme) => setTheme(v)}>
+      <Base.RadioGroup className="pv-menu-theme-seg" aria-label={label} value={theme} onValueChange={(v: SchemePreference) => setTheme(v)}>
         {THEMES.map(({ value, label: l, Icon }) => (
           <Base.RadioItem key={value} value={value} label={l} aria-label={`${l} theme`} title={l} nativeButton render={<button type="button" />}>
             <Icon size={14} />

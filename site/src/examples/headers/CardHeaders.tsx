@@ -8,7 +8,7 @@ export default function Example() {
       </AuthCard>
       <AuthCard>
         <CardHeader
-          above={<span className="context-pill"><IChart size={12} />Continuing to Analytics</span>}
+          above={<span className="pv-context-pill"><IChart size={12} />Continuing to Analytics</span>}
           title="Two-step verification"
           subtitle="Enter the 6-digit code from your authenticator app." />
       </AuthCard>

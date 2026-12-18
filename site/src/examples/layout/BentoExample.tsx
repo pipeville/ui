@@ -2,7 +2,7 @@ import { Bento, BentoCell, Card, CardBody, KeyValue, SectionHeader, Text } from 
 
 export default function Example() {
   return (
-    <Bento className="w-full">
+    <Bento className="pv-w-full">
       <BentoCell span={2}>
         <Card as="section" aria-labelledby="ex-bento-a">
           <SectionHeader title="Wide tile" id="ex-bento-a" />

@@ -35,7 +35,7 @@ describe('Dialog', () => {
     render(<Dialog title="Edit" onClose={onClose}><input aria-label="Name" /></Dialog>);
     await userEvent.click(screen.getByLabelText('Name'));
     expect(onClose).not.toHaveBeenCalled();
-    await userEvent.click(document.querySelector('.dialog-viewport')!);
+    await userEvent.click(document.querySelector('.pv-dialog-viewport')!);
     expect(onClose).toHaveBeenCalledOnce();
   });
 

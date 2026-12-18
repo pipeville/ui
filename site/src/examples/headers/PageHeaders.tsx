@@ -2,7 +2,7 @@ import { Button, ButtonLink, PageHeader, Stack, IPlus } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <Stack gap={32} className="w-full">
+    <Stack gap={32} className="pv-w-full">
       <PageHeader title="Users" description="People who can sign in. App access comes from their groups."
         actions={<ButtonLink size="sm" href="/docs/page-header"><IPlus size={14} />Invite user</ButtonLink>} />
       <PageHeader

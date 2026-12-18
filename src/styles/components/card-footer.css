@@ -1,0 +1,21 @@
+@layer pipeville {
+  /* ---------- Card footer, clickable rows ---------- */
+  .pv-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: auto;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--divider);
+    font-size: var(--text-xs);
+    color: var(--faint);
+  }
+  .pv-tr.pv-click {
+    cursor: pointer;
+  }
+  .pv-tr.pv-click:hover {
+    background: var(--table-row-hover-bg, var(--surface-2));
+  }
+}

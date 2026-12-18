@@ -1,42 +1,47 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
+import { cx } from '../provider.js';
+import type { RootProps } from '../internal/props.js';
 
+type TopBarOwn = { brand: ReactNode; children?: ReactNode };
 /** Sticky top bar: brand on the left, anything on the right. */
-export function TopBar({ brand, children }: { brand: ReactNode; children?: ReactNode }) {
+export function TopBar({ brand, children, className, ...rest }: TopBarOwn & RootProps<'header', TopBarOwn>) {
   return (
-    <header className="topbar">
+    <header {...rest} className={cx('pv-topbar', className)}>
       {brand}
-      {children && <div className="topbar-right">{children}</div>}
+      {children && <div className="pv-topbar-right">{children}</div>}
     </header>
   );
 }
 
+type TopBarShellOwn = { topBar?: ReactNode; column?: boolean; wide?: boolean; children: ReactNode };
 /**
  * Page under a top bar (account-style pages). By default the content sits in a centered 760px column;
  * `wide` widens it to 1180px (a SettingsLayout or a Bento); `column={false}` leaves layout to the
  * children (e.g. a centered card flow). Without `topBar` the page has no bar (a SettingsLayout whose
  * SettingsNav heading carries the account menu).
  */
-export function TopBarShell({ topBar, column = true, wide, children }: { topBar?: ReactNode; column?: boolean; wide?: boolean; children: ReactNode }) {
+export function TopBarShell({ topBar, column = true, wide, children, className, ...rest }: TopBarShellOwn & RootProps<'div', TopBarShellOwn>) {
   return (
-    <div className="acct">
+    <div {...rest} className={cx('pv-acct', className)}>
       {topBar}
-      <main className={column ? (wide ? 'acct-main acct-wide' : 'acct-main') : undefined}>{children}</main>
+      <main className={column ? (wide ? 'pv-acct-main pv-acct-wide' : 'pv-acct-main') : undefined}>{children}</main>
     </div>
   );
 }
 
 /** Avatar button that opens a dropdown menu (see Menu). */
-export function UserMenu({ initials, name, email, label = 'Account menu', children }: {
-  initials: string; name?: ReactNode; email?: ReactNode; label?: string; children: ReactNode;
+export function UserMenu({ initials, name, email, label = 'Account menu', className, children }: {
+  initials: string; name?: ReactNode; email?: ReactNode; label?: string; className?: string; children: ReactNode;
 }) {
   return (
     <Menu
+      className={className}
       label={label}
       header={(name || email) && <><b>{name}</b>{email}</>}
       trigger={(open) => (
-        <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
+        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
           <Avatar initials={initials} dark />
         </button>
       )}

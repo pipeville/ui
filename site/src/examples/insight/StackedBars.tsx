@@ -2,7 +2,7 @@ import { Stack, StackedBar } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <Stack gap={24} className="w-full">
+    <Stack gap={24} className="pv-w-full">
       <StackedBar label="Devices" parts={[{ key: 'desktop', label: 'Desktop', value: 6210 }, { key: 'mobile', label: 'Mobile', value: 3480 }, { key: 'tablet', label: 'Tablet', value: 310 }]} />
       <StackedBar
         label="Lighthouse audits"

@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Popover as Base } from '@base-ui/react/popover';
 import { useLayer } from '../internal/layer.js';
 import {
   addDays, addMonths, clampDate, datePresets as defaultDatePresets, formatDate, formatRange, inRange, longDate, monthGrid, monthTitle, orderedRange, parseISODate,
@@ -144,34 +144,34 @@ export function Calendar(props: CalendarProps) {
   const names = weekdayNames(locale, weekStartsOn);
 
   return (
-    <div className={cx('cal', !!presets?.length && 'cal-with-presets', className)} data-pv="calendar" data-mode={range ? 'range' : 'single'} role="group" aria-label={label ?? (range ? 'Choose dates' : 'Choose a date')}>
+    <div className={cx('pv-cal', !!presets?.length && 'cal-with-presets', className)} data-pv="calendar" data-mode={range ? 'range' : 'single'} role="group" aria-label={label ?? (range ? 'Choose dates' : 'Choose a date')}>
       {!!presets?.length && (
-        <div className="cal-presets" data-part="presets" role="listbox" aria-label="Shortcuts">
+        <div className="pv-cal-presets" data-part="presets" role="listbox" aria-label="Shortcuts">
           {presets.map((p) => (
-            <button key={p.label} type="button" role="option" className="cal-preset" data-part="preset" aria-selected={activePreset(p)} data-state={activePreset(p) ? 'on' : undefined}
+            <button key={p.label} type="button" role="option" className="pv-cal-preset" data-part="preset" aria-selected={activePreset(p)} data-state={activePreset(p) ? 'on' : undefined}
               onClick={() => applyPreset(p)}>{p.label}</button>
           ))}
         </div>
       )}
-      <div className="cal-main" data-part="main">
+      <div className="pv-cal-main" data-part="main">
         {/* Arrow keys for the day grid are handled once here; each day is a real button. */}
         {/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions */}
-        <div className="cal-months" data-part="months" ref={grid} onKeyDown={onKey} onMouseLeave={() => anchor && setHover(null)}>
+        <div className="pv-cal-months" data-part="months" ref={grid} onKeyDown={onKey} onMouseLeave={() => anchor && setHover(null)}>
           {shown.map((m, i) => {
             const days = monthGrid(m, weekStartsOn);
             return (
-              <div key={m} className="cal-month" data-part="month">
-                <div className="cal-head" data-part="head">
-                  {i === 0 ? <button type="button" className="cal-nav" data-part="prev" aria-label="Previous month" disabled={!!min && addMonths(m, -1) < startOfMonth(min)} onClick={() => turn(-1)}><IChevronLeft size={15} /></button> : <span className="cal-nav-space" />}
-                  <span className="cal-title" data-part="title" aria-live="polite">{monthTitle(m, locale)}</span>
-                  {i === shown.length - 1 ? <button type="button" className="cal-nav" data-part="next" aria-label="Next month" disabled={!!max && addMonths(m, 1) > max} onClick={() => turn(1)}><IChevronRight size={15} /></button> : <span className="cal-nav-space" />}
+              <div key={m} className="pv-cal-month" data-part="month">
+                <div className="pv-cal-head" data-part="head">
+                  {i === 0 ? <button type="button" className="pv-cal-nav" data-part="prev" aria-label="Previous month" disabled={!!min && addMonths(m, -1) < startOfMonth(min)} onClick={() => turn(-1)}><IChevronLeft size={15} /></button> : <span className="pv-cal-nav-space" />}
+                  <span className="pv-cal-title" data-part="title" aria-live="polite">{monthTitle(m, locale)}</span>
+                  {i === shown.length - 1 ? <button type="button" className="pv-cal-nav" data-part="next" aria-label="Next month" disabled={!!max && addMonths(m, 1) > max} onClick={() => turn(1)}><IChevronRight size={15} /></button> : <span className="pv-cal-nav-space" />}
                 </div>
-                <div className="cal-grid" role="grid" aria-label={monthTitle(m, locale)} data-part="grid">
-                  <div className="cal-row" role="row">
-                    {names.map((n) => <span key={n} className="cal-wd" role="columnheader" data-part="weekday" aria-label={n}>{n.slice(0, 2)}</span>)}
+                <div className="pv-cal-grid" role="grid" aria-label={monthTitle(m, locale)} data-part="grid">
+                  <div className="pv-cal-row" role="row">
+                    {names.map((n) => <span key={n} className="pv-cal-wd" role="columnheader" data-part="weekday" aria-label={n}>{n.slice(0, 2)}</span>)}
                   </div>
                   {Array.from({ length: 6 }, (_, w) => (
-                    <div key={w} className="cal-row" role="row">
+                    <div key={w} className="pv-cal-row" role="row">
                       {days.slice(w * 7, w * 7 + 7).map((d) => {
                         const outside = !sameMonth(d, m);
                         const inSel = range ? inRange(d, preview) : d === selected;
@@ -179,10 +179,10 @@ export function Calendar(props: CalendarProps) {
                         const isEnd = range && preview?.end === d;
                         const off = disabled(d);
                         return (
-                          <span key={d} role="gridcell" className="cal-cell" aria-selected={!outside && inSel ? true : undefined}
+                          <span key={d} role="gridcell" className="pv-cal-cell" aria-selected={!outside && inSel ? true : undefined}
                             data-in-range={range && !outside && inSel ? '' : undefined} data-range-start={!outside && isStart ? '' : undefined} data-range-end={!outside && isEnd ? '' : undefined}>
-                            {outside ? <span className="cal-day" data-part="day" data-outside="" aria-hidden="true">{Number(d.slice(8))}</span> : (
-                              <button type="button" className="cal-day" data-part="day" data-date={d} tabIndex={d === focus ? 0 : -1}
+                            {outside ? <span className="pv-cal-day" data-part="day" data-outside="" aria-hidden="true">{Number(d.slice(8))}</span> : (
+                              <button type="button" className="pv-cal-day" data-part="day" data-date={d} tabIndex={d === focus ? 0 : -1}
                                 aria-label={longDate(d, locale)} aria-current={d === today ? 'date' : undefined} disabled={off}
                                 data-today={d === today ? '' : undefined} data-selected={(range ? isStart || isEnd : inSel) ? '' : undefined} data-pending={anchor ? '' : undefined}
                                 onClick={() => pick(d)} onMouseEnter={() => anchor && setHover(d)} onFocus={() => setFocus(d)}>
@@ -200,8 +200,8 @@ export function Calendar(props: CalendarProps) {
           })}
         </div>
         {(footer || (range && anchor)) && (
-          <div className="cal-foot" data-part="footer">
-            {range && anchor ? <span className="cal-hint">Pick the {hover && hover < anchor ? 'start' : 'end'} date</span> : null}
+          <div className="pv-cal-foot" data-part="footer">
+            {range && anchor ? <span className="pv-cal-hint">Pick the {hover && hover < anchor ? 'start' : 'end'} date</span> : null}
             {footer}
           </div>
         )}
@@ -231,110 +231,45 @@ interface PickerBase extends CalendarBase {
 }
 
 /**
- * The trigger and its floating calendar. The panel is portalled to <body> with fixed positioning, so a
- * scrolling container (a Dialog's body) can't clip it; it opens below the trigger, or above when there's
- * no room, and stays inside the window. Escape closes only the calendar, not a Dialog around it.
+ * The trigger and its floating calendar, on Base UI Popover. The panel is portalled (to <body>, or into the
+ * Dialog around it) with fixed positioning, so a scrolling container can't clip it; it opens below the trigger,
+ * or above when there's no room, and stays inside the window. Opening focuses the calendar's current day;
+ * closing after a pick or Escape gives focus back to the trigger. Escape closes only the calendar, not a
+ * Dialog around it.
  */
 function PickerShell({ text, empty, base, children }: {
   text: string; empty: boolean; base: PickerBase;
   children: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const layer = useLayer();
-  const panel = useRef<HTMLDivElement>(null);
   const variant = base.variant ?? 'field';
-
-  // Closing after a pick or Escape returns focus to the trigger (an outside click leaves it where it went).
-  const [refocus, setRefocus] = useState(false);
-  const close = (back = true) => {
-    setOpen(false);
-    setPos(null);
-    setRefocus(back);
-  };
-  useEffect(() => {
-    if (open || !refocus) return;
-    trigger.current?.focus();
-    setRefocus(false); // eslint-disable-line react-hooks/set-state-in-effect -- one-shot flag
-  }, [open, refocus]);
-
-  // Place the panel against the trigger, and again when the page scrolls or resizes.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const place = () => {
-      const t = trigger.current?.getBoundingClientRect();
-      const el = panel.current;
-      if (!t || !el) return;
-      const w = el.offsetWidth, h = el.offsetHeight, gap = 6, margin = 8;
-      const below = t.bottom + gap + h <= window.innerHeight - margin || t.top - gap - h < margin;
-      const top = below ? t.bottom + gap : t.top - gap - h;
-      const left = Math.min(Math.max(margin, base.align === 'end' ? t.right - w : t.left), window.innerWidth - w - margin);
-      setPos({ top, left });
-    };
-    place();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', place, true);
-    return () => {
-      window.removeEventListener('resize', place);
-      window.removeEventListener('scroll', place, true);
-    };
-  }, [open, base.align]);
-
-  // Outside clicks close it; Escape closes it before anything else hears the key (a Dialog would close too).
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      const n = e.target as Node;
-      if (!panel.current?.contains(n) && !trigger.current?.contains(n)) close(false);
-    };
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      e.stopPropagation();
-      close();
-    };
-    document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey, true);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey, true);
-    };
-  }, [open]);
-
-  // Opening moves focus into the calendar, to its current day.
-  useEffect(() => {
-    if (open && pos) panel.current?.querySelector<HTMLElement>('.cal-day[tabindex="0"]')?.focus({ preventScroll: true });
-  }, [open, !!pos]); // eslint-disable-line react-hooks/exhaustive-deps
-
+  const popup = useRef<HTMLDivElement>(null);
+  const close = () => setOpen(false);
   return (
-    <span className={cx('datepicker', `datepicker-${variant}`, base.className)}>
-      {/* aria-invalid: a Field's invalid state, forwarded to the button that stands in for its input. */}
-      {/* eslint-disable-next-line jsx-a11y-x/role-supports-aria-props */}
-      <button ref={trigger} type="button" id={base.id} className={cx(variant === 'field' ? 'in datepicker-trigger' : 'datepicker-inline')} data-pv="date-trigger" data-state={open ? 'open' : 'closed'}
-        data-empty={empty ? '' : undefined} disabled={base.disabled} aria-haspopup="dialog" aria-expanded={open}
-        aria-label={base.label ? `${base.label}: ${text}` : undefined} aria-describedby={base['aria-describedby']} aria-invalid={base['aria-invalid']}
-        onClick={() => (open ? close() : setOpen(true))}>
-        {variant === 'field' && <ICalendar size={15} className="datepicker-icon" />}
-        <span className="datepicker-text">{text}</span>
-      </button>
-      {open && createPortal(
-        // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- onBlur closes the panel when focus leaves it
-        <div ref={panel} className="popover popover-calendar" data-pv="date-popover" role="dialog" aria-label={base.label ?? 'Calendar'}
-          style={{ top: pos?.top ?? 0, left: pos?.left ?? 0, visibility: pos ? 'visible' : 'hidden' }}
-          onBlur={(e) => {
-            const to = e.relatedTarget as Node | null;
-            if (to && !panel.current?.contains(to) && !trigger.current?.contains(to)) close(false);
-          }}>
-          {children(() => close())}
-        </div>,
-        layer ?? document.body,
-      )}
+    <span className={cx('pv-datepicker', `pv-datepicker-${variant}`, base.className)}>
+      <Base.Root open={open} onOpenChange={setOpen} modal={false}>
+        <Base.Trigger type="button" id={base.id} className={cx(variant === 'field' ? 'pv-in pv-datepicker-trigger' : 'pv-datepicker-inline')} data-pv="date-trigger"
+          data-state={open ? 'open' : 'closed'} data-empty={empty ? '' : undefined} disabled={base.disabled} aria-haspopup="dialog"
+          aria-label={base.label ? `${base.label}: ${text}` : undefined} aria-describedby={base['aria-describedby']} aria-invalid={base['aria-invalid']}>
+          {variant === 'field' && <ICalendar size={15} className="pv-datepicker-icon" />}
+          <span className="pv-datepicker-text">{text}</span>
+        </Base.Trigger>
+        <Base.Portal container={layer ?? undefined}>
+          <Base.Positioner className="pv-popover-positioner" side="bottom" align={base.align ?? 'start'} sideOffset={6} collisionPadding={8} positionMethod="fixed">
+            <Base.Popup ref={popup} className="pv-popover pv-popover-calendar" data-pv="date-popover" aria-label={base.label ?? 'Calendar'}
+              initialFocus={() => popup.current?.querySelector<HTMLElement>('.pv-cal-day[tabindex="0"]') ?? true}>
+              {children(close)}
+            </Base.Popup>
+          </Base.Positioner>
+        </Base.Portal>
+      </Base.Root>
     </span>
   );
 }
 
 const clearButton = (onClear: () => void) => (
-  <button type="button" className="cal-clear" data-part="clear" onClick={onClear}><IX size={13} />Clear</button>
+  <button type="button" className="pv-cal-clear" data-part="clear" onClick={onClear}><IX size={13} />Clear</button>
 );
 
 /**

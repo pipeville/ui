@@ -18,7 +18,7 @@ export const cocoa = defineTheme({
   components: {
     card: { radius: '22px', 'border-width': '2px', shadow: { light: '6px 6px 0 #3B2418', dark: '6px 6px 0 #0E0907' } },
     btn: { height: '48px', radius: '14px', weight: '800', size: '15px', 'border-width': '2px', shadow: { light: '3px 3px 0 #C77B30', dark: '3px 3px 0 #000' } },
-    icon: { 'btn-size': '34px', 'btn-radius': '10px', 'btn-fg': { light: '#3B2418', dark: '#F3E3D1' }, 'btn-hover-bg': { light: '#EAD7C0', dark: '#33241A' } },
+    'icon-btn': { size: '34px', radius: '10px', fg: { light: '#3B2418', dark: '#F3E3D1' }, 'hover-bg': { light: '#EAD7C0', dark: '#33241A' } },
     input: { border: { light: '#3B2418', dark: '#C9A27E' }, bg: { light: '#FFF8EF', dark: '#1A110C' }, radius: '12px' },
     heading: { weight: '800', tracking: '-0.03em' },
     eyebrow: { color: { light: '#C77B30', dark: '#E8A45F' } },

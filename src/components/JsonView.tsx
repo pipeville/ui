@@ -77,7 +77,7 @@ function Scalar({ v }: { v: unknown }): ReactNode {
     if (/^https?:\/\//.test(v)) return <span className="pv-json-mono">{v}</span>;
     return <span>{v}</span>;
   }
-  if (Array.isArray(v)) return v.length ? <span className="pv-json-list">{v.map((x, i) => <span key={i} className="chip">{String(x)}</span>)}</span> : <span className="pv-json-faint">none</span>;
+  if (Array.isArray(v)) return v.length ? <span className="pv-json-list">{v.map((x, i) => <span key={i} className="pv-chip">{String(x)}</span>)}</span> : <span className="pv-json-faint">none</span>;
   if (isObj(v)) return <span className="pv-json-faint">empty</span>;
   return <span>{String(v)}</span>;
 }

@@ -1,18 +1,16 @@
 // Theming core: defineTheme and theme CSS, without React (re-exported by @pipeville/ui/theme).
-import type { ComponentTokenName, TokenName } from './tokens.generated.js';
+import type { ComponentTokenGroups, TokenName } from './tokens.generated.js';
 
-export type { TokenInfo, TokenName, BaseTokenName, ComponentTokenName } from './tokens.generated.js';
+export type { TokenInfo, TokenName, BaseTokenName, ComponentTokenName, ComponentTokenGroups } from './tokens.generated.js';
 
 /** A token value: any CSS value, or a colour per scheme (written as light-dark(), so colours only). */
 export type TokenValue = string | { light: string; dark: string };
 
-type Bare<T> = T extends `--${infer R}` ? R : never;
-type ComponentToken = Bare<ComponentTokenName>;
-type Head<T> = T extends `${infer H}-${string}` ? H : never;
-type Tail<T, H extends string> = T extends `${H}-${infer R}` ? R : never;
-
-/** Component tokens nested by component: `{ btn: { 'primary-bg': '…' }, card: { radius: '12px' } }` sets --btn-primary-bg and --card-radius. */
-export type ComponentTokens = { [H in Head<ComponentToken>]?: { [K in Tail<ComponentToken, H>]?: TokenValue } };
+/**
+ * Component tokens nested by component: `{ btn: { 'primary-bg': '…' }, card: { radius: '12px' }, 'icon-btn': { radius: '8px' } }`
+ * sets --btn-primary-bg, --card-radius and --icon-btn-radius.
+ */
+export type ComponentTokens = { [C in keyof ComponentTokenGroups]?: { [K in ComponentTokenGroups[C]]?: TokenValue } };
 
 /** Color scheme a theme or scope forces. Omit to follow the user's choice (ThemeSwitch, or the OS). */
 export type ColorScheme = 'light' | 'dark';

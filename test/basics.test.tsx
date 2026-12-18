@@ -14,11 +14,11 @@ import {
 
 describe('Button', () => {
   it('maps variants to classes and data attributes', () => {
-    expect(buttonClass()).toBe('btn');
-    expect(buttonClass({ variant: 'link', size: 'sm', block: true, destructive: true, className: 'x' })).toBe('btn-ghost btn-link sm btn-block danger x');
+    expect(buttonClass()).toBe('pv-btn');
+    expect(buttonClass({ variant: 'link', size: 'sm', block: true, destructive: true, className: 'x' })).toBe('pv-btn-ghost pv-btn-link pv-sm pv-btn-block pv-danger x');
     render(<Button variant="secondary" size="xs">Save</Button>);
     const b = screen.getByRole('button', { name: 'Save' });
-    expect(b.className).toBe('btn2 xs');
+    expect(b.className).toBe('pv-btn2 pv-xs');
     expect(b.getAttribute('type')).toBe('button');
     expect(b.dataset.variant).toBe('secondary');
   });
@@ -29,7 +29,7 @@ describe('Button', () => {
     const b = screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement;
     expect(b.disabled).toBe(true);
     expect(b.getAttribute('aria-busy')).toBe('true');
-    expect(b.querySelector('.spinner')).toBeTruthy();
+    expect(b.querySelector('.pv-spinner')).toBeTruthy();
     await userEvent.click(b);
     expect(onClick).not.toHaveBeenCalled();
   });
@@ -42,7 +42,7 @@ describe('Button', () => {
     </UIProvider>);
     const routed = screen.getByRole('link', { name: 'Clients' });
     expect(routed.hasAttribute('data-router')).toBe(true);
-    expect(routed.className).toBe('btn-ghost');
+    expect(routed.className).toBe('pv-btn-ghost');
     const plain = screen.getByRole('link', { name: 'Log in' });
     expect(plain.hasAttribute('data-router')).toBe(false);
     expect(plain.getAttribute('href')).toBe('/login');
@@ -114,16 +114,16 @@ describe('form controls', () => {
     await userEvent.selectOptions(screen.getByRole('combobox'), 'EUR');
     expect(onSelect).toHaveBeenCalledWith('EUR');
     expect((screen.getByRole('option', { name: 'USD' }) as HTMLOptionElement).disabled).toBe(true);
-    expect(screen.getByText('Currency').className).toBe('select-inline');
+    expect(screen.getByText('Currency').className).toBe('pv-select-inline');
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search clients' }), 'a');
     expect(onSearch).toHaveBeenCalledWith('a');
-    expect(document.querySelector('.search-hint')).toBeTruthy();
+    expect(document.querySelector('.pv-search-hint')).toBeTruthy();
   });
 
   it('Input and Textarea mark themselves invalid', () => {
     render(<><Input aria-label="A" invalid mono size="sm" /><Input aria-label="B" /><Textarea aria-label="C" invalid mono /></>);
     expect(screen.getByLabelText('A').getAttribute('aria-invalid')).toBe('true');
-    expect(screen.getByLabelText('A').className).toBe('in sm mono');
+    expect(screen.getByLabelText('A').className).toBe('pv-in pv-sm pv-mono');
     expect(screen.getByLabelText('B').hasAttribute('aria-invalid')).toBe(false);
     expect(screen.getByLabelText('C').getAttribute('aria-invalid')).toBe('true');
   });
@@ -204,7 +204,7 @@ describe('DigitsInput', () => {
     render(<CodeInput aria-label="Recovery code" invalid compact />);
     const input = screen.getByRole('textbox', { name: 'Recovery code' });
     expect(input.getAttribute('aria-invalid')).toBe('true');
-    expect(input.className).toBe('code-in compact');
+    expect(input.className).toBe('pv-code-in pv-compact');
     expect(input.getAttribute('spellcheck')).toBe('false');
   });
 });
@@ -246,10 +246,10 @@ describe('TabNav and SettingsLayout', () => {
       { href: '/s/a/logs', label: 'Logs', count: '' },
     ]} />);
     const nav = screen.getByRole('navigation', { name: 'Site' });
-    expect(nav.className).toBe('tab-nav tab-nav-flush');
+    expect(nav.className).toBe('pv-tab-nav pv-tab-nav-flush');
     expect(screen.getByRole('link', { name: 'Overview' }).getAttribute('aria-current')).toBe('page');
     expect(screen.getByRole('link', { name: 'Errors3' }).hasAttribute('aria-current')).toBe(false);
-    expect(screen.getByRole('link', { name: 'Logs' }).querySelector('.n')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Logs' }).querySelector('.pv-n')).toBeNull();
   });
 
   it('SettingsLayout puts the nav beside the body', () => {
@@ -259,8 +259,8 @@ describe('TabNav and SettingsLayout', () => {
     </SettingsNav>}><p>Section</p></SettingsLayout>);
     expect(screen.getByRole('navigation', { name: 'Sections' }).textContent).toContain('Maya');
     expect(screen.getByRole('link', { name: 'Profile0' }).getAttribute('aria-current')).toBe('page');
-    expect(screen.getByRole('link', { name: 'Security' }).querySelector('.n')).toBeNull();
-    expect(screen.getByText('Section').parentElement!.className).toBe('settings-body');
+    expect(screen.getByRole('link', { name: 'Security' }).querySelector('.pv-n')).toBeNull();
+    expect(screen.getByText('Section').parentElement!.className).toBe('pv-settings-body');
   });
 });
 
@@ -285,12 +285,12 @@ describe('headers', () => {
       <CardHeader title="Sign in" subtitle="Welcome back" above={<span>pill</span>} />
       <SectionHeader title="Members" count={4} as="h3" lg id="m" actions={<button type="button">Add</button>} />
     </>);
-    expect(screen.getByRole('heading', { name: 'Account' }).className).toBe('page-title');
-    expect(screen.getByRole('heading', { name: 'Sign in' }).className).toBe('auth-title');
+    expect(screen.getByRole('heading', { name: 'Account' }).className).toBe('pv-page-title');
+    expect(screen.getByRole('heading', { name: 'Sign in' }).className).toBe('pv-auth-title');
     const h3 = screen.getByRole('heading', { level: 3 });
     expect(h3.id).toBe('m');
     expect(h3.textContent).toBe('Members 4');
-    expect(h3.parentElement!.className).toBe('sh lg');
+    expect(h3.parentElement!.className).toBe('pv-sh pv-lg');
   });
 });
 
@@ -302,8 +302,8 @@ describe('text and layout', () => {
     </>);
     const p = screen.getByText('t');
     expect(p.tagName).toBe('P');
-    expect(p.className).toBe('text-sm muted semibold mono trunc text-right block grow nowrap num break-all');
-    expect(screen.getByText('u').className).toBe('text regular text-center');
+    expect(p.className).toBe('pv-text-sm pv-muted pv-semibold pv-mono pv-trunc pv-text-right pv-block pv-grow pv-nowrap pv-num pv-break-all');
+    expect(screen.getByText('u').className).toBe('pv-text pv-regular pv-text-center');
   });
 
   it('TextLink, ExternalLink, Glyph, Meta and Heading', () => {
@@ -316,16 +316,16 @@ describe('text and layout', () => {
       <Heading level={3}>Default size</Heading>
       <Heading level={1} size="xl" mono>Big</Heading>
     </>);
-    expect(screen.getByRole('link', { name: 'Acme' }).className).toBe('text medium');
+    expect(screen.getByRole('link', { name: 'Acme' }).className).toBe('pv-text pv-medium');
     const ext = screen.getByRole('link', { name: 'Site' });
     expect(ext.getAttribute('target')).toBe('_blank');
     expect(ext.getAttribute('rel')).toBe('noreferrer noopener');
     expect(ext.lastElementChild!.tagName.toLowerCase()).toBe('svg');
     expect(screen.getByRole('link', { name: 'B' }).firstElementChild!.tagName.toLowerCase()).toBe('svg');
-    expect(document.querySelector('.glyph.ok-text')!.getAttribute('aria-hidden')).toBe('true');
-    expect(screen.getByText('12 users').className).toBe('foot-meta text-center');
-    expect(screen.getByRole('heading', { name: 'Default size' }).className).toBe('heading heading-sm');
-    expect(screen.getByRole('heading', { level: 1 }).className).toBe('heading heading-xl heading-mono');
+    expect(document.querySelector('.pv-glyph.pv-ok-text')!.getAttribute('aria-hidden')).toBe('true');
+    expect(screen.getByText('12 users').className).toBe('pv-foot-meta pv-text-center');
+    expect(screen.getByRole('heading', { name: 'Default size' }).className).toBe('pv-heading pv-heading-sm');
+    expect(screen.getByRole('heading', { level: 1 }).className).toBe('pv-heading pv-heading-xl pv-heading-mono');
   });
 
   it('Stack, Row, Grid, Columns, Toolbar and Bento build their classes', () => {
@@ -340,15 +340,15 @@ describe('text and layout', () => {
     </>);
     const stack = screen.getByTestId('stack');
     expect(stack.tagName).toBe('SECTION');
-    expect(stack.className).toBe('flex col gap-4 items-start justify-between wrap grow min-0');
-    expect(screen.getByTestId('row').className).toBe('flex gap-8 items-center justify-end');
-    expect(screen.getByTestId('grid').className).toBe('grid gap-8 grid-fold items-center');
+    expect(stack.className).toBe('pv-flex pv-col pv-gap-4 pv-items-start pv-justify-between pv-wrap pv-grow pv-min-0');
+    expect(screen.getByTestId('row').className).toBe('pv-flex pv-gap-8 pv-items-center pv-justify-end');
+    expect(screen.getByTestId('grid').className).toBe('pv-grid pv-gap-8 pv-grid-fold pv-items-center');
     expect(screen.getByTestId('grid').style.gridTemplateColumns).toBe('repeat(3, minmax(0px, 1fr))');
-    expect(screen.getByTestId('grid2').className).toBe('grid gap-12');
-    expect(screen.getByText('side').className).toBe('col-side');
-    expect(container.querySelector('.toolbar.gap-8 .grow')).toBeTruthy();
-    expect(screen.getByText('e').className).toBe('bento-cell bento-span-2 bento-rows-2');
-    expect(screen.getByText('f').className).toBe('bento-cell');
+    expect(screen.getByTestId('grid2').className).toBe('pv-grid pv-gap-12');
+    expect(screen.getByText('side').className).toBe('pv-col-side');
+    expect(container.querySelector('.pv-toolbar.pv-gap-8 .pv-grow')).toBeTruthy();
+    expect(screen.getByText('e').className).toBe('pv-bento-cell pv-bento-span-2 pv-bento-rows-2');
+    expect(screen.getByText('f').className).toBe('pv-bento-cell');
   });
 });
 
@@ -369,12 +369,12 @@ describe('display and primitives', () => {
       <Avatar initials="ZZ" size="lg" />
     </>);
     const link = screen.getByRole('link');
-    expect(link.className).toBe('identity identity-md grow identity-link');
+    expect(link.className).toBe('pv-identity pv-identity-md pv-grow pv-identity-link');
     expect(link.textContent).toBe('MNMaya Nowak · youmaya@example.com');
-    expect(document.querySelector('.av-dashed')!.textContent).toBe('OL');
-    expect(screen.getByText('GC').className).toBe('app-ini');
-    expect(document.querySelector('.app-ini-lg img')!.getAttribute('src')).toBe('/logo.png');
-    expect(screen.getByText('ZZ').className).toBe('av lg');
+    expect(document.querySelector('.pv-av-dashed')!.textContent).toBe('OL');
+    expect(screen.getByText('GC').className).toBe('pv-app-ini');
+    expect(document.querySelector('.pv-app-ini-lg img')!.getAttribute('src')).toBe('/logo.png');
+    expect(screen.getByText('ZZ').className).toBe('pv-av pv-lg');
   });
 
   it('Card and its rows map their options', () => {
@@ -386,21 +386,21 @@ describe('display and primitives', () => {
       </Card>
       <Card padded data-testid="plain">x</Card>
     </>);
-    expect(screen.getByTestId('card').className).toBe('card lg danger-card card-pad card-pad-sm card-subtle card-elevated card-w-lg card-center');
-    expect(screen.getByTestId('plain').className).toBe('card card-pad');
-    expect(screen.getByTestId('row').className).toBe('row lg compact foot justify-between items-baseline wrap');
-    expect(screen.getByText('b').className).toBe('card-body compact');
+    expect(screen.getByTestId('card').className).toBe('pv-card pv-lg pv-danger-card pv-card-pad pv-card-pad-sm pv-card-subtle pv-card-elevated pv-card-w-lg pv-card-center');
+    expect(screen.getByTestId('plain').className).toBe('pv-card pv-card-pad');
+    expect(screen.getByTestId('row').className).toBe('pv-row pv-lg pv-compact pv-foot pv-justify-between pv-items-baseline pv-wrap');
+    expect(screen.getByText('b').className).toBe('pv-card-body pv-compact');
     expect(screen.getByText('f').tagName).toBe('P');
   });
 
   it('Chip links, removes, and ChipList falls back to empty', async () => {
     const onRemove = vi.fn();
     const { rerender } = render(<ChipList><Chip href="/t/a">a</Chip><Chip onRemove={onRemove} removeLabel="Remove b">b</Chip></ChipList>);
-    expect(screen.getByRole('link', { name: 'a' }).className).toBe('chip');
+    expect(screen.getByRole('link', { name: 'a' }).className).toBe('pv-chip');
     await userEvent.click(screen.getByRole('button', { name: 'Remove b' }));
     expect(onRemove).toHaveBeenCalledOnce();
     rerender(<ChipList empty="None">{[]}</ChipList>);
-    expect(screen.getByText('None').className).toBe('mut');
+    expect(screen.getByText('None').className).toBe('pv-mut');
     rerender(<ChipList>{null}</ChipList>);
     expect(screen.queryByText('None')).toBeNull();
   });
@@ -419,17 +419,17 @@ describe('display and primitives', () => {
       <Pill tone="ok" dot>Live</Pill>
       <CodeBlock nowrap scroll>code</CodeBlock>
     </>);
-    expect(screen.getByTestId('kv').className).toBe('kv');
-    expect(screen.getByTestId('kvg').querySelector('.v')!.textContent).toBe('abc');
-    expect(screen.getByTestId('kvp').className).toBe('kv-grid items-center');
-    expect(screen.getByText('App').parentElement!.parentElement!.className).toBe('panel panel-h');
-    expect([...document.querySelectorAll('.tile')].map((t) => t.className)).toEqual(['tile tile-round tile-accent', 'tile tile-square tile-warn', 'tile tile-row tile-ok']);
-    expect(screen.getByText('2FA').closest('.danger-row')).toBeTruthy();
-    expect(screen.getByText('Chrome').className).toBe('muted text-sm');
-    expect(screen.getByRole('button', { name: 'Other method' }).className).toBe('alt');
+    expect(screen.getByTestId('kv').className).toBe('pv-kv');
+    expect(screen.getByTestId('kvg').querySelector('.pv-v')!.textContent).toBe('abc');
+    expect(screen.getByTestId('kvp').className).toBe('pv-kv-grid pv-items-center');
+    expect(screen.getByText('App').parentElement!.parentElement!.className).toBe('pv-panel pv-panel-h');
+    expect([...document.querySelectorAll('.pv-tile')].map((t) => t.className)).toEqual(['pv-tile pv-tile-round pv-tile-accent', 'pv-tile pv-tile-square pv-tile-warn', 'pv-tile pv-tile-row pv-tile-ok']);
+    expect(screen.getByText('2FA').closest('.pv-danger-row')).toBeTruthy();
+    expect(screen.getByText('Chrome').className).toBe('pv-muted pv-text-sm');
+    expect(screen.getByRole('button', { name: 'Other method' }).className).toBe('pv-alt');
     expect(screen.getByRole('button', { name: 'Maya' }).getAttribute('type')).toBe('button');
-    expect(screen.getByText('Live').querySelector('.dot')).toBeTruthy();
-    expect(screen.getByText('code').className).toBe('code-block code-nowrap code-scroll');
+    expect(screen.getByText('Live').querySelector('.pv-dot')).toBeTruthy();
+    expect(screen.getByText('code').className).toBe('pv-code-block pv-code-nowrap pv-code-scroll');
   });
 });
 
@@ -437,7 +437,7 @@ describe('feedback', () => {
   it('Alert roles follow the kind', () => {
     render(<><Alert title="Oops">Broken</Alert><Alert kind="ok" action={<button type="button">Undo</button>}>Saved</Alert></>);
     expect(screen.getByRole('alert').textContent).toContain('Oops Broken');
-    expect(screen.getByRole('status').className).toBe('alert alert-ok items-center');
+    expect(screen.getByRole('status').className).toBe('pv-alert pv-alert-ok pv-items-center');
   });
 
   it('ErrorAlert and LoadError format through the provider', async () => {
@@ -458,8 +458,8 @@ describe('feedback', () => {
     render(<><Loading label="Loading clients" /><SkeletonRows rows={2} /><Empty size="lg" icon={<svg />} title="No clients" action={<button type="button">Add</button>}>Add one</Empty></>);
     expect(screen.getAllByRole('status', { name: 'Loading' }).length).toBe(2); // the spinner and the skeleton list
     expect(screen.getByText(/Loading clients/)).toBeTruthy();
-    expect(document.querySelectorAll('.skeleton-row').length).toBe(2);
-    expect(screen.getByText('No clients').parentElement!.className).toBe('empty empty-lg');
+    expect(document.querySelectorAll('.pv-skeleton-row').length).toBe(2);
+    expect(screen.getByText('No clients').parentElement!.className).toBe('pv-empty pv-empty-lg');
   });
 });
 
@@ -476,7 +476,7 @@ describe('data', () => {
     expect(screen.getByRole('img', { name: 'Visits' })).toBeTruthy();
     expect(container.querySelectorAll('path')[1].getAttribute('d')).toMatch(/^M0,/);
     rerender(<Sparkline values={[1]} label="Visits" />);
-    expect(container.querySelector('.spark-empty')).toBeTruthy();
+    expect(container.querySelector('.pv-spark-empty')).toBeTruthy();
   });
 
   it('Meter is a meter with a value, a named image without one, hidden without a label', () => {
@@ -492,12 +492,12 @@ describe('data', () => {
       <StatusDot tone="bad" label="Down" />
       <StatGrid variant="cards" columns={3} bare><Stat label="Visits" value={12} sub="+3" foot="today" tone="bad" size="lg" span={2} icon={<svg />} /></StatGrid>
     </>);
-    expect(document.querySelector('.sdot-ok')!.getAttribute('aria-hidden')).toBe('true');
+    expect(document.querySelector('.pv-sdot-ok')!.getAttribute('aria-hidden')).toBe('true');
     expect(screen.getByRole('img', { name: 'Down' })).toBeTruthy();
-    const stat = screen.getByText('Visits').closest('.stat') as HTMLElement;
-    expect(stat.className).toBe('stat stat-lg stat-bad');
+    const stat = screen.getByText('Visits').closest('.pv-stat') as HTMLElement;
+    expect(stat.className).toBe('pv-stat pv-stat-lg pv-stat-bad');
     expect(stat.style.gridColumn).toBe('span 2');
-    expect(stat.parentElement!.className).toBe('stats stats-cards stats-bare');
+    expect(stat.parentElement!.className).toBe('pv-stats pv-stats-cards pv-stats-bare');
   });
 
   it('ChartTooltip, ChartLegend and ChartEmpty', () => {
@@ -507,11 +507,11 @@ describe('data', () => {
       <ChartLegend items={[{ label: 'A', color: 'blue' }]} />
       <ChartEmpty />
     </>);
-    const [tip, above] = container.querySelectorAll<HTMLElement>('.chart-tip');
+    const [tip, above] = container.querySelectorAll<HTMLElement>('.pv-chart-tip');
     expect(tip.style.transform).toBe('translateX(-106%)');
-    expect(tip.querySelectorAll('.chart-tip-row').length).toBe(2);
+    expect(tip.querySelectorAll('.pv-chart-tip-row').length).toBe(2);
     expect(tip.textContent).toContain('e');
-    expect(above.className).toBe('chart-tip chart-tip-at chart-tip-above');
+    expect(above.className).toBe('pv-chart-tip pv-chart-tip-at pv-chart-tip-above');
     expect(screen.getByText('No data in this range.')).toBeTruthy();
   });
 });
@@ -533,9 +533,9 @@ describe('centered and top bar shells', () => {
       <AuthCard wide center className="x"><CardHeader title="Sign in" /></AuthCard>
     </CenteredShell>);
     expect(screen.getByRole('main').textContent).toBe('Sign in');
-    expect(screen.getByRole('button', { name: 'Theme' }).parentElement!.className).toBe('centered-tools');
-    expect(screen.getByText('Footer').className).toBe('auth-foot');
-    expect(screen.getByText('Sign in').closest('.card')!.className).toContain('auth-card wide center x');
+    expect(screen.getByRole('button', { name: 'Theme' }).parentElement!.className).toBe('pv-centered-tools');
+    expect(screen.getByText('Footer').className).toBe('pv-auth-foot');
+    expect(screen.getByText('Sign in').closest('.pv-card')!.className).toContain('pv-auth-card pv-wide pv-center x');
   });
 
   it('FullPageLoader and CardLoader are busy', () => {
@@ -550,7 +550,7 @@ describe('centered and top bar shells', () => {
       <UserMenu initials="MN" name="Maya" email="maya@example.com"><MenuItem onClick={onClick}>Sign out</MenuItem></UserMenu>
     </TopBar>}>body</TopBarShell>);
     expect(screen.getByRole('banner').textContent).toContain('Pipeville');
-    expect(screen.getByRole('main').className).toBe('acct-main');
+    expect(screen.getByRole('main').className).toBe('pv-acct-main');
     const trigger = screen.getByRole('button', { name: 'Account menu' });
     trigger.focus();
     await userEvent.keyboard('{Enter}');
@@ -559,16 +559,16 @@ describe('centered and top bar shells', () => {
     fireEvent.click(item);
     expect(onClick).toHaveBeenCalledOnce();
     rerender(<TopBarShell wide>body</TopBarShell>);
-    expect(screen.getByRole('main').className).toBe('acct-main acct-wide');
+    expect(screen.getByRole('main').className).toBe('pv-acct-main pv-acct-wide');
     rerender(<TopBarShell column={false}>body</TopBarShell>);
     expect(screen.getByRole('main').hasAttribute('class')).toBe(false);
     rerender(<TopBar brand={<b>Only brand</b>} />);
-    expect(document.querySelector('.topbar-right')).toBeNull();
+    expect(document.querySelector('.pv-topbar-right')).toBeNull();
   });
 
   it('Fieldset and Glyph-free bits still render', () => {
     render(<Fieldset legend="Code" hint="From your app"><input aria-label="x" /></Fieldset>);
     expect(screen.getByRole('group', { name: 'Code' })).toBeTruthy();
-    expect(screen.getByText('From your app').className).toBe('hint');
+    expect(screen.getByText('From your app').className).toBe('pv-hint');
   });
 });

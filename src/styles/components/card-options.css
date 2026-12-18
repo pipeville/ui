@@ -1,0 +1,51 @@
+@layer pipeville {
+  /* ---------- Card options (Card padded / elevated / width / center) ---------- */
+  .pv-card-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+  .pv-card-pad-lg {
+    gap: 20px;
+    padding: 28px;
+  }
+  .pv-card-pad-sm {
+    gap: 12px;
+    padding: 18px;
+  }
+  .pv-card-subtle {
+    background: var(--surface-2);
+  }
+  .pv-card-elevated {
+    box-shadow: var(--shadow-card);
+  }
+  .pv-card-w-sm {
+    width: 100%;
+    max-width: 392px;
+  }
+  .pv-card-w-md {
+    width: 100%;
+    max-width: 408px;
+  }
+  .pv-card-w-lg {
+    width: 100%;
+    max-width: 640px;
+  }
+  .pv-card-w-xl {
+    width: 100%;
+    max-width: 720px;
+  }
+  .pv-card-center {
+    align-items: center;
+    text-align: center;
+  }
+  .pv-card-center > .pv-flex.pv-col {
+    align-self: stretch;
+  }
+  @media (max-width: 640px) {
+    .pv-card-pad-lg {
+      padding: 22px 18px;
+    }
+  }
+}

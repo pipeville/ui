@@ -57,7 +57,7 @@ export const PAGES: DocPage[] = [
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,
     summary: 'Inline stroke icons drawn on a 24px grid with a 1.8px stroke and round caps. They follow currentColor.' },
   { slug: 'css-classes', title: 'CSS classes', group: 'Foundations', render: CssClassesPage,
-    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover.' },
+    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover. Every class starts with `pv-`, so an app’s own `.card` or `.row` never meets the kit’s. Markup still on the names from before 0.15 (`.card`, `.row`) keeps working when the app imports `@pipeville/ui/legacy-classes.css` after styles.css; that file is deprecated and goes away in a later minor.' },
 
   // ---------- Buttons ----------
   { slug: 'button', title: 'Button', group: 'Buttons', imports: ['Button'],
@@ -223,7 +223,7 @@ export const PAGES: DocPage[] = [
         ['months, min, max, weekStartsOn, locale', '', '', 'As on Calendar. DateRangePicker shows 2 months by default.'],
         ['id, aria-*', '', '', 'Spread Field’s control props onto it.'],
       ] },
-      { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
+      { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .pv-cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
     ] },
 
   { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'], from: '@pipeville/ui/board',
@@ -241,14 +241,14 @@ export const PAGES: DocPage[] = [
         ['canMove', '(item, to) => boolean', 'any', 'Columns that refuse the held card are dimmed.'],
         ['label', 'string', '—', 'Required. Accessible name.'],
       ] },
-      { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
+      { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .pv-board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
     ] },
 
   { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
     summary: 'A row of pill buttons with one selected. As tabs (Base UI Tabs) it filters a view; as a radio group (Base UI RadioGroup) it picks a form value. Arrow keys and Home/End move between options.',
     examples: [
       { id: 'form/SegmentedTabs', title: 'Filter tabs with counts', description: '`countColor` flags a count that needs attention.' },
-      { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `self-start` stops it stretching in a column.' },
+      { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `pv-self-start` stops it stretching in a column.' },
     ],
     props: [
       { name: 'SegmentedControl<T>', rows: [
@@ -265,7 +265,7 @@ export const PAGES: DocPage[] = [
         ['count', 'ReactNode', '—', 'Small mono count after the label.'], ['countColor', 'string', '—', 'CSS color for the count.'],
       ] },
       { name: 'Tokens', rows: [
-        ['--seg-bg, --seg-pad, --seg-gap, --seg-radius, --seg-size', 'CSS', '--surface-3, 3px, 2px, 9px, --text-sm', 'The track. size="sm" sets its own pad, radius, size and item pad/radius on .seg-sm.'],
+        ['--seg-bg, --seg-pad, --seg-gap, --seg-radius, --seg-size', 'CSS', '--surface-3, 3px, 2px, 9px, --text-sm', 'The track. size="sm" sets its own pad, radius, size and item pad/radius on .pv-seg-sm.'],
         ['--seg-item-pad, --seg-item-radius, --seg-item-color, --seg-count-color', 'CSS', '5px 12px, 7px, --text-2, --muted', 'Options.'],
         ['--seg-selected-bg, --seg-selected-color, --seg-selected-shadow, --seg-selected-weight', 'CSS', '--surface, --text, --shadow-seg, medium', 'The selected option. Set tokens on :root, a parent or [data-pv="segmented"]; options carry data-part="segment".'],
       ] },
@@ -467,7 +467,7 @@ export const PAGES: DocPage[] = [
     ] },
 
   { slug: 'popover', title: 'Popover', group: 'Overlays', imports: ['Popover', 'PopoverAnchor', 'PopoverItem', 'PopoverSeparator', 'usePopover'],
-    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover, which closes it on outside click or Escape. Base UI positions it against its parent (the anchor): it flips above when there is no room below, stays on screen, takes focus when it opens and gives it back when it closes.',
+    summary: 'A floating panel under a trigger for what a Menu can’t hold: pickers with a current choice, and small forms. You own the state with usePopover; the Popover closes itself through it on an outside click, Escape or focus leaving (a press on the trigger is not outside). Base UI positions it against its parent (the anchor): it flips above when there is no room below, stays on screen, takes focus when it opens and gives it back when it closes.',
     examples: [
       { id: 'overlay/PopoverPicker', title: 'Picker', description: '`active` marks the current choice. Wrap the trigger and the Popover in a PopoverAnchor given `anchor`.' },
       { id: 'overlay/PopoverForm', title: 'Form', description: 'With `onSubmit` the panel is a padded form. `align="end"` lines it up with the trigger’s right edge.' },
@@ -475,6 +475,7 @@ export const PAGES: DocPage[] = [
     props: [
       { name: 'Popover', rows: [
         ['open', 'boolean', '—', 'Required. Renders nothing when false.'],
+        ['onOpenChange', '(open: boolean) => void', '—', 'Called with false on a dismissal. Only for a Popover whose state is not from usePopover.'],
         ['align', "'start' | 'end'", "'start'", 'Which edge lines up with the trigger.'],
         ['onSubmit', '(e: FormEvent) => void', '—', 'Makes the panel a <form>, 280px wide, in a padded column.'],
         ['padded', 'boolean', 'false', 'The same layout without a <form>, e.g. one input that applies on change.'],
@@ -488,7 +489,7 @@ export const PAGES: DocPage[] = [
       ] },
       { name: 'PopoverAnchor', rows: [['anchor', '(el: HTMLElement | null) => void', '—', 'Required. From usePopover().'], ['className', 'string', '—', ''], children] },
       { name: 'PopoverItem', rows: [['onClick', '() => void', '—', 'Required.'], ['active', 'boolean', 'false', 'The current choice.'], ['className', 'string', '—', ''], children] },
-      { name: 'usePopover()', rows: [['open', 'boolean', '', ''], ['setOpen', 'Dispatch<SetStateAction<boolean>>', '', ''], ['anchor', 'ref callback', '', 'Clicks outside this element close the popover.']] },
+      { name: 'usePopover()', rows: [['open', 'boolean', '', ''], ['setOpen', 'Dispatch<SetStateAction<boolean>>', '', ''], ['anchor', 'ref callback', '', 'On the PopoverAnchor (or the element around the trigger and the Popover). Presses inside it are not outside presses.']] },
     ] },
 
   // ---------- Display ----------
@@ -622,15 +623,16 @@ export const PAGES: DocPage[] = [
     { name: 'shortAppName(name)', rows: [['name', 'string', '—', '"Pipeville Watchtower" → "Watchtower".']] },
     { name: 'AppTile', rows: [['app', 'PipevilleApp', '—', 'Required: its Icon and color.'], ['size', 'number', '16', 'Icon size in px; size the tile with a class.'], ['box', "'md'", '—', 'A 36px tile, as big as an AppLogo, for lists that mix both.'], ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'Drawn over the tile, e.g. a badge.']] },
   ] },
-  { slug: 'theme', title: 'Theme', group: 'Display', imports: ['useTheme', 'ThemeToggle', 'MenuThemeSwitch', 'getTheme', 'applyTheme'],
-    summary: 'System, light or dark. The choice is stored under the pv-theme key in localStorage and applied as data-theme on <html>.',
-    examples: [{ id: 'display/Theme', title: 'useTheme and ThemeToggle', description: 'Every control reading useTheme stays in sync: change it here and the toggles follow.' }],
+  { slug: 'theme', title: 'Light & dark', group: 'Display', imports: ['useColorScheme', 'ThemeToggle', 'MenuThemeSwitch', 'getColorScheme', 'applyColorScheme', 'useTheme', 'getTheme', 'applyTheme'],
+    summary: 'System, light or dark: the person\'s colour scheme, not the theme (themes are defineTheme objects, see Theming). The choice is stored under the pv-theme key in localStorage and applied as data-theme on <html>.',
+    examples: [{ id: 'display/Theme', title: 'useColorScheme and ThemeToggle', description: 'Every control reading useColorScheme stays in sync: change it here and the toggles follow.' }],
     props: [
-      { name: 'useTheme()', rows: [['returns', "[Theme, (t: Theme) => void]", '—', 'The stored choice and a setter that applies and stores it.']] },
+      { name: 'useColorScheme()', rows: [['returns', "[SchemePreference, (t: SchemePreference) => void]", '—', "The stored choice ('system' | 'light' | 'dark') and a setter that applies and stores it."]] },
       { name: 'ThemeToggle', rows: [['compact', 'boolean', 'false', '28px instead of 32px.']] },
-      { name: 'Functions', rows: [['getTheme()', "() => 'system' | 'light' | 'dark'", '—', 'Reads the stored choice.'], ['applyTheme(t)', '(t: Theme) => void', '—', 'Applies and stores it, and notifies every useTheme.']] },
+      { name: 'Functions', rows: [['getColorScheme()', "() => 'system' | 'light' | 'dark'", '—', 'Reads the stored choice.'], ['applyColorScheme(t)', '(t: SchemePreference) => void', '—', 'Applies and stores it, and notifies every useColorScheme.']] },
+      { name: 'Old names', rows: [['useTheme, getTheme, applyTheme, Theme', '', '', 'The same functions and type under their names before 0.15. Deprecated; they will be removed in a later minor.']] },
     ],
-    notes: <>The shells no longer show a theme button. Put <code>MenuThemeSwitch</code> in the user menu instead (see <a href="#/docs/menu">Menu</a>). Call <code>applyTheme(getTheme())</code> before the first render to avoid a flash of the wrong theme.</> },
+    notes: <>The shells don't show a theme button. Put <code>MenuThemeSwitch</code> in the user menu instead (see <a href="#/docs/menu">Menu</a>). Call <code>applyColorScheme(getColorScheme())</code> before the first render to avoid a flash of the wrong scheme.</> },
 
   // ---------- Lists & tables ----------
   { slug: 'stats', title: 'Stat & StatGrid', group: 'Data & charts', imports: ['Stat', 'StatGrid'],
@@ -818,7 +820,7 @@ export const PAGES: DocPage[] = [
       { name: 'chartStyle', rows: [['tick, grid, axis, cursor, dotRing', 'object', '', 'Spread into recharts props: <XAxis tick={chartStyle.tick} />.']] },
       { name: 'niceMax(v)', rows: [['v', 'number', '', 'Returns a round axis maximum at or above v.']] },
     ] },
-  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadCsv', 'modKey', 'isMac', 'cx'],
+  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadCsv', 'csvCell', 'toCsv', 'modKey', 'isMac', 'cx'],
     summary: 'Small helpers every app needed its own copy of. useAction keeps busy and error state for anything the user starts, so a view has no try/catch or busy flags of its own; useSearch is on the SearchInput page.',
     examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }],
     props: [
@@ -831,7 +833,8 @@ export const PAGES: DocPage[] = [
       { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },
       { name: 'useNow(ms?)', rows: [['ms', 'number', '10000', 'Re-renders on this interval and returns Date.now(); for “3 min ago” labels.']] },
       { name: 'usePopover()', rows: [['returns', '{ open, setOpen, anchor }', '', 'See Popover.']] },
-      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Values are quoted when needed.']] },
+      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Cells go through csvCell.']] },
+      { name: 'csvCell(value) / toCsv(rows)', rows: [['value', 'string | number | boolean | null', '', "One escaped cell: quoted when it holds a comma, quote or line break; text starting with = + - @ gets a leading ' so spreadsheets don't run it as a formula. toCsv joins rows into CSV text."]] },
       { name: 'modKey() / isMac()', rows: [['', '', '', "'⌘' on Apple platforms, 'Ctrl' elsewhere; for shortcut hints."]] },
     ] },
 
@@ -940,7 +943,7 @@ export const PAGES: DocPage[] = [
   { slug: 'option-button', title: 'OptionButton', group: 'Lists & tables', imports: ['OptionButton'],
     summary: 'A full-width bordered button for picking between alternatives, such as other sign-in or verification methods.',
     examples: [{ id: 'data/OptionButtons', title: 'OptionButton' }],
-    props: [{ name: 'OptionButton', rows: [['…rest', 'ButtonHTMLAttributes', '—', 'A <button type="button">. Put a .sub span inside for muted text.']] }] },
+    props: [{ name: 'OptionButton', rows: [['…rest', 'ButtonHTMLAttributes', '—', 'A <button type="button">. Put a .pv-sub span inside for muted text.']] }] },
 
   // ---------- Headers ----------
   { slug: 'page-header', title: 'PageHeader & Breadcrumbs', group: 'View headers', imports: ['PageHeader', 'Breadcrumbs'],
@@ -1037,12 +1040,13 @@ export const PAGES: DocPage[] = [
         ['brand', '{ name, mark?, color?, suite?, tag?, description? }', '—', 'For an app outside the suite: its name, logo, tile colour and the line under the name. AppShell, the sign-in screens and useTitle use it instead of the app list.'],
         ['apps', 'PipevilleApp[]', '—', 'Your suite’s apps, in menu order: AppShell’s app menu and AppLauncher list them and `app` is looked up in them. The kit has no list of its own; none hides the menu.'],
         ['accountHref', 'string', '—', '“Your account” in AppShell’s account menu. None hides it.'],
+        ['identity', '{ name?, appId?, mark? }', 'Pipeville ID', 'The sign-in service the sign-in screens name (“Sign in with …”) and draw on SignInButton. `appId` is that service’s own id in `apps`: its screens skip “Signs in through …”.'],
         ['theme', 'PipevilleTheme', '—', 'The app theme (defineTheme), written on :root and every [data-theme].'],
         children,
       ] },
     ] },
   { slug: 'app-shell', title: 'AppShell', group: 'App shells', imports: ['AppShell', 'AppSignIn', 'AppSignedOut', 'AppNotFound', 'SignInButton', 'useApp', 'useTitle'],
-    summary: 'What every Pipeville app is built on: SidebarShell with the app’s name, the Apps menu, ⌘K search and the account menu already in place. The app passes its nav and pages. AppSignIn, AppSignedOut and AppNotFound are the screens around it.',
+    summary: 'What every Pipeville app is built on: SidebarShell with the app’s name, the Apps menu, ⌘K search and the account menu already in place. The app passes its nav and pages. AppSignIn, AppSignedOut and AppNotFound are the screens around it; they name the sign-in service from UIProvider `identity` (Pipeville ID by default).',
     examples: [
       { id: 'shells/AppShellExample', title: 'AppShell', description: 'Name the app once on UIProvider (`app`); the shell, useApp and useTitle take it from there.', frame: 520 },
       { id: 'shells/AppSignedOutExample', title: 'AppSignedOut with an error', description: 'Your server redirects to /signed-out?error=<code>: access_denied, expired, unreachable, unavailable or failed.', frame: 520 },
@@ -1051,7 +1055,7 @@ export const PAGES: DocPage[] = [
       { name: 'AppShell', rows: [
         ['nav', 'ReactNode', '—', 'Required. NavItem / NavLabel elements.'], ['user', '{ name?, email? }', '—', 'Required. The account menu.'],
         ['pathname', 'string', '—', 'Required. Closes the mobile drawer on navigation.'], ['home', 'string', "'/'", 'Where the app name links.'],
-        ['accountHref', 'string', 'Pipeville ID account', ''], ['menu', 'ReactNode', '—', 'Extra account-menu items.'],
+        ['accountHref', 'string', 'UIProvider accountHref', '“Your account” in the account menu. Neither hides it.'], ['menu', 'ReactNode', '—', 'Extra account-menu items.'],
         ['onSignOut', '() => unknown', '—', 'Shows Sign out; a rejected promise shows an error toast.'],
         ['search', '{ label, palette: (close) => ReactNode }', '—', '⌘K: render a CommandPalette.'], ['label', 'string', 'app name', 'Accessible name of the nav.'], ['layout', "'side' | 'top-side'", "'side'", 'top-side: the app’s name moves into a full-width top bar.'], ['topBar', 'ReactNode', '—', 'Right side of the top bar (top-side layout).'], children,
       ] },

@@ -31,9 +31,9 @@ export default function Audit() {
         {!items.length ? <Empty icon={<IList size={18} />} title="No events">Nothing matches these filters.</Empty> : items.map((e, i) => (
           <TableRow key={i} className="audit-row">
             <TableCell><Text mono size="xs" tone="muted">{fmtDate(e.at).replace(/ \d{4}$/, '')} {fmtTime(e.at, true)}</Text></TableCell>
-            <TableCell className="trunc">{e.actor ? e.actor.split('@')[0] : <Text tone="muted">system</Text>}</TableCell>
+            <TableCell className="pv-trunc">{e.actor ? e.actor.split('@')[0] : <Text tone="muted">system</Text>}</TableCell>
             <TableCell><span className={`ev ${evClass(e.action)}`}>{e.action}</span></TableCell>
-            <TableCell><Text tone="secondary" className="break-all">{e.detail}</Text></TableCell>
+            <TableCell><Text tone="secondary" className="pv-break-all">{e.detail}</Text></TableCell>
             <TableCell><Text mono size="xs" tone="muted" truncate block>{e.ip ?? '—'}</Text></TableCell>
           </TableRow>
         ))}

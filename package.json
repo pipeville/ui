@@ -37,6 +37,7 @@
     "./styles.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
+    "./legacy-classes.css": "./dist/styles/legacy-classes.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -52,7 +53,9 @@
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "dev": "node scripts/dev.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p site/tsconfig.json",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run lint:css",
+    "lint:css": "stylelint \"src/styles/**/*.css\" \"site/src/**/*.css\" && prettier --check \"src/styles/**/*.css\" \"site/src/**/*.css\"",
+    "format": "prettier --write \"src/styles/**/*.css\" \"site/src/**/*.css\" && stylelint --fix \"src/styles/**/*.css\" \"site/src/**/*.css\"",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:browser": "node scripts/check-a11y-browser.mjs",
@@ -63,7 +66,7 @@
     "site:preview": "vite preview --config site/vite.config.ts",
     "changeset": "changeset",
     "prepublishOnly": "npm run build",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css && node scripts/check-size.mjs"
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css legacy-classes.css && node scripts/check-size.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -96,10 +99,13 @@
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
     "playwright": "^1.63.0",
+    "prettier": "^3.10.3",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "~5.9",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.1",

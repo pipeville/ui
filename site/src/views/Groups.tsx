@@ -70,7 +70,7 @@ export default function Groups() {
       {dlg === 'new' && (
         <Dialog title="New group" onClose={() => setDlg(null)}
           footer={<><Button variant="secondary" onClick={() => setDlg(null)}>Cancel</Button><Button onClick={() => { setDlg(null); toast('Group created'); }}>Save</Button></>}>
-          <Field label="Name" inputClass="mono" placeholder="ops" hint="Lowercase works best. Apps receive it in the groups claim." />
+          <Field label="Name" inputClass="pv-mono" placeholder="ops" hint="Lowercase works best. Apps receive it in the groups claim." />
           <Field label="Description" placeholder="Infrastructure on-call" />
         </Dialog>
       )}

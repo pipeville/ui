@@ -2,7 +2,7 @@ import { Card, Column, Columns, KeyValue, SectionHeader, Text, CardRow } from '@
 
 export default function Example() {
   return (
-    <Columns className="w-full">
+    <Columns className="pv-w-full">
       <Column>
         <Card as="section" aria-labelledby="ex-cols-main">
           <SectionHeader title="Sessions" count={2} id="ex-cols-main" />

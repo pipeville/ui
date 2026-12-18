@@ -17,9 +17,9 @@ const COMPONENT_PAGES = PAGES.filter((p) => !['Overview', 'Foundations'].include
 
 const QUICK = `import '@pipeville/ui/fonts.css';
 import '@pipeville/ui/styles.css';
-import { UIProvider, applyTheme, getTheme } from '@pipeville/ui';
+import { UIProvider, applyColorScheme, getColorScheme } from '@pipeville/ui';
 
-applyTheme(getTheme());
+applyColorScheme(getColorScheme());
 
 root.render(
   <UIProvider link={RouterLink} apps={myApps} errorMessage={toMessage}>
@@ -33,12 +33,12 @@ export function Landing() {
     <div className="lp">
       <TopBar brand={<Brand tag="ui" href="/" />}>
         <nav className="lp-nav" aria-label="Site">
-          <a href="/" className="hide-sm">Pipeville docs</a>
+          <a href="/" className="pv-hide-sm">Pipeville docs</a>
           <Link href="/docs/getting-started">Docs</Link>
-          <Link href="/docs/button" className="hide-sm">Components</Link>
+          <Link href="/docs/button" className="pv-hide-sm">Components</Link>
           <Link href="/views">Views</Link>
-          <a href={GITHUB} target="_blank" rel="noreferrer" className="hide-sm">GitHub <IExternal size={12} /></a>
-          <a href={NPM} target="_blank" rel="noreferrer" className="hide-sm">npm <IExternal size={12} /></a>
+          <a href={GITHUB} target="_blank" rel="noreferrer" className="pv-hide-sm">GitHub <IExternal size={12} /></a>
+          <a href={NPM} target="_blank" rel="noreferrer" className="pv-hide-sm">npm <IExternal size={12} /></a>
         </nav>
         <ThemeToggle />
       </TopBar>
@@ -46,14 +46,14 @@ export function Landing() {
       <main>
         <section className="lp-hero">
           <div className="lp-hero-copy">
-            <span className="context-pill">Porcelain design system · v{VERSION}</span>
+            <span className="pv-context-pill">Porcelain design system · v{VERSION}</span>
             <h1>Quiet, sturdy interfaces for Pipeville apps.</h1>
             <p className="lp-lead">
               Design tokens in light and dark, three app shells, view headers, buttons and a small React kit.
               Extracted from Pipeville ID, so every piece has already shipped in a real product.
             </p>
             <div className="lp-install">
-              <span className="mono"><span className="faint">$</span> npm install @pipeville/ui</span>
+              <span className="pv-mono"><span className="pv-faint">$</span> npm install @pipeville/ui</span>
               <CopyButton value="npm install @pipeville/ui" iconOnly label="Copy install command" />
             </div>
             <div className="lp-cta">
@@ -74,7 +74,7 @@ export function Landing() {
 
         <section className="lp-section">
           <div className="lp-section-head">
-            <span className="eyebrow">What's inside</span>
+            <span className="pv-eyebrow">What's inside</span>
             <h2>One small system, used the same way everywhere</h2>
           </div>
           <div className="lp-features">
@@ -91,7 +91,7 @@ export function Landing() {
 
         <section className="lp-section">
           <div className="lp-section-head">
-            <span className="eyebrow">Full views</span>
+            <span className="pv-eyebrow">Full views</span>
             <h2>Whole screens, ready to copy</h2>
             <p>Pages from Pipeville ID rebuilt with mock data. Click around: they are live, and each shows its full source.</p>
           </div>
@@ -101,7 +101,7 @@ export function Landing() {
               return (
                 <Link key={slug} href={`/views/${slug}`} className="lp-shot">
                   <span className="sb-thumb" aria-hidden="true"><iframe src={`#/frame/view/${slug}`} title="" tabIndex={-1} loading="lazy" /></span>
-                  <span className="lp-shot-meta"><b>{v.title}</b><span className="mono faint">{v.shell}</span></span>
+                  <span className="lp-shot-meta"><b>{v.title}</b><span className="pv-mono pv-faint">{v.shell}</span></span>
                 </Link>
               );
             })}
@@ -111,7 +111,7 @@ export function Landing() {
 
         <section className="lp-section lp-quick">
           <div className="lp-section-head" style={{ textAlign: 'left', margin: 0 }}>
-            <span className="eyebrow">Quick start</span>
+            <span className="pv-eyebrow">Quick start</span>
             <h2>Three lines of setup</h2>
             <ol className="lp-steps">
               <li><b>Import the styles</b> once at the root: tokens, base, components and shells. Fonts are optional.</li>
@@ -126,7 +126,7 @@ export function Landing() {
 
       <footer className="lp-foot">
         <Brand tag="ui" small caret={false} />
-        <span className="mono faint">@pipeville/ui v{VERSION} · MIT · extracted from Pipeville ID · <a href={GITHUB} target="_blank" rel="noreferrer">source</a></span>
+        <span className="pv-mono pv-faint">@pipeville/ui v{VERSION} · MIT · extracted from Pipeville ID · <a href={GITHUB} target="_blank" rel="noreferrer">source</a></span>
       </footer>
     </div>
   );
@@ -135,9 +135,9 @@ export function Landing() {
 function Feature({ href, icon, title, text }: { href: string; icon: React.ReactNode; title: string; text: string }) {
   return (
     <Link href={href} className="lp-feature">
-      <span className="row-icon">{icon}</span>
+      <span className="pv-row-icon">{icon}</span>
       <b>{title}</b>
-      <span className="mut">{text}</span>
+      <span className="pv-mut">{text}</span>
       <span className="lp-more">Docs <IChevronRight size={12} /></span>
     </Link>
   );
@@ -150,37 +150,37 @@ function HeroCollage() {
   const [busy, setBusy] = useState(false);
   return (
     <div className="lp-collage" aria-label="Live component preview">
-      <section className="card lp-c1">
-        <SectionHeader title="Two-step verification" lg actions={<span className="status-on"><span className="dot dot-ok" />On</span>} />
-        <div className="row lg">
-          <span className="row-icon"><IPhone size={16} /></span>
-          <div className="grow"><div style={{ fontWeight: 500 }}>Authenticator app</div><div className="mut">Recommended. Works offline.</div></div>
+      <section className="pv-card lp-c1">
+        <SectionHeader title="Two-step verification" lg actions={<span className="pv-status-on"><span className="pv-dot pv-dot-ok" />On</span>} />
+        <div className="pv-row pv-lg">
+          <span className="pv-row-icon"><IPhone size={16} /></span>
+          <div className="pv-grow"><div style={{ fontWeight: 500 }}>Authenticator app</div><div className="pv-mut">Recommended. Works offline.</div></div>
           <Button variant="secondary" size="sm" onClick={() => toast('Authenticator removed')}>Remove</Button>
         </div>
-        <div className="row lg">
-          <span className="row-icon"><IMail size={16} /></span>
-          <div className="grow"><div style={{ fontWeight: 500 }}>Email codes</div><div className="mut">{email ? 'Fallback when your phone isn’t handy' : 'Off'}</div></div>
+        <div className="pv-row pv-lg">
+          <span className="pv-row-icon"><IMail size={16} /></span>
+          <div className="pv-grow"><div style={{ fontWeight: 500 }}>Email codes</div><div className="pv-mut">{email ? 'Fallback when your phone isn’t handy' : 'Off'}</div></div>
           <Switch label="Email codes" checked={email} onChange={setEmail} />
         </div>
-        <div className="row lg foot" style={{ justifyContent: 'flex-end', borderRadius: '0 0 14px 14px' }}>
+        <div className="pv-row pv-lg pv-foot" style={{ justifyContent: 'flex-end', borderRadius: '0 0 14px 14px' }}>
           <Button size="sm" busy={busy} onClick={() => { setBusy(true); setTimeout(() => { setBusy(false); toast('Settings saved'); }, 900); }}>Save</Button>
         </div>
       </section>
-      <section className="card lp-c2">
+      <section className="pv-card lp-c2">
         {[
           ['ML', 'Maya Lindqvist', <Pill key="a" tone="admin">Admin</Pill>],
           ['TW', 'Tomasz Wrona', <Pill key="b" tone="ok">Active</Pill>],
           ['JB', 'Jonas Becker', <Pill key="c" tone="bad">Locked</Pill>],
         ].map(([ini, name, pill]) => (
-          <div key={name as string} className="row">
-            <span className="av">{ini}</span>
-            <span className="grow trunc" style={{ fontWeight: 500 }}>{name}</span>
+          <div key={name as string} className="pv-row">
+            <span className="pv-av">{ini}</span>
+            <span className="pv-grow pv-trunc" style={{ fontWeight: 500 }}>{name}</span>
             {pill}
           </div>
         ))}
       </section>
-      <div className="lp-c3 chips">
-        <span className="chip">admins</span><span className="chip">ops</span><span className="chip">openid</span>
+      <div className="lp-c3 pv-chips">
+        <span className="pv-chip">admins</span><span className="pv-chip">ops</span><span className="pv-chip">openid</span>
       </div>
     </div>
   );

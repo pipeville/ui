@@ -2,7 +2,7 @@ import { Chip, Glyph, IChevronRight, ICheck, IPhone, OptionButton, Panel, Row, S
 
 export default function Example() {
   return (
-    <Stack gap={16} className="w-full max-w-sm">
+    <Stack gap={16} className="pv-w-full pv-max-w-sm">
       <Panel>
         <Stack gap={10}>
           {[['Your name', 'profile'], ['Your email address', 'email']].map(([text, scope]) => (

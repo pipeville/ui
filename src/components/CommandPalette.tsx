@@ -53,8 +53,8 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
   useEffect(() => { list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }); }, [sel]);
   const go = () => list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.click();
   return (
-    <Modal part="command-palette" className="wide palette" label={label} onClose={onClose}>
-      <div className="palette-head">
+    <Modal part="command-palette" className="pv-wide palette" label={label} onClose={onClose}>
+      <div className="pv-palette-head">
         <ISearch size={16} />
         <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder={placeholder} aria-label={label}
           role="combobox" aria-expanded="true" aria-controls={listId} aria-activedescendant={hits[sel] ? `${listId}-${sel}` : undefined}
@@ -65,13 +65,13 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
           }} />
         <kbd>esc</kbd>
       </div>
-      <div className="palette-list" role="listbox" id={listId} ref={list}>
+      <div className="pv-palette-list" role="listbox" id={listId} ref={list}>
         {hits.map((h, i) => {
           const body = (
             <>
-              {h.icon && <span className="palette-icon">{h.icon}</span>}
-              <span className="grow trunc"><span className="medium">{h.label}</span>{h.sub && <> <span className="mut">{h.sub}</span></>}</span>
-              {h.kind && <span className="palette-kind">{h.kind}</span>}
+              {h.icon && <span className="pv-palette-icon">{h.icon}</span>}
+              <span className="pv-grow pv-trunc"><span className="pv-medium">{h.label}</span>{h.sub && <> <span className="pv-mut">{h.sub}</span></>}</span>
+              {h.kind && <span className="pv-palette-kind">{h.kind}</span>}
             </>
           );
           const common = { role: 'option', id: `${listId}-${i}`, 'aria-selected': i === sel, onMouseEnter: () => setSel(i) } as const;
@@ -81,7 +81,7 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
             <button key={(h.kind ?? '') + h.label} type="button" tabIndex={-1} {...common} onClick={() => { onClose(); h.onSelect?.(); }}>{body}</button>
           );
         })}
-        {!hits.length && <div className="empty">{loading ? 'Loadingâ€¦' : empty ? empty(q) : <span>No matches for <span className="mono">{q}</span></span>}</div>}
+        {!hits.length && <div className="pv-empty">{loading ? 'Loadingâ€¦' : empty ? empty(q) : <span>No matches for <span className="pv-mono">{q}</span></span>}</div>}
       </div>
     </Modal>
   );

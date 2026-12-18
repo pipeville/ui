@@ -10,7 +10,7 @@ const ROWS = [
 
 export default function Example() {
   return (
-    <div className="w-full">
+    <div className="pv-w-full">
       <Table label="Requests" columns="80px 1fr 70px 80px" striped>
         <TableHead columns={['Method', 'Path', 'Status', 'Time']} align={{ 3: 'end' }} />
         {ROWS.map(([m, p, s, t]) => (

@@ -1,0 +1,69 @@
+@layer pipeville {
+  /* ---------- Brand ---------- */
+  .pv-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .pv-brand,
+  .pv-brand-words {
+    transition: opacity 0.25s ease;
+  }
+  a.pv-brand:hover,
+  a.pv-brand-words:hover {
+    color: var(--text);
+    text-decoration: none;
+    opacity: 0.65;
+  }
+  .pv-brand-words {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-brand,
+    .pv-brand-words {
+      transition: none;
+    }
+  }
+  .pv-brand-name {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.01em;
+  }
+  .pv-brand-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-xs);
+    padding: 0 5px;
+    line-height: 18px;
+  }
+  .pv-brand-sm .pv-brand-name {
+    font-size: var(--text-base);
+  }
+  .pv-brand-sm .pv-brand-tag {
+    font-size: var(--text-2xs);
+    padding: 0 4px;
+    line-height: 16px;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .pv-caret {
+    width: 2px;
+    height: 15px;
+    background: var(--accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-caret {
+      animation: none;
+    }
+  }
+}

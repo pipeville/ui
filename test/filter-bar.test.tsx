@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   AddFilter, FilterBar, FilterDateRange, FilterEmpty, FilterSearch, FilterSegment, FilterSelect, FilterToggle, FilterTokens, SavedViews,
-  filter, memoryFilterStore, useFilters, useSavedViews, type ViewStore, type SavedView,
+  filter, localViewStore, memoryFilterStore, useFilters, useSavedViews, type ViewStore, type SavedView,
 } from '../src/index.js';
 
 afterEach(() => vi.useRealTimers());
@@ -22,7 +22,7 @@ describe('FilterBar', () => {
     expect(more.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByText('Extra')).toBeTruthy();
     const fold = screen.getByRole('button', { name: 'Filters2' });
-    expect(fold.className).toBe('ftrig set');
+    expect(fold.className).toBe('pv-ftrig pv-set');
     fireEvent.click(fold);
     expect(fold.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByText('chips')).toBeTruthy();
@@ -30,8 +30,8 @@ describe('FilterBar', () => {
 
   it('is just a search row without filters', () => {
     const { container } = render(<FilterBar label="Find" search={<input aria-label="q" />} />);
-    expect(container.querySelector('.fbar-fold')).toBeNull();
-    expect(container.querySelector('.fbar-filters')).toBeNull();
+    expect(container.querySelector('.pv-fbar-fold')).toBeNull();
+    expect(container.querySelector('.pv-fbar-filters')).toBeNull();
   });
 });
 
@@ -69,7 +69,7 @@ describe('FilterSelect single', () => {
     fireEvent.click(trig);
     fireEvent.click(screen.getByRole('option', { name: 'Active3' }));
     expect(trig.textContent).toContain('Active');
-    expect(trig.className).toBe('ftrig set');
+    expect(trig.className).toBe('pv-ftrig pv-set');
     fireEvent.click(trig);
     expect(screen.getByRole('option', { name: 'Active3' }).getAttribute('aria-selected')).toBe('true');
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
@@ -78,7 +78,7 @@ describe('FilterSelect single', () => {
 
   it('is not highlighted on its initial value', () => {
     render(<Host initial="a" />);
-    expect(screen.getByRole('button', { name: /Status/ }).className).toBe('ftrig');
+    expect(screen.getByRole('button', { name: /Status/ }).className).toBe('pv-ftrig');
   });
 
   it('searches long lists', () => {
@@ -117,7 +117,7 @@ describe('FilterDateRange', () => {
     const { rerender } = render(<FilterDateRange value="last-7-days" onChange={onChange} today="2026-12-16" initial={null} />);
     const trig = screen.getByRole('button', { name: /Date/ });
     expect(trig.textContent).toContain('Last 7 days');
-    expect(trig.className).toBe('ftrig set');
+    expect(trig.className).toBe('pv-ftrig pv-set');
     fireEvent.click(trig);
     fireEvent.click(screen.getByRole('button', { name: 'All time' }));
     expect(onChange).toHaveBeenLastCalledWith(null);
@@ -125,7 +125,7 @@ describe('FilterDateRange', () => {
     expect(trig.textContent).toMatch(/Dec 1\s*\S\s*5, 2026/);
     rerender(<FilterDateRange value={null} onChange={onChange} today="2026-12-16" />);
     expect(trig.textContent).toContain('All time');
-    expect(trig.className).toBe('ftrig');
+    expect(trig.className).toBe('pv-ftrig');
     rerender(<FilterDateRange value={null} onChange={onChange} today="2026-12-16" allTime={false} />);
     expect(trig.textContent).toContain('Pick dates');
   });
@@ -236,6 +236,15 @@ describe('SavedViews', () => {
     const { result } = renderHook(() => useSavedViews(useFilters({ status: filter.one<string>() }, { store }), 'audit'));
     act(() => result.current.saveCurrent('Open'));
     expect(JSON.parse(localStorage.getItem('pv-views:audit')!)[0].name).toBe('Open');
+  });
+
+  it('ignores a corrupted or hand-edited localStorage entry', () => {
+    localStorage.setItem('pv-views:bad', '{not json');
+    expect(localViewStore('bad').read()).toEqual([]);
+    localStorage.setItem('pv-views:odd', JSON.stringify([{ id: 'a', name: 'Ok', query: 'x=1' }, { id: 1 }, null, 'v']));
+    expect(localViewStore('odd').read()).toEqual([{ id: 'a', name: 'Ok', query: 'x=1' }]);
+    localStorage.setItem('pv-views:obj', JSON.stringify({ id: 'a' }));
+    expect(localViewStore('obj').read()).toEqual([]);
   });
 });
 

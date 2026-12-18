@@ -26,8 +26,8 @@ export default function Account() {
         <CardBody>
           <form onSubmit={(e) => e.preventDefault()}>
             <Grid columns={2} gap={16}>
-              <Field label="Name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} inputClass="md" />
-              <Field label="Email" value={ME.email} readOnly inputClass="md" hint="Ask an admin to change your email." />
+              <Field label="Name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} inputClass="pv-md" />
+              <Field label="Email" value={ME.email} readOnly inputClass="pv-md" hint="Ask an admin to change your email." />
             </Grid>
           </form>
         </CardBody>
@@ -50,9 +50,9 @@ export default function Account() {
         <form onSubmit={(e) => { e.preventDefault(); toast('Password changed. Other sessions were signed out.'); }}>
           <CardBody>
             <Grid columns={3} gap={12} align="end">
-              <Field label="Current" type="password" autoComplete="current-password" inputClass="md" />
-              <Field label="New" type="password" autoComplete="new-password" inputClass="md" />
-              <Field label="Confirm" type="password" autoComplete="new-password" inputClass="md" />
+              <Field label="Current" type="password" autoComplete="current-password" inputClass="pv-md" />
+              <Field label="New" type="password" autoComplete="new-password" inputClass="pv-md" />
+              <Field label="Confirm" type="password" autoComplete="new-password" inputClass="pv-md" />
             </Grid>
           </CardBody>
           <CardRow lg justify="between">

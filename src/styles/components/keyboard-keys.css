@@ -1,0 +1,22 @@
+@layer pipeville {
+  /* ---------- Keyboard keys ---------- */
+  .pv-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--r-xs);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    line-height: 1;
+  }
+  .pv-kbd + .pv-kbd {
+    margin-left: 3px;
+  }
+}
