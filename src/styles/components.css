@@ -784,7 +784,8 @@ a.identity-link:hover .identity-name { text-decoration: underline; text-underlin
 .cal-hint { font-size: var(--text-xs); color: var(--muted); }
 .cal-clear { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 8px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; font-size: var(--text-xs); color: var(--muted); cursor: pointer; }
 .cal-clear:hover { background: var(--surface-3); color: var(--danger); }
-.popover-calendar { position: fixed; z-index: 60; padding: 12px; min-width: 0; max-width: calc(100vw - 16px); animation: rise 0.12s ease-out; }
+.popover-positioner:has(> .popover-calendar) { z-index: 60; }
+.popover-calendar { padding: 12px; min-width: 0; max-width: calc(100vw - 16px); animation: rise 0.12s ease-out; }
 .datepicker { display: inline-flex; }
 .datepicker-field { display: flex; }
 .datepicker-trigger { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer; }
