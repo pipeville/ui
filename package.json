@@ -1,6 +1,6 @@
 {
   "name": "@pipeville/ui",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Pipeville UI: the design system for Pipeville apps, with Porcelain and Dusk themes (tokens, app shells, view headers, buttons and a basic React UI kit).",
   "license": "MIT",
   "repository": {
