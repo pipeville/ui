@@ -1,5 +1,47 @@
 # @pipeville/ui
 
+## 0.17.0
+
+### Minor Changes
+
+- 3f92eb2: - **Visual change:** Brand's mark (TopBar, CenteredShell, sign-in screens, docs) is now a plain circle in the accent colour instead of the old "P" logo.
+  - **Action needed:** none
+
+  **Brand** has a new mark: a circle in the theme's accent colour, themeable with `--brand-mark-bg` and `--brand-mark-fg`. The new `icon` prop puts an icon on the circle (`<Brand tag="id" icon={<IKey />} />`), sized and coloured to fit. Every existing prop works as before, so current uses need no change; `logo` still replaces the whole mark. `Logo` draws the same circle and takes `icon` too.
+
+- 7c68b38: - **Visual change:** none (the docs site renders pixel for pixel the same, also with the three entries imported in reverse order)
+  - **Action needed:** none. Optionally import `core.css` (plus `data.css` / `workspace.css` where used) instead of `styles.css`
+
+  Opt-in stylesheets: `@pipeville/ui/core.css`, `@pipeville/ui/data.css` and `@pipeville/ui/workspace.css`. `styles.css` still has everything, so nothing changes for apps that keep it. An app that imports `core.css` instead ships less CSS: the Pipeville ID web app would go from 22.0 to 15.2 kB gzipped and adds `data.css` (charts, bars, meters, heatmap, timeline, JSON view, filter bar) or `workspace.css` (rail shell, tiles and selection, sortable lists, board, sliders and swatches, side and floating panels) only when it uses those components. Getting started lists which component needs which.
+
+  Each stylesheet now has its own layer inside `@layer pipeville` (`pipeville.buttons`, `pipeville.tables`…), and every entry starts with the same layer order (`layers.css`), so the cascade is the same as before whichever entries an app imports, and in whatever order. Rules an app puts in `@layer pipeville` itself now beat the kit's (they used to depend on source order); unlayered rules win as before. The tree-row styles moved out of the JSON view's file into their own, so Table's tree rows work with `core.css` alone.
+
+  The size check budgets each entry separately (core 16.5, data 5, workspace 6 kB gzipped; styles.css 25 kB).
+
+- c68cd2b: **Visual change:** PageHeader actions are centred vertically (a SegmentedControl next to Buttons no longer stretches). RailShell's page area now stacks its blocks with `--main-gap` (20px), like SidebarShell; pages that added their own spacing may want to drop it.
+  **Action needed:** none.
+
+  More for studio apps:
+
+  - **MenuRadioGroup, MenuRadioItem, MenuCheckboxItem**: choices inside a Menu with a check on the current one, in a fixed slot so labels line up.
+  - **MenuItem `closeOnClick`** (false keeps the menu open) and **Menu `footer`**, a status line under the items for the result.
+  - **`avatar`** on UserMenu, RailUserMenu and SidebarUserMenu, and **Avatar `src`** for a profile photo. With a photo the button is named after the person.
+  - **ToolbarSeparator**: a thin upright line between groups of buttons.
+  - **SortableList** and **arrayMove** in `@pipeville/ui/dnd`: a vertical list reordered by a grip, with a drop line and keyboard moves. New icon `IGrip`.
+  - Size budgets raised: JS 89 kB gzipped, package 900 / 226 kB.
+
+### Patch Changes
+
+- c68cd2b: **Visual change:** dragging several selected tiles: the other selected tiles now leave the grid and ride along in the stack under the pointer (fanned out behind the grabbed tile, with the count), instead of staying in place dimmed. The grid closes their gaps, so the empty slot shows where they all land.
+  **Action needed:** none. TileDragRender `state` has a new value, `carried`, for apps that render their own tiles.
+
+  The migration guide page is no longer part of the docs site.
+
+- 785ba38: - **Visual change:** a Bento in a flex or centred parent now lays out at full width instead of collapsing; switching an app's theme back now restores it.
+  - **Action needed:** none
+
+  Fix: changing UIProvider's `theme` at run time (or a ThemeScope's theme with `outer` values) now takes effect both ways. React keeps a hoisted theme stylesheet in `<head>` after it stops being rendered, so the old theme stayed in force and switching back lost to the newer sheet; the kit now turns stale theme sheets off. Fix: a Bento inside a flex row or a centred column no longer collapses to zero width (its container-query wrapper now fills its parent).
+
 ## 0.16.0
 
 ### Minor Changes
