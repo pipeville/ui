@@ -12,7 +12,7 @@ headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (th
 npm install @pipeville/ui
 ```
 
-Needs React 19. The package ships ESM. `Board` lives at `@pipeville/ui/board` and needs `@dnd-kit/core` installed,
+Needs React 19. The package ships ESM. `Board` lives at `@pipeville/ui/board` and needs `@dnd-kit/core` installed, tile drag and drop lives at `@pipeville/ui/dnd` and needs `@dnd-kit/core` and `@dnd-kit/sortable`,
 and the charts live at `@pipeville/ui/charts` and need `recharts` (both optional peer dependencies), so apps without
 a board or charts don't install them.
 
@@ -37,7 +37,7 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 | --- | --- |
 | Layout | `Stack`, `Row`, `Spacer`, `Grid`, `Columns`, `Column`, `Toolbar` |
 | Text | `Text`, `Heading`, `Meta` · `ContextPill`, `Eyebrow`, `TextDivider`, `Kbd` |
-| Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
+| Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `RailShell`, `RailItem`, `RailUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
 | View headers | `PageHeader` (crumbs, title, description, actions) · `PageTitle` · `CardHeader` · `SectionHeader` |
 | Buttons | `Button` (primary / secondary / danger / ghost / link, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` |
 | Forms | `Field` (with `control` for other inputs), `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` · `Calendar`, `DatePicker`, `DateRangePicker` and date helpers |
@@ -45,6 +45,7 @@ Without a `link`, kit links render plain `<a>` (full page loads).
 | Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
 | Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
 | Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `BarChart`, `LineChart`, `AreaChart`, `PieChart` from `@pipeville/ui/charts` · `Board` from `@pipeville/ui/board` (drag and drop columns) |
+| Tiles | `TileGrid`, `Tile`, `TileMosaic`, `TileSizeSwitch`, `useTileSize` · `useGridSelection`, `SelectionBar` · `DragArea`, `useTileDrag`, `useDropTarget`, `DropZone` from `@pipeville/ui/dnd` |
 | Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
 
 The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has

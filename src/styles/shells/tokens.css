@@ -33,5 +33,16 @@
     --main-pad-mobile: 20px 16px 40px;
     --main-gap: 20px;
     --page-title-size: 24px;
+    --rail-width: 76px;
+    --rail-pad: 12px 0;
+    --rail-gap: 4px;
+    --rail-brand-gap: 8px;
+    --rail-item-width: 56px;
+    --rail-item-pad-y: 8px;
+    --rail-icon-item-size: 40px;
+    --rail-caption-size: 10px;
+    --rail-main-pad: 24px 32px 40px;
+    --rail-main-pad-mobile: 16px 16px 96px;
+    --rail-bar-height: 60px;
   }
 }

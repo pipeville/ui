@@ -5,13 +5,14 @@ import { IconButton } from './Button.js';
 import { cx, UILink } from '../provider.js';
 import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 
-type Placement = 'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start';
-const PLACE: Record<Placement, { side: 'top' | 'bottom'; align: 'start' | 'end'; stretch?: boolean }> = {
+type Placement = 'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start' | 'right-end';
+const PLACE: Record<Placement, { side: 'top' | 'bottom' | 'right'; align: 'start' | 'end'; stretch?: boolean }> = {
   'bottom-end': { side: 'bottom', align: 'end' },
   'bottom-start': { side: 'bottom', align: 'start' },
   'bottom-stretch': { side: 'bottom', align: 'start', stretch: true },
   'top-stretch': { side: 'top', align: 'start', stretch: true },
   'top-start': { side: 'top', align: 'start' },
+  'right-end': { side: 'right', align: 'end' },
 };
 
 /**
@@ -24,7 +25,7 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   trigger: (open: boolean) => ReactNode;
   /** Top of the popover, e.g. name and email. */
   header?: ReactNode;
-  /** bottom-end: below, right-aligned (top bars). bottom-start: below, left-aligned. bottom-stretch: below, full width of the trigger (a user block at the top of a SettingsNav). top-stretch: above, full width of the trigger (sidebar footers). top-start: above, left-aligned, as wide as its content. Flips when there is no room. */
+  /** bottom-end: below, right-aligned (top bars). bottom-start: below, left-aligned. bottom-stretch: below, full width of the trigger (a user block at the top of a SettingsNav). top-stretch: above, full width of the trigger (sidebar footers). top-start: above, left-aligned, as wide as its content. right-end: to the right, bottom-aligned (a rail's account button). Flips when there is no room. */
   placement?: Placement;
   className?: string;
   label?: string;

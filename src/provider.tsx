@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type AnchorHTMLAttributes, type ComponentPropsWithRef, type ComponentType, type ReactNode } from 'react';
 import type { PipevilleApp } from './apps.js';
 import { ToastProvider } from './components/Toast.js';
 import { ThemeStyle, type PipevilleTheme } from './theming.js';
@@ -85,10 +85,13 @@ export function UIProvider({ app, link, errorMessage, brand, apps, accountHref, 
   );
 }
 
-/** A link rendered with the app's link component (client-side navigation when one is configured). */
-export function UILink(props: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+/**
+ * A link rendered with the app's link component (client-side navigation when one is configured). A `ref` reaches
+ * the <a> when that component spreads its props onto it (in React 19 the ref is one of them), as router links do.
+ */
+export function UILink(props: ComponentPropsWithRef<'a'> & { href: string }) {
   const { link: L } = useUI();
-  return <L {...props} />;
+  return <L {...(props as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })} />;
 }
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
