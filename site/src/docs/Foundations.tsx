@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import * as UI from '@pipeville/ui';
 import { Example } from './Example';
+import { Code } from './Code';
+import { Link } from '../router';
+import { useKitTheme } from '../kitTheme';
 
 /** Re-renders when the theme changes, so computed token values stay current. */
 function useThemeTick() {
@@ -101,15 +104,86 @@ const SCALE: [string, string, React.CSSProperties][] = [
   ['.pv-eyebrow', '12 / 500 / uppercase', { fontSize: 12, color: 'var(--faint)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 500 }],
 ];
 
+/** First family named in a font-family list, without quotes: "'Inter Variable', Inter, …" → "Inter Variable". */
+const firstFamily = (v: string | undefined) => (v ?? '').split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+
+// What each theme sets for type. Values come from the theme objects, so the table can't drift from the code.
+const TYPE_KNOBS: { name: string; what: string; unset: string }[] = [
+  { name: '--font-sans', what: 'All interface text', unset: '' },
+  { name: '--font-mono', what: 'Codes, IDs, .pv-mono', unset: 'IBM Plex Mono' },
+  { name: '--font-display', what: 'Headings, page titles, stat numbers', unset: 'not set: --font-sans' },
+  { name: '--weight-medium', what: 'Labels, buttons, nav, eyebrows', unset: '' },
+  { name: '--weight-semibold', what: 'Headings, stat values', unset: '' },
+  { name: '--heading-weight', what: 'Heading weight', unset: '' },
+  { name: '--heading-tracking', what: 'Heading letter-spacing', unset: '' },
+  { name: '--eyebrow-transform', what: 'Eyebrow case', unset: '' },
+  { name: '--text-base', what: 'Body size (and the rest of --text-*)', unset: '14px' },
+];
+
+function knobValue(theme: UI.PipevilleTheme, name: string, unset: string) {
+  const v = theme.vars[name];
+  if (v === undefined) return unset;
+  return name.startsWith('--font-') ? firstFamily(v) : v;
+}
+
+const TYPE_THEME = `// main.tsx: themes name fonts but never load them, so import the files yourself.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/fraunces';          // only if headings get their own face
+
+// theme.ts
+import { defineTheme, porcelain } from '@pipeville/ui';
+
+export const theme = defineTheme({
+  extends: porcelain,
+  tokens: {
+    '--font-sans': "'Geist Variable', system-ui, sans-serif",      // every piece of UI text
+    '--font-display': "'Fraunces Variable', Georgia, serif",       // headings, titles, stat numbers
+    '--weight-medium': '500',                                       // labels, buttons, nav
+    '--weight-semibold': '650',                                     // headings, stat values (variable fonts take any weight)
+  },
+  components: {
+    heading: { tracking: '-0.01em' },             // a serif wants less negative tracking than Inter
+    eyebrow: { transform: 'none' },
+  },
+});`;
+
 export function TypographyPage() {
+  const [kit] = useKitTheme();
+  const theme = UI.themes[kit];
+  const sans = firstFamily(theme.vars['--font-sans']);
+  const themeName = kit === 'dusk' ? 'Dusk' : 'Porcelain';
   return (
     <>
       <section className="sb-section">
         <h2 className="sb-h2">Families</h2>
+        <p className="sb-p">Shown in {themeName}, the theme picked in the sidebar.</p>
         <div className="sb-fonts">
-          <div className="pv-card pv-card-body"><div className="pv-eyebrow">--font-sans</div><div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', margin: '6px 0' }}>Inter Variable</div><div className="pv-mut">Interface text, with the cv11 and ss01 features on.</div></div>
+          <div className="pv-card pv-card-body"><div className="pv-eyebrow">--font-sans</div><div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', margin: '6px 0' }}>{sans}</div><div className="pv-mut">Interface text{sans.startsWith('Inter') ? ', with the cv11 and ss01 features on' : ''}.</div></div>
           <div className="pv-card pv-card-body"><div className="pv-eyebrow">--font-mono</div><div className="pv-mono" style={{ fontSize: 30, margin: '6px 0' }}>IBM Plex Mono</div><div className="pv-mut">Codes, IDs, client IDs, IPs, counts and footers.</div></div>
         </div>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Type in a theme</h2>
+        <p className="sb-p">The two built-in themes use different fonts: Porcelain sets interface text in Inter and Dusk in Manrope. Both use IBM Plex Mono for code. Type is themed with tokens like everything else, so a theme can change the face, the weights and how headings are set, while the size scale stays put and layouts don’t move. Manrope reads lighter than Inter at the same weight, so Dusk also raises both weight tokens a step and sets headings a little tighter.</p>
+        <UI.Table label="Type tokens in Porcelain and Dusk" columns="minmax(160px, 1fr) minmax(200px, 1.4fr) minmax(130px, 1fr) minmax(130px, 1fr)">
+          <UI.TableHead columns={['Token', 'Sets', 'Porcelain', 'Dusk']} />
+          {TYPE_KNOBS.map((k) => (
+            <UI.TableRow key={k.name} size="sm">
+              <UI.TableCell mono>{k.name}</UI.TableCell>
+              <UI.TableCell tone="muted">{k.what}</UI.TableCell>
+              <UI.TableCell mono>{knobValue(UI.porcelain, k.name, k.unset)}</UI.TableCell>
+              <UI.TableCell mono>{knobValue(UI.dusk, k.name, k.unset)}</UI.TableCell>
+            </UI.TableRow>
+          ))}
+        </UI.Table>
+        <p className="sb-p">To set type in your own theme:</p>
+        <ol className="sb-p">
+          <li><b>Load the font.</b> A theme only names fonts and never loads them. Import the files in the app (Fontsource, or your own <code>@font-face</code>). <code>@pipeville/ui/fonts.css</code> carries Inter, IBM Plex Mono and Manrope, so the built-in themes need nothing else; browsers only download the faces a page uses. In development the kit warns in the console when a theme names a family with no <code>@font-face</code>.</li>
+          <li><b>Name it.</b> <code>--font-sans</code> sets all interface text. Add <code>--font-display</code> for a separate heading face (page titles, headings, stat numbers), or <code>--font-mono</code> to change the code face. <code>--label-font</code> styles form labels, stat labels and eyebrows on their own.</li>
+          <li><b>Tune weight and spacing.</b> Fonts differ in how heavy a given weight looks, so check <code>--weight-medium</code> and <code>--weight-semibold</code> against the new face, then the component tokens for headings, eyebrows and stats (<code>heading.weight</code>, <code>heading.tracking</code>, <code>eyebrow.transform</code>, <code>stat.value-weight</code>).</li>
+        </ol>
+        <Code code={TYPE_THEME} />
+        <p className="sb-p pv-mut">Every token is in the <Link href="/docs/tokens">token reference</Link>; the <Link href="/docs/theming">theming guide</Link> covers the rest of defineTheme.</p>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Scale</h2>
