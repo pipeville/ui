@@ -80,10 +80,19 @@ export function Pill({ tone = 'off', dot, className, children, ...rest }: PillOw
   return <span {...rest} className={cx('pv-pill', `pv-pill-${tone}`, className)}>{dot && <span className="pv-dot" />}{children}</span>;
 }
 
-type AvatarOwn = { initials: string; size?: 'sm' | 'lg'; dark?: boolean; className?: string };
-/** Round initials avatar. */
-export function Avatar({ initials, size, dark, className, ...rest }: AvatarOwn & RootProps<'span', AvatarOwn>) {
-  return <span {...rest} className={cx('pv-av', dark && 'pv-dark', size && `pv-${size}`, className)} aria-hidden="true">{initials}</span>;
+type AvatarOwn = {
+  initials: string;
+  /** A profile photo, shown instead of the initials. */
+  src?: string | null;
+  size?: 'sm' | 'lg'; dark?: boolean; className?: string;
+};
+/** Round avatar: a photo when `src` is set, otherwise initials. Decorative: name the person next to it. */
+export function Avatar({ initials, src, size, dark, className, ...rest }: AvatarOwn & RootProps<'span', AvatarOwn>) {
+  return (
+    <span {...rest} className={cx('pv-av', dark && 'pv-dark', size && `pv-${size}`, !!src && 'pv-av-photo', className)} aria-hidden="true">
+      {src ? <img className="pv-av-img" src={src} alt="" loading="lazy" draggable={false} /> : initials}
+    </span>
+  );
 }
 
 type AppLogoOwn = { name: string; src?: string | null; size?: 'md' | 'lg'; className?: string };

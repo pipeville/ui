@@ -119,8 +119,11 @@ export function DragArea({ children }: DragAreaOwn) {
         {children}
         <DragOverlay dropAnimation={count > 1 ? null : dropAnimation}>
           {active && overlay ? (
-            <div className="pv-tile-stack" data-part="drag-overlay">
-              {count > 1 && <div className="pv-tile-stack-under" aria-hidden="true" />}
+            <div className="pv-tile-stack" data-part="drag-overlay" data-count={count > 2 ? 3 : count}>
+              {/* The other picked-up tiles, fanned out behind the grabbed one (at most two show). */}
+              {active.payload.ids.filter((x) => x !== active.id).slice(0, 2).reverse().map((x, i, all) => (
+                <div key={x} className="pv-tile-stack-under" data-depth={all.length - i} aria-hidden="true">{overlay.render(x)}</div>
+              ))}
               {overlay.render(active.id)}
               {count > 1 && <span className="pv-tile-stack-count" aria-hidden="true">{count}</span>}
             </div>
@@ -223,7 +226,13 @@ function Registered({ area, g, children }: { area: AreaApi; g: GridDrag; childre
     sources.set(g.key, g.source);
     return () => { sources.delete(g.key); };
   }, [sources, g.key, g.source]);
-  const items = useMemo(() => g.order.map((id) => `${SOURCE}${g.key}:${id}`), [g.order, g.key]);
+  // Tiles carried along with the grabbed one leave the grid while they ride, so the gap shows where they all land.
+  const active = area.active;
+  const carried = active && active.source === g.key && active.payload.ids.length > 1 ? active.payload.ids : null;
+  const items = useMemo(
+    () => g.order.filter((id) => !carried || id === active?.id || !carried.includes(id)).map((id) => `${SOURCE}${g.key}:${id}`),
+    [g.order, g.key, carried, active?.id],
+  );
   return <SortableContext items={items} strategy={rectSortingStrategy}>{children}</SortableContext>;
 }
 
@@ -256,7 +265,7 @@ function DragItem({ id, label, children }: { id: string; label: string; children
   const render: TileDragRender = {
     ref: (el) => { setNodeRef(el); setActivatorNodeRef(el); },
     props: { ...attributes, ...listeners, style, 'aria-roledescription': 'Movable tile', 'aria-label': label } as TileDragRender['props'],
-    state: isDragging || riding ? 'placeholder' : undefined,
+    state: isDragging || (riding && id === active.id) ? 'placeholder' : riding ? 'carried' : undefined,
   };
   return children(render);
 }

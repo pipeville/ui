@@ -19,7 +19,7 @@ export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, dow
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button.js';
 
 // Layout and text
-export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, Bento, BentoCell, type Gap, type FlexAlign, type FlexJustify } from './components/layout.js';
+export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, ToolbarSeparator, Bento, BentoCell, type Gap, type FlexAlign, type FlexJustify } from './components/layout.js';
 export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text.js';
 
 // UI kit
@@ -63,7 +63,7 @@ export { Breadcrumbs, PageHeader, PageTitle, CardHeader, SectionHeader, type Cru
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell.js';
-export { Menu, MenuItem, MenuLinkItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu.js';
+export { Menu, MenuItem, MenuRadioGroup, MenuRadioItem, MenuCheckboxItem, MenuLinkItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu.js';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell.js';
 export { SidebarShell, NavItem, NavLabel, NavGroup, SidebarUser, SidebarUserMenu } from './shells/SidebarShell.js';
 export { RailShell, RailItem, RailUserMenu } from './shells/RailShell.js';

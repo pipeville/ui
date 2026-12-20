@@ -237,6 +237,10 @@ export type ComponentTokenName =
   | '--side-panel-z'
   | '--floating-panel-z'
   | '--floating-panel-max-height'
+  | '--sortable-gap'
+  | '--sortable-row-pad'
+  | '--sortable-row-gap'
+  | '--sortable-line-width'
   | '--tooltip-pad'
   | '--tooltip-max-width'
   | '--fbar-gap'
@@ -615,6 +619,14 @@ export type ComponentTokenName =
   | '--side-panel-shadow'
   | '--floating-panel-border'
   | '--floating-panel-bg'
+  | '--sortable-row-radius'
+  | '--sortable-row-bg'
+  | '--sortable-row-hover-bg'
+  | '--sortable-placeholder-opacity'
+  | '--sortable-line-color'
+  | '--sortable-lift-bg'
+  | '--sortable-lift-shadow'
+  | '--sortable-handle-color'
   | '--tooltip-bg'
   | '--tooltip-fg'
   | '--tooltip-radius'
@@ -694,6 +706,9 @@ export type ComponentTokenName =
   | '--nav-label-color'
   | '--page-title-weight'
   | '--page-sub-color'
+  | '--vsep-height'
+  | '--vsep-margin'
+  | '--vsep-color'
   | '--rail-bg'
   | '--rail-border'
   | '--rail-item-radius'
@@ -707,9 +722,13 @@ export type ComponentTokenName =
   | '--rail-badge-fg'
   | '--rail-item-drop-border'
   | '--rail-item-drop-bg'
+  | '--rail-main-gap'
   | '--rail-bar-bg'
   | '--rail-sheet-radius'
-  | '--rail-sheet-enter';
+  | '--rail-sheet-enter'
+  | '--menu-check-size'
+  | '--menu-check-color'
+  | '--menu-checked-weight';
 
 /** Every token the kit reads. */
 export type TokenName = BaseTokenName | ComponentTokenName;
@@ -753,6 +772,7 @@ export interface ComponentTokenGroups {
   choice: 'pad' | 'gap' | 'border' | 'bg' | 'color' | 'on-border' | 'on-bg' | 'on-color';
   side: 'panel-width' | 'panel-head-height' | 'panel-pad' | 'panel-z' | 'width' | 'width-wide' | 'pad' | 'gap' | 'panel-border' | 'panel-bg' | 'panel-shadow' | 'bg' | 'border';
   floating: 'panel-z' | 'panel-max-height' | 'panel-border' | 'panel-bg';
+  sortable: 'gap' | 'row-pad' | 'row-gap' | 'line-width' | 'row-radius' | 'row-bg' | 'row-hover-bg' | 'placeholder-opacity' | 'line-color' | 'lift-bg' | 'lift-shadow' | 'handle-color';
   tooltip: 'pad' | 'max-width' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow';
   fbar: 'gap' | 'search-width' | 'pad' | 'bg' | 'radius';
   ftrig: 'pad-x' | 'gap' | 'value-max' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'hover-border' | 'hover-fg' | 'open-bg' | 'set-bg' | 'set-border' | 'set-fg' | 'label-weight' | 'value-weight' | 'count-bg' | 'count-fg';
@@ -765,8 +785,8 @@ export interface ComponentTokenGroups {
   nav: 'height' | 'height-dense' | 'pad-x' | 'active-bar-width' | 'active-bar-inset-y' | 'active-bar-x' | 'active-bar-radius' | 'count-pad' | 'disabled-opacity' | 'radius' | 'size' | 'fg' | 'hover-bg' | 'hover-fg' | 'active-bg' | 'active-ring' | 'active-fg' | 'active-weight' | 'count-fg' | 'count-bg' | 'count-radius' | 'active-count-fg' | 'active-count-bg' | 'active-bar-color' | 'label-hover-color' | 'label-color';
   'admin-topbar': 'height' | 'pad-x';
   main: 'pad' | 'pad-mobile' | 'gap';
-  rail: 'width' | 'pad' | 'gap' | 'brand-gap' | 'item-width' | 'item-pad-y' | 'icon-item-size' | 'caption-size' | 'main-pad' | 'main-pad-mobile' | 'bar-height' | 'bar-caption-size' | 'bg' | 'border' | 'item-radius' | 'item-fg' | 'caption-weight' | 'item-hover-fg' | 'item-hover-bg' | 'item-active-fg' | 'item-active-bg' | 'badge-bg' | 'badge-fg' | 'item-drop-border' | 'item-drop-bg' | 'bar-bg' | 'sheet-radius' | 'sheet-enter';
-  menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color';
+  rail: 'width' | 'pad' | 'gap' | 'brand-gap' | 'item-width' | 'item-pad-y' | 'icon-item-size' | 'caption-size' | 'main-pad' | 'main-pad-mobile' | 'bar-height' | 'bar-caption-size' | 'bg' | 'border' | 'item-radius' | 'item-fg' | 'caption-weight' | 'item-hover-fg' | 'item-hover-bg' | 'item-active-fg' | 'item-active-bg' | 'badge-bg' | 'badge-fg' | 'item-drop-border' | 'item-drop-bg' | 'main-gap' | 'bar-bg' | 'sheet-radius' | 'sheet-enter';
+  menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color' | 'check-size' | 'check-color' | 'checked-weight';
   brand: 'mark-bg' | 'mark-fg';
   hint: 'size' | 'color';
   select: 'arrow-color';
@@ -786,6 +806,7 @@ export interface ComponentTokenGroups {
   ftoggle: 'radius' | 'on-bg' | 'on-fg';
   fadd: 'border-style' | 'fg';
   app: 'bg';
+  vsep: 'height' | 'margin' | 'color';
 }
 
 export const TOKENS: readonly TokenInfo[] = [
@@ -1004,6 +1025,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--side-panel-z", "tier": "component", "group": "side", "value": "40" },
   { "name": "--floating-panel-z", "tier": "component", "group": "floating", "value": "45" },
   { "name": "--floating-panel-max-height", "tier": "component", "group": "floating", "value": "76vh" },
+  { "name": "--sortable-gap", "tier": "component", "group": "sortable", "value": "2px" },
+  { "name": "--sortable-row-pad", "tier": "component", "group": "sortable", "value": "6px 8px 6px 4px" },
+  { "name": "--sortable-row-gap", "tier": "component", "group": "sortable", "value": "8px" },
+  { "name": "--sortable-line-width", "tier": "component", "group": "sortable", "value": "2px" },
   { "name": "--tooltip-pad", "tier": "component", "group": "tooltip", "value": "5px 8px" },
   { "name": "--tooltip-max-width", "tier": "component", "group": "tooltip", "value": "260px" },
   { "name": "--fbar-gap", "tier": "component", "group": "fbar", "value": "8px" },
@@ -1349,7 +1374,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--tile-lift-shadow", "tier": "component", "group": "tile", "fallback": "var(--shadow-pop)" },
   { "name": "--tile-stack-count-bg", "tier": "component", "group": "tile", "fallback": "var(--accent)" },
   { "name": "--tile-stack-count-fg", "tier": "component", "group": "tile", "fallback": "var(--primary-fg)" },
-  { "name": "--tile-stack-rotate", "tier": "component", "group": "tile", "fallback": "3deg" },
+  { "name": "--tile-stack-rotate", "tier": "component", "group": "tile", "fallback": "7deg" },
   { "name": "--drop-zone-pad", "tier": "component", "group": "drop", "fallback": "12px" },
   { "name": "--drop-zone-border", "tier": "component", "group": "drop", "fallback": "var(--border-strong)" },
   { "name": "--drop-zone-radius", "tier": "component", "group": "drop", "fallback": "var(--r-lg)" },
@@ -1382,6 +1407,14 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--side-panel-shadow", "tier": "component", "group": "side", "fallback": "var(--shadow-pop)" },
   { "name": "--floating-panel-border", "tier": "component", "group": "floating", "fallback": "var(--border-strong)" },
   { "name": "--floating-panel-bg", "tier": "component", "group": "floating", "fallback": "var(--surface)" },
+  { "name": "--sortable-row-radius", "tier": "component", "group": "sortable", "fallback": "var(--r-md)" },
+  { "name": "--sortable-row-bg", "tier": "component", "group": "sortable", "fallback": "transparent" },
+  { "name": "--sortable-row-hover-bg", "tier": "component", "group": "sortable", "fallback": "var(--surface-3)" },
+  { "name": "--sortable-placeholder-opacity", "tier": "component", "group": "sortable", "fallback": "0.4" },
+  { "name": "--sortable-line-color", "tier": "component", "group": "sortable", "fallback": "var(--accent)" },
+  { "name": "--sortable-lift-bg", "tier": "component", "group": "sortable", "fallback": "var(--surface)" },
+  { "name": "--sortable-lift-shadow", "tier": "component", "group": "sortable", "fallback": "var(--shadow-pop)" },
+  { "name": "--sortable-handle-color", "tier": "component", "group": "sortable", "fallback": "var(--faint)" },
   { "name": "--tooltip-bg", "tier": "component", "group": "tooltip", "fallback": "var(--primary-bg)" },
   { "name": "--tooltip-fg", "tier": "component", "group": "tooltip", "fallback": "var(--primary-fg)" },
   { "name": "--tooltip-radius", "tier": "component", "group": "tooltip", "fallback": "var(--r-sm)" },
@@ -1461,6 +1494,9 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--nav-label-color", "tier": "component", "group": "nav", "fallback": "var(--faint)" },
   { "name": "--page-title-weight", "tier": "component", "group": "page", "fallback": "var(--weight-semibold)" },
   { "name": "--page-sub-color", "tier": "component", "group": "page", "fallback": "var(--muted)" },
+  { "name": "--vsep-height", "tier": "component", "group": "vsep", "fallback": "20px" },
+  { "name": "--vsep-margin", "tier": "component", "group": "vsep", "fallback": "2px" },
+  { "name": "--vsep-color", "tier": "component", "group": "vsep", "fallback": "var(--border)" },
   { "name": "--rail-bg", "tier": "component", "group": "rail", "fallback": "var(--bg-app)" },
   { "name": "--rail-border", "tier": "component", "group": "rail", "fallback": "var(--border)" },
   { "name": "--rail-item-radius", "tier": "component", "group": "rail", "fallback": "var(--r-xl)" },
@@ -1474,7 +1510,11 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--rail-badge-fg", "tier": "component", "group": "rail", "fallback": "var(--primary-fg)" },
   { "name": "--rail-item-drop-border", "tier": "component", "group": "rail", "fallback": "var(--accent-border)" },
   { "name": "--rail-item-drop-bg", "tier": "component", "group": "rail", "fallback": "var(--accent-soft)" },
+  { "name": "--rail-main-gap", "tier": "component", "group": "rail", "fallback": "var(--main-gap)" },
   { "name": "--rail-bar-bg", "tier": "component", "group": "rail", "fallback": "var(--rail-bg, var(--bg-app))" },
   { "name": "--rail-sheet-radius", "tier": "component", "group": "rail", "fallback": "var(--r-2xl)" },
   { "name": "--rail-sheet-enter", "tier": "component", "group": "rail", "fallback": "pv-rail-sheet-in 0.2s cubic-bezier(0.2, 0, 0, 1)" },
+  { "name": "--menu-check-size", "tier": "component", "group": "menu", "fallback": "16px" },
+  { "name": "--menu-check-color", "tier": "component", "group": "menu", "fallback": "var(--accent)" },
+  { "name": "--menu-checked-weight", "tier": "component", "group": "menu", "fallback": "var(--weight-medium)" },
 ];

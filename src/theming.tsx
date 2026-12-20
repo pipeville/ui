@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { LayerContext } from './internal/layer.js';
 import { TOKENS } from './tokens.generated.js';
 import { appThemeCss, firstFontFamily, themeId, type ColorScheme, type PipevilleTheme } from './theme-core.js';
@@ -37,9 +37,38 @@ function isDev() {
   return g.process?.env?.NODE_ENV !== 'production';
 }
 
+// React hoists a <style href precedence> into <head> and keeps it there after the component stops rendering it
+// (unmount, or a new href), so a theme changed at run time would leave the old sheet in force, and switching back
+// would lose to the newer sheet. Each slot (the app theme, or one ThemeScope) keeps only its current sheets enabled.
+const slotSheets = new Map<string, Set<string>>();
+const sheetUsers = new Map<string, number>();
+
+function syncSlot(slot: string) {
+  for (const href of slotSheets.get(slot) ?? []) {
+    const el = document.querySelector<HTMLStyleElement>(`style[data-href="${href}"]`);
+    if (el) el.disabled = !sheetUsers.get(href);
+  }
+}
+
+function useCurrentSheet(slot: string, href: string | null) {
+  useLayoutEffect(() => {
+    if (!href) return;
+    let seen = slotSheets.get(slot);
+    if (!seen) slotSheets.set(slot, (seen = new Set()));
+    seen.add(href);
+    sheetUsers.set(href, (sheetUsers.get(href) ?? 0) + 1);
+    syncSlot(slot);
+    return () => {
+      sheetUsers.set(href, sheetUsers.get(href)! - 1);
+      syncSlot(slot);
+    };
+  }, [slot, href]);
+}
+
 /** Applies a theme to the whole document as an unlayered rule on :root and every [data-theme] subtree (UIProvider renders it). */
 export function ThemeStyle({ theme }: { theme: PipevilleTheme }) {
   useFontCheck(theme);
+  useCurrentSheet('app', themeId(theme));
   return <style href={themeId(theme)} precedence="pipeville-theme">{appThemeCss(theme)}</style>;
 }
 
@@ -67,6 +96,7 @@ export function ThemeScope({ theme, scheme, style, className, children, ...rest 
   // A theme with `outer` values needs selectors (the app's scheme lives on <html>), so it goes in a scoped
   // stylesheet instead of the inline style.
   const sheet = theme?.outer ? theme.css(`[data-pv-scope="${id}"]`) : null;
+  useCurrentSheet(id, sheet ? themeId(theme!, id) : null);
   return (
     <div
       {...rest}

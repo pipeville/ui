@@ -13,8 +13,11 @@ export type TileAspect = 'square' | 'portrait' | 'landscape' | 'wide' | 'auto';
 export interface TileDragRender {
   ref: RefCallback<HTMLElement>;
   props: HTMLAttributes<HTMLElement>;
-  /** `placeholder`: the slot a lifted tile left (or a selected tile riding along). `overlay`: the copy under the pointer. */
-  state?: 'placeholder' | 'overlay';
+  /**
+   * `placeholder`: the slot the lifted tile left. `carried`: another selected tile picked up with it (it leaves the
+   * grid and rides in the stack under the pointer). `overlay`: the copy under the pointer.
+   */
+  state?: 'placeholder' | 'carried' | 'overlay';
 }
 
 /**

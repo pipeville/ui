@@ -217,7 +217,7 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Fonts</h2>
-        <p className="sb-p">A theme only names fonts; it never loads them, so a theme can't start a network request behind your back. Import the font in the app (Fontsource or your own <code>@font-face</code>) and point <code>--font-sans</code> or <code>--font-mono</code> at it. In development the kit warns in the console when the first family a theme names has no loaded <code>@font-face</code>, which catches a missing import or a misspelt name.</p>
+        <p className="sb-p">A theme only names fonts; it never loads them, so a theme can't start a network request behind your back. Import the font in the app (Fontsource or your own <code>@font-face</code>) and point <code>--font-sans</code> or <code>--font-mono</code> at it. In development the kit warns in the console when the first family a theme names has no loaded <code>@font-face</code>, which catches a missing import or a misspelt name. <Link href="/docs/typography">Typography</Link> lists every type token and what Porcelain and Dusk set for each.</p>
         <Code code={FONTS} />
       </section>
       <section className="sb-section">
