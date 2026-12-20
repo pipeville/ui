@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.cards {
   /* ---------- Cards / rows ---------- */
   :where(:root) {
     --card-pad-x: 18px;

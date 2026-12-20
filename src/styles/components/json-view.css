@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.json-view {
   /* ---------- JsonView ---------- */
   :where(:root) {
     --json-key-width: minmax(110px, 180px);
@@ -92,51 +92,5 @@
     font-size: var(--text-xs);
     line-height: 1.5;
     color: var(--text-2);
-  }
-
-  :where(:root) {
-    --tree-indent: 20px;
-  }
-  .pv-tree-cell {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-  .pv-tree-toggle,
-  .pv-tree-spacer {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-  }
-  .pv-tree-toggle {
-    padding: 0;
-    border: 0;
-    border-radius: var(--r-xs);
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .pv-tree-toggle:hover {
-    background: var(--surface-3);
-    color: var(--text);
-  }
-  .pv-tree-toggle svg {
-    transition: transform 0.12s;
-  }
-  .pv-tree-toggle[aria-expanded='true'] svg {
-    transform: rotate(90deg);
-  }
-  .pv-tree-content {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .pv-tree-row[data-depth]:not([data-depth='0']) {
-    background: var(--tree-child-bg, transparent);
   }
 }

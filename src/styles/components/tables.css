@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.tables {
   /* ---------- Tables (grid rows) ---------- */
   :where(:root) {
     --table-row-pad: 11px 16px;

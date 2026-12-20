@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.status-dot {
   /* ---------- Status dot ---------- */
   .pv-sdot {
     position: relative;

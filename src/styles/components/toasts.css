@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.toasts {
   /* ---------- Toasts ---------- */
   /* Toasts (Base UI). Component tokens with zero specificity: set them on :root, a parent or [data-pv="toasts"]. */
   :where(:root) {

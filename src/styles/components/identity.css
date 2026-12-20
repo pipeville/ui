@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.identity {
   /* ---------- Identity (avatar + name + detail) ---------- */
   .pv-identity {
     display: flex;

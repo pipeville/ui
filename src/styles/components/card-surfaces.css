@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.card-surfaces {
   /* ---------- Card surfaces ---------- */
   .pv-acct .pv-card {
     border-radius: var(--r-2xl);

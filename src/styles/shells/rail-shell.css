@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.rail-shell {
   /* ---------- Rail shell: a narrow column of icons with captions; a bottom bar on phones ---------- */
   .pv-rail-shell {
     display: flex;

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.calendar {
   /* ---------- Calendar and date pickers ----------
    Component tokens: override any of them on .cal / .board (or a parent) to re-theme one part without touching the rest. */
   .pv-cal {

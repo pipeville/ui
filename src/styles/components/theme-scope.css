@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.theme-scope {
   /* ---------- ThemeScope: a wrapper that carries tokens and a scheme, without a box ---------- */
   /* It re-applies the base text font and colour, so --font-sans and --text set by the scope reach plain text inside it. */
   .pv-theme-scope {

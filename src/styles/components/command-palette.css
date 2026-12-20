@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.command-palette {
   /* ---------- Command palette ---------- */
   .pv-palette-head {
     display: flex;

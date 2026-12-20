@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.decorations {
   /* ---------- Icon tiles / small decorations ---------- */
   .pv-context-pill {
     align-self: flex-start;

@@ -2,14 +2,15 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
-/** Paths (relative to `stylesDir`) of every file index.css pulls in, in order; import-only files are left out. */
+/** Paths (relative to `stylesDir`) of every file index.css pulls in, in order; import-only files and layers.css
+ *  (the layer order statement) are left out. */
 export function cssFiles(stylesDir, entry = 'index.css') {
   const out = [];
   const visit = (file) => {
     const css = readFileSync(file, 'utf8');
     const imports = [...css.matchAll(/@import\s+['"](.+?)['"]\s*;/g)].map((m) => join(dirname(file), m[1]));
     if (imports.length) imports.forEach(visit);
-    else out.push(relative(stylesDir, file));
+    else if (relative(stylesDir, file) !== 'layers.css') out.push(relative(stylesDir, file));
   };
   visit(join(stylesDir, entry));
   return out;

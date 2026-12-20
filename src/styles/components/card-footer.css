@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.card-footer {
   /* ---------- Card footer, clickable rows ---------- */
   .pv-card-foot {
     display: flex;

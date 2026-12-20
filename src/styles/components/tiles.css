@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.tiles {
   /* ---------- Tiles: a responsive grid of pictures with names, selectable and movable ---------- */
   :where(:root) {
     --tile-min-s: 132px;

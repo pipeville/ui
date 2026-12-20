@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.side-panels {
   /* ---------- SidePanel (beside the page or full screen), SidePanelLayout, FloatingPanel ---------- */
   :where(:root) {
     --side-panel-width: min(46vw, 720px);

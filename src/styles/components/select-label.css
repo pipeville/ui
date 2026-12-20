@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.select-label {
   /* ---------- Select with an inline label (Select label) ---------- */
   .pv-select-inline {
     display: inline-flex;

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.sidebar-shell {
   /* ---------- Sidebar shell ---------- */
   .pv-admin {
     display: flex;

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.figures {
   /* ---------- Figures (Stat, StatGrid) ---------- */
   .pv-stats {
     display: grid;

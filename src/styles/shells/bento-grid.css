@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.bento-grid {
   /* ---------- Bento grid ---------- */
   /* Size containment means the wrapper can't take its width from the grid: it fills its parent
      instead, so a Bento in a flex row or a centred column doesn't collapse to nothing. */

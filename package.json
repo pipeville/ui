@@ -39,6 +39,9 @@
       "import": "./dist/vite.js"
     },
     "./styles.css": "./dist/styles/index.css",
+    "./core.css": "./dist/styles/core.css",
+    "./data.css": "./dist/styles/data.css",
+    "./workspace.css": "./dist/styles/workspace.css",
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
     "./legacy-classes.css": "./dist/styles/legacy-classes.css",
@@ -63,14 +66,14 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:browser": "node scripts/check-a11y-browser.mjs",
-    "check:docs": "node scripts/check-docs.mjs && node scripts/gen-tokens.mjs --check",
+    "check:docs": "node scripts/check-docs.mjs && node scripts/gen-tokens.mjs --check && node scripts/gen-css-entries.mjs --check",
     "gen:tokens": "node scripts/gen-tokens.mjs",
     "site:dev": "vite --config site/vite.config.ts",
     "site:build": "vite build --config site/vite.config.ts",
     "site:preview": "vite preview --config site/vite.config.ts",
     "changeset": "changeset",
     "prepublishOnly": "npm run build",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css fonts.css legacy-classes.css && node scripts/check-size.mjs"
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css core.css data.css workspace.css tokens.css fonts.css legacy-classes.css && node scripts/check-size.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

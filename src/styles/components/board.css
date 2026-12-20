@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.board {
   /* ---------- Board ---------- */
   .pv-board {
     display: grid;

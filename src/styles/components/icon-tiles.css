@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.icon-tiles {
   /* ---------- Icon tiles ---------- */
   .pv-tile {
     display: flex;

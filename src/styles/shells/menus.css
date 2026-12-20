@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.menus {
   /* ---------- Menus: upward placement, theme switch, sidebar user menu ---------- */
   .pv-menu-theme {
     display: flex;

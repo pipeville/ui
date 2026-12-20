@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.segmented-control {
   /* ---------- Segmented control ---------- */
   /* SegmentedControl (Base UI Tabs / RadioGroup). Tokens with zero specificity; override on :root, a parent or [data-pv="segmented"]. */
   :where(:root) {

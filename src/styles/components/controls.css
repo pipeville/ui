@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.controls {
   /* ---------- Dense controls: Slider, SliderRow / ControlRow, ChoiceChips, ColorWell, SwatchPicker ---------- */
   /* Tokens with zero specificity; override on :root, a parent or [data-pv="slider"] and friends. */
   :where(:root) {

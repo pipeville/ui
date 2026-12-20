@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.auth-shell {
   /* ---------- Auth shell (sign-in, 2FA, reset, invite) ---------- */
   .pv-auth {
     min-height: 100vh;

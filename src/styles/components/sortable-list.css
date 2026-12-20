@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.sortable-list {
   /* ---------- SortableList: rows reordered by a handle, with a drop line ---------- */
   :where(:root) {
     --sortable-gap: 2px;

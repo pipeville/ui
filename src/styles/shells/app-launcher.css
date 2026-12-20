@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.app-launcher {
   /* ---------- App launcher (the app menu's tiles on a page) ---------- */
   .pv-launcher {
     list-style: none;

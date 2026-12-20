@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.one-time-codes {
   /* ---------- One-time codes ---------- */
   .pv-digits {
     display: flex;

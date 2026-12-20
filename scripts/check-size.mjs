@@ -10,9 +10,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { cssFiles } from './css-files.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+const styles = join(dist, 'styles');
 const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 
 // Budgets in bytes. Measured at 0.10.0: 419 kB unpacked, 110 kB packed, 18 kB of CSS and 52 kB of JS gzipped.
@@ -31,10 +33,17 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // controls (Slider, SliderRow, ChoiceChips, SwatchPicker, SidePanel, FloatingPanel) and the phone More sheet:
 // +3 kB JS gzipped, package 880 / 220 kB. Then menu choices, SortableList, ToolbarSeparator,
 // avatar photos: JS 89 kB gzipped, package 900 / 226 kB.
+// The CSS split (0.17.0): core.css, data.css and workspace.css each get a budget, so growth in one can't hide
+// behind another. Apps that import core.css alone ship about 16 of the 23 kB. Each entry is measured with
+// layers.css, as an app gets it; styles.css is now measured the same way (its files, not every file in dist).
+// The split adds the entries and a layer name per file: styles 25 kB, package 910 / 230 kB.
 const BUDGET = {
-  'package (unpacked)': 900_000,
-  'package (tarball)': 226_000,
-  'styles.css (gzip, all files)': 24_000,
+  'package (unpacked)': 910_000,
+  'package (tarball)': 230_000,
+  'styles.css (gzip, all files)': 25_000,
+  'core.css (gzip)': 16_500,
+  'data.css (gzip)': 5_000,
+  'workspace.css (gzip)': 6_000,
   'JS (gzip, all but charts)': 89_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
@@ -58,7 +67,8 @@ const pack = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--i
 const sizes = {
   'package (unpacked)': pack.unpackedSize,
   'package (tarball)': pack.size,
-  'styles.css (gzip, all files)': cssGz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css') && !f.endsWith('legacy-classes.css'))),
+  ...Object.fromEntries([['styles.css (gzip, all files)', 'index.css'], ...['core', 'data', 'workspace'].map((e) => [`${e}.css (gzip)`, `${e}.css`])]
+    .map(([name, entry]) => [name, cssGz(['layers.css', ...cssFiles(styles, entry)].map((f) => join(styles, f)))])),
   'JS (gzip, all but charts)': gz(files.filter((f) => f.endsWith('.js') && !isCharts(f) && !isDnd(f))),
   'JS charts entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isCharts(f))),
   'JS dnd entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isDnd(f))),

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.buttons {
   /* ---------- Buttons ----------
    Tokens per variant and state; Button carries data-pv="button" and data-variant. */
   :where(:root) {

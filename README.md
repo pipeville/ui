@@ -31,6 +31,11 @@ applyColorScheme(getColorScheme());
 
 Without a `link`, kit links render plain `<a>` (full page loads).
 
+`styles.css` has every component's styles. To ship less, import `@pipeville/ui/core.css` instead, plus
+`@pipeville/ui/data.css` (charts, bars, meters, heatmap, timeline, JSON view, filter bar) and
+`@pipeville/ui/workspace.css` (rail shell, tiles and selection, sortable lists, board, sliders and swatches, side and floating panels)
+only when the app uses those. The cascade is the same with any of them, in any order. See Getting started for the full list.
+
 ## What's in it
 
 | Area | Exports |
