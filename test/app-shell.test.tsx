@@ -168,6 +168,16 @@ describe('Brand and ThemeToggle', () => {
     expect(document.querySelector('.pv-brand-words')!.textContent).toBe('Summit ops');
   });
 
+  it('Brand draws its mark as a circle, with the icon on it', () => {
+    const { rerender } = render(<Brand tag="id" />);
+    expect(document.querySelector('.pv-logo')!.childElementCount).toBe(0);
+    rerender(<Brand tag="id" small icon={<svg data-testid="icon" />} href="/" />);
+    const logo = document.querySelector('.pv-logo') as HTMLElement;
+    expect(logo.contains(screen.getByTestId('icon'))).toBe(true);
+    expect(logo.style.getPropertyValue('--pv-logo-size')).toBe('22px');
+    expect(screen.getByRole('link', { name: 'Pipeville ID home' }).className).toBe('pv-brand pv-brand-sm');
+  });
+
   it('ThemeToggle cycles system → light → dark → system', () => {
     localStorage.clear();
     render(<ThemeToggle compact />);

@@ -6,11 +6,15 @@ import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 import type { RootProps } from '../internal/props.js';
 
 /**
- * The Pipeville wordmark: logo, name and an optional product tag ("id", "dash"…). Fades softly on hover when it is a link.
- * `logo` replaces the mark; then only the name and tag link to `href`. Inside an app's sidebar, use AppBrand.
+ * The Pipeville wordmark: the mark (a circle in the accent colour, with `icon` on it), the name and an optional product
+ * tag ("id", "dash"…). Fades softly on hover when it is a link. `logo` replaces the whole mark; then only the name and
+ * tag link to `href`. Inside an app's sidebar, use AppBrand.
  */
-export function Brand({ name = 'Pipeville', tag, small, href, caret = false, label, logo, className }: {
-  name?: string; tag?: string; small?: boolean; href?: string; caret?: boolean; label?: string; logo?: ReactNode; className?: string;
+export function Brand({ name = 'Pipeville', tag, small, href, caret = false, label, icon, logo, className }: {
+  name?: string; tag?: string; small?: boolean; href?: string; caret?: boolean; label?: string;
+  /** Drawn on the circle, e.g. `<IKey />`. Sized and coloured to fit; any size you give it is overridden. */
+  icon?: ReactNode;
+  logo?: ReactNode; className?: string;
 }) {
   const full = label ?? (tag ? `${name} ${tag.toUpperCase()}` : name);
   const words = (
@@ -31,7 +35,7 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = false, lab
       </div>
     );
   }
-  const inner = <><Logo size={small ? 22 : 24} />{words}</>;
+  const inner = <><Logo size={small ? 22 : 24} icon={icon} />{words}</>;
   return href
     ? <UILink href={href} className={cls} aria-label={`${full} home`}>{inner}</UILink>
     : <div className={cls}>{inner}</div>;

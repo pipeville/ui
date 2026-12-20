@@ -28,6 +28,23 @@
       transition: none;
     }
   }
+  .pv-logo {
+    --pv-logo-size: 24px;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--pv-logo-size);
+    height: var(--pv-logo-size);
+    border-radius: 50%;
+    background: var(--brand-mark-bg, var(--accent));
+    color: var(--brand-mark-fg, light-dark(#ffffff, #111113));
+  }
+  .pv-logo > svg {
+    width: calc(var(--pv-logo-size) * 0.55);
+    height: calc(var(--pv-logo-size) * 0.55);
+  }
   .pv-brand-name {
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);

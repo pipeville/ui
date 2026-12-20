@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react';
+import type { CSSProperties, ReactNode, SVGProps } from 'react';
 
 // Small inline stroke icons in the Porcelain style (1.8px stroke, round caps). Size with `size`; colour follows currentColor.
 export type IconProps = SVGProps<SVGSVGElement> & { size?: number };
@@ -12,12 +12,14 @@ function Svg({ size = 16, children, strokeWidth = 1.8, ...rest }: IconProps) {
   );
 }
 
-export const Logo = ({ size = 24 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-    <rect width="24" height="24" rx="6" fill="var(--primary-bg)" />
-    <rect x="7" y="6" width="3" height="12" rx="1.5" fill="var(--primary-fg)" />
-    <rect x="12" y="6" width="6" height="7.5" rx="3" fill="none" stroke="var(--primary-fg)" strokeWidth="2" />
-  </svg>
+/**
+ * The Pipeville mark: a circle in the theme's accent colour (`--brand-mark-bg`), with an optional icon on it
+ * (`--brand-mark-fg`, about 55% of the circle). Brand uses it; pass `icon` to Brand rather than drawing it yourself.
+ */
+export const Logo = ({ size = 24, icon, className }: { size?: number; icon?: ReactNode; className?: string }) => (
+  <span className={className ? `pv-logo ${className}` : 'pv-logo'} style={{ '--pv-logo-size': `${size}px` } as CSSProperties} aria-hidden="true">
+    {icon}
+  </span>
 );
 
 export const IAlert = (p: IconProps) => <Svg strokeWidth={2} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.5v.01" /></Svg>;

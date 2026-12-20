@@ -723,7 +723,7 @@ export const PAGES: DocPage[] = [
       { name: 'initials(name, email?)', rows: [['name', 'string | null | undefined', '—', ''], ['email', 'string', '—', 'Fallback: the part before @.']] },
     ] },
   { slug: 'brand', title: 'Brand', group: 'Display', imports: ['Brand', 'AppBrand', 'AppTile', 'shortAppName', 'appFullName'],
-    summary: 'The Pipeville wordmark: logo, name, an optional product tag, and an opt-in blinking caret. As a link it fades softly on hover. Inside an app’s sidebar, AppBrand shows the app instead: its coloured tile, its name, and Pipeville under it.',
+    summary: 'The Pipeville wordmark: a circle in the accent colour (with an optional icon on it; theme it with --brand-mark-bg and --brand-mark-fg), the name, an optional product tag, and an opt-in blinking caret. As a link it fades softly on hover. Inside an app’s sidebar, AppBrand shows the app instead: its coloured tile, its name, and Pipeville under it.',
     examples: [{ id: 'display/Brands', title: 'Variants' }, { id: 'display/AppBrands', title: 'AppBrand and AppTile', description: 'Every app in your list has a colour (`color`). AppTile draws its icon on it; tools outside the suite get a plain tile.' },
       { id: 'display/CustomBrand', title: 'Apps outside the suite', description: '`mark` replaces the icon on the tile and `suite` replaces “Pipeville” under the name (null for none). UIProvider `brand` does the same for a whole app.' }],
     props: [{ name: 'Brand', rows: [
@@ -733,7 +733,8 @@ export const PAGES: DocPage[] = [
       ['href', 'string', '—', 'Makes it a home link.'],
       ['caret', 'boolean', 'false', 'A blinking caret after the tag (static with reduced motion).'],
       ['label', 'string', 'name + TAG', 'Accessible name.'],
-      ['logo', 'ReactNode', '—', 'Replaces the mark. Then only the name and tag link to href.'],
+      ['icon', 'ReactNode', '—', 'An icon on the circle, e.g. <IKey />. Sized and coloured to fit.'],
+      ['logo', 'ReactNode', '—', 'Replaces the whole mark. Then only the name and tag link to href.'],
     ] },
     { name: 'AppBrand', rows: [['app', 'PipevilleApp', '—', 'Required. An entry of your app list. Its `suite` is the line under the name (default "Pipeville", null for none); its `mark` replaces the icon.'], ['href', 'string', '—', 'Makes it a home link.']] },
     { name: 'appFullName(app)', rows: [['app', 'PipevilleApp', '—', '"CRM" → "Pipeville CRM"; the suite in front, or the name alone when `suite` is null.']] },
