@@ -40,14 +40,24 @@ export function PageHeader({ title, description, actions, crumbs, className, ...
   );
 }
 
-type PageBarOwn = { title: ReactNode; crumbs?: Crumb[]; meta?: ReactNode; actions?: ReactNode };
+type PageBarOwn = {
+  /** The page's h1. Leave it out for a page that leads with something else (`lead`), and give `label`. */
+  title?: ReactNode;
+  /** Without a visible `title`: the page's name for screen readers (a visually hidden h1). */
+  label?: string;
+  crumbs?: Crumb[];
+  /** After the title (or in its place): tabs, a SegmentedControl, a picker. */
+  lead?: ReactNode;
+  meta?: ReactNode;
+  actions?: ReactNode;
+};
 /**
  * A slim bar that stays at the top of a workspace page while it scrolls: breadcrumbs, the title, a meta line
  * (a count, "Saved") and actions on the right, over a blurred backdrop. Put it first in the shell's main area:
  * it reaches the page's edges (the shells set how far through --page-bar-bleed-x and --page-bar-bleed-top) and
- * leaves 16px (--page-bar-space) above the content.
+ * leaves 16px (--page-bar-space) above the content. When it runs out of room, the actions move to a second line.
  */
-export function PageBar({ title, crumbs, meta, actions, className, ...rest }: PageBarOwn & RootProps<'header', PageBarOwn>) {
+export function PageBar({ title, label, crumbs, lead, meta, actions, className, ...rest }: PageBarOwn & RootProps<'header', PageBarOwn>) {
   return (
     <header {...rest} className={cx('pv-page-bar', className)} data-pv="page-bar">
       <div className="pv-page-bar-lead" data-part="lead">
@@ -61,7 +71,8 @@ export function PageBar({ title, crumbs, meta, actions, className, ...rest }: Pa
             ))}
           </nav>
         )}
-        <h1 className="pv-page-bar-title" data-part="title">{title}</h1>
+        {title != null ? <h1 className="pv-page-bar-title" data-part="title">{title}</h1> : label && <h1 className="pv-sr-only">{label}</h1>}
+        {lead != null && <div className="pv-page-bar-slot" data-part="slot">{lead}</div>}
         {meta != null && <span className="pv-page-bar-meta" data-part="meta">{meta}</span>}
       </div>
       {actions && <div className="pv-page-bar-actions" data-part="actions">{actions}</div>}

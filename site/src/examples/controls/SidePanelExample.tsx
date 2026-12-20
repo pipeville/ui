@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, KeyValue, SidePanel, SidePanelLayout, Stack, Tile, TileGrid, TileMosaic, type SidePanelMode } from '@pipeville/ui';
+import { Button, KeyValue, PageBar, SidePanel, SidePanelLayout, Stack, Tile, TileGrid, TileMosaic, type SidePanelMode } from '@pipeville/ui';
 import { art, DEMO_SETS } from '../tiles/art';
 
 // Click a tile: its details open beside the grid, which narrows to make room. F switches to full screen, Esc closes.
@@ -20,6 +20,8 @@ export default function Example() {
         </SidePanel>
       )}
     >
+      <PageBar crumbs={[{ label: 'Studio', href: '#studio' }]} title="Sets" meta={`${DEMO_SETS.length} sets`}
+        actions={<><Button variant="secondary" size="sm">Import</Button><Button variant="secondary" size="sm">Export</Button><Button size="sm">New set</Button></>} />
       <TileGrid size="s" label="Sets">
         {DEMO_SETS.map((s) => (
           <Tile key={s.id} id={s.id} title={s.title} selectable={false} selected={s.id === openId} onClick={() => setOpenId(s.id)}

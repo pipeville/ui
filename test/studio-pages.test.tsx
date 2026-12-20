@@ -123,6 +123,24 @@ describe('PageBar', () => {
     expect(screen.getByRole('button', { name: 'Share' }).closest('[data-part="actions"]')).toBeTruthy();
   });
 
+  it('can lead with a control instead of a title, named by a hidden h1', () => {
+    render(<PageBar label="Prompt" lead={<button type="button">Style</button>} actions={<Button size="sm">Generate</Button>} />);
+    const h1 = screen.getByRole('heading', { level: 1, name: 'Prompt' });
+    expect(h1.className).toBe('pv-sr-only');
+    expect(screen.getByRole('button', { name: 'Style' }).closest('[data-part="slot"]')).toBeTruthy();
+    expect(document.querySelector('[data-part="title"]')).toBeNull();
+  });
+
+  it('wraps its actions onto a second line, and SidePanelLayout drops the gap it takes off', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles/shells/react-shells.css'), 'utf8');
+    expect(css).toMatch(/\.pv-page-bar \{[^}]*flex-wrap: wrap;/);
+    expect(css).toMatch(/\.pv-page-bar-lead \{[^}]*flex: 1 1 auto;/);
+    expect(css).toMatch(/\.pv-page-bar-actions \{[^}]*flex-wrap: wrap;/);
+    const panels = readFileSync(join(process.cwd(), 'src/styles/components/side-panels.css'), 'utf8');
+    expect(panels).toMatch(/\.pv-side-panel-layout \{\s*--page-bar-gap: 0px;/);
+    expect(panels).toMatch(/padding: 8px 0 4px var\(--panel-section-indent\);/);
+  });
+
   it('leaves out empty crumbs and meta', () => {
     render(<PageBar title="Queue" />);
     expect(screen.queryByRole('navigation')).toBeNull();

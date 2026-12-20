@@ -250,6 +250,7 @@ export type ComponentTokenName =
   | '--floating-panel-max-height'
   | '--panel-section-pad'
   | '--panel-section-gap'
+  | '--panel-section-indent'
   | '--sortable-gap'
   | '--sortable-row-pad'
   | '--sortable-row-gap'
@@ -781,7 +782,7 @@ export interface ComponentTokenGroups {
   avatar: 'size' | 'size-lg' | 'size-sm' | 'radius' | 'bg' | 'fg' | 'dark-bg' | 'dark-fg';
   card: 'pad-x' | 'pad-x-lg' | 'head-pad-y' | 'head-pad-y-lg' | 'row-pad-y' | 'row-pad-y-lg' | 'row-gap' | 'bg' | 'border-width' | 'border' | 'radius' | 'shadow' | 'radius-lg' | 'divider' | 'title-size' | 'title-weight' | 'title-size-lg' | 'foot-bg';
   kv: 'key-width' | 'key-color';
-  panel: 'pad' | 'section-pad' | 'section-gap' | 'bg' | 'border' | 'radius' | 'section-border' | 'section-title-size';
+  panel: 'pad' | 'section-pad' | 'section-gap' | 'section-indent' | 'bg' | 'border' | 'radius' | 'section-border' | 'section-title-size';
   empty: 'pad' | 'icon-size' | 'color' | 'icon-bg' | 'sm-pad' | 'lg-pad' | 'lg-icon-size';
   seg: 'pad' | 'gap' | 'radius' | 'item-pad' | 'item-radius' | 'bg' | 'size' | 'item-color' | 'selected-bg' | 'selected-shadow' | 'selected-weight' | 'selected-color' | 'count-color' | 'sm-pad' | 'sm-radius' | 'sm-size' | 'sm-item-pad' | 'sm-item-radius';
   switch: 'width' | 'height' | 'thumb' | 'inset' | 'thumb-bg' | 'track-bg' | 'on-bg' | 'thumb-on-bg' | 'focus';
@@ -1071,6 +1072,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--floating-panel-max-height", "tier": "component", "group": "floating", "value": "76vh" },
   { "name": "--panel-section-pad", "tier": "component", "group": "panel", "value": "10px 0" },
   { "name": "--panel-section-gap", "tier": "component", "group": "panel", "value": "10px" },
+  { "name": "--panel-section-indent", "tier": "component", "group": "panel", "value": "22px" },
   { "name": "--sortable-gap", "tier": "component", "group": "sortable", "value": "2px" },
   { "name": "--sortable-row-pad", "tier": "component", "group": "sortable", "value": "6px 8px 6px 4px" },
   { "name": "--sortable-row-gap", "tier": "component", "group": "sortable", "value": "8px" },
