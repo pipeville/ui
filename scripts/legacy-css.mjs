@@ -33,5 +33,12 @@ export function legacyStylesheet(stylesDir) {
     + '   Deprecated. Import after styles.css only while your markup still uses the old names. */\n';
   // Comments and indentation dropped: nobody edits this file, and it ships next to the real one.
   const min = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
-  return header + files(stylesDir).map((f) => min(toLegacy(readFileSync(f, 'utf8')))).join('\n') + '\n';
+  // Files with no old class name in them (everything added after 0.15) would only repeat styles.css: left out.
+  const renamed = [];
+  for (const f of files(stylesDir)) {
+    const css = readFileSync(f, 'utf8');
+    const legacy = toLegacy(css);
+    if (legacy !== css) renamed.push(min(legacy));
+  }
+  return header + renamed.join('\n') + '\n';
 }

@@ -66,6 +66,7 @@ export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/Ce
 export { Menu, MenuItem, MenuLinkItem, MenuLabel, MenuSeparator, MenuThemeSwitch, ActionMenu } from './components/Menu.js';
 export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell.js';
 export { SidebarShell, NavItem, NavLabel, NavGroup, SidebarUser, SidebarUserMenu } from './shells/SidebarShell.js';
+export { RailShell, RailItem, RailUserMenu } from './shells/RailShell.js';
 export { AppSwitcher, AppLauncher } from './components/AppSwitcher.js';
 export { SettingsLayout, SettingsNav, SettingsNavItem } from './components/Settings.js';
 export { menuApps, type PipevilleApp } from './apps.js';
@@ -73,6 +74,10 @@ export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, u
 
 // Data bits moved in from the apps (v0.7)
 export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type MeterTone, type BarListItem, type StackedBarPart } from './components/bars.js';
+export { TileGrid, Tile, TileMosaic, TileSizeSwitch, useTileSize, type TileSize, type TileAspect, type TileGridDrag, type TileDragRender } from './components/Tile.js';
+export { Slider, SliderRow, ControlRow, ChoiceChips, ColorWell, SwatchPicker, type ChoiceOption, type SwatchOption } from './components/controls.js';
+export { SidePanel, SidePanelLayout, FloatingPanel, type SidePanelMode } from './components/panels.js';
+export { useGridSelection, SelectionBar, type GridSelection, type GridSelectionOptions } from './components/selection.js';
 export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';
 export { JsonView, humanKey } from './components/JsonView.js';
 export { QueryView, type QueryLike } from './components/QueryView.js';

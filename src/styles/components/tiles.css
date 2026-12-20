@@ -1,0 +1,327 @@
+@layer pipeville {
+  /* ---------- Tiles: a responsive grid of pictures with names, selectable and movable ---------- */
+  :where(:root) {
+    --tile-min-s: 132px;
+    --tile-min-m: 176px;
+    --tile-min-l: 248px;
+    --tile-gap-s: 8px;
+    --tile-gap-m: 12px;
+    --tile-gap-l: 16px;
+    --tile-pad: 6px;
+    --tile-body-pad: 8px 4px 2px;
+    --tile-check-inset: 12px;
+    --tile-intrinsic-height: 240px;
+    --selection-bar-bottom: 12px;
+  }
+  .pv-tile-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-min-m), 100%), 1fr));
+    gap: var(--tile-gap-m);
+    align-items: start;
+  }
+  .pv-tile-grid[data-size='s'] {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-min-s), 100%), 1fr));
+    gap: var(--tile-gap-s);
+  }
+  .pv-tile-grid[data-size='l'] {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-min-l), 100%), 1fr));
+    gap: var(--tile-gap-l);
+  }
+  .pv-tile-grid-selectable {
+    user-select: none;
+  }
+  .pv-tile-card {
+    position: relative;
+    min-width: 0;
+    padding: var(--tile-pad);
+    border-radius: var(--tile-radius, var(--r-xl));
+    background: var(--tile-bg, transparent);
+    color: var(--tile-fg, var(--text));
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      opacity 0.15s;
+  }
+  .pv-tile-action {
+    cursor: pointer;
+  }
+  .pv-tile-action:hover {
+    background: var(--tile-hover-bg, var(--surface-3));
+  }
+  .pv-tile-card[data-state='selected'] {
+    background: var(--tile-selected-bg, var(--accent-tint));
+    box-shadow: 0 0 0 2px var(--tile-selected-border, var(--accent));
+  }
+  .pv-tile-card:has(.pv-tile-link:focus-visible) {
+    box-shadow: 0 0 0 2px var(--tile-focus-border, var(--accent));
+  }
+  .pv-tile-grid-lazy .pv-tile-inner {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--tile-intrinsic-height);
+  }
+  .pv-tile-media {
+    position: relative;
+    aspect-ratio: var(--tile-aspect, 1);
+    overflow: hidden;
+    border-radius: var(--tile-media-radius, var(--r-lg));
+    background: var(--tile-media-bg, var(--surface-3));
+  }
+  .pv-tile-media[data-aspect='portrait'] {
+    aspect-ratio: 3 / 4;
+  }
+  .pv-tile-media[data-aspect='landscape'] {
+    aspect-ratio: 4 / 3;
+  }
+  .pv-tile-media[data-aspect='wide'] {
+    aspect-ratio: 16 / 9;
+  }
+  .pv-tile-media[data-aspect='auto'] {
+    aspect-ratio: auto;
+  }
+  .pv-tile-media > img,
+  .pv-tile-media > video,
+  .pv-tile-media > .pv-tile-mosaic {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--tile-media-fit, cover);
+  }
+  .pv-tile-status {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    z-index: 2;
+  }
+  .pv-tile-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--tile-body-pad);
+  }
+  .pv-tile-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pv-tile-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--tile-title-size, var(--text-sm));
+    font-weight: var(--tile-title-weight, var(--weight-medium));
+  }
+  .pv-tile-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    color: var(--tile-meta-fg, var(--muted));
+  }
+  /* The name is the tile's link or button; its ::after covers the whole tile, so the tile opens it. */
+  .pv-tile-link,
+  .pv-tile-link:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pv-tile-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pv-tile-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .pv-tile-link:focus-visible {
+    outline: none;
+  }
+  .pv-tile-check {
+    position: absolute;
+    top: var(--tile-check-inset);
+    left: var(--tile-check-inset);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid var(--tile-check-border, rgba(255, 255, 255, 0.85));
+    border-radius: var(--r-pill);
+    background: var(--tile-check-bg, rgba(0, 0, 0, 0.32));
+    color: transparent;
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
+  }
+  .pv-tile-card:hover .pv-tile-check,
+  .pv-tile-card:focus-within .pv-tile-check,
+  .pv-tile-grid[data-selecting] .pv-tile-check,
+  .pv-tile-check[aria-pressed='true'] {
+    opacity: 1;
+  }
+  .pv-tile-check[aria-pressed='true'] {
+    border-color: var(--tile-selected-border, var(--accent));
+    background: var(--tile-selected-border, var(--accent));
+    color: var(--tile-check-fg, var(--primary-fg));
+  }
+  .pv-tile-check:focus-visible {
+    outline: 2px solid var(--tile-focus-border, var(--accent));
+    outline-offset: 2px;
+  }
+  .pv-tile-menu {
+    position: absolute;
+    top: var(--tile-check-inset);
+    right: var(--tile-check-inset);
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .pv-tile-card:hover .pv-tile-menu,
+  .pv-tile-card:focus-within .pv-tile-menu,
+  .pv-tile-menu:has([aria-expanded='true']) {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .pv-tile-check,
+    .pv-tile-menu {
+      opacity: 1;
+    }
+  }
+  /* Drag and drop (@pipeville/ui/dnd): the slot a lifted tile left, and the copy under the pointer. */
+  .pv-tile-card[data-state='placeholder'] {
+    opacity: var(--tile-placeholder-opacity, 0.35);
+  }
+  .pv-tile-card[data-state='overlay'] {
+    background: var(--tile-lift-bg, var(--surface));
+    box-shadow: var(--tile-lift-shadow, var(--shadow-pop));
+    cursor: grabbing;
+  }
+  .pv-tile-stack {
+    position: relative;
+  }
+  .pv-tile-stack-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    z-index: 4;
+    min-width: 24px;
+    padding: 0 7px;
+    border-radius: var(--r-pill);
+    background: var(--tile-stack-count-bg, var(--accent));
+    color: var(--tile-stack-count-fg, var(--primary-fg));
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    line-height: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-seg);
+  }
+  .pv-tile-stack-under {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--tile-radius, var(--r-xl));
+    background: var(--tile-lift-bg, var(--surface));
+    box-shadow: var(--tile-lift-shadow, var(--shadow-pop));
+    transform: rotate(var(--tile-stack-rotate, 3deg)) translate(4px, 4px);
+  }
+  .pv-drop-zone {
+    padding: var(--drop-zone-pad, 12px);
+    border: 1px dashed var(--drop-zone-border, var(--border-strong));
+    border-radius: var(--drop-zone-radius, var(--r-lg));
+    transition:
+      background-color 0.15s,
+      outline-color 0.15s;
+  }
+  /* A drop target that is not a rail item: any element given useDropTarget's data-drop. */
+  .pv-drop-target[data-drop='ready'] {
+    outline: 1px dashed var(--drop-border, var(--accent-border));
+    outline-offset: 2px;
+  }
+  .pv-drop-target[data-drop='over'] {
+    outline: 2px solid var(--drop-border-over, var(--accent));
+    outline-offset: 2px;
+    background: var(--drop-bg, var(--accent-tint));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-tile-card,
+    .pv-tile-check,
+    .pv-tile-menu {
+      transition: none;
+    }
+    .pv-tile-stack-under {
+      transform: translate(4px, 4px);
+    }
+  }
+
+  /* ---------- Tile mosaic: four thumbnails in a square ---------- */
+  .pv-tile-mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--tile-media-radius, var(--r-lg));
+  }
+  .pv-tile-mosaic > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .pv-tile-mosaic > [data-part='empty'] {
+    background: var(--tile-media-bg, var(--surface-3));
+  }
+
+  /* ---------- Marquee: the box dragged over a grid to select ---------- */
+  .pv-marquee {
+    position: absolute;
+    z-index: 20;
+    pointer-events: none;
+    border: 1px solid var(--marquee-border, var(--accent));
+    border-radius: 2px;
+    background: var(--marquee-bg, var(--accent-soft));
+  }
+
+  /* ---------- Selection bar: the actions for the selected tiles ---------- */
+  .pv-selection-bar {
+    position: sticky;
+    bottom: var(--selection-bar-bottom);
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 8px 8px 8px 16px;
+    border: 1px solid var(--selection-bar-border, var(--border));
+    border-radius: var(--selection-bar-radius, var(--r-2xl));
+    background: var(--selection-bar-bg, var(--surface));
+    box-shadow: var(--selection-bar-shadow, var(--shadow-pop));
+  }
+  .pv-selection-count {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-selection-note {
+    width: 100%;
+    padding: 0 4px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .pv-selection-error {
+    color: var(--danger);
+  }
+}

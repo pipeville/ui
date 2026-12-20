@@ -3,6 +3,7 @@ import { ColorsPage, CssClassesPage, IconsPage, TypographyPage } from './Foundat
 import { GettingStarted } from './GettingStarted';
 import { InspectorPage, ThemingPage, TokensPage } from './Theming';
 import { ChangelogPage } from './Changelog';
+import { MaestroPage } from './Maestro';
 
 export interface ExampleRef { id: string; title: string; description?: ReactNode; /** Render in an iframe of this height (shells, full pages). */ frame?: number }
 /** [prop, type, default, description] */
@@ -30,6 +31,9 @@ export const PAGES: DocPage[] = [
     summary: 'Install the package, import the styles once, and wrap the app in UIProvider.' },
   { slug: 'changelog', title: 'Changelog', group: 'Overview', render: ChangelogPage,
     summary: 'What changed in each release, from CHANGELOG.md (also in the npm package). Every entry says whether the look changes and whether apps need to do anything.' },
+
+  { slug: 'maestro', title: 'Migrating Maestro', group: 'Overview', render: MaestroPage,
+    summary: 'Moving the Maestro studios from @maestro/ui’s own kit to @pipeville/ui: the theme, the rail shell, tile grids with selection and drag and drop, and what maps to what.' },
 
   // ---------- Foundations ----------
   { slug: 'colors', title: 'Colors & tokens', group: 'Foundations', render: ColorsPage,
@@ -226,6 +230,81 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .pv-cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
     ] },
 
+  { slug: 'tile-grid', title: 'TileGrid', group: 'Display', imports: ['TileGrid', 'Tile', 'TileMosaic', 'TileSizeSwitch', 'useTileSize'],
+    summary: 'A responsive grid of pictures with names: sets, images, products, folders. As many columns as fit at the chosen size (S, M or L) on any screen. Each Tile has a picture, a name, a meta line and corner slots for a select check, a menu and a status; the whole tile opens it. Add useGridSelection to select tiles like files, and useTileDrag (@pipeville/ui/dnd) to move them.',
+    examples: [
+      { id: 'tiles/TileGridExample', title: 'Tiles', description: 'The size is remembered per browser (useTileSize). A tile without one picture shows a TileMosaic of four. The menu shows on hover and stays visible on touch screens.' },
+    ],
+    props: [
+      { name: 'TileGrid', rows: [
+        ['size', "'s' | 'm' | 'l'", "'m'", 'How wide a tile may get before another column is added (--tile-min-s/m/l).'],
+        ['selection', 'GridSelection', '—', 'From useGridSelection: checks, Ctrl/Shift-click, the dragged box.'],
+        ['drag', 'TileGridDrag', '—', 'From useTileDrag (@pipeville/ui/dnd): reorder, drop on targets.'],
+        ['label', 'string', '—', 'Accessible name of the list.'],
+        ['lazy', 'boolean', 'false', 'Skip layout and paint of tiles far off screen (content-visibility): for hundreds of tiles.'],
+        children,
+      ] },
+      { name: 'Tile', rows: [
+        ['id', 'string', '—', 'Required for selection and drag and drop: what they report.'],
+        ['title', 'ReactNode', '—', 'Required. The name.'],
+        ['label', 'string', 'title', 'Plain-text name for screen readers and drag announcements when title is not a string.'],
+        ['href / onClick', 'string / () => void', '—', 'Opens it: the whole tile is the link or button.'],
+        ['media', 'ReactNode', '—', 'An <img>, a video or a TileMosaic; fills the frame.'],
+        ['aspect', "'square' | 'portrait' | 'landscape' | 'wide' | 'auto'", "'square'", 'The frame’s shape.'],
+        ['meta', 'ReactNode', '—', 'Small text under the name.'],
+        ['badges', 'ReactNode', '—', 'After the name: Pills, a StatusDot.'],
+        ['status', 'ReactNode', '—', 'Over the picture’s bottom-right corner.'],
+        ['menu', 'ReactNode', '—', 'Top-right corner: an ActionMenu. Hidden while tiles are being selected.'],
+        ['selected', 'boolean', '—', 'The selected look without a selection (the app tracks it).'],
+        ['selectable', 'boolean', 'true', 'false: no check, clicks always open it.'],
+        ['children', 'ReactNode', '—', 'Under the meta line.'],
+      ] },
+      { name: 'useTileSize(key?, initial?)', rows: [['returns', '[size, setSize]', "'m'", 'The size, remembered in localStorage under key (default pv-tile-size).']] },
+      { name: 'TileSizeSwitch', rows: [['value / onChange', 'TileSize', '—', 'Required.'], ['label', 'string', "'Tile size'", '']] },
+      { name: 'Tokens', rows: [['--tile-min-s/m/l, --tile-gap-s/m/l, --tile-pad, --tile-radius, --tile-media-radius, --tile-media-bg, --tile-hover-bg, --tile-selected-bg, --tile-selected-border, --tile-title-size, --tile-meta-fg …', 'CSS', 'sizes and surface roles', 'Parts: data-part check, menu, media, status, body, title, meta. data-state selected, placeholder, overlay.']] },
+    ] },
+  { slug: 'grid-selection', title: 'Selecting tiles', group: 'Display', imports: ['useGridSelection', 'SelectionBar'],
+    summary: 'Select tiles the way file managers do: Ctrl/⌘-click or the check toggles a tile, Shift-click selects a range, once something is selected any click toggles, a box dragged over the grid selects every tile it touches (Shift adds, Ctrl/⌘ flips), a click on empty space clears, a long press toggles on touch screens, Ctrl/⌘ A selects all and Escape clears. SelectionBar holds the actions for the selection.',
+    examples: [
+      { id: 'tiles/SelectionExample', title: 'Select and act', description: 'A tile that leaves the view (here: trashed) leaves the selection. While the box is dragged only the tiles it crosses re-render, so a grid of a thousand stays smooth.' },
+    ],
+    props: [
+      { name: 'useGridSelection(ids, options?)', rows: [
+        ['ids', 'readonly string[]', '—', 'Required. The tiles shown, in order: for ranges and Select all.'],
+        ['options.keys', 'boolean', 'true', 'Ctrl/⌘ A and Escape. Turn off when two grids share a page.'],
+        ['options.marquee', 'boolean', 'true', 'The dragged box.'],
+        ['options.onChange', '(ids) => void', '—', 'After every change.'],
+        ['returns', 'GridSelection', '—', '{ ids, selected, count, selecting, allSelected, has, toggle, select, selectAll, clear }. Pass it to TileGrid and SelectionBar.'],
+      ] },
+      { name: 'SelectionBar', rows: [['selection', 'GridSelection', '—', 'Required. Shows only while something is selected.'], ['label', 'ReactNode', '"N selected"', ''], ['children', 'ReactNode', '—', 'The actions: Buttons.'], ['note / error', 'ReactNode', '—', 'A line for the last action’s result.'], ['compact', 'boolean', 'false', 'Hide Select all.']] },
+      { name: 'Tokens', rows: [['--marquee-border, --marquee-bg, --selection-bar-bg, --selection-bar-border, --selection-bar-shadow, --selection-bar-bottom …', 'CSS', 'accent roles', 'RailShell raises --selection-bar-bottom above its phone bar.']] },
+    ] },
+  { slug: 'tile-dnd', title: 'Dragging tiles', group: 'Display', imports: ['DragArea', 'useTileDrag', 'useDropTarget', 'DropZone', 'reorder'], from: '@pipeville/ui/dnd',
+    summary: 'Move tiles by drag and drop: reorder them within a grid, or drop them on other places (a rail item, a tab, a folder). Picking up a selected tile picks up the whole selection, shown as a stack with a count. Tiles lift after a few pixels with the mouse (clicks still open them), after a short press on touch screens, and with Space or Enter from the keyboard. A separate entry point that needs `@dnd-kit/core` and `@dnd-kit/sortable` (optional peer dependencies): `npm install @dnd-kit/core @dnd-kit/sortable`.',
+    examples: [
+      { id: 'tiles/DragExample', title: 'Reorder, and drop on a zone', description: 'Select a few tiles and drag one of them: they all move. onReorder waits 300 ms like a save; the grid shows the new order meanwhile.' },
+    ],
+    notes: 'With drag on, a press on a tile picks it up, so the selection box starts only from the grid’s empty space, and on touch screens tiles are selected with their check (a long press lifts the tile). Keyboard users reorder with the arrows; offer the drop targets’ actions on the SelectionBar too, since the keyboard moves between tiles only.',
+    props: [
+      { name: 'DragArea', rows: [['children', 'ReactNode', '—', 'The part of the app that holds the grids and the places their tiles go: usually the whole shell. A grid with drag and no DragArea gets its own.']] },
+      { name: 'useTileDrag(options)', rows: [
+        ['ids', 'readonly string[]', '—', 'Required. The grid’s tiles, in order.'],
+        ['type', 'string', "'tile'", 'The kind of thing, for targets that take only some kinds.'],
+        ['selection', 'GridSelection', '—', 'A selected tile carries the whole selection.'],
+        ['label / labelMany', '(id) => string / (n) => string', 'id / "N tiles"', 'Names for announcements.'],
+        ['onReorder', '(ids) => void | Promise', '—', 'Turns reordering on. The new order shows at once; resolve once ids has it, or throw and it goes back.'],
+        ['returns', 'TileGridDrag', '—', 'Pass it to TileGrid drag.'],
+      ] },
+      { name: 'useDropTarget(options)', rows: [
+        ['id / label', 'string', '—', 'Required. label names it in announcements.'],
+        ['accepts', '(payload) => boolean', 'everything', 'payload: { type, ids, label }.'],
+        ['onDrop', '(payload) => void | Promise', '—', 'Required.'],
+        ['returns', "{ ref, 'data-drop' }", '—', 'Spread on a RailItem (or any element): data-drop is ready, over or blocked while something is held.'],
+      ] },
+      { name: 'DropZone', rows: [['id, label, accepts, onDrop', '', '—', 'As useDropTarget.'], children] },
+      { name: 'reorder(ids, moved, over)', rows: [['returns', 'string[] | null', '—', 'The order after moving `moved` to where `over` is (what onReorder gets); null when nothing changes.']] },
+      { name: 'Tokens', rows: [['--tile-placeholder-opacity, --tile-lift-bg, --tile-lift-shadow, --tile-stack-count-bg, --drop-border, --drop-bg, --drop-zone-border, --rail-item-drop-bg …', 'CSS', 'accent roles', 'data-drop ready / over / blocked on targets.']] },
+    ] },
   { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'], from: '@pipeville/ui/board',
     summary: 'Columns of cards moved by drag and drop: a pipeline or a status board. The card lifts after a few pixels, so links and menus inside still work; keyboard users lift it with Space and move it with the arrows. A dropped card moves at once while onMove saves, and goes back if it fails. It is a separate entry point that needs `@dnd-kit/core` (an optional peer dependency): `npm install @dnd-kit/core`.',
     examples: [
@@ -244,6 +323,26 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .pv-board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
     ] },
 
+  { slug: 'sliders', title: 'Slider & SliderRow', group: 'Forms', imports: ['Slider', 'SliderRow', 'ControlRow', 'ChoiceChips', 'SwatchPicker', 'ColorWell'],
+    summary: 'Dense controls for an editor’s settings panel. Slider is a range with a number box beside it (drag for a feel, type for an exact value). SliderRow labels it and offers a reset once the value leaves its default; ControlRow lines any other control up with it. ChoiceChips picks one of a few, and SwatchPicker a colour from swatches or the system picker (ColorWell).',
+    examples: [
+      { id: 'controls/AdjustExample', title: 'A cover’s settings', description: 'Move Scale or Rotate away from the default: the label brightens and a reset appears. A dotted label has a hint on hover. Click the chosen Fit again to clear it.' },
+    ],
+    notes: 'The number box keeps the same width whatever the unit, so the tracks line up row under row. A typed value is clamped to min–max. ColorWell reports the final colour once the system picker closes (onPick), and every step meanwhile with onInput, for a live preview.',
+    props: [
+      { name: 'Slider', rows: [
+        ['value / onChange', 'number', '—', 'Required.'], ['min / max', 'number', '—', 'Required.'],
+        ['step', 'number', '0.01', '1 for whole numbers.'], ['pct', 'boolean', 'false', 'Shows a 0–1 value as a percentage.'],
+        ['unit', 'string', '—', 'Inside the number box: °, px.'], ['label', 'string', '—', 'Accessible name, when nothing labels it.'],
+        ['id / describedBy', 'string', '—', 'For a <label htmlFor> and a hint.'], ['disabled', 'boolean', 'false', ''],
+      ] },
+      { name: 'SliderRow', rows: [['label', 'string', '—', 'Required.'], ['hint', 'ReactNode', '—', 'On hovering the dotted label; read out with the slider.'], ['def', 'number', '—', 'The default: a reset button appears when the value differs.'], ['…', 'Slider props', '—', '']] },
+      { name: 'ControlRow', rows: [['label', 'ReactNode', '—', 'Required.'], ['hint', 'ReactNode', '—', ''], children] },
+      { name: 'ChoiceChips<T>', rows: [['value / onChange', "T | ''", '—', 'Required. \'\' is none.'], ['options', '{ value, label }[]', '—', 'Required.'], ['clearable', 'boolean', 'true', 'Clicking the chosen chip clears it.'], ['label', 'string', '—', 'Required. The group’s name.']] },
+      { name: 'SwatchPicker', rows: [['value / onChange', 'string', '—', 'Required.'], ['options', '{ value, color, label }[]', '—', 'Required. color is shown, value stored.'], ['none', '{ value, label }', '—', 'A transparent swatch.'], ['custom', 'boolean', 'true', 'A ColorWell for any other colour.'], ['label', 'string', '—', 'Required.']] },
+      { name: 'ColorWell', rows: [['value', 'string', '—', 'Required. #rrggbb; empty shows a rainbow.'], ['onPick', '(hex) => void', '—', 'Required. Once the picker closes.'], ['onInput', '(hex) => void', '—', 'Every step, for a preview.'], ['label', 'string', '—', 'Required.'], ['pressed', 'boolean', 'false', 'The chosen look.']] },
+      { name: 'Tokens', rows: [['--slider-track, --slider-fill, --slider-thumb, --slider-box-width, --control-row-label-width, --control-row-modified-color, --choice-on-bg, --choice-on-border, --swatch-size, --swatch-on-ring …', 'CSS', 'sizes and roles', 'Parts: data-part range, number on Slider; label, reset on SliderRow. data-state modified.']] },
+    ] },
   { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
     summary: 'A row of pill buttons with one selected. As tabs (Base UI Tabs) it filters a view; as a radio group (Base UI RadioGroup) it picks a form value. Arrow keys and Home/End move between options.',
     examples: [
@@ -374,6 +473,24 @@ export const PAGES: DocPage[] = [
     ] },
 
   // ---------- Overlays ----------
+  { slug: 'side-panel', title: 'SidePanel & FloatingPanel', group: 'Overlays', imports: ['SidePanel', 'SidePanelLayout', 'FloatingPanel'],
+    summary: 'SidePanel opens beside a grid to show one thing: a picture and its details, its settings. It sits along the right edge, or over the whole screen (F switches, Escape closes), and is always full screen under 1024px. SidePanelLayout narrows the page while it is open, so nothing hides under it. FloatingPanel is a small window with no backdrop, to adjust something while watching the page behind it.',
+    examples: [
+      { id: 'controls/SidePanelExample', title: 'Details beside a grid', description: 'Click a tile to open it. Open the example in its own tab to try full screen.', frame: 520 },
+      { id: 'controls/FloatingPanelExample', title: 'A floating window', description: 'Drag it by its title bar; the page behind stays usable.' },
+    ],
+    notes: 'SidePanel is not modal: the grid stays usable, so a click on another tile swaps what it shows. Turn `keys` off while a dialog over it owns Escape.',
+    props: [
+      { name: 'SidePanel', rows: [
+        ['title', 'ReactNode', '—', 'Required.'], ['onClose', '() => void', '—', 'Required. Close button and Escape.'],
+        ['mode', "'side' | 'full'", "'side'", ''], ['onModeChange', '(mode) => void', '—', 'Shows the switch and turns on F.'],
+        ['actions', 'ReactNode', '—', 'In the header, before the switch: a pager, a menu.'], ['footer', 'ReactNode', '—', 'A bar of buttons along the bottom.'],
+        ['keys', 'boolean', 'true', 'Escape and F (not while typing).'], children,
+      ] },
+      { name: 'SidePanelLayout', rows: [['panel', 'ReactNode', '—', 'The open SidePanel, or nothing.'], children] },
+      { name: 'FloatingPanel', rows: [['title', 'ReactNode', '—', 'Required.'], ['onClose', '() => void', '—', 'Required.'], ['width', 'number', '368', 'Pixels.'], children] },
+      { name: 'Tokens', rows: [['--side-panel-width, --side-panel-bg, --side-panel-border, --side-panel-shadow, --side-panel-pad, --side-panel-z, --floating-panel-bg, --floating-panel-max-height …', 'CSS', 'sizes and roles', 'Parts: data-part head, title, body, footer. data-mode side, full.']] },
+    ] },
   { slug: 'dialog', title: 'Dialog', group: 'Overlays', imports: ['Dialog'],
     summary: 'A modal dialog on Base UI. It traps focus, makes the page behind it inert, closes on Escape and backdrop click, locks page scroll and gives focus back to where it was on close. Date pickers and other panels opened inside it stay inside its focus trap.',
     examples: [
@@ -1028,6 +1145,37 @@ export const PAGES: DocPage[] = [
       { name: 'NavItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['count', 'ReactNode', '—', 'Right-aligned mono count.'], ['active', 'boolean', 'false', 'aria-current="page".'], ['disabled', 'boolean', 'false', 'Shown but inert: aria-disabled, dimmed (--nav-disabled-opacity), no link.'], ['onClick', '() => void', '—', ''], children] },
       { name: 'NavGroup', rows: [['label', 'ReactNode', '—', 'Required. The group’s label.'], ['collapsible', 'boolean', 'false', 'The label becomes a toggle that folds the group.'], ['defaultOpen', 'boolean', 'true', 'Open on the first visit.'], ['storageKey', 'string | false', 'the label', 'localStorage key for the remembered state; false to not remember.'], children] },
       { name: 'SidebarUser', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Mono line under the name.'], ['actions', 'ReactNode', '—', 'Static footer block; prefer SidebarUserMenu.']] },
+    ] },
+  { slug: 'rail-shell', title: 'RailShell', group: 'App shells', imports: ['RailShell', 'RailItem', 'RailUserMenu'],
+    summary: 'A narrow rail of icons with one-word captions and a content column: for studios and tools with a handful of top-level places, where a full sidebar would take room from the work. Under 768px the rail becomes a bar along the bottom of the screen with the first few places and a More button; More opens a sheet with the rest, the account and the extras. Open the example in its own tab and narrow the window to see it.',
+    examples: [
+      { id: 'shells/RailExample', title: 'A studio', description: 'Counts on Queue and Trash, an icon-only Settings in the extras, the account menu at the bottom. The grid’s tiles can be selected, reordered and dragged onto Trash: the rail item is a drop target (useDropTarget from @pipeville/ui/dnd) and lights up while sets are held.', frame: 640 },
+    ],
+    props: [
+      { name: 'RailShell', rows: [
+        ['brand', 'ReactNode', '—', 'The app’s mark at the top (about 40px square). Not on phones.'],
+        ['nav', 'ReactNode', '—', 'Required. RailItem elements.'],
+        ['top', 'ReactNode', '—', 'Under the brand, above the nav: a workspace picker. In the More sheet on phones.'],
+        ['extras', 'ReactNode', '—', 'Above the footer: icon-only RailItems, a status dot. In the More sheet on phones, with captions.'],
+        ['footer', 'ReactNode', '—', 'The very bottom: RailUserMenu. At the top of the More sheet on phones.'],
+        ['barItems', 'number', '4', 'Phones: how many places fit in the bar before More. With nothing else for the sheet, one more fits instead of More.'],
+        ['moreLabel', 'string', "'More'", 'The phone bar’s last button. It lights up when the current place is in the sheet, and shows a dot when one there has a count.'],
+        ['label', 'string', "'Main'", 'Accessible name of the <nav>.'],
+        children,
+      ] },
+      { name: 'RailItem', rows: [
+        ['href', 'string', '—', 'A link when set, otherwise a button (onClick).'],
+        ['icon', 'ReactNode', '—', 'Required. About 20px.'],
+        ['children', 'ReactNode', '—', 'Required. The caption: one short word. Also the accessible name.'],
+        ['active', 'boolean', 'false', 'aria-current="page". Set it from the path (a place can light up for several paths).'],
+        ['badge', 'number', '—', 'A count on the icon. Hidden at 0; over 999 shows 999+.'],
+        ['badgeLabel', '(n) => string', 'the number', 'What the count means, for screen readers: "12 rendering".'],
+        ['iconOnly', 'boolean', 'false', 'No caption; the name shows in a tooltip. For the extras.'],
+        ['disabled', 'boolean', 'false', 'Shown but inert.'],
+        ['…rest', 'root props', '—', 'ref, data-*, aria-*: spread useDropTarget’s result here to make the item a drop target.'],
+      ] },
+      { name: 'RailUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Top of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", ''], ['children', 'ReactNode', '—', 'MenuItem, MenuSeparator, MenuThemeSwitch.']] },
+      { name: 'Tokens', rows: [['--rail-width, --rail-pad, --rail-gap, --rail-item-width, --rail-caption-size, --rail-bar-height, --rail-bar-caption-size, --rail-main-pad …', 'CSS', 'sizes', 'Set on :root or the shell.'], ['--rail-bg, --rail-border, --rail-item-fg, --rail-item-active-bg, --rail-item-active-fg, --rail-badge-bg, --rail-item-drop-bg …', 'CSS', 'surface roles', 'Colours. Parts: data-part brand, top, items, bottom, extras, footer on the shell; icon, badge, caption on an item.']] },
     ] },
   { slug: 'provider', title: 'UIProvider', group: 'App shells', imports: ['UIProvider', 'UILink', 'useUI', 'defaultErrorMessage'],
     summary: 'The root provider. It hands the kit your router’s link component and your error formatter, and hosts toasts.',

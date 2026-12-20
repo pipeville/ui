@@ -145,7 +145,7 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
     </>
   );
   const cls = cx('pv-identity', `pv-identity-${size}`, grow && 'pv-grow', className);
-  return href ? <UILink {...rest} href={href} className={cx(cls, 'pv-identity-link')}>{body}</UILink> : <span {...rest} className={cls}>{body}</span>;
+  return href ? <UILink {...(rest as RootProps<'a'>)} href={href} className={cx(cls, 'pv-identity-link')}>{body}</UILink> : <span {...rest} className={cls}>{body}</span>;
 }
 
 /**

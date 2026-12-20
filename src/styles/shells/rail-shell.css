@@ -1,0 +1,293 @@
+@layer pipeville {
+  /* ---------- Rail shell: a narrow column of icons with captions; a bottom bar on phones ---------- */
+  .pv-rail-shell {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--app-bg, var(--bg-app));
+  }
+  .pv-rail {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rail-gap);
+    width: var(--rail-width);
+    height: 100vh;
+    height: 100dvh;
+    padding: var(--rail-pad);
+    background: var(--rail-bg, var(--bg-app));
+    border-right: 1px solid var(--rail-border, var(--border));
+  }
+  .pv-rail-brand {
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--rail-brand-gap);
+  }
+  .pv-rail-top,
+  .pv-rail-items,
+  .pv-rail-extras {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rail-gap);
+  }
+  .pv-rail-items {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .pv-rail-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rail-gap);
+    margin-top: auto;
+    padding-top: var(--rail-gap);
+  }
+  .pv-rail-item {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: var(--rail-item-width);
+    padding: var(--rail-item-pad-y) 0;
+    border: 0;
+    border-radius: var(--rail-item-radius, var(--r-xl));
+    background: none;
+    color: var(--rail-item-fg, var(--faint));
+    font-family: inherit;
+    font-size: var(--rail-caption-size);
+    font-weight: var(--rail-caption-weight, var(--weight-medium));
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      box-shadow 0.15s;
+  }
+  .pv-rail-item:hover {
+    color: var(--rail-item-hover-fg, var(--text));
+    background: var(--rail-item-hover-bg, transparent);
+  }
+  .pv-rail-item[aria-current='page'],
+  .pv-rail-item[aria-pressed='true'] {
+    color: var(--rail-item-active-fg, var(--text));
+    background: var(--rail-item-active-bg, var(--surface-3));
+  }
+  .pv-rail-item[aria-disabled='true'] {
+    opacity: var(--nav-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .pv-rail-item[aria-disabled='true']:hover {
+    color: var(--rail-item-fg, var(--faint));
+    background: none;
+  }
+  .pv-rail-item-icon {
+    display: grid;
+    place-items: center;
+    width: var(--rail-icon-item-size);
+    height: var(--rail-icon-item-size);
+    padding: 0;
+  }
+  .pv-rail-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .pv-rail-caption {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-rail-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: var(--r-pill);
+    background: var(--rail-badge-bg, var(--primary-bg));
+    color: var(--rail-badge-fg, var(--primary-fg));
+    font-size: 9px;
+    font-weight: var(--weight-semibold);
+    line-height: 16px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A drop target (useDropTarget from @pipeville/ui/dnd): hints while something it takes is held, lights up under it. */
+  .pv-rail-item[data-drop='ready'] {
+    box-shadow: inset 0 0 0 1px var(--rail-item-drop-border, var(--accent-border));
+  }
+  .pv-rail-item[data-drop='over'] {
+    color: var(--rail-item-active-fg, var(--text));
+    background: var(--rail-item-drop-bg, var(--accent-soft));
+    box-shadow: inset 0 0 0 2px var(--rail-item-drop-border, var(--accent));
+  }
+  .pv-rail-main {
+    flex: 1;
+    min-width: 0;
+    padding: var(--rail-main-pad);
+  }
+
+  .pv-rail-item.pv-rail-item-current {
+    color: var(--rail-item-active-fg, var(--text));
+  }
+  /* An icon-only item's caption: for screen readers in the rail, shown in the phone sheet. */
+  .pv-rail-caption-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pv-rail-dot {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: var(--rail-badge-bg, var(--primary-bg));
+  }
+
+  /* ---------- Phones: a bar along the bottom with the first places, and More ---------- */
+  .pv-rail.pv-rail-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    flex-direction: row;
+    gap: 0;
+    width: auto;
+    height: auto;
+    min-height: var(--rail-bar-height);
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-right: 0;
+    border-top: 1px solid var(--rail-border, var(--border));
+    background: var(--rail-bar-bg, var(--rail-bg, var(--bg-app)));
+  }
+  .pv-rail-bar .pv-rail-items {
+    flex: 1;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    overflow: visible;
+  }
+  .pv-rail-bar .pv-rail-item {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 8px 2px;
+    border-radius: 0;
+    background: none;
+    font-size: var(--rail-bar-caption-size);
+  }
+  .pv-rail-bar .pv-rail-item[data-drop='over'] {
+    background: var(--rail-item-drop-bg, var(--accent-soft));
+  }
+  /* The More sheet: slides up from the bottom, places in a grid of three. */
+  .pv-dialog-viewport:has(> .pv-rail-sheet) {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .pv-dialog.pv-rail-sheet {
+    max-width: none;
+    max-height: 85dvh;
+    border-width: 1px 0 0;
+    border-radius: var(--rail-sheet-radius, var(--r-2xl)) var(--rail-sheet-radius, var(--r-2xl)) 0 0;
+    animation: var(--rail-sheet-enter, pv-rail-sheet-in 0.2s cubic-bezier(0.2, 0, 0, 1));
+  }
+  .pv-rail-sheet-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+  }
+  .pv-rail-sheet-items,
+  .pv-rail-sheet-extras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .pv-rail-sheet-extras {
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+  }
+  .pv-rail-sheet .pv-rail-item {
+    width: auto;
+    padding: 12px 4px;
+    font-size: var(--text-xs);
+  }
+  .pv-rail-sheet .pv-rail-item-icon {
+    height: auto;
+  }
+  .pv-rail-sheet .pv-rail-caption-hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    clip-path: none;
+    text-overflow: ellipsis;
+  }
+  .pv-rail-user-who {
+    display: none;
+  }
+  .pv-rail-sheet-foot .pv-avatar-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    text-align: left;
+  }
+  .pv-rail-sheet-foot .pv-rail-user-who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+  .pv-rail-user-who > span {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-rail-sheet-foot {
+    display: flex;
+    align-items: center;
+    padding: 0 4px 12px;
+    border-bottom: 1px solid var(--divider);
+  }
+  @keyframes pv-rail-sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-dialog.pv-rail-sheet {
+      animation: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .pv-rail-shell {
+      display: block;
+      --selection-bar-bottom: calc(var(--rail-bar-height) + 12px);
+    }
+    .pv-rail-main {
+      padding: var(--rail-main-pad-mobile);
+    }
+  }
+}

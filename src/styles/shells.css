@@ -6,5 +6,6 @@
 @import './shells/bento-grid.css';
 @import './shells/app-launcher.css';
 @import './shells/sidebar-shell.css';
+@import './shells/rail-shell.css';
 @import './shells/react-shells.css';
 @import './shells/menus.css';

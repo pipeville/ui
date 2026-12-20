@@ -22,6 +22,10 @@
       "types": "./dist/board.d.ts",
       "import": "./dist/board.js"
     },
+    "./dnd": {
+      "types": "./dist/dnd.d.ts",
+      "import": "./dist/dnd.js"
+    },
     "./charts": {
       "types": "./dist/charts.d.ts",
       "import": "./dist/charts.js"
@@ -76,6 +80,7 @@
   },
   "peerDependencies": {
     "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
     "react": ">=19",
     "react-dom": ">=19",
     "recharts": "^3.2.0"
@@ -84,6 +89,7 @@
     "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/cli": "^3.2.0",
     "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
     "@eslint/js": "^10.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -114,6 +120,9 @@
   "homepage": "https://pipeville.github.io/ui/",
   "peerDependenciesMeta": {
     "@dnd-kit/core": {
+      "optional": true
+    },
+    "@dnd-kit/sortable": {
       "optional": true
     },
     "recharts": {

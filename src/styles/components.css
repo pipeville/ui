@@ -33,6 +33,9 @@
 @import './components/select-label.css';
 @import './components/calendar.css';
 @import './components/board.css';
+@import './components/tiles.css';
+@import './components/controls.css';
+@import './components/side-panels.css';
 @import './components/theme-scope.css';
 @import './components/tooltip.css';
 @import './components/filters.css';

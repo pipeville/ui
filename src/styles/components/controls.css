@@ -1,0 +1,239 @@
+@layer pipeville {
+  /* ---------- Dense controls: Slider, SliderRow / ControlRow, ChoiceChips, ColorWell, SwatchPicker ---------- */
+  /* Tokens with zero specificity; override on :root, a parent or [data-pv="slider"] and friends. */
+  :where(:root) {
+    --slider-gap: 8px;
+    --slider-track-height: 4px;
+    --slider-thumb-size: 14px;
+    --slider-box-width: 64px;
+    --slider-box-height: 26px;
+    --control-row-label-width: 112px;
+    --control-row-gap: 10px;
+    --control-row-pad-y: 4px;
+    --choice-pad: 4px 11px;
+    --choice-gap: 6px;
+    --swatch-size: 24px;
+    --swatch-gap: 6px;
+  }
+
+  .pv-slider {
+    display: flex;
+    align-items: center;
+    gap: var(--slider-gap);
+    min-width: 0;
+  }
+  .pv-slider-range {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--slider-thumb-size);
+    margin: 0;
+    background: transparent;
+    accent-color: var(--slider-fill, var(--accent));
+    cursor: pointer;
+    appearance: none;
+  }
+  .pv-slider-range::-webkit-slider-runnable-track {
+    height: var(--slider-track-height);
+    border-radius: var(--r-pill);
+    background: var(--slider-track, var(--surface-3));
+  }
+  .pv-slider-range::-moz-range-track {
+    height: var(--slider-track-height);
+    border-radius: var(--r-pill);
+    background: var(--slider-track, var(--surface-3));
+  }
+  .pv-slider-range::-moz-range-progress {
+    height: var(--slider-track-height);
+    border-radius: var(--r-pill);
+    background: var(--slider-fill, var(--accent));
+  }
+  .pv-slider-range::-webkit-slider-thumb {
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--slider-thumb, var(--text));
+    box-shadow: var(--shadow-seg);
+    appearance: none;
+  }
+  .pv-slider-range::-moz-range-thumb {
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    border: 0;
+    border-radius: 50%;
+    background: var(--slider-thumb, var(--text));
+    box-shadow: var(--shadow-seg);
+  }
+  .pv-slider-range:focus-visible {
+    outline: none;
+  }
+  .pv-slider-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .pv-slider-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .pv-slider-range:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  .pv-slider-box {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    width: var(--slider-box-width);
+    height: var(--slider-box-height);
+    border: 1px solid var(--slider-box-border, var(--border));
+    border-radius: var(--r-sm);
+    background: var(--slider-box-bg, var(--surface-2));
+  }
+  .pv-slider-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .pv-slider-num {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-align: right;
+    outline: none;
+    appearance: textfield;
+  }
+  .pv-slider-num::-webkit-inner-spin-button,
+  .pv-slider-num::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+  .pv-slider-unit {
+    flex: none;
+    padding-right: 6px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  .pv-control-row {
+    display: grid;
+    grid-template-columns: var(--control-row-label-width) minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: var(--control-row-gap);
+    padding: var(--control-row-pad-y) 0;
+  }
+  .pv-control-row-label {
+    overflow: hidden;
+    color: var(--control-row-label-color, var(--text-2));
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-control-row-hinted {
+    text-decoration: underline dotted var(--faint);
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+  .pv-control-row[data-state='modified'] .pv-control-row-label {
+    color: var(--control-row-modified-color, var(--text));
+  }
+  .pv-control-row-control {
+    min-width: 0;
+  }
+  .pv-control-row-reset {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-xs);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-control-row-reset:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-control-row-reset:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+
+  .pv-choice-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--choice-gap);
+  }
+  .pv-choice {
+    padding: var(--choice-pad);
+    border: 1px solid var(--choice-border, var(--border));
+    border-radius: var(--r-pill);
+    background: var(--choice-bg, transparent);
+    color: var(--choice-color, var(--text-2));
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .pv-choice:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+  .pv-choice[aria-pressed='true'] {
+    border-color: var(--choice-on-border, var(--accent-border));
+    background: var(--choice-on-bg, var(--accent-tint));
+    color: var(--choice-on-color, var(--text));
+  }
+  .pv-choice:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  .pv-swatch-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--swatch-gap);
+  }
+  .pv-swatch-option,
+  .pv-color-well {
+    position: relative;
+    flex: none;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    padding: 0;
+    border: 1px solid var(--swatch-border, var(--border-strong));
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .pv-swatch-option[aria-pressed='true'],
+  .pv-color-well[data-state='on'] {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--swatch-on-ring, var(--accent));
+  }
+  .pv-swatch-option:focus-visible,
+  .pv-color-well:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pv-swatch-none {
+    background: repeating-conic-gradient(var(--surface-3) 0 25%, var(--surface) 0 50%) 0 0 / 8px 8px;
+  }
+  .pv-color-well-empty {
+    background: conic-gradient(#f43f5e, #f59e0b, #84cc16, #06b6d4, #6366f1, #d946ef, #f43f5e);
+  }
+  .pv-color-well-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
