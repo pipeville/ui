@@ -25,16 +25,17 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // Package raised to 760 / 185 kB at 0.15.0 for legacy-classes.css (~98 kB, the old unprefixed class names,
 // opt-in and left out of the styles budget) and the Prettier-formatted CSS sources; lower them when that file goes.
 // From 0.15.0 the CSS is measured without comments and formatting whitespace (19.6 kB), as bundlers ship it.
-// Raised for Maestro support (Dec 20): RailShell, tiles, grid selection (+9 kB JS gzipped, +2 kB CSS) and the
+// Raised for studio apps (Dec 20): RailShell, tiles, grid selection (+9 kB JS gzipped, +2 kB CSS) and the
 // @pipeville/ui/dnd entry, which gets its own budget like charts (only apps that import it load it). Package
-// 840 / 210 kB: those files plus their type declarations and the larger token reference. Then Maestro's editor
+// 840 / 210 kB: those files plus their type declarations and the larger token reference. Then editor
 // controls (Slider, SliderRow, ChoiceChips, SwatchPicker, SidePanel, FloatingPanel) and the phone More sheet:
-// +3 kB JS gzipped, package 880 / 220 kB.
+// +3 kB JS gzipped, package 880 / 220 kB. Then menu choices, SortableList, ToolbarSeparator,
+// avatar photos: JS 89 kB gzipped, package 900 / 226 kB.
 const BUDGET = {
-  'package (unpacked)': 880_000,
-  'package (tarball)': 220_000,
+  'package (unpacked)': 900_000,
+  'package (tarball)': 226_000,
   'styles.css (gzip, all files)': 24_000,
-  'JS (gzip, all but charts)': 87_000,
+  'JS (gzip, all but charts)': 89_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
 };

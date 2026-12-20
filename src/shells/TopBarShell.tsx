@@ -32,8 +32,11 @@ export function TopBarShell({ topBar, column = true, wide, children, className, 
 }
 
 /** Avatar button that opens a dropdown menu (see Menu). */
-export function UserMenu({ initials, name, email, label = 'Account menu', className, children }: {
-  initials: string; name?: ReactNode; email?: ReactNode; label?: string; className?: string; children: ReactNode;
+export function UserMenu({ initials, name, email, avatar, label = 'Account menu', className, children }: {
+  initials: string; name?: ReactNode; email?: ReactNode;
+  /** Replaces the initials in the button: `<Avatar initials="ML" src={photoUrl} />`. The button is then named after `name`. */
+  avatar?: ReactNode;
+  label?: string; className?: string; children: ReactNode;
 }) {
   return (
     <Menu
@@ -42,12 +45,17 @@ export function UserMenu({ initials, name, email, label = 'Account menu', classN
       header={(name || email) && <><b>{name}</b>{email}</>}
       trigger={(open) => (
         // The visible initials stay part of the button's name (speech input users say what they see).
-        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`${label}: ${initials}`}>
-          <Avatar initials={initials} dark />
+        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={accountName(label, initials, avatar, name)}>
+          {avatar ?? <Avatar initials={initials} dark />}
         </button>
       )}
     >
       {children}
     </Menu>
   );
+}
+
+/** "Account menu: ML", or with a photo (no visible initials) "Account menu: Maya Lindqvist". */
+export function accountName(label: string, initials: string, avatar: ReactNode, name: ReactNode): string {
+  return `${label}: ${avatar && typeof name === 'string' && name ? name : initials}`;
 }

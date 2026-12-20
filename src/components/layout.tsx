@@ -71,6 +71,12 @@ export function Column({ side, className, ...rest }: ComponentPropsWithRef<'div'
   return <div className={cx(side ? 'pv-col-side' : 'pv-col-main', className)} {...rest} />;
 }
 
+type ToolbarSeparatorOwn = { className?: string };
+/** A thin upright line between groups of buttons in a Toolbar, a Row or a PageHeader's actions. */
+export const ToolbarSeparator = ({ className, ...rest }: ToolbarSeparatorOwn & RootProps<'span', ToolbarSeparatorOwn>) => (
+  <span {...rest} className={cx('pv-vsep', className)} role="separator" aria-orientation="vertical" data-pv="toolbar-separator" />
+);
+
 type ToolbarOwn = { gap?: Gap; className?: string; children: ReactNode };
 /**
  * The row of controls above a list or table: filters on the left; a SearchInput inside moves to the
