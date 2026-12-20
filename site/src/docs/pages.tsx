@@ -57,7 +57,7 @@ export const PAGES: DocPage[] = [
   { slug: 'theme-inspector', title: 'Theme inspector', group: 'Foundations', render: InspectorPage, wide: true,
     summary: 'Change any token and watch the components follow, in light or dark. Copy the result as a defineTheme call.' },
   { slug: 'typography', title: 'Typography', group: 'Foundations', render: TypographyPage,
-    summary: 'Porcelain uses Inter for interface text (Dusk uses Manrope), IBM Plex Mono for codes, IDs and meta. A small, fixed type scale, with size and weight tokens and utility classes.' },
+    summary: 'Porcelain sets interface text in Inter and Dusk in Manrope; both use IBM Plex Mono for codes, IDs and meta. Fonts, weights and heading style are theme tokens, over a small, fixed type scale with size tokens and utility classes.' },
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,
     summary: 'Inline stroke icons drawn on a 24px grid with a 1.8px stroke and round caps. They follow currentColor.' },
   { slug: 'css-classes', title: 'CSS classes', group: 'Foundations', render: CssClassesPage,
