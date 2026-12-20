@@ -1063,7 +1063,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--menu-item-pad", "tier": "component", "group": "menu", "value": "8px 10px" },
   { "name": "--menu-item-gap", "tier": "component", "group": "menu", "value": "10px" },
   { "name": "--brand-mark-bg", "tier": "component", "group": "brand", "fallback": "var(--accent)" },
-  { "name": "--brand-mark-fg", "tier": "component", "group": "brand", "fallback": "light-dark(#ffffff, #111113)" },
+  { "name": "--brand-mark-fg", "tier": "component", "group": "brand", "fallback": "var(--primary-fg)" },
   { "name": "--label-font", "tier": "component", "group": "label", "fallback": "inherit" },
   { "name": "--label-transform", "tier": "component", "group": "label", "fallback": "none" },
   { "name": "--label-tracking", "tier": "component", "group": "label", "fallback": "normal" },

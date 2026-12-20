@@ -39,7 +39,7 @@
     height: var(--pv-logo-size);
     border-radius: 50%;
     background: var(--brand-mark-bg, var(--accent));
-    color: var(--brand-mark-fg, light-dark(#ffffff, #111113));
+    color: var(--brand-mark-fg, var(--primary-fg));
   }
   .pv-logo > svg {
     width: calc(var(--pv-logo-size) * 0.55);
