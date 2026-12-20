@@ -103,3 +103,4 @@ export const ICloud = (p: IconProps) => <Svg {...p}><path d="M7 18.5h10.5a4 4 0 
 export const IExpand = (p: IconProps) => <Svg {...p}><path d="M14 4h6v6" /><path d="M20 4l-7 7" /><path d="M10 20H4v-6" /><path d="M4 20l7-7" /></Svg>;
 export const IPanelRight = (p: IconProps) => <Svg {...p}><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M14.5 4.5v15" /></Svg>;
 export const IReset = (p: IconProps) => <Svg strokeWidth={2.2} {...p}><path d="M4 12a8 8 0 1 0 2.3-5.7" /><path d="M4 4v4h4" /></Svg>;
+export const IGrip = (p: IconProps) => <Svg strokeWidth={2.6} {...p}><path d="M9 6h.01" /><path d="M15 6h.01" /><path d="M9 12h.01" /><path d="M15 12h.01" /><path d="M9 18h.01" /><path d="M15 18h.01" /></Svg>;

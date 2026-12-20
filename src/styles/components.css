@@ -36,6 +36,7 @@
 @import './components/tiles.css';
 @import './components/controls.css';
 @import './components/side-panels.css';
+@import './components/sortable-list.css';
 @import './components/theme-scope.css';
 @import './components/tooltip.css';
 @import './components/filters.css';
