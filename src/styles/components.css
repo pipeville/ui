@@ -25,6 +25,7 @@
 @import './components/bars.css';
 @import './components/timeline.css';
 @import './components/json-view.css';
+@import './components/tree-rows.css';
 @import './components/card-footer.css';
 @import './components/popover.css';
 @import './components/card-options.css';

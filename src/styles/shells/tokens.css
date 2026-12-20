@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.shell-tokens {
   /* Pipeville UI: app shells (centered, top bar, sidebar) and view headers. */
   /* Shell tokens (zero specificity): set them on :root, a parent, or the shell's [data-pv] element. */
   :where(:root) {

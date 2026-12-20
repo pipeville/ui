@@ -8,6 +8,11 @@ import { applyColorScheme, getColorScheme } from '@pipeville/ui';
 
 applyColorScheme(getColorScheme()); // before the first render: no flash of the wrong scheme`;
 
+const SPLIT = `// main.tsx: instead of styles.css
+import '@pipeville/ui/core.css';       // tokens, base, the core components and shells
+import '@pipeville/ui/data.css';       // only if the app uses the data views
+import '@pipeville/ui/workspace.css';  // only if the app uses the workspace parts`;
+
 const APP = `// App.tsx
 import { UIProvider } from '@pipeville/ui';
 import { Link } from './router';           // anything that renders an <a href>
@@ -47,6 +52,14 @@ export function GettingStarted() {
       <section className="sb-section">
         <h2 className="sb-h2">Import the styles and apply the colour scheme</h2>
         <Code code={MAIN} />
+        <h3 className="sb-h3">Ship less CSS</h3>
+        <p className="sb-p"><code>styles.css</code> has every component’s styles. To ship only what the app uses, import <code>core.css</code> and add the other two only when the app uses their components. The cascade is the same with any of them, in any order.</p>
+        <Code code={SPLIT} />
+        <ul className="sb-p">
+          <li><code>core.css</code>: tokens, base, utilities, every shell but RailShell, and every component not listed below.</li>
+          <li><code>data.css</code>: the charts, and Sparkline, ChartTooltip, ChartLegend and ChartEmpty from the main entry, Swatch, BarList, Meter, MeterStat, StackedBar, Heatmap, Timeline, JsonView and the filter bar.</li>
+          <li><code>workspace.css</code>: RailShell, TileGrid and grid selection, the drop zones from <code>@pipeville/ui/dnd</code>, Board, Slider, SliderRow, ControlRow, ChoiceChips, SwatchPicker, ColorWell, SidePanel and FloatingPanel.</li>
+        </ul>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Wrap the app in UIProvider</h2>

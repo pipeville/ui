@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.tooltip {
   /* ---------- Tooltip (Base UI) ----------
    Tokens with zero specificity; override on :root, a parent or [data-pv="tooltip"]. */
   :where(:root) {

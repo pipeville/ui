@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.pick-list {
   /* ---------- Pick list (add member / allow app) ---------- */
   .pv-pick {
     display: flex;

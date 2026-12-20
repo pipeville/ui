@@ -1,5 +1,6 @@
 /* Pipeville UI: everything except fonts. Import once at the app root:
    import '@pipeville/ui/fonts.css'; import '@pipeville/ui/styles.css'; */
+@import './layers.css';
 @import './tokens.css';
 @import './base.css';
 @import './components.css';

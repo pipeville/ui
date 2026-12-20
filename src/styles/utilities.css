@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.utilities {
   /* Pipeville UI: utility classes, imported last so they win over component styles.
    They are the layout glue between kit components: an app writes className="flex items-center gap-8",
    not an inline style. Sizes in names are pixels. Anything bigger is a component: in the kit if more

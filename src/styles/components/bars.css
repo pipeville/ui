@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.bars {
   /* ---------- Swatch, Meter, BarList, StackedBar, Heatmap ---------- */
   :where(:root) {
     --swatch-size: 8px;

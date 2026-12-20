@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.toggle-switch {
   /* ---------- Toggle switch ---------- */
   :where(:root) {
     --switch-width: 36px;

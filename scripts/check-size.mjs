@@ -10,9 +10,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { cssFiles } from './css-files.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+const styles = join(dist, 'styles');
 const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 
 // Budgets in bytes. Measured at 0.10.0: 419 kB unpacked, 110 kB packed, 18 kB of CSS and 52 kB of JS gzipped.
@@ -25,15 +27,21 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // Package raised to 760 / 185 kB at 0.15.0 for legacy-classes.css (~98 kB, the old unprefixed class names,
 // opt-in and left out of the styles budget) and the Prettier-formatted CSS sources; lower them when that file goes.
 // From 0.15.0 the CSS is measured without comments and formatting whitespace (19.6 kB), as bundlers ship it.
-// Raised for Maestro support (Dec 20): RailShell, tiles, grid selection (+9 kB JS gzipped, +2 kB CSS) and the
+// Raised for the workspace app parts (Dec 20): RailShell, tiles, grid selection (+9 kB JS gzipped, +2 kB CSS) and the
 // @pipeville/ui/dnd entry, which gets its own budget like charts (only apps that import it load it). Package
-// 840 / 210 kB: those files plus their type declarations and the larger token reference. Then Maestro's editor
+// 840 / 210 kB: those files plus their type declarations and the larger token reference. Then the editor
 // controls (Slider, SliderRow, ChoiceChips, SwatchPicker, SidePanel, FloatingPanel) and the phone More sheet:
 // +3 kB JS gzipped, package 880 / 220 kB.
+// The CSS split (0.17.0): core.css, data.css and workspace.css each get a budget, so growth in one can't hide
+// behind another. Apps that import core.css alone ship about 16 of the 23 kB. Each entry is measured with
+// layers.css, as an app gets it; styles.css is now measured the same way (its files, not every file in dist).
 const BUDGET = {
   'package (unpacked)': 880_000,
   'package (tarball)': 220_000,
   'styles.css (gzip, all files)': 24_000,
+  'core.css (gzip)': 16_500,
+  'data.css (gzip)': 5_000,
+  'workspace.css (gzip)': 5_500,
   'JS (gzip, all but charts)': 87_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
@@ -57,7 +65,8 @@ const pack = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--i
 const sizes = {
   'package (unpacked)': pack.unpackedSize,
   'package (tarball)': pack.size,
-  'styles.css (gzip, all files)': cssGz(files.filter((f) => f.endsWith('.css') && !f.endsWith('fonts.css') && !f.endsWith('legacy-classes.css'))),
+  ...Object.fromEntries([['styles.css (gzip, all files)', 'index.css'], ...['core', 'data', 'workspace'].map((e) => [`${e}.css (gzip)`, `${e}.css`])]
+    .map(([name, entry]) => [name, cssGz(['layers.css', ...cssFiles(styles, entry)].map((f) => join(styles, f)))])),
   'JS (gzip, all but charts)': gz(files.filter((f) => f.endsWith('.js') && !isCharts(f) && !isDnd(f))),
   'JS charts entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isCharts(f))),
   'JS dnd entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isDnd(f))),

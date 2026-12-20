@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.settings-layout {
   /* ---------- Settings layout (sections on the left) ---------- */
   .pv-settings {
     display: grid;

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.bento-grid {
   /* ---------- Bento grid ---------- */
   .pv-bento-wrap {
     container-type: inline-size;

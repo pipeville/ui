@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.base {
   /* Pipeville UI: reset and typography. Utility classes are in utilities.css. */
   *,
   *::before,

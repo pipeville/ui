@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.chips {
   /* ---------- Chips / pills / avatars ---------- */
   :where(:root) {
     --chip-pad: 1px 7px;

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.keyboard-keys {
   /* ---------- Keyboard keys ---------- */
   .pv-kbd {
     display: inline-flex;

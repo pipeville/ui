@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.alerts {
   /* ---------- Alerts / notices ---------- */
   .pv-alert {
     display: flex;

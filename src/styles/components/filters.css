@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.filters {
   /* ---------- Filters (FilterBar, FilterSelect, FilterDateRange, FilterToggle, FilterTokens, AddFilter, ActiveFilters) ---------- */
   :where(:root) {
     --fbar-gap: 8px;

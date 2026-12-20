@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.timeline {
   /* ---------- Timeline ---------- */
   :where(:root) {
     --tl-pad: 12px 18px;

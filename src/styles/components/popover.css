@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.popover {
   /* ---------- Popover ---------- */
   /* Component tokens with zero specificity: set them on :root, a parent or [data-pv="popover"]. */
   :where(:root) {

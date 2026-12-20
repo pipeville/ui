@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.panel {
   /* ---------- Panel / setting rows ---------- */
   .pv-panel-h {
     flex-direction: row;

@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.card-options {
   /* ---------- Card options (Card padded / elevated / width / center) ---------- */
   .pv-card-pad {
     display: flex;

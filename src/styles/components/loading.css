@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.loading {
   /* ---------- Spinner / skeleton ---------- */
   @keyframes spin {
     to {

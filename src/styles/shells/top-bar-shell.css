@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.top-bar-shell {
   /* ---------- Top bar shell ---------- */
   .pv-topbar {
     display: flex;

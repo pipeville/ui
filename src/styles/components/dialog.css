@@ -1,4 +1,4 @@
-@layer pipeville {
+@layer pipeville.dialog {
   /* ---------- Dialog (Base UI) ----------
    Component tokens, declared with zero specificity: set any of them on :root, on a parent, or on
    [data-pv="dialog"] / [data-pv="command-palette"] to re-theme dialogs without touching the rest. */
