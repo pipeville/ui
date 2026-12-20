@@ -51,6 +51,7 @@
 
     --ok: light-dark(#17603c, #6fd39b);
     --ok-dot: light-dark(#1f7a4d, #4cc283);
+    --ok-strong: light-dark(#1f7a4d, #22804f);
     --ok-soft: light-dark(#edf7f1, rgba(76, 194, 131, 0.12));
     --ok-border: light-dark(#bfe3cd, rgba(76, 194, 131, 0.32));
 

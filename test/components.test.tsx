@@ -186,13 +186,13 @@ describe('Popover', () => {
     );
   }
 
-  it('opens inside its anchor, picks, and closes on Escape and outside clicks', async () => {
+  it('opens above the page (portalled out of its anchor), picks, and closes on Escape and outside clicks', async () => {
     const onPick = vi.fn();
     render(<><Picker onPick={onPick} /><p>Elsewhere</p></>);
     const trigger = screen.getByRole('button', { name: 'Range' });
     await userEvent.click(trigger);
     const panel = await screen.findByRole('dialog', { name: 'Ranges' });
-    expect(trigger.parentElement!.contains(panel)).toBe(true);
+    expect(trigger.parentElement!.contains(panel)).toBe(false);
     await userEvent.click(screen.getByRole('button', { name: '30 days' }));
     expect(onPick).toHaveBeenCalledWith('30 days');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

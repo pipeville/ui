@@ -1,6 +1,6 @@
 @layer pipeville.popover {
   /* ---------- Popover ---------- */
-  /* Component tokens with zero specificity: set them on :root, a parent or [data-pv="popover"]. */
+  /* Component tokens with zero specificity: set them on :root, a ThemeScope, the Popover’s className or [data-pv="popover"] (the panel portals out of the page). */
   :where(:root) {
     --popover-width: 220px;
     --popover-form-width: 280px;
@@ -10,7 +10,8 @@
     --popover-item-pad: 7px 10px;
   }
   .pv-popover-positioner {
-    z-index: 30;
+    /* Above the app rail, side panels and dialogs: the popup portals to the top of the page. */
+    z-index: var(--popover-z, 60);
     outline: none;
   }
   .pv-popover {

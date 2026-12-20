@@ -37,14 +37,16 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // behind another. Apps that import core.css alone ship about 16 of the 23 kB. Each entry is measured with
 // layers.css, as an app gets it; styles.css is now measured the same way (its files, not every file in dist).
 // The split adds the entries and a layer name per file: styles 25 kB, package 910 / 230 kB.
+// Tile groups, PageBar, PanelSection, big and success buttons: core.css 17 kB, workspace.css 6.5 kB, JS 91 kB,
+// styles 25.5 kB, package 950 / 240 kB.
 const BUDGET = {
-  'package (unpacked)': 910_000,
-  'package (tarball)': 230_000,
-  'styles.css (gzip, all files)': 25_000,
-  'core.css (gzip)': 16_500,
+  'package (unpacked)': 950_000,
+  'package (tarball)': 240_000,
+  'styles.css (gzip, all files)': 25_500,
+  'core.css (gzip)': 17_000,
   'data.css (gzip)': 5_000,
-  'workspace.css (gzip)': 6_000,
-  'JS (gzip, all but charts)': 89_000,
+  'workspace.css (gzip)': 6_500,
+  'JS (gzip, all but charts)': 91_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
 };

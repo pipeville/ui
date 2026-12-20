@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  AppLogo, Button, MenuItem, MenuSeparator, MenuThemeSwitch, PageHeader, RailItem, RailShell, RailUserMenu, SelectionBar, Spacer, Tile, TileGrid, TileSizeSwitch, Toolbar,
-  useGridSelection, useTileSize, IBolt, IBook, IGrid, IList, ILogout, ISearch, ISettings, ITag, ITrash, IUser,
+  ActionMenu, AppLogo, Button, MenuItem, MenuSeparator, MenuThemeSwitch, PageBar, RailItem, RailShell, RailUserMenu, SelectionBar, Tile, TileGrid, TileSizeSwitch,
+  useGridSelection, useTileSize, IBolt, IBook, ICopy, IGrid, IList, ILogout, ISearch, ISettings, ITag, ITrash, IUser,
 } from '@pipeville/ui';
 import { DragArea, useDropTarget, useTileDrag, type DragPayload } from '@pipeville/ui/dnd';
 import { art, DEMO_SETS } from '../tiles/art';
@@ -62,14 +62,17 @@ function Workshop({ sets, setSets, toTrash }: { sets: typeof DEMO_SETS; setSets:
   });
   return (
     <>
-      <PageHeader title="Workshop" description="Drag sets to reorder them, or onto Trash in the rail." />
-      <Toolbar>
-        <Spacer />
-        <TileSizeSwitch value={size} onChange={setSize} />
-      </Toolbar>
+      <PageBar crumbs={[{ label: 'Studio', href: '#studio' }]} title="Workshop" meta={`${sets.length} sets`}
+        actions={<TileSizeSwitch value={size} onChange={setSize} />} />
       <TileGrid size={size} label="Sets" selection={sel} drag={drag}>
         {sets.map((s) => (
-          <Tile key={s.id} id={s.id} title={s.title} href={`#${s.id}`} media={<img src={art(s.seed)} alt="" />} meta={`${s.items} images`} />
+          <Tile key={s.id} id={s.id} title={s.title} href={`#${s.id}`} media={<img src={art(s.seed)} alt="" />} meta={`${s.items} images`}
+            menu={
+              <ActionMenu label={`${s.title} actions`}>
+                <MenuItem icon={<ICopy size={15} />}>Duplicate</MenuItem>
+                <MenuItem icon={<ITrash size={15} />} danger onClick={() => toTrash([s.id])}>Move to trash</MenuItem>
+              </ActionMenu>
+            } />
         ))}
       </TileGrid>
       <SelectionBar selection={sel}>

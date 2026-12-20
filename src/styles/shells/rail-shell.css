@@ -139,6 +139,9 @@
     gap: var(--rail-main-gap, var(--main-gap));
     min-width: 0;
     padding: var(--rail-main-pad);
+    --page-bar-bleed-top: 24px;
+    --page-bar-bleed-x: 32px;
+    --page-bar-gap: var(--rail-main-gap, var(--main-gap));
   }
 
   .pv-rail-item.pv-rail-item-current {
@@ -291,6 +294,8 @@
     }
     .pv-rail-main {
       padding: var(--rail-main-pad-mobile);
+      --page-bar-bleed-top: 16px;
+      --page-bar-bleed-x: 16px;
     }
   }
 }

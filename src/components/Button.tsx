@@ -2,17 +2,19 @@ import { type ComponentPropsWithRef, type ReactNode, useEffect, useRef, useState
 import { ICheck, ICopy } from '../icons.js';
 import { cx, UILink } from '../provider.js';
 import { Spinner } from './feedback.js';
+import { Kbd } from './primitives.js';
 import { useToast } from './Toast.js';
 import type { RootProps } from '../internal/props.js';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'link';
-export type ButtonSize = 'sm' | 'xs';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'ghost' | 'link';
+/** xs 30px, sm 34px, default 40px, lg 44px, xl 56px (big decision buttons: Accept, Reject, Retry). */
+export type ButtonSize = 'xs' | 'sm' | 'lg' | 'xl';
 
-const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'pv-btn', secondary: 'pv-btn2', danger: 'pv-btn-danger', ghost: 'pv-btn-ghost', link: 'pv-btn-ghost pv-btn-link' };
+const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'pv-btn', secondary: 'pv-btn2', danger: 'pv-btn-danger', success: 'pv-btn-ok', ghost: 'pv-btn-ghost', link: 'pv-btn-ghost pv-btn-link' };
 
 /** Class list for button-looking elements, e.g. a router link styled as a button. */
 export function buttonClass({ variant = 'primary', size, block, destructive, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; className?: string } = {}) {
-  return cx(VARIANT_CLASS[variant], size && `pv-${size}`, block && 'pv-btn-block', destructive && 'pv-danger', className);
+  return cx(VARIANT_CLASS[variant], size && (size === 'lg' || size === 'xl' ? `pv-btn-${size}` : `pv-${size}`), block && 'pv-btn-block', destructive && 'pv-danger', className);
 }
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
@@ -24,13 +26,20 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
   block?: boolean;
   /** Red text on a secondary or ghost button: a destructive action that isn't the main one (Disable, Delete in a header). */
   destructive?: boolean;
+  /**
+   * The key that runs it, shown as a hint at the end ("A", "⌘↵"). Only the hint: bind the key with useHotkey.
+   * A single character is also announced (aria-keyshortcuts); pass aria-keyshortcuts yourself for combinations.
+   */
+  kbd?: string;
 };
 
-export function Button({ busy, variant = 'primary', size, block, destructive, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
+export function Button({ busy, variant = 'primary', size, block, destructive, kbd, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
   return (
-    <button type={type} className={buttonClass({ variant, size, block, destructive, className })} data-pv="button" data-variant={variant} data-size={size} disabled={disabled || busy} aria-busy={busy || undefined} {...rest}>
+    <button type={type} className={buttonClass({ variant, size, block, destructive, className })} data-pv="button" data-variant={variant} data-size={size} disabled={disabled || busy} aria-busy={busy || undefined}
+      aria-keyshortcuts={kbd && [...kbd].length === 1 ? kbd : undefined} {...rest}>
       {busy && <Spinner />}
       {children}
+      {kbd && <Kbd className="pv-btn-kbd" aria-hidden="true" data-part="kbd">{kbd}</Kbd>}
     </button>
   );
 }

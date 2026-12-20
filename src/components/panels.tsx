@@ -4,7 +4,8 @@ import { cx } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 import { useThemeScope } from '../theming.js';
 import { IconButton } from './Button.js';
-import { IExpand, IPanelRight, IX } from '../icons.js';
+import { IChevronDown, IExpand, IPanelRight, IX } from '../icons.js';
+import { useStoredFlag } from '../internal/storage.js';
 
 export type SidePanelMode = 'side' | 'full';
 
@@ -139,5 +140,55 @@ export function FloatingPanel({ title, onClose, width = 368, className, children
       <div className="pv-floating-panel-body" data-part="body">{children}</div>
     </div>,
     scope ?? document.body,
+  );
+}
+
+type PanelSectionOwn = {
+  title: ReactNode;
+  /** At the right of the header, outside the toggle: a Switch, a reset IconButton, a count. */
+  aside?: ReactNode;
+  /** One line shown in the header while it is collapsed: what is set inside ("Soft light · 40%"). */
+  summary?: ReactNode;
+  /** Open at first (uncontrolled). Default true. */
+  defaultOpen?: boolean;
+  /** Controlled open state; pair with onOpenChange. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** A key to keep the open state under in localStorage, e.g. "editor-grain" (uncontrolled only). */
+  remember?: string;
+  className?: string;
+  children: ReactNode;
+};
+
+/** Open state that is controlled when `open` is given, else kept here (and remembered under `remember`). */
+function useSectionOpen({ open, defaultOpen = true, onOpenChange, remember }: Pick<PanelSectionOwn, 'open' | 'defaultOpen' | 'onOpenChange' | 'remember'>): [boolean, () => void] {
+  const [own, setOwn] = useStoredFlag(remember ? `pv-panel-section:${remember}` : undefined, defaultOpen);
+  const isOpen = open ?? own;
+  return [isOpen, () => {
+    if (open === undefined) setOwn(!isOpen);
+    onOpenChange?.(!isOpen);
+  }];
+}
+
+/**
+ * A collapsible group of settings in a side panel or inspector: a chevron header that folds it, an `aside` slot on
+ * the right (outside the toggle, so a Switch there stays its own control) and, while folded, a one-line `summary`
+ * of what is inside.
+ */
+export function PanelSection({ title, aside, summary, defaultOpen, open, onOpenChange, remember, className, children, ...rest }: PanelSectionOwn & RootProps<'section', PanelSectionOwn>) {
+  const [isOpen, toggle] = useSectionOpen({ open, defaultOpen, onOpenChange, remember });
+  const id = useId();
+  return (
+    <section {...rest} className={cx('pv-panel-section', className)} data-pv="panel-section" data-state={isOpen ? 'open' : 'closed'} aria-labelledby={`${id}-t`}>
+      <div className="pv-panel-section-head" data-part="head">
+        <button type="button" className="pv-panel-section-toggle" aria-expanded={isOpen} aria-controls={`${id}-b`} onClick={toggle}>
+          <IChevronDown size={14} className="pv-panel-section-chev" aria-hidden="true" />
+          <span className="pv-panel-section-title" id={`${id}-t`}>{title}</span>
+          {!isOpen && summary != null && <span className="pv-panel-section-summary" data-part="summary">{summary}</span>}
+        </button>
+        {aside && <div className="pv-panel-section-aside" data-part="aside">{aside}</div>}
+      </div>
+      <div className="pv-panel-section-body" id={`${id}-b`} data-part="body" hidden={!isOpen}>{children}</div>
+    </section>
   );
 }

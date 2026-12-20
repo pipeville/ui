@@ -61,24 +61,26 @@ export const PAGES: DocPage[] = [
 
   // ---------- Buttons ----------
   { slug: 'button', title: 'Button', group: 'Buttons', imports: ['Button'],
-    summary: 'The primary action element, in five variants and three sizes. `busy` shows a spinner and blocks clicks while an action runs.',
+    summary: 'The primary action element, in six variants and five sizes. `busy` shows a spinner and blocks clicks while an action runs; `kbd` shows the key that runs it.',
     examples: [
       { id: 'button/Variants', title: 'Variants', description: 'Primary for the main action of a view, secondary for everything else, danger for destructive confirmations, ghost for low-emphasis inline actions.' },
-      { id: 'button/Sizes', title: 'Sizes', description: 'Default (40px) for forms and cards, `sm` (34px) for headers and toolbars, `xs` (30px) inside section headers and rows.' },
+      { id: 'button/Sizes', title: 'Sizes', description: '`xl` (56px) and `lg` (44px) for the big decisions of a review screen, default (40px) for forms and cards, `sm` (34px) for headers and toolbars, `xs` (30px) inside section headers and rows.' },
+      { id: 'button/BigActions', title: 'Big actions with a key', description: 'Press A, R or T. `kbd` shows the key at the end of the button (and announces a single key through aria-keyshortcuts); useHotkey binds it. `success` is the green tone for an approving action.' },
       { id: 'button/States', title: 'Busy and disabled', description: 'Click the button: it stays busy for a moment, the way it would while a request runs.' },
       { id: 'button/WithIcons', title: 'With icons', description: 'Put an icon before the label. Icons size at 14px in small buttons.' },
       { id: 'button/Block', title: 'Full width', description: 'For the single action at the bottom of a card.' },
       { id: 'button/DangerSecondary', title: 'Secondary danger', description: '`destructive` on a secondary button: destructive but not the main action of the screen.' },
     ],
     props: [{ name: 'Button', rows: [
-      ['variant', "'primary' | 'secondary' | 'danger' | 'ghost' | 'link'", "'primary'", 'Visual style. `link` is ghost in the accent colour, for "Forgot password?" style actions.'],
-      ['size', "'sm' | 'xs'", '—', 'Smaller heights. Omit for the default 40px.'],
+      ['variant', "'primary' | 'secondary' | 'danger' | 'success' | 'ghost' | 'link'", "'primary'", 'Visual style. `success` is green, for Accept / Approve. `link` is ghost in the accent colour, for "Forgot password?" style actions.'],
+      ['size', "'xl' | 'lg' | 'sm' | 'xs'", '—', '56px, 44px, 34px, 30px. Omit for the default 40px.'],
+      ['kbd', 'string', '—', 'The key that runs it, shown as a hint at the end ("A", "⌘↵"). Bind the key with useHotkey. A single character is announced through aria-keyshortcuts; pass aria-keyshortcuts for combinations.'],
       ['block', 'boolean', 'false', 'Full width.'],
       ['destructive', 'boolean', 'false', 'Red text on a secondary or ghost button, for a destructive action that is not the main one.'],
       ['busy', 'boolean', 'false', 'Shows a spinner, sets aria-busy and disables the button.'],
       ['type', "'button' | 'submit' | 'reset'", "'button'", 'Defaults to button, so it never submits a form by accident.'],
       ['…rest', 'ButtonHTMLAttributes', '—', 'Passed to the <button>.'],
-    ] }] },
+    ] }, { name: 'Tokens', rows: [['--control-height-lg, --control-height-xl, --control-pad-lg, --control-pad-xl, --btn-xl-radius, --btn-success-bg, --btn-success-fg', 'CSS', '44px, 56px, 20px, 26px, --r-lg, --ok-strong, #fff', 'The big sizes and the success tone. The key hint is data-part="kbd".']] }] },
   { slug: 'button-link', title: 'ButtonLink', group: 'Buttons', imports: ['ButtonLink', 'buttonClass'],
     summary: 'A link that looks like a button. It renders through the link component given to UIProvider, so it navigates with your router.',
     examples: [
@@ -226,11 +228,13 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .pv-cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
     ] },
 
-  { slug: 'tile-grid', title: 'TileGrid', group: 'Display', imports: ['TileGrid', 'Tile', 'TileMosaic', 'TileSizeSwitch', 'useTileSize'],
+  { slug: 'tile-grid', title: 'TileGrid', group: 'Display', imports: ['TileGrid', 'Tile', 'TileGroup', 'TileGridSpacer', 'useTileColumns', 'TileMosaic', 'TileSizeSwitch', 'useTileSize'],
     summary: 'A responsive grid of pictures with names: sets, images, products, folders. As many columns as fit at the chosen size (S, M or L) on any screen. Each Tile has a picture, a name, a meta line and corner slots for a select check, a menu and a status; the whole tile opens it. Add useGridSelection to select tiles like files, and useTileDrag (@pipeville/ui/dnd) to move them.',
     examples: [
-      { id: 'tiles/TileGridExample', title: 'Tiles', description: 'The size is remembered per browser (useTileSize). A tile without one picture shows a TileMosaic of four. The menu shows on hover and stays visible on touch screens.' },
+      { id: 'tiles/TileGridExample', title: 'Tiles', description: 'The size is remembered per browser (useTileSize). A tile without one picture shows a TileMosaic of four. The menu shows on hover, on a dark disc that reads over any picture, and stays visible on touch screens.' },
+      { id: 'tiles/GroupsExample', title: 'Groups in one grid', description: 'TileGroup puts a full-width heading row before its tiles. The groups share the grid, so one selection spans them: pass useGridSelection every id, in order.' },
     ],
+    notes: 'Virtualised grids: useTileColumns gives the grid’s current column count (pass its `ref` to the TileGrid), so you can work out which rows are on screen. Render those tiles and put a TileGridSpacer of the skipped rows’ height before and after them; a spacer spans every column.',
     props: [
       { name: 'TileGrid', rows: [
         ['size', "'s' | 'm' | 'l'", "'m'", 'How wide a tile may get before another column is added (--tile-min-s/m/l).'],
@@ -255,9 +259,12 @@ export const PAGES: DocPage[] = [
         ['selectable', 'boolean', 'true', 'false: no check, clicks always open it.'],
         ['children', 'ReactNode', '—', 'Under the meta line.'],
       ] },
+      { name: 'TileGroup', rows: [['label', 'ReactNode', '—', 'Required. The group’s name (a heading, level 3).'], ['meta', 'ReactNode', '—', 'After the name: a count.'], ['actions', 'ReactNode', '—', 'At the right end: Buttons, an ActionMenu.'], ['level', '2 | 3 | 4', '3', 'Heading level.'], ['children', 'ReactNode', '—', 'The group’s Tiles.']] },
+      { name: 'TileGridSpacer', rows: [['height', 'number', '—', 'Required. Pixels of rows not rendered. Nothing renders at 0.']] },
+      { name: 'useTileColumns()', rows: [['returns', '{ ref, columns }', '0', 'Pass ref to the TileGrid; columns follows resizes and size changes.']] },
       { name: 'useTileSize(key?, initial?)', rows: [['returns', '[size, setSize]', "'m'", 'The size, remembered in localStorage under key (default pv-tile-size).']] },
       { name: 'TileSizeSwitch', rows: [['value / onChange', 'TileSize', '—', 'Required.'], ['label', 'string', "'Tile size'", '']] },
-      { name: 'Tokens', rows: [['--tile-min-s/m/l, --tile-gap-s/m/l, --tile-pad, --tile-radius, --tile-media-radius, --tile-media-bg, --tile-hover-bg, --tile-selected-bg, --tile-selected-border, --tile-title-size, --tile-meta-fg …', 'CSS', 'sizes and surface roles', 'Parts: data-part check, menu, media, status, body, title, meta. data-state selected, placeholder, overlay.']] },
+      { name: 'Tokens', rows: [['--tile-min-s/m/l, --tile-gap-s/m/l, --tile-pad, --tile-radius, --tile-media-radius, --tile-media-bg, --tile-hover-bg, --tile-selected-bg, --tile-selected-border, --tile-title-size, --tile-meta-fg, --tile-menu-bg, --tile-menu-fg, --tile-menu-hover-bg, --tile-group-gap, --tile-group-title-size …', 'CSS', 'sizes and surface roles', 'Parts: data-part check, menu, media, status, body, title, meta. data-state selected, placeholder, overlay.']] },
     ] },
   { slug: 'grid-selection', title: 'Selecting tiles', group: 'Display', imports: ['useGridSelection', 'SelectionBar'],
     summary: 'Select tiles the way file managers do: Ctrl/⌘-click or the check toggles a tile, Shift-click selects a range, once something is selected any click toggles, a box dragged over the grid selects every tile it touches (Shift adds, Ctrl/⌘ flips), a click on empty space clears, a long press toggles on touch screens, Ctrl/⌘ A selects all and Escape clears. SelectionBar holds the actions for the selection.',
@@ -482,11 +489,12 @@ export const PAGES: DocPage[] = [
     ] },
 
   // ---------- Overlays ----------
-  { slug: 'side-panel', title: 'SidePanel & FloatingPanel', group: 'Overlays', imports: ['SidePanel', 'SidePanelLayout', 'FloatingPanel'],
+  { slug: 'side-panel', title: 'SidePanel & FloatingPanel', group: 'Overlays', imports: ['SidePanel', 'SidePanelLayout', 'FloatingPanel', 'PanelSection'],
     summary: 'SidePanel opens beside a grid to show one thing: a picture and its details, its settings. It sits along the right edge, or over the whole screen (F switches, Escape closes), and is always full screen under 1024px. SidePanelLayout narrows the page while it is open, so nothing hides under it. FloatingPanel is a small window with no backdrop, to adjust something while watching the page behind it.',
     examples: [
       { id: 'controls/SidePanelExample', title: 'Details beside a grid', description: 'Click a tile to open it. Open the example in its own tab to try full screen.', frame: 520 },
       { id: 'controls/FloatingPanelExample', title: 'A floating window', description: 'Drag it by its title bar; the page behind stays usable.' },
+      { id: 'controls/PanelSectionExample', title: 'Collapsible settings', description: 'PanelSection groups settings in a panel or inspector. Fold one: its summary says what is set inside. The `aside` slot (a reset button, a Switch) stays its own control, outside the toggle.' },
     ],
     notes: 'SidePanel is not modal: the grid stays usable, so a click on another tile swaps what it shows. Turn `keys` off while a dialog over it owns Escape.',
     props: [
@@ -498,7 +506,12 @@ export const PAGES: DocPage[] = [
       ] },
       { name: 'SidePanelLayout', rows: [['panel', 'ReactNode', '—', 'The open SidePanel, or nothing.'], children] },
       { name: 'FloatingPanel', rows: [['title', 'ReactNode', '—', 'Required.'], ['onClose', '() => void', '—', 'Required.'], ['width', 'number', '368', 'Pixels.'], children] },
-      { name: 'Tokens', rows: [['--side-panel-width, --side-panel-bg, --side-panel-border, --side-panel-shadow, --side-panel-pad, --side-panel-z, --floating-panel-bg, --floating-panel-max-height …', 'CSS', 'sizes and roles', 'Parts: data-part head, title, body, footer. data-mode side, full.']] },
+      { name: 'PanelSection', rows: [
+        ['title', 'ReactNode', '—', 'Required. The header, a toggle with a chevron.'], ['aside', 'ReactNode', '—', 'Right of the header, outside the toggle.'],
+        ['summary', 'ReactNode', '—', 'One line in the header while folded.'], ['defaultOpen', 'boolean', 'true', 'Uncontrolled start state.'],
+        ['open / onOpenChange', 'boolean / (open) => void', '—', 'Controlled.'], ['remember', 'string', '—', 'Keep the open state in localStorage under this key.'], children,
+      ] },
+      { name: 'Tokens', rows: [['--side-panel-width, --side-panel-bg, --side-panel-border, --side-panel-shadow, --side-panel-pad, --side-panel-z, --floating-panel-bg, --floating-panel-max-height, --panel-section-pad, --panel-section-gap, --panel-section-border, --panel-section-title-size …', 'CSS', 'sizes and roles', 'Parts: data-part head, title, body, footer, summary, aside. data-mode side, full. PanelSection: data-state open, closed.']] },
     ] },
   { slug: 'dialog', title: 'Dialog', group: 'Overlays', imports: ['Dialog'],
     summary: 'A modal dialog on Base UI. It traps focus, makes the page behind it inert, closes on Escape and backdrop click, locks page scroll and gives focus back to where it was on close. Date pickers and other panels opened inside it stay inside its focus trap.',
@@ -590,7 +603,7 @@ export const PAGES: DocPage[] = [
         ['--menu-width, --menu-bg, --menu-border, --menu-radius, --menu-shadow, --menu-pad', 'CSS', '200px, surface roles, --r-lg, 6px', 'The popup.'],
         ['--menu-item-pad, --menu-item-radius, --menu-item-gap, --menu-item-size, --menu-item-color, --menu-item-hover-bg', 'CSS', '8px 10px, --r-sm, 10px, --text-sm, --text, --surface-3', 'Items; hover and keyboard highlight share --menu-item-hover-bg.'],
         ['--menu-check-size, --menu-check-color, --menu-checked-weight', 'CSS', '16px, --accent, --weight-medium', 'The check slot of radio and checkbox items.'],
-        ['--menu-danger-color, --menu-danger-hover-bg, --menu-sep-color', 'CSS', '--danger, --danger-soft, --divider', 'Destructive items and separators. Set any token on :root, a parent or [data-pv="menu"]; the popup carries data-placement and data-side.'],
+        ['--menu-danger-color, --menu-danger-hover-bg, --menu-sep-color', 'CSS', '--danger, --danger-soft, --divider', 'Destructive items and separators. Set any token on :root, a ThemeScope or the Menu’s className (the popup portals out of the page, so tokens on other parents do not reach it); the popup carries data-placement and data-side. --menu-z (60) is its stacking order.'],
       ] },
       { name: 'MenuThemeSwitch', rows: [['label', 'string', "'Theme'", 'Row label and group name.']] },
       { name: 'MenuLabel', rows: [children] },
@@ -618,7 +631,7 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [
         ['--popover-width, --popover-form-width, --popover-pad, --popover-form-pad, --popover-form-gap', 'CSS', '220px, 280px, 6px, 12px, 8px', 'Size and spacing.'],
         ['--popover-bg, --popover-border, --popover-radius, --popover-shadow', 'CSS', 'surface roles, --r-lg', 'The panel.'],
-        ['--popover-item-pad, --popover-item-radius, --popover-item-size, --popover-item-hover-bg, --popover-sep-color', 'CSS', '7px 10px, --r-sm, --text-sm, --surface-3, --divider', 'PopoverItem and PopoverSeparator. Set any token on :root, a parent or [data-pv="popover"].'],
+        ['--popover-item-pad, --popover-item-radius, --popover-item-size, --popover-item-hover-bg, --popover-sep-color', 'CSS', '7px 10px, --r-sm, --text-sm, --surface-3, --divider', 'PopoverItem and PopoverSeparator. Set any token on :root, a ThemeScope, the className or [data-pv="popover"]: the panel portals out of the page. --popover-z (60) is its stacking order.'],
       ] },
       { name: 'PopoverAnchor', rows: [['anchor', '(el: HTMLElement | null) => void', '—', 'Required. From usePopover().'], ['className', 'string', '—', ''], children] },
       { name: 'PopoverItem', rows: [['onClick', '() => void', '—', 'Required.'], ['active', 'boolean', 'false', 'The current choice.'], ['className', 'string', '—', ''], children] },
@@ -1084,6 +1097,13 @@ export const PAGES: DocPage[] = [
     summary: 'The header of a view inside the sidebar shell: breadcrumbs, title, description and actions. Breadcrumbs alone keeps the trail on loading and error states.',
     examples: [{ id: 'headers/PageHeaders', title: 'PageHeader' }, { id: 'headers/BreadcrumbsExample', title: 'Breadcrumbs on a loading state' }],
     props: [{ name: 'PageHeader', rows: [['title', 'ReactNode', '—', 'Required.'], ['description', 'ReactNode', '—', ''], ['actions', 'ReactNode', '—', 'Right side; wraps under the title on narrow screens.'], ['crumbs', '{ label, href? }[] | ReactNode', '—', 'Above the title. A list gets links and slashes; or pass your own nodes.']] }, { name: 'Breadcrumbs', rows: [['items', '{ label, href? }[]', '—', 'Required. Links up the hierarchy, then the current page.']] }] },
+  { slug: 'page-bar', title: 'PageBar', group: 'View headers', imports: ['PageBar'],
+    summary: 'A slim header that stays at the top of a workspace page while it scrolls: breadcrumbs, the title, a meta line and actions on the right, over a blurred backdrop. First in RailShell’s or SidebarShell’s main area it reaches the page’s edges and leaves 16px above the content. Crumbs and meta hide on phones.',
+    examples: [{ id: 'headers/PageBarExample', title: 'PageBar', description: 'Scroll inside the frame.', frame: 320 }],
+    props: [
+      { name: 'PageBar', rows: [['title', 'ReactNode', '—', 'Required. The page’s h1.'], ['crumbs', '{ label, href? }[]', '—', 'Before the title, each followed by a slash.'], ['meta', 'ReactNode', '—', 'After the title: a count, “Saved”.'], ['actions', 'ReactNode', '—', 'Right side.']] },
+      { name: 'Tokens', rows: [['--page-bar-height, --page-bar-space, --page-bar-top, --page-bar-z, --page-bar-bg, --page-bar-border, --page-bar-blur, --page-bar-title-size, --page-bar-bleed-x, --page-bar-bleed-top', 'CSS', '52px, 16px, 0, 20, translucent app ground, --divider, blur(14px)', 'The shells set the bleed to their main padding; set it yourself if you change that padding or use another container.']] },
+    ] },
   { slug: 'page-title', title: 'PageTitle', group: 'View headers', imports: ['PageTitle'],
     summary: 'A large title for single-column pages under the top bar.',
     examples: [{ id: 'headers/PageTitles', title: 'PageTitle' }],
@@ -1166,7 +1186,7 @@ export const PAGES: DocPage[] = [
   { slug: 'rail-shell', title: 'RailShell', group: 'App shells', imports: ['RailShell', 'RailItem', 'RailUserMenu'],
     summary: 'A narrow rail of icons with one-word captions and a content column: for studios and tools with a handful of top-level places, where a full sidebar would take room from the work. Under 768px the rail becomes a bar along the bottom of the screen with the first few places and a More button; More opens a sheet with the rest, the account and the extras. Open the example in its own tab and narrow the window to see it.',
     examples: [
-      { id: 'shells/RailExample', title: 'A studio', description: 'Counts on Queue and Trash, an icon-only Settings in the extras, the account menu at the bottom. The grid’s tiles can be selected, reordered and dragged onto Trash: the rail item is a drop target (useDropTarget from @pipeville/ui/dnd) and lights up while sets are held.', frame: 640 },
+      { id: 'shells/RailExample', title: 'A studio', description: 'Counts on Queue and Trash, an icon-only Settings in the extras, the account menu at the bottom. The grid’s tiles can be selected, reordered and dragged onto Trash: the rail item is a drop target (useDropTarget from @pipeville/ui/dnd) and lights up while sets are held. A PageBar stays at the top while the grid scrolls; a tile’s ⋯ menu opens over the rail, not under it.', frame: 640 },
     ],
     props: [
       { name: 'RailShell', rows: [

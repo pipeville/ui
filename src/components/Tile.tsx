@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ComponentType, type HTMLAttributes, type MouseEvent, type ReactNode, type RefCallback } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentType, type HTMLAttributes, type MouseEvent, type ReactNode, type RefCallback } from 'react';
 import { cx, UILink } from '../provider.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { readStored, writeStored } from '../internal/storage.js';
@@ -192,6 +192,63 @@ function TileView({ id, title, label, href, onClick, media, aspect = 'square', m
       </div>
     </div>
   );
+}
+
+type TileGroupOwn = {
+  /** The group's name, shown across the grid above its tiles. */
+  label: ReactNode;
+  /** After the name: a count, a date. */
+  meta?: ReactNode;
+  /** At the right end: Buttons, an ActionMenu. */
+  actions?: ReactNode;
+  /** The heading level of the name. Default 3. */
+  level?: 2 | 3 | 4;
+  className?: string;
+  /** The group's Tiles (and a TileGridSpacer when they are virtualised). */
+  children?: ReactNode;
+};
+
+/**
+ * A titled section of a TileGrid: a full-width heading row, then the group's tiles. Groups share the grid, so one
+ * selection (Shift ranges, the dragged box, Ctrl/⌘ A) spans all of them; pass useGridSelection every id, in order.
+ */
+export function TileGroup({ label, meta, actions, level = 3, className, children }: TileGroupOwn) {
+  return (
+    <>
+      <div role="listitem" className={cx('pv-tile-group-head', className)} data-pv="tile-group" data-no-marquee>
+        <span role="heading" aria-level={level} className="pv-tile-group-title" data-part="title">{label}</span>
+        {meta != null && <span className="pv-tile-group-meta" data-part="meta">{meta}</span>}
+        {actions && <span className="pv-tile-group-actions" data-part="actions">{actions}</span>}
+      </div>
+      {children}
+    </>
+  );
+}
+
+/** A full-width blank of `height` px in a TileGrid: stands in for rows a virtualised group has not rendered. */
+export function TileGridSpacer({ height }: { height: number }) {
+  return height > 0 ? <div className="pv-tile-spacer" aria-hidden="true" style={{ height }} /> : null;
+}
+
+/**
+ * The number of columns a TileGrid has right now, for virtualising its rows: pass `ref` to the TileGrid. Follows
+ * resizes and size changes (S, M, L). 0 until the grid is on screen.
+ */
+export function useTileColumns(): { ref: RefCallback<HTMLElement>; columns: number } {
+  const [columns, setColumns] = useState(0);
+  const observer = useRef<ResizeObserver | null>(null);
+  const ref = useCallback((el: HTMLElement | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (!el) return;
+    const read = () => setColumns(getComputedStyle(el).gridTemplateColumns.split(' ').filter((c) => c && c !== 'none').length);
+    read();
+    if (typeof ResizeObserver !== 'undefined') {
+      observer.current = new ResizeObserver(read);
+      observer.current.observe(el);
+    }
+  }, []);
+  return { ref, columns };
 }
 
 type TileMosaicOwn = {
