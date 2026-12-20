@@ -1,7 +1,8 @@
 name: Release
 
 # Changesets: on every push to main, opens or updates the "Release" PR (next version + CHANGELOG.md).
-# Merging that PR publishes to npm and tags the version.
+# Merging that PR publishes to npm; the "Tag and GitHub release" step then pushes the vX.Y.Z tag and
+# creates the GitHub release with that version's CHANGELOG.md section as its notes.
 #
 # Auth is npm trusted publishing (OIDC): no npm token. npm only trusts GitHub-hosted runners. Set up on
 # npmjs.com: @pipeville/ui > Settings > Trusted publishing > GitHub Actions, owner pipeville, repository
@@ -24,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history, to find the commit that set the version
       # Trusted publishing needs npm 11.5.1+; Node 24 ships npm 11.
       - uses: actions/setup-node@v7
         with:
@@ -38,6 +41,44 @@ jobs:
           commit: Release
           version: npx changeset version
           publish: npx changeset publish
+          # changesets/action v1 can't read @changesets/cli v3's output, so it never sees what was
+          # published (0.16.0 got no tag or release). The next step does both itself.
+          createGithubReleases: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+      # Runs on every push to main and does nothing once the current version has its tag and release,
+      # so a missed one is filled in by the next run. Only for versions already on npm.
+      - name: Tag and GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if ! npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is not on npm yet; nothing to tag."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag is already on GitHub."
+          else
+            # The commit that set this version (the Release PR's merge), not whatever is on main now.
+            sha=$(git log --reverse --format=%H -S"\"version\": \"$version\"" -- package.json | sed -n 1p)
+            sha=${sha:-$GITHUB_SHA}
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              tag -f -a "$tag" -m "$tag" "$sha"
+            git push origin "refs/tags/$tag"
+            echo "Pushed $tag at $sha."
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "The $tag release already exists."
+            exit 0
+          fi
+          # This version's section of CHANGELOG.md, without its "## x.y.z" heading.
+          awk -v v="$version" '$0 == "## " v {found = 1; next} found && /^## / {exit} found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "See CHANGELOG.md." > "$RUNNER_TEMP/notes.md"
+          fi
+          gh release create "$tag" --verify-tag --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
