@@ -57,10 +57,18 @@ jobs:
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
           tag="v$version"
-          if ! npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version is not on npm yet; nothing to tag."
-            exit 0
-          fi
+          # Right after a publish the registry can take a minute to list the new version. When this push is the
+          # one that set the version (the Release PR's merge), wait for it; otherwise check once.
+          tries=1
+          if git diff HEAD~1 HEAD -- package.json | grep -q '^+  "version"'; then tries=20; fi
+          for i in $(seq 1 "$tries"); do
+            if npm view "$name@$version" version >/dev/null 2>&1; then break; fi
+            if [ "$i" = "$tries" ]; then
+              echo "$name@$version is not on npm yet; nothing to tag."
+              exit 0
+            fi
+            sleep 15
+          done
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
             echo "$tag is already on GitHub."
           else
