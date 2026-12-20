@@ -6,6 +6,7 @@ import { IMore } from '../icons.js';
 import { Modal } from '../internal/Modal.js';
 import { useMediaQuery } from '../internal/media.js';
 import { cx, UILink } from '../provider.js';
+import { accountName } from './TopBarShell.js';
 import type { RootProps } from '../internal/props.js';
 
 type RailShellOwn = {
@@ -161,6 +162,8 @@ type RailUserMenuOwn = {
   /** Shown at the top of the menu. */
   name?: ReactNode;
   email?: ReactNode;
+  /** Replaces the initials in the button: `<Avatar initials="ML" src={photoUrl} />`. The button is then named after `name`. */
+  avatar?: ReactNode;
   label?: string;
   className?: string;
   /** MenuItem, MenuSeparator, MenuThemeSwitch… */
@@ -168,7 +171,7 @@ type RailUserMenuOwn = {
 };
 
 /** The signed-in user at the bottom of a RailShell: an avatar that opens the account menu beside the rail. */
-export function RailUserMenu({ initials, name, email, label = 'Account menu', className, children }: RailUserMenuOwn) {
+export function RailUserMenu({ initials, name, email, avatar, label = 'Account menu', className, children }: RailUserMenuOwn) {
   return (
     <Menu
       className={cx('pv-rail-user', className)}
@@ -177,8 +180,8 @@ export function RailUserMenu({ initials, name, email, label = 'Account menu', cl
       header={(name || email) && <><b>{name}</b>{email}</>}
       trigger={(open) => (
         // The visible initials stay part of the button's name (speech input users say what they see).
-        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`${label}: ${initials}`}>
-          <Avatar initials={initials} dark />
+        <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={accountName(label, initials, avatar, name)}>
+          {avatar ?? <Avatar initials={initials} dark />}
           {/* Only in the phone's More sheet, where there is room: who is signed in. */}
           {(name || email) && <span className="pv-rail-user-who" data-part="who"><b>{name}</b>{email && <span>{email}</span>}</span>}
         </button>

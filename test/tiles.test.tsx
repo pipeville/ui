@@ -254,6 +254,25 @@ describe('Dragging tiles', () => {
     expect(onReorder).not.toHaveBeenCalled();
   });
 
+  it('carries the other selected tiles out of the grid and into the stack under the pointer', async () => {
+    const { container } = render(<Draggable onReorder={() => {}} />);
+    const a = screen.getByRole('listitem', { name: 'Set a' });
+    const c = screen.getByRole('listitem', { name: 'Set c' });
+    await userEvent.click(screen.getByRole('button', { name: 'Select Set a' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Select Set c' }));
+    a.focus();
+    await act(async () => { await userEvent.keyboard(' '); });
+    expect(a.getAttribute('data-state')).toBe('placeholder');
+    expect(c.getAttribute('data-state')).toBe('carried');
+    expect(screen.getByRole('listitem', { name: 'Set b' }).getAttribute('data-state')).toBeNull();
+    const stack = container.ownerDocument.querySelector('[data-part="drag-overlay"]')!;
+    expect(stack.getAttribute('data-count')).toBe('2');
+    expect(stack.querySelector('.pv-tile-stack-under')!.textContent).toContain('Set c');
+    expect(stack.querySelector('.pv-tile-stack-count')!.textContent).toBe('2');
+    await act(async () => { await userEvent.keyboard('{Escape}'); });
+    expect(c.getAttribute('data-state')).toBe('selected');
+  });
+
   it('works without a DragArea around the grid', () => {
     function Alone() {
       const ids = ['a', 'b'];

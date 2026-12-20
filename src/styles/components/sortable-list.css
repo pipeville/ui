@@ -1,0 +1,88 @@
+@layer pipeville.sortable-list {
+  /* ---------- SortableList: rows reordered by a handle, with a drop line ---------- */
+  :where(:root) {
+    --sortable-gap: 2px;
+    --sortable-row-pad: 6px 8px 6px 4px;
+    --sortable-row-gap: 8px;
+    --sortable-line-width: 2px;
+  }
+  .pv-sortable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sortable-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pv-sortable-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sortable-row-gap);
+    min-width: 0;
+    padding: var(--sortable-row-pad);
+    border-radius: var(--sortable-row-radius, var(--r-md));
+    background: var(--sortable-row-bg, transparent);
+    color: var(--text);
+  }
+  .pv-sortable-item:hover {
+    background: var(--sortable-row-hover-bg, var(--surface-3));
+  }
+  .pv-sortable[data-dragging] .pv-sortable-item:hover {
+    background: var(--sortable-row-bg, transparent);
+  }
+  .pv-sortable-item[data-state='dragging'] {
+    opacity: var(--sortable-placeholder-opacity, 0.4);
+  }
+  .pv-sortable-item[data-drop]::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    left: 4px;
+    height: var(--sortable-line-width);
+    border-radius: var(--r-pill);
+    background: var(--sortable-line-color, var(--accent));
+    pointer-events: none;
+  }
+  .pv-sortable-item[data-drop='before']::after {
+    top: calc(var(--sortable-gap) / -2 - var(--sortable-line-width) / 2);
+  }
+  .pv-sortable-item[data-drop='after']::after {
+    bottom: calc(var(--sortable-gap) / -2 - var(--sortable-line-width) / 2);
+  }
+  .pv-sortable-overlay {
+    background: var(--sortable-lift-bg, var(--surface));
+    box-shadow: var(--sortable-lift-shadow, var(--shadow-pop));
+    cursor: grabbing;
+  }
+  .pv-sortable-handle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--sortable-handle-color, var(--faint));
+    cursor: grab;
+    touch-action: none;
+  }
+  .pv-sortable-handle:hover {
+    color: var(--text);
+  }
+  .pv-sortable-handle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+  }
+  .pv-sortable-handle:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  .pv-sortable-overlay .pv-sortable-handle {
+    color: var(--text);
+    cursor: grabbing;
+  }
+}

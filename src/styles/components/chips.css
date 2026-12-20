@@ -101,6 +101,17 @@
     justify-content: center;
     letter-spacing: 0.02em;
   }
+  .pv-av-photo {
+    position: relative;
+    overflow: hidden;
+  }
+  .pv-av-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .pv-av.pv-dark {
     background: var(--avatar-dark-bg, var(--primary-bg));
     color: var(--avatar-dark-fg, var(--primary-fg));

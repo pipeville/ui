@@ -175,8 +175,10 @@ export function SidebarUser({ initials, name, meta, actions }: { initials: strin
  * Signed-in user block for the sidebar footer that opens a menu upwards (account links, sign out, MenuThemeSwitch…).
  * Use it as the whole `footer` of SidebarShell.
  */
-export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', down, className, children }: {
+export function SidebarUserMenu({ initials, name, meta, avatar, label = 'Account menu', down, className, children }: {
   initials: string; name: ReactNode; meta?: ReactNode; label?: string; className?: string;
+  /** Replaces the initials avatar: `<Avatar initials="ML" src={photoUrl} />`. */
+  avatar?: ReactNode;
   /** Open the menu downwards: for the block at the top of a SettingsNav rather than a sidebar footer. */
   down?: boolean;
   children: ReactNode;
@@ -190,7 +192,7 @@ export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', 
         <button type="button" className="pv-side-user-btn" aria-haspopup="menu" aria-expanded={open}>
           {/* The visible name stays part of the button's name (speech input users say what they see). */}
           <span className="pv-sr-only">{label}: </span>
-          <Avatar initials={initials} dark />
+          {avatar ?? <Avatar initials={initials} dark />}
           <span className="pv-who">
             <span className="pv-trunc">{name}</span>
             {meta && <span className="pv-trunc pv-side-user-meta">{meta}</span>}

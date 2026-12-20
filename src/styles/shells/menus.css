@@ -40,6 +40,33 @@
     box-shadow: var(--shadow-seg);
     color: var(--text);
   }
+  /* Choices in a menu: MenuRadioGroup / MenuRadioItem / MenuCheckboxItem. The check has a fixed slot. */
+  .pv-menu-choices {
+    display: flex;
+    flex-direction: column;
+  }
+  .pv-menu-check {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--menu-check-size, 16px);
+    color: var(--menu-check-color, var(--accent));
+  }
+  .pv-menu-pop .pv-menu-check-item[aria-checked='true'] {
+    font-weight: var(--menu-checked-weight, var(--weight-medium));
+  }
+  .pv-menu-pop .pv-menu-check-item[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .pv-menu-pop .pv-menu-foot {
+    padding: 8px 10px 6px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    border-top: 1px solid var(--menu-sep-color, var(--divider));
+    margin-top: 4px;
+  }
   .pv-side-foot:has(.pv-side-user) {
     padding: 8px 0 0;
   }

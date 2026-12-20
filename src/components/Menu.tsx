@@ -1,6 +1,6 @@
 import { Menu as Base } from '@base-ui/react/menu';
 import { isValidElement, useRef, useState, type ReactElement, type ReactNode } from 'react';
-import { IMonitor, IMore, IMoon, ISun } from '../icons.js';
+import { ICheck, IMonitor, IMore, IMoon, ISun } from '../icons.js';
 import { IconButton } from './Button.js';
 import { cx, UILink } from '../provider.js';
 import { useColorScheme, type SchemePreference } from '../color-scheme.js';
@@ -21,10 +21,12 @@ const PLACE: Record<Placement, { side: 'top' | 'bottom' | 'right'; align: 'start
  * between items; Escape, an outside click or picking a MenuItem closes it and focus returns to the trigger.
  * The popup renders inside the `.pv-menu` wrapper, so `className` selectors still reach it.
  */
-export function Menu({ trigger, header, placement = 'bottom-end', className, label, children }: {
+export function Menu({ trigger, header, footer, placement = 'bottom-end', className, label, children }: {
   trigger: (open: boolean) => ReactNode;
   /** Top of the popover, e.g. name and email. */
   header?: ReactNode;
+  /** A status line under the items, styled like the header: the result of an item that keeps the menu open ("Removed 12 from the queue", "Working…"). Read out when it changes. */
+  footer?: ReactNode;
   /** bottom-end: below, right-aligned (top bars). bottom-start: below, left-aligned. bottom-stretch: below, full width of the trigger (a user block at the top of a SettingsNav). top-stretch: above, full width of the trigger (sidebar footers). top-start: above, left-aligned, as wide as its content. right-end: to the right, bottom-aligned (a rail's account button). Flips when there is no room. */
   placement?: Placement;
   className?: string;
@@ -44,6 +46,7 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
             <Base.Popup className={cx('pv-menu-pop', place.stretch && 'pv-menu-pop-stretch')} aria-label={label} data-placement={placement}>
               {header && <div className="pv-who" data-part="header">{header}</div>}
               {children}
+              {footer && <div className="pv-menu-foot" data-part="footer" role="status">{footer}</div>}
             </Base.Popup>
           </Base.Positioner>
         </Base.Portal>
@@ -52,17 +55,62 @@ export function Menu({ trigger, header, placement = 'bottom-end', className, lab
   );
 }
 
-/** Menu entry: a link when `href` is set, otherwise a button. `danger` draws a destructive action in red. Picking it closes the menu. */
-export function MenuItem({ href, icon, onClick, danger, disabled, className: extra, children }: {
+/**
+ * Menu entry: a link when `href` is set, otherwise a button. `danger` draws a destructive action in red. Picking it
+ * closes the menu, unless `closeOnClick` is false (an action whose result shows in the Menu's `footer`).
+ */
+export function MenuItem({ href, icon, onClick, danger, disabled, closeOnClick = true, className: extra, children }: {
   href?: string; icon?: ReactNode; onClick?: () => void; danger?: boolean;
   /** Shown but not pickable (a button entry only). */
   disabled?: boolean;
+  /** false keeps the menu open after the pick (a button entry only). Default true. */
+  closeOnClick?: boolean;
   className?: string; children: ReactNode;
 }) {
   const className = cx(danger && 'pv-danger', extra) || undefined;
   return href
     ? <Base.LinkItem closeOnClick className={className} onClick={onClick} render={(props) => <UILink {...props} href={href} />}>{icon}{children}</Base.LinkItem>
-    : <Base.Item className={className} onClick={onClick} disabled={disabled} nativeButton render={<button type="button" />}>{icon}{children}</Base.Item>;
+    : <Base.Item className={className} onClick={onClick} disabled={disabled} closeOnClick={closeOnClick} nativeButton render={<button type="button" />}>{icon}{children}</Base.Item>;
+}
+
+/**
+ * One choice out of several inside a Menu (a stage, an owner): MenuRadioItems with a check on the current one.
+ * `label` names the group for screen readers; put a MenuLabel above it to show the name too.
+ */
+export function MenuRadioGroup<T extends string>({ value, onValueChange, label, disabled, className, children }: {
+  value: T; onValueChange: (value: T) => void; label: string; disabled?: boolean; className?: string; children: ReactNode;
+}) {
+  return (
+    <Base.RadioGroup className={cx('pv-menu-choices', className)} data-pv="menu-radio-group" aria-label={label} value={value} disabled={disabled}
+      onValueChange={(v: unknown) => onValueChange(v as T)}>
+      {children}
+    </Base.RadioGroup>
+  );
+}
+
+/** An entry of a MenuRadioGroup. The check sits in a fixed slot, so labels line up whether checked or not. Picking it closes the menu unless `closeOnClick` is false. */
+export function MenuRadioItem({ value, disabled, closeOnClick = true, className, children }: {
+  value: string; disabled?: boolean; closeOnClick?: boolean; className?: string; children: ReactNode;
+}) {
+  return (
+    <Base.RadioItem value={value} disabled={disabled} closeOnClick={closeOnClick} className={cx('pv-menu-check-item', className)} nativeButton render={<button type="button" />}>
+      <span className="pv-menu-check" data-part="check" aria-hidden="true"><Base.RadioItemIndicator><ICheck size={14} /></Base.RadioItemIndicator></span>
+      {children}
+    </Base.RadioItem>
+  );
+}
+
+/** An on / off entry in a Menu ("Show archived"), with a check when on. Keeps the menu open, so several can be flipped. */
+export function MenuCheckboxItem({ checked, onCheckedChange, disabled, closeOnClick = false, className, children }: {
+  checked: boolean; onCheckedChange: (checked: boolean) => void; disabled?: boolean; closeOnClick?: boolean; className?: string; children: ReactNode;
+}) {
+  return (
+    <Base.CheckboxItem checked={checked} onCheckedChange={(c: boolean) => onCheckedChange(c)} disabled={disabled} closeOnClick={closeOnClick}
+      className={cx('pv-menu-check-item', className)} nativeButton render={<button type="button" />}>
+      <span className="pv-menu-check" data-part="check" aria-hidden="true"><Base.CheckboxItemIndicator><ICheck size={14} /></Base.CheckboxItemIndicator></span>
+      {children}
+    </Base.CheckboxItem>
+  );
 }
 
 /** A link entry for menus laid out by hand (AppSwitcher's grid): a plain <a>, reachable with the arrow keys. */

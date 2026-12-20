@@ -51,6 +51,27 @@ describe('ThemeScope', () => {
   });
 });
 
+describe('changing the app theme at run time', () => {
+  // React keeps a hoisted <style precedence> in <head> after it stops being rendered, so the kit switches
+  // stale theme sheets off itself.
+  const a = defineTheme({ tokens: { '--accent': 'tomato' } });
+  const b = defineTheme({ tokens: { '--accent': 'plum' } });
+  const sheet = (colour: string) => [...document.querySelectorAll('style')].find((s) => s.textContent?.includes(`--accent: ${colour}`));
+
+  it('turns off the old sheet on a switch, back again, and with no theme', () => {
+    const { rerender } = render(<UIProvider theme={a}><p>app</p></UIProvider>);
+    expect(sheet('tomato')?.disabled).toBe(false);
+    rerender(<UIProvider theme={b}><p>app</p></UIProvider>);
+    expect(sheet('tomato')?.disabled).toBe(true);
+    expect(sheet('plum')?.disabled).toBe(false);
+    rerender(<UIProvider theme={a}><p>app</p></UIProvider>);
+    expect(sheet('tomato')?.disabled).toBe(false);
+    expect(sheet('plum')?.disabled).toBe(true);
+    rerender(<UIProvider><p>app</p></UIProvider>);
+    expect(sheet('tomato')?.disabled).toBe(true);
+  });
+});
+
 describe('outer modes', () => {
   const panel = defineTheme({
     scheme: 'dark',

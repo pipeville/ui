@@ -58,7 +58,7 @@ export function GettingStarted() {
         <ul className="sb-p">
           <li><code>core.css</code>: tokens, base, utilities, every shell but RailShell, and every component not listed below.</li>
           <li><code>data.css</code>: the charts, and Sparkline, ChartTooltip, ChartLegend and ChartEmpty from the main entry, Swatch, BarList, Meter, MeterStat, StackedBar, Heatmap, Timeline, JsonView and the filter bar.</li>
-          <li><code>workspace.css</code>: RailShell, TileGrid and grid selection, the drop zones from <code>@pipeville/ui/dnd</code>, Board, Slider, SliderRow, ControlRow, ChoiceChips, SwatchPicker, ColorWell, SidePanel and FloatingPanel.</li>
+          <li><code>workspace.css</code>: RailShell, TileGrid and grid selection, the drop zones and SortableList from <code>@pipeville/ui/dnd</code>, Board, Slider, SliderRow, ControlRow, ChoiceChips, SwatchPicker, ColorWell, SidePanel and FloatingPanel.</li>
         </ul>
       </section>
       <section className="sb-section">

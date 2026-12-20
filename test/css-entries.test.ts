@@ -32,7 +32,7 @@ describe('core.css, data.css and workspace.css', () => {
   it('keep the classes a core component uses in core.css', () => {
     // Components whose styles are in data.css or workspace.css (data.tsx holds both Stat and the chart pieces).
     const notCore = new Set(['Charts.tsx', 'data.tsx', 'bars.tsx', 'Timeline.tsx', 'JsonView.tsx', 'Filters.tsx', 'Board.tsx',
-      'Tile.tsx', 'TileDnd.tsx', 'selection.tsx', 'controls.tsx', 'panels.tsx', 'RailShell.tsx']);
+      'Tile.tsx', 'TileDnd.tsx', 'SortableList.tsx', 'selection.tsx', 'controls.tsx', 'panels.tsx', 'RailShell.tsx']);
     const classes = (files: string[]) => new Set(files.flatMap((f) => [...readFileSync(join(styles, f), 'utf8').matchAll(/\.(pv-[\w-]+)/g)].map((m) => m[1])));
     const core = classes((cssFiles(styles, 'core.css') as string[]));
     const onlyOptional = [...classes(optional)].filter((c) => !core.has(c));

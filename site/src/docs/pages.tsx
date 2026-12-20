@@ -3,7 +3,6 @@ import { ColorsPage, CssClassesPage, IconsPage, TypographyPage } from './Foundat
 import { GettingStarted } from './GettingStarted';
 import { InspectorPage, ThemingPage, TokensPage } from './Theming';
 import { ChangelogPage } from './Changelog';
-import { MaestroPage } from './Maestro';
 
 export interface ExampleRef { id: string; title: string; description?: ReactNode; /** Render in an iframe of this height (shells, full pages). */ frame?: number }
 /** [prop, type, default, description] */
@@ -32,9 +31,6 @@ export const PAGES: DocPage[] = [
   { slug: 'changelog', title: 'Changelog', group: 'Overview', render: ChangelogPage,
     summary: 'What changed in each release, from CHANGELOG.md (also in the npm package). Every entry says whether the look changes and whether apps need to do anything.' },
 
-  { slug: 'maestro', title: 'Migrating Maestro', group: 'Overview', render: MaestroPage,
-    summary: 'Moving the Maestro studios from @maestro/ui’s own kit to @pipeville/ui: the theme, the rail shell, tile grids with selection and drag and drop, and what maps to what.' },
-
   // ---------- Foundations ----------
   { slug: 'colors', title: 'Colors & tokens', group: 'Foundations', render: ColorsPage,
     summary: 'Porcelain is a set of CSS custom properties with light and dark values. Components only use these tokens, so the theme switches without re-rendering.' },
@@ -57,7 +53,7 @@ export const PAGES: DocPage[] = [
   { slug: 'theme-inspector', title: 'Theme inspector', group: 'Foundations', render: InspectorPage, wide: true,
     summary: 'Change any token and watch the components follow, in light or dark. Copy the result as a defineTheme call.' },
   { slug: 'typography', title: 'Typography', group: 'Foundations', render: TypographyPage,
-    summary: 'Porcelain uses Inter for interface text (Dusk uses Manrope), IBM Plex Mono for codes, IDs and meta. A small, fixed type scale, with size and weight tokens and utility classes.' },
+    summary: 'Porcelain sets interface text in Inter and Dusk in Manrope; both use IBM Plex Mono for codes, IDs and meta. Fonts, weights and heading style are theme tokens, over a small, fixed type scale with size tokens and utility classes.' },
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,
     summary: 'Inline stroke icons drawn on a 24px grid with a 1.8px stroke and round caps. They follow currentColor.' },
   { slug: 'css-classes', title: 'CSS classes', group: 'Foundations', render: CssClassesPage,
@@ -305,6 +301,19 @@ export const PAGES: DocPage[] = [
       { name: 'reorder(ids, moved, over)', rows: [['returns', 'string[] | null', '—', 'The order after moving `moved` to where `over` is (what onReorder gets); null when nothing changes.']] },
       { name: 'Tokens', rows: [['--tile-placeholder-opacity, --tile-lift-bg, --tile-lift-shadow, --tile-stack-count-bg, --drop-border, --drop-bg, --drop-zone-border, --rail-item-drop-bg …', 'CSS', 'accent roles', 'data-drop ready / over / blocked on targets.']] },
     ] },
+  { slug: 'sortable-list', title: 'SortableList', group: 'Display', imports: ['SortableList', 'arrayMove'], from: '@pipeville/ui/dnd',
+    summary: 'A vertical list reordered by dragging rows by their grip: layers, steps, a queue. Rows stay put while one is held and a line shows where it will land. From the keyboard: Tab to a grip, Space to lift, the arrow keys to move, Space to drop, Escape to cancel. Part of `@pipeville/ui/dnd` (needs `@dnd-kit/core` and `@dnd-kit/sortable`). For a grid of tiles, use useTileDrag.',
+    examples: [{ id: 'tiles/SortableListExample', title: 'A cover’s layers', description: 'The row draws itself; `row.handle` is the grip, placed where the design wants it.' }],
+    props: [
+      { name: 'SortableList<T>', rows: [
+        ['items', 'readonly T[]', '—', 'Required.'], ['getId', '(item) => string', '—', 'Required.'],
+        ['onMove', '(from, to) => void', '—', 'Required. Called on drop; `to` is the index once moved (arrayMove(items, from, to)).'],
+        ['label', 'string', '—', 'Required. The list’s accessible name.'], ['itemLabel', '(item) => string', 'the id', 'Names the grip ("Move Title") and announcements.'],
+        ['disabled', 'boolean', 'false', 'Grips disabled.'], ['children', '(item, row) => ReactNode', '—', 'Required. row: { handle, dragging, index }.'],
+      ] },
+      { name: 'arrayMove(list, from, to)', rows: [['returns', 'T[]', '—', 'A new array with the item moved.']] },
+      { name: 'Tokens', rows: [['--sortable-gap, --sortable-row-pad, --sortable-row-bg, --sortable-row-hover-bg, --sortable-line-color, --sortable-line-width, --sortable-lift-bg, --sortable-lift-shadow, --sortable-handle-color …', 'CSS', 'sizes and roles', 'Parts: data-part handle, drag-overlay. Rows: data-state dragging, data-drop before / after.']] },
+    ] },
   { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'], from: '@pipeville/ui/board',
     summary: 'Columns of cards moved by drag and drop: a pipeline or a status board. The card lifts after a few pixels, so links and menus inside still work; keyboard users lift it with Space and move it with the arrows. A dropped card moves at once while onMove saves, and goes back if it fails. It is a separate entry point that needs `@dnd-kit/core` (an optional peer dependency): `npm install @dnd-kit/core`.',
     examples: [
@@ -549,31 +558,38 @@ export const PAGES: DocPage[] = [
       { name: 'PaletteItem', rows: [['href', 'string', '—', 'Required.'], ['label', 'string', '—', 'Required.'], ['sub', 'string', '—', 'Muted text after the label.'], ['kind', 'string', '—', 'Right-hand tag, e.g. "User".']] },
     ],
     notes: <>Open it from <code>SidebarShell</code>’s <code>onSearch</code> and a ⌘K / Ctrl K key handler. Render it only while open: it focuses the input on mount.</> },
-  { slug: 'menu', title: 'Menu', group: 'Overlays', imports: ['Menu', 'MenuItem', 'MenuLinkItem', 'MenuLabel', 'MenuSeparator', 'MenuThemeSwitch', 'UserMenu', 'SidebarUserMenu', 'AppSwitcher', 'ActionMenu', 'menuApps'],
+  { slug: 'menu', title: 'Menu', group: 'Overlays', imports: ['Menu', 'MenuItem', 'MenuRadioGroup', 'MenuRadioItem', 'MenuCheckboxItem', 'MenuLinkItem', 'MenuLabel', 'MenuSeparator', 'MenuThemeSwitch', 'UserMenu', 'SidebarUserMenu', 'AppSwitcher', 'ActionMenu', 'menuApps'],
     summary: 'Dropdown menus. UserMenu is the avatar menu for top bars, SidebarUserMenu the user block at the bottom of a sidebar that opens upwards, and Menu the base for any other trigger. They sit on Base UI Menu: arrow keys, Home/End and typing move between items, and Escape, an outside click or picking an item closes the menu and returns focus to the trigger. Popups flip when there is no room.',
     examples: [
       { id: 'overlay/Menu', title: 'UserMenu', description: 'Account links, sign out and a theme switch. Picking a theme keeps the menu open.' },
       { id: 'overlay/SidebarMenu', title: 'SidebarUserMenu', description: 'Fills the sidebar footer and opens above itself, as wide as the sidebar. Pass it as SidebarShell’s `footer`.' },
       { id: 'overlay/AppSwitcher', title: 'AppSwitcher', description: 'A full-width Apps button for the bottom of a sidebar. It opens a grid of your suite’s apps upwards (UIProvider `apps`), each on its own coloured tile, with `current` (your app’s id) highlighted. Entries marked `external` (tools outside the suite, e.g. Deploy) come last, marked ↗, and open in a new tab; entries marked `hidden` are left out. Pass it as SidebarShell’s `apps`; AppShell already does.' },
       { id: 'overlay/CustomMenu', title: 'Menu with your own trigger', description: 'The trigger must be a single element that takes a ref and spreads props (a <button>, Button or IconButton); the menu wires its ARIA and click handling. MenuLabel heads a group of items.' },
+      { id: 'overlay/MenuChoices', title: 'Choices, toggles and a status line', description: 'MenuRadioGroup picks one of several with a check on the current one (the checks have a fixed slot, so labels line up). MenuCheckboxItem flips a setting and keeps the menu open. A MenuItem with `closeOnClick={false}` keeps it open too, and the Menu’s `footer` reports what happened.' },
+      { id: 'overlay/PhotoMenu', title: 'A profile photo', description: 'UserMenu, RailUserMenu and SidebarUserMenu take `avatar`: an Avatar with `src` replaces the initials.' },
       { id: 'overlay/ActionMenuExample', title: 'ActionMenu', description: 'A ⋯ button with row actions, for the end of a table row. Clicks inside it don’t reach a clickable row.' },
     ],
     props: [
-      { name: 'UserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Heading of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", 'Start of the button’s accessible name; the initials follow ("Account menu: ML").'], children] },
+      { name: 'UserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Heading of the menu.'], ['email', 'ReactNode', '—', ''], ['avatar', 'ReactNode', '—', 'Replaces the initials: <Avatar initials src />. The button is then named "Account menu: <name>".'], ['label', 'string', "'Account menu'", 'Start of the button’s accessible name; the initials follow ("Account menu: ML").'], children] },
       { name: 'AppSwitcher', rows: [['current', 'string', '—', 'The id of your app.'], ['apps', 'PipevilleApp[]', 'UIProvider apps', ''], ['external', 'PipevilleApp[]', 'the external entries of apps', 'Last in the grid, open in a new tab. [] leaves them out.'], ['label', 'string', "'Apps'", 'The button’s text.']] },
-      { name: 'SidebarUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Muted line under the name, e.g. the email.'], ['down', 'boolean', 'false', 'Opens downwards: the account block at the top of a SettingsNav.'], ['label', 'string', "'Account menu'", ''], children] },
+      { name: 'SidebarUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Muted line under the name, e.g. the email.'], ['down', 'boolean', 'false', 'Opens downwards: the account block at the top of a SettingsNav.'], ['avatar', 'ReactNode', '—', 'Replaces the initials avatar.'], ['label', 'string', "'Account menu'", ''], children] },
       { name: 'Menu', rows: [
         ['trigger', '(open: boolean) => ReactElement', '—', 'Required. Render the button; it gets aria-haspopup, aria-expanded and a ref from the menu.'],
         ['header', 'ReactNode', '—', 'Top of the popover.'],
+        ['footer', 'ReactNode', '—', 'A status line under the items, styled like the header and read out when it changes: the result of an item that keeps the menu open.'],
         ['placement', "'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start'", "'bottom-end'", 'Below, right- or left-aligned, or full width; above and full width; or above, left-aligned and as wide as its content.'],
         ['label', 'string', '—', 'Accessible name of the menu.'],
         ['className', 'string', '—', ''], children,
       ] },
-      { name: 'MenuItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['onClick', '() => void', '—', ''], children] },
+      { name: 'MenuItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['onClick', '() => void', '—', ''], ['danger', 'boolean', 'false', 'Red: a destructive action.'], ['disabled', 'boolean', 'false', ''], ['closeOnClick', 'boolean', 'true', 'false keeps the menu open after the pick (button entries).'], children] },
+      { name: 'MenuRadioGroup<T>', rows: [['value', 'T', '—', 'Required. The current choice.'], ['onValueChange', '(value: T) => void', '—', 'Required.'], ['label', 'string', '—', 'Required. The group’s accessible name; add a MenuLabel above to show it.'], ['disabled', 'boolean', 'false', ''], children] },
+      { name: 'MenuRadioItem', rows: [['value', 'string', '—', 'Required.'], ['disabled', 'boolean', 'false', ''], ['closeOnClick', 'boolean', 'true', 'Picking closes the menu.'], children] },
+      { name: 'MenuCheckboxItem', rows: [['checked', 'boolean', '—', 'Required.'], ['onCheckedChange', '(checked) => void', '—', 'Required.'], ['disabled', 'boolean', 'false', ''], ['closeOnClick', 'boolean', 'false', 'Stays open, so several can be flipped.'], children] },
       { name: 'MenuLinkItem', rows: [['href', 'string', '—', 'Required. A plain <a> entry for menus you lay out yourself (AppSwitcher’s grid); takes title, target, rel, aria-current.'], ['className', 'string', '—', ''], children] },
       { name: 'Tokens', rows: [
         ['--menu-width, --menu-bg, --menu-border, --menu-radius, --menu-shadow, --menu-pad', 'CSS', '200px, surface roles, --r-lg, 6px', 'The popup.'],
         ['--menu-item-pad, --menu-item-radius, --menu-item-gap, --menu-item-size, --menu-item-color, --menu-item-hover-bg', 'CSS', '8px 10px, --r-sm, 10px, --text-sm, --text, --surface-3', 'Items; hover and keyboard highlight share --menu-item-hover-bg.'],
+        ['--menu-check-size, --menu-check-color, --menu-checked-weight', 'CSS', '16px, --accent, --weight-medium', 'The check slot of radio and checkbox items.'],
         ['--menu-danger-color, --menu-danger-hover-bg, --menu-sep-color', 'CSS', '--danger, --danger-soft, --divider', 'Destructive items and separators. Set any token on :root, a parent or [data-pv="menu"]; the popup carries data-placement and data-side.'],
       ] },
       { name: 'MenuThemeSwitch', rows: [['label', 'string', "'Theme'", 'Row label and group name.']] },
@@ -713,13 +729,13 @@ export const PAGES: DocPage[] = [
       { name: 'Kbd', rows: [['children', 'ReactNode', '—', 'One key.']] },
     ] },
   { slug: 'avatar', title: 'Avatar', group: 'Display', imports: ['Avatar', 'initials'],
-    summary: 'Round initials. `initials()` derives two letters from a name, or from the email when there is no name.',
+    summary: 'Round initials, or a photo with `src`. `initials()` derives two letters from a name, or from the email when there is no name.',
     examples: [
       { id: 'display/Avatars', title: 'Sizes and tones' },
       { id: 'display/Initials', title: 'initials()', description: 'Type a name or an email.' },
     ],
     props: [
-      { name: 'Avatar', rows: [['initials', 'string', '—', 'Required.'], ['size', "'sm' | 'lg'", '—', '24px / 48px (default 30px).'], ['dark', 'boolean', 'false', 'Inverted, for the signed-in user.']] },
+      { name: 'Avatar', rows: [['initials', 'string', '—', 'Required.'], ['src', 'string | null', '—', 'A profile photo instead of the initials.'], ['size', "'sm' | 'lg'", '—', '24px / 48px (default 30px).'], ['dark', 'boolean', 'false', 'Inverted, for the signed-in user.']] },
       { name: 'initials(name, email?)', rows: [['name', 'string | null | undefined', '—', ''], ['email', 'string', '—', 'Fallback: the part before @.']] },
     ] },
   { slug: 'brand', title: 'Brand', group: 'Display', imports: ['Brand', 'AppBrand', 'AppTile', 'shortAppName', 'appFullName'],
@@ -1161,7 +1177,7 @@ export const PAGES: DocPage[] = [
         ['barItems', 'number', '4', 'Phones: how many places fit in the bar before More. With nothing else for the sheet, one more fits instead of More.'],
         ['moreLabel', 'string', "'More'", 'The phone bar’s last button. It lights up when the current place is in the sheet, and shows a dot when one there has a count.'],
         ['label', 'string', "'Main'", 'Accessible name of the <nav>.'],
-        children,
+        ['children', 'ReactNode', '—', 'The page. Its blocks stack with --main-gap (20px) between them, like SidebarShell; override with --rail-main-gap.'],
       ] },
       { name: 'RailItem', rows: [
         ['href', 'string', '—', 'A link when set, otherwise a button (onClick).'],
@@ -1174,7 +1190,7 @@ export const PAGES: DocPage[] = [
         ['disabled', 'boolean', 'false', 'Shown but inert.'],
         ['…rest', 'root props', '—', 'ref, data-*, aria-*: spread useDropTarget’s result here to make the item a drop target.'],
       ] },
-      { name: 'RailUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Top of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", ''], ['children', 'ReactNode', '—', 'MenuItem, MenuSeparator, MenuThemeSwitch.']] },
+      { name: 'RailUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Top of the menu.'], ['email', 'ReactNode', '—', ''], ['avatar', 'ReactNode', '—', 'Replaces the initials: <Avatar initials src />. The button is then named "Account menu: <name>".'], ['label', 'string', "'Account menu'", ''], ['children', 'ReactNode', '—', 'MenuItem, MenuSeparator, MenuThemeSwitch.']] },
       { name: 'Tokens', rows: [['--rail-width, --rail-pad, --rail-gap, --rail-item-width, --rail-caption-size, --rail-bar-height, --rail-bar-caption-size, --rail-main-pad …', 'CSS', 'sizes', 'Set on :root or the shell.'], ['--rail-bg, --rail-border, --rail-item-fg, --rail-item-active-bg, --rail-item-active-fg, --rail-badge-bg, --rail-item-drop-bg …', 'CSS', 'surface roles', 'Colours. Parts: data-part brand, top, items, bottom, extras, footer on the shell; icon, badge, caption on an item.']] },
     ] },
   { slug: 'provider', title: 'UIProvider', group: 'App shells', imports: ['UIProvider', 'UILink', 'useUI', 'defaultErrorMessage'],
@@ -1243,10 +1259,13 @@ export const PAGES: DocPage[] = [
       { name: 'Bento', rows: [['columns', '2 | 3 | 4', '3', 'When there is room.'], ['className', 'string', '—', ''], children] },
       { name: 'BentoCell', rows: [['span', '1 | 2 | 3 | 4', '1', 'Columns wide.'], ['rows', '1 | 2 | 3', '1', 'Rows tall.'], ['className', 'string', '—', ''], children] },
     ] },
-  { slug: 'toolbar', title: 'Toolbar', group: 'Layout', imports: ['Toolbar'],
-    summary: 'The row of controls above a list: filters on the left, a SearchInput at the right end (on its own line on phones). Put a Spacer before anything else that belongs at the end.',
-    examples: [{ id: 'layout/ToolbarExample', title: 'Filter tabs and search' }],
-    props: [{ name: 'Toolbar', rows: [['gap', 'Gap', '12', 'Tighter for a toolbar with many controls.'], ['className', 'string', '—', ''], children] }] },
+  { slug: 'toolbar', title: 'Toolbar', group: 'Layout', imports: ['Toolbar', 'ToolbarSeparator'],
+    summary: 'The row of controls above a list: filters on the left, a SearchInput at the right end (on its own line on phones). Put a Spacer before anything else that belongs at the end. ToolbarSeparator is a thin upright line between groups of buttons.',
+    examples: [{ id: 'layout/ToolbarExample', title: 'Filter tabs and search' }, { id: 'layout/ToolbarSeparatorExample', title: 'Groups of buttons', description: 'ToolbarSeparator works in a Toolbar, a Row or a PageHeader’s actions.' }],
+    props: [
+      { name: 'Toolbar', rows: [['gap', 'Gap', '12', 'Tighter for a toolbar with many controls.'], ['className', 'string', '—', ''], children] },
+      { name: 'ToolbarSeparator', rows: [['className', 'string', '—', 'role="separator", aria-orientation="vertical". Tokens: --vsep-height (20px), --vsep-color (--border), --vsep-margin.']] },
+    ] },
 ];
 
 export const GROUP_ORDER = ['Overview', 'Foundations', 'Layout', 'Buttons', 'Forms', 'Feedback', 'Overlays', 'Display', 'Data & charts', 'Lists & tables', 'View headers', 'App shells'];

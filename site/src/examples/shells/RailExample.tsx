@@ -18,7 +18,7 @@ export default function Example() {
     // The DragArea holds both the grid and the rail, so tiles can be dropped on a rail item.
     <DragArea>
       <RailShell
-        brand={<AppLogo name="Canvas" />}
+        brand={<AppLogo name="Studio" />}
         nav={
           <>
             <RailItem href="#search" icon={<ISearch size={20} />}>Search</RailItem>
