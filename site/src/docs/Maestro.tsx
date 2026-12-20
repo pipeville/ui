@@ -114,7 +114,7 @@ const KIT: Map3[] = [
   ['Button, IconButton', 'Button, IconButton', 'variant `ghost` and `danger` exist; `icon="x"` becomes an icon child: `<Button><IX size={14} />Clear</Button>`.'],
   ['ActionButton', 'Button `busy` + useAction', 'useAction gives busy and error for an async click.'],
   ['Icon (by name)', 'Keep it', 'Every kit slot takes a ReactNode, so `<Icon name="wand" size={20} />` works in RailItem, Button and MenuItem. The kit’s own I* icons cover the common ones.'],
-  ['Input, TextInput, Field, FormField, Label, Row', 'Field, Input', '`Field` is label, control, hint and error in one; `control` takes any other input.'],
+  ['Input, TextInput, Field, FormField, Label', 'Field, Input', '`Field` is label, control, hint and error in one; `control` takes any other input.'],
   ['SelectInput, Select', 'Select', ''],
   ['TextArea, TextAreaInput', 'Textarea', ''],
   ['Checkbox, Toggle', 'Checkbox, Switch', ''],
@@ -133,6 +133,13 @@ const KIT: Map3[] = [
   ['Panel, PanelSection, Disclosure', 'Panel, Disclosure', ''],
   ['selectTile, SelectCircle', 'Tile (built in)', 'The ring, tint and check are the Tile’s own; colours are --tile-selected-* tokens.'],
   ['toast(), Toaster, useErrorToast', 'useToast', 'UIProvider hosts the toasts. `toast` is a hook result, not a global: call useToast() in the component.'],
+  ['Slider, SliderRow', 'Slider, SliderRow', 'Same props: value, onChange, min, max, step, pct, unit, and def for the reset. A hint shows on the dotted label.'],
+  ['Row (label | control)', 'ControlRow', 'Lines up with SliderRow.'],
+  ['ChoiceChips', 'ChoiceChips', 'Clicking the chosen chip still clears it (`clearable`, on by default). Add `label` for the group’s name.'],
+  ['Swatches', 'SwatchPicker', '`none` for the transparent swatch; the custom well is on by default (`custom`).'],
+  ['ColorPick', 'ColorWell', '`onPick` once the system picker closes, `onInput` while dragging in it, as before.'],
+  ['SidePanel (side / full, F and Esc)', 'SidePanel + SidePanelLayout', 'Same modes and keys. Put the grid in SidePanelLayout with the panel in `panel`: the page narrows by itself instead of each page adding margin.'],
+  ['FloatPanel', 'FloatingPanel', 'No backdrop, dragged by its title, Esc closes.'],
   ['useKeys', 'useHotkey', 'Plain keys are ignored while typing, as before.'],
   ['useDismiss', 'built into Menu, Popover, Dialog', ''],
 ];
@@ -153,8 +160,6 @@ const STAYS: Map3[] = [
   ['SessionGate, LiveUpdates, scope (Mine / Everyone), OwnerPicker, OwnerBadge', 'Maestro', 'Maestro’s own behaviour: rebuild their insides on kit components as you touch them.'],
   ['SendToHub, HubChip, RenderStatus', 'Maestro', 'Same.'],
   ['HomeMark, BrandLogo, Avatar (photo)', 'Maestro', 'Pass them into the kit’s slots (RailShell brand, Tile media).'],
-  ['Slider, SliderRow, ColorPick, Swatches, ChoiceChips', 'Maestro for now', 'The kit has none yet. They are candidates for the kit once a second app needs them.'],
-  ['SidePanel, FloatPanel', 'Maestro for now', 'Same.'],
   ['ago, bytes, num, useWide, useFillHeight', 'Maestro', 'Small helpers.'],
 ];
 
@@ -220,7 +225,7 @@ export function MaestroPage() {
         <Code code={PROVIDER} />
       </Section>
       <Section title="5. The shell">
-        <p className="sb-p">RailShell is the same frame as Maestro’s AppShell: a 76px rail with captioned icons and badges, extras and the account at the bottom, a bar along the bottom on phones. Keep Maestro’s <code>AppShell</code> props and draw it with the kit, so no studio changes:</p>
+        <p className="sb-p">RailShell is the same frame as Maestro’s AppShell: a 76px rail with captioned icons and badges, extras and the account at the bottom. On phones it becomes a bottom bar with the first four places and More, which opens a sheet with the account, the other places and the extras (Maestro’s bar squeezed all eight in). `barItems` sets how many fit. Keep Maestro’s <code>AppShell</code> props and draw it with the kit, so no studio changes:</p>
         <Code code={SHELL} />
         <p className="sb-p">See <Link href="/docs/rail-shell">RailShell</Link> for a live studio.</p>
       </Section>

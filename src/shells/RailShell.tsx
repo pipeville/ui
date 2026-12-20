@@ -1,7 +1,10 @@
-import type { ReactNode } from 'react';
+import { Children, Fragment, isValidElement, useState, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
 import { Tooltip } from '../components/Tooltip.js';
+import { IMore } from '../icons.js';
+import { Modal } from '../internal/Modal.js';
+import { useMediaQuery } from '../internal/media.js';
 import { cx, UILink } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
@@ -18,31 +21,90 @@ type RailShellOwn = {
   footer?: ReactNode;
   /** Accessible name of the <nav>. */
   label?: string;
+  /** On phones: how many nav items fit in the bottom bar. The rest, the top, extras and footer go in a More sheet. Default 4. */
+  barItems?: number;
+  /** The phone bar's last button. Default "More". */
+  moreLabel?: string;
   className?: string;
   children: ReactNode;
 };
+
+/** The nav's items, with fragments opened up, so the phone bar can split them. */
+function flatten(node: ReactNode): ReactNode[] {
+  return Children.toArray(node).flatMap((c) => (isValidElement(c) && c.type === Fragment ? flatten((c as ReactElement<{ children?: ReactNode }>).props.children) : [c]));
+}
+type ItemProps = { active?: boolean; badge?: number | null };
+const propsOf = (c: ReactNode): ItemProps => (isValidElement(c) ? (c.props as ItemProps) : {});
 
 /**
  * App shell with a narrow rail of icon buttons, each with a short caption under its icon: for apps with a
  * handful of top-level places (a studio, a tool) where a full sidebar would take too much room from the work.
  * On phones (under 768px) the rail becomes a bar along the bottom of the screen with the same items.
  */
-export function RailShell({ brand, nav, top, extras, footer, label = 'Main', className, children, ...rest }: RailShellOwn & RootProps<'div', RailShellOwn>) {
+export function RailShell({ brand, nav, top, extras, footer, label = 'Main', barItems = 4, moreLabel = 'More', className, children, ...rest }: RailShellOwn & RootProps<'div', RailShellOwn>) {
+  const phone = useMediaQuery('(max-width: 767px)');
   return (
     <div {...rest} className={cx('pv-rail-shell', className)} data-pv="rail-shell">
-      <nav aria-label={label} className="pv-rail">
-        {brand && <div className="pv-rail-brand" data-part="brand">{brand}</div>}
-        {top && <div className="pv-rail-top" data-part="top">{top}</div>}
-        <div className="pv-rail-items" data-part="items">{nav}</div>
-        {(extras || footer) && (
-          <div className="pv-rail-bottom" data-part="bottom">
-            {extras && <div className="pv-rail-extras" data-part="extras">{extras}</div>}
-            {footer && <div className="pv-rail-foot" data-part="footer">{footer}</div>}
-          </div>
-        )}
-      </nav>
+      {phone ? (
+        <PhoneBar nav={nav} top={top} extras={extras} footer={footer} label={label} barItems={barItems} moreLabel={moreLabel} />
+      ) : (
+        <nav aria-label={label} className="pv-rail">
+          {brand && <div className="pv-rail-brand" data-part="brand">{brand}</div>}
+          {top && <div className="pv-rail-top" data-part="top">{top}</div>}
+          <div className="pv-rail-items" data-part="items">{nav}</div>
+          {(extras || footer) && (
+            <div className="pv-rail-bottom" data-part="bottom">
+              {extras && <div className="pv-rail-extras" data-part="extras">{extras}</div>}
+              {footer && <div className="pv-rail-foot" data-part="footer">{footer}</div>}
+            </div>
+          )}
+        </nav>
+      )}
       <main className="pv-rail-main" id="main">{children}</main>
     </div>
+  );
+}
+
+/**
+ * Phones: the first `barItems` places in a bar along the bottom, and More for everything else. More lights up when
+ * the current place is in it, and shows a dot when one of its places has a count.
+ */
+function PhoneBar({ nav, top, extras, footer, label, barItems, moreLabel }: Pick<RailShellOwn, 'nav' | 'top' | 'extras' | 'footer'> & { label: string; barItems: number; moreLabel: string }) {
+  const [open, setOpen] = useState(false);
+  const items = flatten(nav);
+  // Everything fits: no More (unless there is something else to show in it).
+  const hasMoreStuff = !!(top || extras || footer);
+  const cut = items.length <= barItems + (hasMoreStuff ? 0 : 1) ? items.length : barItems;
+  const shown = items.slice(0, cut);
+  const rest = items.slice(cut);
+  const moreActive = rest.some((c) => propsOf(c).active);
+  const moreBadge = rest.some((c) => (propsOf(c).badge ?? 0) > 0);
+  const needMore = rest.length > 0 || hasMoreStuff;
+  // A pick in the sheet (a place, a link) closes it.
+  const closeOnPick = (e: MouseEvent) => { if ((e.target as HTMLElement).closest('a,[data-part="items"] button')) setOpen(false); };
+  return (
+    <nav aria-label={label} className="pv-rail pv-rail-bar" data-part="bar">
+      <div className="pv-rail-items" data-part="items">
+        {shown}
+        {needMore && (
+          <button type="button" className={cx('pv-rail-item', moreActive && 'pv-rail-item-current')} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
+            <span className="pv-rail-icon" data-part="icon"><IMore size={20} />{moreBadge && <span className="pv-rail-dot" data-part="badge" aria-hidden="true" />}</span>
+            <span className="pv-rail-caption" data-part="caption">{moreLabel}</span>
+          </button>
+        )}
+      </div>
+      {open && (
+        <Modal part="rail-sheet" label={moreLabel} className="pv-rail-sheet" onClose={() => setOpen(false)}>
+          {/* eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions -- only notices clicks on the links inside */}
+          <div className="pv-rail-sheet-body" onClick={closeOnPick}>
+            {footer && <div className="pv-rail-sheet-foot" data-part="footer">{footer}</div>}
+            {top && <div className="pv-rail-sheet-top" data-part="top">{top}</div>}
+            {rest.length > 0 && <div className="pv-rail-sheet-items" data-part="items">{rest}</div>}
+            {extras && <div className="pv-rail-sheet-extras" data-part="extras">{extras}</div>}
+          </div>
+        </Modal>
+      )}
+    </nav>
   );
 }
 
@@ -79,7 +141,7 @@ export function RailItem({ href, icon, children, active, badge, badgeLabel, icon
         {icon}
         {n > 0 && <span className="pv-rail-badge" data-part="badge" aria-hidden="true">{n > 999 ? '999+' : n}</span>}
       </span>
-      <span className={iconOnly ? 'pv-sr-only' : 'pv-rail-caption'} data-part="caption">{children}</span>
+      <span className={cx('pv-rail-caption', iconOnly && 'pv-rail-caption-hidden')} data-part="caption">{children}</span>
       {n > 0 && <span className="pv-sr-only">, {badgeLabel ? badgeLabel(n) : n}</span>}
     </>
   );
@@ -117,6 +179,8 @@ export function RailUserMenu({ initials, name, email, label = 'Account menu', cl
         // The visible initials stay part of the button's name (speech input users say what they see).
         <button type="button" className="pv-avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`${label}: ${initials}`}>
           <Avatar initials={initials} dark />
+          {/* Only in the phone's More sheet, where there is room: who is signed in. */}
+          {(name || email) && <span className="pv-rail-user-who" data-part="who"><b>{name}</b>{email && <span>{email}</span>}</span>}
         </button>
       )}
     >

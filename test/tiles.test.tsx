@@ -29,7 +29,7 @@ describe('RailShell and RailItem', () => {
     // A zero count shows no badge.
     expect(screen.getByRole('link', { name: 'Trash' }).querySelector('.pv-rail-badge')).toBeNull();
     // Icon-only: the caption is for screen readers only.
-    expect(screen.getByRole('link', { name: 'Settings' }).querySelector('.pv-rail-caption')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Settings' }).querySelector('.pv-rail-caption-hidden')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Account menu: ML' })).toBeTruthy();
     expect(screen.getByRole('main').textContent).toBe('Page');
   });

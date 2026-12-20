@@ -323,6 +323,26 @@ export const PAGES: DocPage[] = [
       { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .pv-board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
     ] },
 
+  { slug: 'sliders', title: 'Slider & SliderRow', group: 'Forms', imports: ['Slider', 'SliderRow', 'ControlRow', 'ChoiceChips', 'SwatchPicker', 'ColorWell'],
+    summary: 'Dense controls for an editor’s settings panel. Slider is a range with a number box beside it (drag for a feel, type for an exact value). SliderRow labels it and offers a reset once the value leaves its default; ControlRow lines any other control up with it. ChoiceChips picks one of a few, and SwatchPicker a colour from swatches or the system picker (ColorWell).',
+    examples: [
+      { id: 'controls/AdjustExample', title: 'A cover’s settings', description: 'Move Scale or Rotate away from the default: the label brightens and a reset appears. A dotted label has a hint on hover. Click the chosen Fit again to clear it.' },
+    ],
+    notes: 'The number box keeps the same width whatever the unit, so the tracks line up row under row. A typed value is clamped to min–max. ColorWell reports the final colour once the system picker closes (onPick), and every step meanwhile with onInput, for a live preview.',
+    props: [
+      { name: 'Slider', rows: [
+        ['value / onChange', 'number', '—', 'Required.'], ['min / max', 'number', '—', 'Required.'],
+        ['step', 'number', '0.01', '1 for whole numbers.'], ['pct', 'boolean', 'false', 'Shows a 0–1 value as a percentage.'],
+        ['unit', 'string', '—', 'Inside the number box: °, px.'], ['label', 'string', '—', 'Accessible name, when nothing labels it.'],
+        ['id / describedBy', 'string', '—', 'For a <label htmlFor> and a hint.'], ['disabled', 'boolean', 'false', ''],
+      ] },
+      { name: 'SliderRow', rows: [['label', 'string', '—', 'Required.'], ['hint', 'ReactNode', '—', 'On hovering the dotted label; read out with the slider.'], ['def', 'number', '—', 'The default: a reset button appears when the value differs.'], ['…', 'Slider props', '—', '']] },
+      { name: 'ControlRow', rows: [['label', 'ReactNode', '—', 'Required.'], ['hint', 'ReactNode', '—', ''], children] },
+      { name: 'ChoiceChips<T>', rows: [['value / onChange', "T | ''", '—', 'Required. \'\' is none.'], ['options', '{ value, label }[]', '—', 'Required.'], ['clearable', 'boolean', 'true', 'Clicking the chosen chip clears it.'], ['label', 'string', '—', 'Required. The group’s name.']] },
+      { name: 'SwatchPicker', rows: [['value / onChange', 'string', '—', 'Required.'], ['options', '{ value, color, label }[]', '—', 'Required. color is shown, value stored.'], ['none', '{ value, label }', '—', 'A transparent swatch.'], ['custom', 'boolean', 'true', 'A ColorWell for any other colour.'], ['label', 'string', '—', 'Required.']] },
+      { name: 'ColorWell', rows: [['value', 'string', '—', 'Required. #rrggbb; empty shows a rainbow.'], ['onPick', '(hex) => void', '—', 'Required. Once the picker closes.'], ['onInput', '(hex) => void', '—', 'Every step, for a preview.'], ['label', 'string', '—', 'Required.'], ['pressed', 'boolean', 'false', 'The chosen look.']] },
+      { name: 'Tokens', rows: [['--slider-track, --slider-fill, --slider-thumb, --slider-box-width, --control-row-label-width, --control-row-modified-color, --choice-on-bg, --choice-on-border, --swatch-size, --swatch-on-ring …', 'CSS', 'sizes and roles', 'Parts: data-part range, number on Slider; label, reset on SliderRow. data-state modified.']] },
+    ] },
   { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
     summary: 'A row of pill buttons with one selected. As tabs (Base UI Tabs) it filters a view; as a radio group (Base UI RadioGroup) it picks a form value. Arrow keys and Home/End move between options.',
     examples: [
@@ -453,6 +473,24 @@ export const PAGES: DocPage[] = [
     ] },
 
   // ---------- Overlays ----------
+  { slug: 'side-panel', title: 'SidePanel & FloatingPanel', group: 'Overlays', imports: ['SidePanel', 'SidePanelLayout', 'FloatingPanel'],
+    summary: 'SidePanel opens beside a grid to show one thing: a picture and its details, its settings. It sits along the right edge, or over the whole screen (F switches, Escape closes), and is always full screen under 1024px. SidePanelLayout narrows the page while it is open, so nothing hides under it. FloatingPanel is a small window with no backdrop, to adjust something while watching the page behind it.',
+    examples: [
+      { id: 'controls/SidePanelExample', title: 'Details beside a grid', description: 'Click a tile to open it. Open the example in its own tab to try full screen.', frame: 520 },
+      { id: 'controls/FloatingPanelExample', title: 'A floating window', description: 'Drag it by its title bar; the page behind stays usable.' },
+    ],
+    notes: 'SidePanel is not modal: the grid stays usable, so a click on another tile swaps what it shows. Turn `keys` off while a dialog over it owns Escape.',
+    props: [
+      { name: 'SidePanel', rows: [
+        ['title', 'ReactNode', '—', 'Required.'], ['onClose', '() => void', '—', 'Required. Close button and Escape.'],
+        ['mode', "'side' | 'full'", "'side'", ''], ['onModeChange', '(mode) => void', '—', 'Shows the switch and turns on F.'],
+        ['actions', 'ReactNode', '—', 'In the header, before the switch: a pager, a menu.'], ['footer', 'ReactNode', '—', 'A bar of buttons along the bottom.'],
+        ['keys', 'boolean', 'true', 'Escape and F (not while typing).'], children,
+      ] },
+      { name: 'SidePanelLayout', rows: [['panel', 'ReactNode', '—', 'The open SidePanel, or nothing.'], children] },
+      { name: 'FloatingPanel', rows: [['title', 'ReactNode', '—', 'Required.'], ['onClose', '() => void', '—', 'Required.'], ['width', 'number', '368', 'Pixels.'], children] },
+      { name: 'Tokens', rows: [['--side-panel-width, --side-panel-bg, --side-panel-border, --side-panel-shadow, --side-panel-pad, --side-panel-z, --floating-panel-bg, --floating-panel-max-height …', 'CSS', 'sizes and roles', 'Parts: data-part head, title, body, footer. data-mode side, full.']] },
+    ] },
   { slug: 'dialog', title: 'Dialog', group: 'Overlays', imports: ['Dialog'],
     summary: 'A modal dialog on Base UI. It traps focus, makes the page behind it inert, closes on Escape and backdrop click, locks page scroll and gives focus back to where it was on close. Date pickers and other panels opened inside it stay inside its focus trap.',
     examples: [
@@ -1109,17 +1147,19 @@ export const PAGES: DocPage[] = [
       { name: 'SidebarUser', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Mono line under the name.'], ['actions', 'ReactNode', '—', 'Static footer block; prefer SidebarUserMenu.']] },
     ] },
   { slug: 'rail-shell', title: 'RailShell', group: 'App shells', imports: ['RailShell', 'RailItem', 'RailUserMenu'],
-    summary: 'A narrow rail of icons with one-word captions and a content column: for studios and tools with a handful of top-level places, where a full sidebar would take room from the work. Under 768px the rail becomes a bar along the bottom of the screen. Open the example in its own tab and narrow the window to see it.',
+    summary: 'A narrow rail of icons with one-word captions and a content column: for studios and tools with a handful of top-level places, where a full sidebar would take room from the work. Under 768px the rail becomes a bar along the bottom of the screen with the first few places and a More button; More opens a sheet with the rest, the account and the extras. Open the example in its own tab and narrow the window to see it.',
     examples: [
       { id: 'shells/RailExample', title: 'A studio', description: 'Counts on Queue and Trash, an icon-only Settings in the extras, the account menu at the bottom. The grid’s tiles can be selected, reordered and dragged onto Trash: the rail item is a drop target (useDropTarget from @pipeville/ui/dnd) and lights up while sets are held.', frame: 640 },
     ],
     props: [
       { name: 'RailShell', rows: [
-        ['brand', 'ReactNode', '—', 'The app’s mark at the top (about 40px square); first in the phone bar.'],
+        ['brand', 'ReactNode', '—', 'The app’s mark at the top (about 40px square). Not on phones.'],
         ['nav', 'ReactNode', '—', 'Required. RailItem elements.'],
-        ['top', 'ReactNode', '—', 'Under the brand, above the nav: a workspace picker. Hidden on phones.'],
-        ['extras', 'ReactNode', '—', 'Above the footer: icon-only RailItems, a status dot. Hidden on phones.'],
-        ['footer', 'ReactNode', '—', 'The very bottom: RailUserMenu. Stays at the end of the phone bar.'],
+        ['top', 'ReactNode', '—', 'Under the brand, above the nav: a workspace picker. In the More sheet on phones.'],
+        ['extras', 'ReactNode', '—', 'Above the footer: icon-only RailItems, a status dot. In the More sheet on phones, with captions.'],
+        ['footer', 'ReactNode', '—', 'The very bottom: RailUserMenu. At the top of the More sheet on phones.'],
+        ['barItems', 'number', '4', 'Phones: how many places fit in the bar before More. With nothing else for the sheet, one more fits instead of More.'],
+        ['moreLabel', 'string', "'More'", 'The phone bar’s last button. It lights up when the current place is in the sheet, and shows a dot when one there has a count.'],
         ['label', 'string', "'Main'", 'Accessible name of the <nav>.'],
         children,
       ] },
@@ -1135,7 +1175,7 @@ export const PAGES: DocPage[] = [
         ['…rest', 'root props', '—', 'ref, data-*, aria-*: spread useDropTarget’s result here to make the item a drop target.'],
       ] },
       { name: 'RailUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Top of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", ''], ['children', 'ReactNode', '—', 'MenuItem, MenuSeparator, MenuThemeSwitch.']] },
-      { name: 'Tokens', rows: [['--rail-width, --rail-pad, --rail-gap, --rail-item-width, --rail-caption-size, --rail-bar-height, --rail-main-pad …', 'CSS', 'sizes', 'Set on :root or the shell.'], ['--rail-bg, --rail-border, --rail-item-fg, --rail-item-active-bg, --rail-item-active-fg, --rail-badge-bg, --rail-item-drop-bg …', 'CSS', 'surface roles', 'Colours. Parts: data-part brand, top, items, bottom, extras, footer on the shell; icon, badge, caption on an item.']] },
+      { name: 'Tokens', rows: [['--rail-width, --rail-pad, --rail-gap, --rail-item-width, --rail-caption-size, --rail-bar-height, --rail-bar-caption-size, --rail-main-pad …', 'CSS', 'sizes', 'Set on :root or the shell.'], ['--rail-bg, --rail-border, --rail-item-fg, --rail-item-active-bg, --rail-item-active-fg, --rail-badge-bg, --rail-item-drop-bg …', 'CSS', 'surface roles', 'Colours. Parts: data-part brand, top, items, bottom, extras, footer on the shell; icon, badge, caption on an item.']] },
     ] },
   { slug: 'provider', title: 'UIProvider', group: 'App shells', imports: ['UIProvider', 'UILink', 'useUI', 'defaultErrorMessage'],
     summary: 'The root provider. It hands the kit your router’s link component and your error formatter, and hosts toasts.',

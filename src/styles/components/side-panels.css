@@ -1,0 +1,118 @@
+@layer pipeville {
+  /* ---------- SidePanel (beside the page or full screen), SidePanelLayout, FloatingPanel ---------- */
+  :where(:root) {
+    --side-panel-width: min(46vw, 720px);
+    --side-panel-head-height: 52px;
+    --side-panel-pad: 16px;
+    --side-panel-z: 40;
+    --floating-panel-z: 45;
+    --floating-panel-max-height: 76vh;
+  }
+  .pv-side-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: var(--side-panel-z);
+    display: flex;
+    flex-direction: column;
+    width: var(--side-panel-width);
+    border-left: 1px solid var(--side-panel-border, var(--border));
+    background: var(--side-panel-bg, var(--surface));
+    color: var(--text);
+    box-shadow: var(--side-panel-shadow, var(--shadow-pop));
+  }
+  .pv-side-panel[data-mode='full'] {
+    inset: 0;
+    width: auto;
+    border-left: 0;
+  }
+  .pv-side-panel-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--side-panel-head-height);
+    padding: 0 10px 0 var(--side-panel-pad);
+    border-bottom: 1px solid var(--divider);
+  }
+  .pv-side-panel-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-side-panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--side-panel-pad);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .pv-side-panel-foot {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px var(--side-panel-pad);
+    border-top: 1px solid var(--divider);
+  }
+  @media (min-width: 1024px) {
+    .pv-side-panel-layout[data-panel='side'] {
+      margin-right: var(--side-panel-width);
+    }
+  }
+  @media (max-width: 1023px) {
+    .pv-side-panel {
+      inset: 0;
+      width: auto;
+      border-left: 0;
+    }
+    .pv-side-panel-mode {
+      display: none;
+    }
+  }
+
+  .pv-floating-panel {
+    position: fixed;
+    z-index: var(--floating-panel-z);
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100vw - 16px);
+    max-height: var(--floating-panel-max-height);
+    border: 1px solid var(--floating-panel-border, var(--border-strong));
+    border-radius: var(--r-xl);
+    background: var(--floating-panel-bg, var(--surface));
+    color: var(--text);
+    box-shadow: var(--shadow-pop);
+  }
+  .pv-floating-panel-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 6px 6px 14px;
+    border-bottom: 1px solid var(--divider);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .pv-floating-panel-head:active {
+    cursor: grabbing;
+  }
+  .pv-floating-panel-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-floating-panel-body {
+    min-height: 0;
+    padding: 12px 14px;
+    overflow: auto;
+  }
+}

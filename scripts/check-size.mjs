@@ -27,12 +27,14 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // From 0.15.0 the CSS is measured without comments and formatting whitespace (19.6 kB), as bundlers ship it.
 // Raised for Maestro support (Dec 20): RailShell, tiles, grid selection (+9 kB JS gzipped, +2 kB CSS) and the
 // @pipeville/ui/dnd entry, which gets its own budget like charts (only apps that import it load it). Package
-// 840 / 210 kB: those files plus their type declarations and the larger token reference.
+// 840 / 210 kB: those files plus their type declarations and the larger token reference. Then Maestro's editor
+// controls (Slider, SliderRow, ChoiceChips, SwatchPicker, SidePanel, FloatingPanel) and the phone More sheet:
+// +3 kB JS gzipped, package 880 / 220 kB.
 const BUDGET = {
-  'package (unpacked)': 840_000,
-  'package (tarball)': 210_000,
+  'package (unpacked)': 880_000,
+  'package (tarball)': 220_000,
   'styles.css (gzip, all files)': 24_000,
-  'JS (gzip, all but charts)': 82_000,
+  'JS (gzip, all but charts)': 87_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
 };
