@@ -59,7 +59,7 @@ export { Tooltip } from './components/Tooltip.js';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette.js';
 
 // View headers
-export { Breadcrumbs, PageHeader, PageTitle, CardHeader, SectionHeader, type Crumb } from './components/headers.js';
+export { Breadcrumbs, PageHeader, PageBar, PageTitle, CardHeader, SectionHeader, type Crumb } from './components/headers.js';
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell.js';
@@ -74,9 +74,9 @@ export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, u
 
 // Data bits moved in from the apps (v0.7)
 export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type MeterTone, type BarListItem, type StackedBarPart } from './components/bars.js';
-export { TileGrid, Tile, TileMosaic, TileSizeSwitch, useTileSize, type TileSize, type TileAspect, type TileGridDrag, type TileDragRender } from './components/Tile.js';
+export { TileGrid, Tile, TileGroup, TileGridSpacer, useTileColumns, TileMosaic, TileSizeSwitch, useTileSize, type TileSize, type TileAspect, type TileGridDrag, type TileDragRender } from './components/Tile.js';
 export { Slider, SliderRow, ControlRow, ChoiceChips, ColorWell, SwatchPicker, type ChoiceOption, type SwatchOption } from './components/controls.js';
-export { SidePanel, SidePanelLayout, FloatingPanel, type SidePanelMode } from './components/panels.js';
+export { SidePanel, SidePanelLayout, FloatingPanel, PanelSection, type SidePanelMode } from './components/panels.js';
 export { useGridSelection, SelectionBar, type GridSelection, type GridSelectionOptions } from './components/selection.js';
 export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';
 export { JsonView, humanKey } from './components/JsonView.js';

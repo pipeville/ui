@@ -115,4 +115,82 @@
     padding: 12px 14px;
     overflow: auto;
   }
+
+  /* ---------- PanelSection: a collapsible group of settings ---------- */
+  :where(:root) {
+    --panel-section-pad: 10px 0;
+    --panel-section-gap: 10px;
+  }
+  .pv-panel-section {
+    display: flex;
+    flex-direction: column;
+    padding: var(--panel-section-pad);
+    border-bottom: 1px solid var(--panel-section-border, var(--divider));
+  }
+  .pv-panel-section:last-child {
+    border-bottom: 0;
+  }
+  .pv-panel-section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+  }
+  .pv-panel-section-toggle {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pv-panel-section-chev {
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.15s;
+  }
+  .pv-panel-section[data-state='closed'] .pv-panel-section-chev {
+    transform: rotate(-90deg);
+  }
+  .pv-panel-section-title {
+    flex: none;
+    font-size: var(--panel-section-title-size, var(--text-sm));
+    font-weight: var(--weight-medium);
+  }
+  .pv-panel-section-summary {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-panel-section-aside {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .pv-panel-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-section-gap);
+    padding: 8px 0 4px 22px;
+  }
+  .pv-panel-section-body[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-panel-section-chev {
+      transition: none;
+    }
+  }
 }

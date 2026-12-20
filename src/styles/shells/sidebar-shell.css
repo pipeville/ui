@@ -163,6 +163,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--main-gap);
+    --page-bar-bleed-top: 32px;
+    --page-bar-bleed-x: 40px;
+    --page-bar-gap: var(--main-gap);
   }
   .pv-page-head {
     display: flex;
@@ -350,6 +353,8 @@
     }
     .pv-main {
       padding: var(--main-pad-mobile);
+      --page-bar-bleed-top: 20px;
+      --page-bar-bleed-x: 16px;
     }
     .pv-toolbar .pv-search {
       margin-left: 0;

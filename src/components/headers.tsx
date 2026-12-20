@@ -40,6 +40,35 @@ export function PageHeader({ title, description, actions, crumbs, className, ...
   );
 }
 
+type PageBarOwn = { title: ReactNode; crumbs?: Crumb[]; meta?: ReactNode; actions?: ReactNode };
+/**
+ * A slim bar that stays at the top of a workspace page while it scrolls: breadcrumbs, the title, a meta line
+ * (a count, "Saved") and actions on the right, over a blurred backdrop. Put it first in the shell's main area:
+ * it reaches the page's edges (the shells set how far through --page-bar-bleed-x and --page-bar-bleed-top) and
+ * leaves 16px (--page-bar-space) above the content.
+ */
+export function PageBar({ title, crumbs, meta, actions, className, ...rest }: PageBarOwn & RootProps<'header', PageBarOwn>) {
+  return (
+    <header {...rest} className={cx('pv-page-bar', className)} data-pv="page-bar">
+      <div className="pv-page-bar-lead" data-part="lead">
+        {crumbs && crumbs.length > 0 && (
+          <nav className="pv-page-bar-crumbs" aria-label="Breadcrumb">
+            {crumbs.map((c, i) => (
+              <Fragment key={i}>
+                {c.href ? <UILink href={c.href}>{c.label}</UILink> : <span>{c.label}</span>}
+                <span aria-hidden="true">/</span>
+              </Fragment>
+            ))}
+          </nav>
+        )}
+        <h1 className="pv-page-bar-title" data-part="title">{title}</h1>
+        {meta != null && <span className="pv-page-bar-meta" data-part="meta">{meta}</span>}
+      </div>
+      {actions && <div className="pv-page-bar-actions" data-part="actions">{actions}</div>}
+    </header>
+  );
+}
+
 type PageTitleOwn = { title: ReactNode; subtitle?: ReactNode };
 /** Large title for a single-column page (top bar shell). */
 export function PageTitle({ title, subtitle, className, ...rest }: PageTitleOwn & RootProps<'div', PageTitleOwn>) {

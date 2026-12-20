@@ -53,6 +53,7 @@ export type BaseTokenName =
   | '--danger-focus'
   | '--ok'
   | '--ok-dot'
+  | '--ok-strong'
   | '--ok-soft'
   | '--ok-border'
   | '--warn'
@@ -119,6 +120,12 @@ export type ComponentTokenName =
   | '--btn-danger-fg'
   | '--btn-danger-hover-opacity'
   | '--icon-btn-size'
+  | '--control-height-lg'
+  | '--control-height-xl'
+  | '--control-pad-lg'
+  | '--control-pad-xl'
+  | '--btn-success-fg'
+  | '--btn-success-hover-opacity'
   | '--chip-pad'
   | '--pill-pad'
   | '--avatar-size'
@@ -219,6 +226,10 @@ export type ComponentTokenName =
   | '--tile-body-pad'
   | '--tile-check-inset'
   | '--tile-intrinsic-height'
+  | '--tile-menu-bg'
+  | '--tile-menu-fg'
+  | '--tile-menu-hover-bg'
+  | '--tile-group-gap'
   | '--selection-bar-bottom'
   | '--slider-gap'
   | '--slider-track-height'
@@ -237,6 +248,8 @@ export type ComponentTokenName =
   | '--side-panel-z'
   | '--floating-panel-z'
   | '--floating-panel-max-height'
+  | '--panel-section-pad'
+  | '--panel-section-gap'
   | '--sortable-gap'
   | '--sortable-row-pad'
   | '--sortable-row-gap'
@@ -299,6 +312,9 @@ export type ComponentTokenName =
   | '--menu-pad'
   | '--menu-item-pad'
   | '--menu-item-gap'
+  | '--page-bar-height'
+  | '--page-bar-space'
+  | '--page-bar-z'
   | '--brand-mark-bg'
   | '--brand-mark-fg'
   | '--label-font'
@@ -345,6 +361,7 @@ export type ComponentTokenName =
   | '--btn-secondary-hover-bg'
   | '--btn-secondary-hover-border'
   | '--btn-danger-bg'
+  | '--btn-success-bg'
   | '--btn-destructive-fg'
   | '--btn-destructive-border'
   | '--btn-destructive-hover-bg'
@@ -353,6 +370,9 @@ export type ComponentTokenName =
   | '--btn-ghost-hover-fg'
   | '--btn-link-fg'
   | '--btn-link-hover-fg'
+  | '--control-size-lg'
+  | '--control-size-xl'
+  | '--btn-xl-radius'
   | '--icon-btn-radius'
   | '--icon-btn-fg'
   | '--icon-btn-hover-bg'
@@ -517,6 +537,7 @@ export type ComponentTokenName =
   | '--json-raw-bg'
   | '--tree-child-bg'
   | '--table-row-hover-bg'
+  | '--popover-z'
   | '--popover-radius'
   | '--popover-shadow'
   | '--popover-item-radius'
@@ -564,6 +585,7 @@ export type ComponentTokenName =
   | '--board-card-lift-shadow'
   | '--board-card-lift-rotate'
   | '--board-col-width-narrow'
+  | '--tile-group-title-size'
   | '--tile-radius'
   | '--tile-bg'
   | '--tile-fg'
@@ -619,6 +641,8 @@ export type ComponentTokenName =
   | '--side-panel-shadow'
   | '--floating-panel-border'
   | '--floating-panel-bg'
+  | '--panel-section-border'
+  | '--panel-section-title-size'
   | '--sortable-row-radius'
   | '--sortable-row-bg'
   | '--sortable-row-hover-bg'
@@ -673,6 +697,7 @@ export type ComponentTokenName =
   | '--topbar-bg'
   | '--topbar-border'
   | '--page-title-font'
+  | '--menu-z'
   | '--menu-bg'
   | '--menu-border'
   | '--menu-radius'
@@ -726,6 +751,14 @@ export type ComponentTokenName =
   | '--rail-bar-bg'
   | '--rail-sheet-radius'
   | '--rail-sheet-enter'
+  | '--page-bar-top'
+  | '--page-bar-bleed-top'
+  | '--page-bar-bleed-x'
+  | '--page-bar-gap'
+  | '--page-bar-border'
+  | '--page-bar-bg'
+  | '--page-bar-blur'
+  | '--page-bar-title-size'
   | '--menu-check-size'
   | '--menu-check-color'
   | '--menu-checked-weight';
@@ -735,20 +768,20 @@ export type TokenName = BaseTokenName | ComponentTokenName;
 
 /** Component tokens by component: the part of each name after the component's prefix (defineTheme `components`). */
 export interface ComponentTokenGroups {
-  control: 'height' | 'height-md' | 'height-sm' | 'height-xs' | 'pad-sm' | 'pad-xs' | 'row-label-width' | 'row-gap' | 'row-pad-y' | 'radius' | 'size-sm' | 'row-label-color' | 'row-modified-color';
+  control: 'height' | 'height-md' | 'height-sm' | 'height-xs' | 'pad-sm' | 'pad-xs' | 'height-lg' | 'height-xl' | 'pad-lg' | 'pad-xl' | 'row-label-width' | 'row-gap' | 'row-pad-y' | 'radius' | 'size-sm' | 'size-lg' | 'size-xl' | 'row-label-color' | 'row-modified-color';
   label: 'gap' | 'font' | 'transform' | 'tracking' | 'size' | 'weight' | 'color';
   field: 'error-size' | 'error-color';
   input: 'pad-x' | 'ring-width' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'placeholder' | 'focus-border' | 'focus-ring' | 'invalid-border' | 'invalid-ring' | 'disabled-bg' | 'disabled-fg';
   textarea: 'min-height' | 'pad-y';
   check: 'size' | 'accent';
-  btn: 'pad-x' | 'gap' | 'disabled-opacity' | 'primary-hover-opacity' | 'secondary-pad-x' | 'danger-pad-x' | 'danger-fg' | 'danger-hover-opacity' | 'height' | 'radius' | 'size' | 'weight' | 'font' | 'transform' | 'tracking' | 'shadow' | 'border-width' | 'primary-border' | 'primary-bg' | 'primary-fg' | 'secondary-border' | 'secondary-bg' | 'secondary-fg' | 'secondary-hover-bg' | 'secondary-hover-border' | 'danger-bg' | 'destructive-fg' | 'destructive-border' | 'destructive-hover-bg' | 'ghost-fg' | 'ghost-size' | 'ghost-hover-fg' | 'link-fg' | 'link-hover-fg';
+  btn: 'pad-x' | 'gap' | 'disabled-opacity' | 'primary-hover-opacity' | 'secondary-pad-x' | 'danger-pad-x' | 'danger-fg' | 'danger-hover-opacity' | 'success-fg' | 'success-hover-opacity' | 'height' | 'radius' | 'size' | 'weight' | 'font' | 'transform' | 'tracking' | 'shadow' | 'border-width' | 'primary-border' | 'primary-bg' | 'primary-fg' | 'secondary-border' | 'secondary-bg' | 'secondary-fg' | 'secondary-hover-bg' | 'secondary-hover-border' | 'danger-bg' | 'success-bg' | 'destructive-fg' | 'destructive-border' | 'destructive-hover-bg' | 'ghost-fg' | 'ghost-size' | 'ghost-hover-fg' | 'link-fg' | 'link-hover-fg' | 'xl-radius';
   'icon-btn': 'size' | 'radius' | 'fg' | 'hover-bg' | 'hover-fg';
   chip: 'pad' | 'font' | 'size' | 'fg' | 'bg' | 'border' | 'radius';
   pill: 'pad' | 'size' | 'weight' | 'radius' | 'ok-fg' | 'ok-bg' | 'admin-fg' | 'admin-bg' | 'off-fg' | 'off-bg' | 'warn-fg' | 'warn-bg' | 'bad-fg' | 'bad-bg' | 'info-fg' | 'info-bg';
   avatar: 'size' | 'size-lg' | 'size-sm' | 'radius' | 'bg' | 'fg' | 'dark-bg' | 'dark-fg';
   card: 'pad-x' | 'pad-x-lg' | 'head-pad-y' | 'head-pad-y-lg' | 'row-pad-y' | 'row-pad-y-lg' | 'row-gap' | 'bg' | 'border-width' | 'border' | 'radius' | 'shadow' | 'radius-lg' | 'divider' | 'title-size' | 'title-weight' | 'title-size-lg' | 'foot-bg';
   kv: 'key-width' | 'key-color';
-  panel: 'pad' | 'bg' | 'border' | 'radius';
+  panel: 'pad' | 'section-pad' | 'section-gap' | 'bg' | 'border' | 'radius' | 'section-border' | 'section-title-size';
   empty: 'pad' | 'icon-size' | 'color' | 'icon-bg' | 'sm-pad' | 'lg-pad' | 'lg-icon-size';
   seg: 'pad' | 'gap' | 'radius' | 'item-pad' | 'item-radius' | 'bg' | 'size' | 'item-color' | 'selected-bg' | 'selected-shadow' | 'selected-weight' | 'selected-color' | 'count-color' | 'sm-pad' | 'sm-radius' | 'sm-size' | 'sm-item-pad' | 'sm-item-radius';
   switch: 'width' | 'height' | 'thumb' | 'inset' | 'thumb-bg' | 'track-bg' | 'on-bg' | 'thumb-on-bg' | 'focus';
@@ -765,8 +798,8 @@ export interface ComponentTokenGroups {
   tl: 'pad' | 'compact-pad' | 'gap' | 'marker-width' | 'dot-size' | 'divider' | 'dot' | 'rail';
   json: 'key-width' | 'row-pad' | 'indent' | 'raw-max-height' | 'divider' | 'key' | 'guide' | 'raw-bg';
   tree: 'indent' | 'child-bg';
-  popover: 'width' | 'form-width' | 'pad' | 'form-pad' | 'form-gap' | 'item-pad' | 'border' | 'bg' | 'radius' | 'shadow' | 'item-radius' | 'item-size' | 'item-hover-bg' | 'sep-color';
-  tile: 'min-s' | 'min-m' | 'min-l' | 'gap-s' | 'gap-m' | 'gap-l' | 'pad' | 'body-pad' | 'check-inset' | 'intrinsic-height' | 'radius' | 'bg' | 'fg' | 'hover-bg' | 'selected-bg' | 'selected-border' | 'focus-border' | 'aspect' | 'media-radius' | 'media-bg' | 'media-fit' | 'title-size' | 'title-weight' | 'meta-fg' | 'check-border' | 'check-bg' | 'check-fg' | 'placeholder-opacity' | 'lift-bg' | 'lift-shadow' | 'stack-count-bg' | 'stack-count-fg' | 'stack-rotate';
+  popover: 'width' | 'form-width' | 'pad' | 'form-pad' | 'form-gap' | 'item-pad' | 'border' | 'bg' | 'z' | 'radius' | 'shadow' | 'item-radius' | 'item-size' | 'item-hover-bg' | 'sep-color';
+  tile: 'min-s' | 'min-m' | 'min-l' | 'gap-s' | 'gap-m' | 'gap-l' | 'pad' | 'body-pad' | 'check-inset' | 'intrinsic-height' | 'menu-bg' | 'menu-fg' | 'menu-hover-bg' | 'group-gap' | 'group-title-size' | 'radius' | 'bg' | 'fg' | 'hover-bg' | 'selected-bg' | 'selected-border' | 'focus-border' | 'aspect' | 'media-radius' | 'media-bg' | 'media-fit' | 'title-size' | 'title-weight' | 'meta-fg' | 'check-border' | 'check-bg' | 'check-fg' | 'placeholder-opacity' | 'lift-bg' | 'lift-shadow' | 'stack-count-bg' | 'stack-count-fg' | 'stack-rotate';
   selection: 'bar-bottom' | 'bar-border' | 'bar-radius' | 'bar-bg' | 'bar-shadow';
   slider: 'gap' | 'track-height' | 'thumb-size' | 'box-width' | 'box-height' | 'fill' | 'track' | 'thumb' | 'box-border' | 'box-bg';
   choice: 'pad' | 'gap' | 'border' | 'bg' | 'color' | 'on-border' | 'on-bg' | 'on-color';
@@ -780,13 +813,13 @@ export interface ComponentTokenGroups {
   fchip: 'height' | 'pad' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'label-fg' | 'label-opacity';
   auth: 'card-width' | 'card-width-wide' | 'card-pad' | 'card-gap' | 'title-size' | 'bg' | 'card-bg' | 'card-border' | 'card-radius' | 'card-shadow' | 'title-weight';
   topbar: 'pad' | 'bg' | 'border';
-  page: 'width' | 'width-wide' | 'pad' | 'gap' | 'title-size' | 'title-font' | 'title-weight' | 'sub-color';
+  page: 'width' | 'width-wide' | 'pad' | 'gap' | 'title-size' | 'bar-height' | 'bar-space' | 'bar-z' | 'title-font' | 'title-weight' | 'sub-color' | 'bar-top' | 'bar-bleed-top' | 'bar-bleed-x' | 'bar-gap' | 'bar-border' | 'bar-bg' | 'bar-blur' | 'bar-title-size';
   settings: 'nav-width' | 'gap';
   nav: 'height' | 'height-dense' | 'pad-x' | 'active-bar-width' | 'active-bar-inset-y' | 'active-bar-x' | 'active-bar-radius' | 'count-pad' | 'disabled-opacity' | 'radius' | 'size' | 'fg' | 'hover-bg' | 'hover-fg' | 'active-bg' | 'active-ring' | 'active-fg' | 'active-weight' | 'count-fg' | 'count-bg' | 'count-radius' | 'active-count-fg' | 'active-count-bg' | 'active-bar-color' | 'label-hover-color' | 'label-color';
   'admin-topbar': 'height' | 'pad-x';
   main: 'pad' | 'pad-mobile' | 'gap';
   rail: 'width' | 'pad' | 'gap' | 'brand-gap' | 'item-width' | 'item-pad-y' | 'icon-item-size' | 'caption-size' | 'main-pad' | 'main-pad-mobile' | 'bar-height' | 'bar-caption-size' | 'bg' | 'border' | 'item-radius' | 'item-fg' | 'caption-weight' | 'item-hover-fg' | 'item-hover-bg' | 'item-active-fg' | 'item-active-bg' | 'badge-bg' | 'badge-fg' | 'item-drop-border' | 'item-drop-bg' | 'main-gap' | 'bar-bg' | 'sheet-radius' | 'sheet-enter';
-  menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color' | 'check-size' | 'check-color' | 'checked-weight';
+  menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'z' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color' | 'check-size' | 'check-color' | 'checked-weight';
   brand: 'mark-bg' | 'mark-fg';
   hint: 'size' | 'color';
   select: 'arrow-color';
@@ -844,6 +877,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--danger-focus", "tier": "base", "group": "Colours", "light": "rgba(217, 48, 37, 0.12)", "dark": "rgba(242, 101, 91, 0.18)" },
   { "name": "--ok", "tier": "base", "group": "Colours", "light": "#17603c", "dark": "#6fd39b" },
   { "name": "--ok-dot", "tier": "base", "group": "Colours", "light": "#1f7a4d", "dark": "#4cc283" },
+  { "name": "--ok-strong", "tier": "base", "group": "Colours", "light": "#1f7a4d", "dark": "#22804f" },
   { "name": "--ok-soft", "tier": "base", "group": "Colours", "light": "#edf7f1", "dark": "rgba(76, 194, 131, 0.12)" },
   { "name": "--ok-border", "tier": "base", "group": "Colours", "light": "#bfe3cd", "dark": "rgba(76, 194, 131, 0.32)" },
   { "name": "--warn", "tier": "base", "group": "Colours", "light": "#9a5b00", "dark": "#f2b862" },
@@ -907,6 +941,12 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--btn-danger-fg", "tier": "component", "group": "btn", "value": "#fff" },
   { "name": "--btn-danger-hover-opacity", "tier": "component", "group": "btn", "value": "0.9" },
   { "name": "--icon-btn-size", "tier": "component", "group": "icon-btn", "value": "28px" },
+  { "name": "--control-height-lg", "tier": "component", "group": "control", "value": "44px" },
+  { "name": "--control-height-xl", "tier": "component", "group": "control", "value": "56px" },
+  { "name": "--control-pad-lg", "tier": "component", "group": "control", "value": "20px" },
+  { "name": "--control-pad-xl", "tier": "component", "group": "control", "value": "26px" },
+  { "name": "--btn-success-fg", "tier": "component", "group": "btn", "value": "#fff" },
+  { "name": "--btn-success-hover-opacity", "tier": "component", "group": "btn", "value": "0.9" },
   { "name": "--chip-pad", "tier": "component", "group": "chip", "value": "1px 7px" },
   { "name": "--pill-pad", "tier": "component", "group": "pill", "value": "2px 9px" },
   { "name": "--avatar-size", "tier": "component", "group": "avatar", "value": "30px" },
@@ -1007,6 +1047,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--tile-body-pad", "tier": "component", "group": "tile", "value": "8px 4px 2px" },
   { "name": "--tile-check-inset", "tier": "component", "group": "tile", "value": "12px" },
   { "name": "--tile-intrinsic-height", "tier": "component", "group": "tile", "value": "240px" },
+  { "name": "--tile-menu-bg", "tier": "component", "group": "tile", "value": "rgb(0 0 0 / 45%)" },
+  { "name": "--tile-menu-fg", "tier": "component", "group": "tile", "value": "#fff" },
+  { "name": "--tile-menu-hover-bg", "tier": "component", "group": "tile", "value": "rgb(0 0 0 / 65%)" },
+  { "name": "--tile-group-gap", "tier": "component", "group": "tile", "value": "8px" },
   { "name": "--selection-bar-bottom", "tier": "component", "group": "selection", "value": "12px" },
   { "name": "--slider-gap", "tier": "component", "group": "slider", "value": "8px" },
   { "name": "--slider-track-height", "tier": "component", "group": "slider", "value": "4px" },
@@ -1025,6 +1069,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--side-panel-z", "tier": "component", "group": "side", "value": "40" },
   { "name": "--floating-panel-z", "tier": "component", "group": "floating", "value": "45" },
   { "name": "--floating-panel-max-height", "tier": "component", "group": "floating", "value": "76vh" },
+  { "name": "--panel-section-pad", "tier": "component", "group": "panel", "value": "10px 0" },
+  { "name": "--panel-section-gap", "tier": "component", "group": "panel", "value": "10px" },
   { "name": "--sortable-gap", "tier": "component", "group": "sortable", "value": "2px" },
   { "name": "--sortable-row-pad", "tier": "component", "group": "sortable", "value": "6px 8px 6px 4px" },
   { "name": "--sortable-row-gap", "tier": "component", "group": "sortable", "value": "8px" },
@@ -1087,6 +1133,9 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--menu-pad", "tier": "component", "group": "menu", "value": "6px" },
   { "name": "--menu-item-pad", "tier": "component", "group": "menu", "value": "8px 10px" },
   { "name": "--menu-item-gap", "tier": "component", "group": "menu", "value": "10px" },
+  { "name": "--page-bar-height", "tier": "component", "group": "page", "value": "52px" },
+  { "name": "--page-bar-space", "tier": "component", "group": "page", "value": "16px" },
+  { "name": "--page-bar-z", "tier": "component", "group": "page", "value": "20" },
   { "name": "--brand-mark-bg", "tier": "component", "group": "brand", "fallback": "var(--accent)" },
   { "name": "--brand-mark-fg", "tier": "component", "group": "brand", "fallback": "var(--primary-fg)" },
   { "name": "--label-font", "tier": "component", "group": "label", "fallback": "inherit" },
@@ -1133,6 +1182,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--btn-secondary-hover-bg", "tier": "component", "group": "btn", "fallback": "var(--surface-2)" },
   { "name": "--btn-secondary-hover-border", "tier": "component", "group": "btn", "fallback": "var(--border-hover)" },
   { "name": "--btn-danger-bg", "tier": "component", "group": "btn", "fallback": "var(--danger-strong)" },
+  { "name": "--btn-success-bg", "tier": "component", "group": "btn", "fallback": "var(--ok-strong)" },
   { "name": "--btn-destructive-fg", "tier": "component", "group": "btn", "fallback": "var(--danger)" },
   { "name": "--btn-destructive-border", "tier": "component", "group": "btn", "fallback": "var(--danger-border)" },
   { "name": "--btn-destructive-hover-bg", "tier": "component", "group": "btn", "fallback": "var(--danger-soft)" },
@@ -1141,6 +1191,9 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--btn-ghost-hover-fg", "tier": "component", "group": "btn", "fallback": "var(--text)" },
   { "name": "--btn-link-fg", "tier": "component", "group": "btn", "fallback": "var(--accent)" },
   { "name": "--btn-link-hover-fg", "tier": "component", "group": "btn", "fallback": "var(--accent-hover)" },
+  { "name": "--control-size-lg", "tier": "component", "group": "control", "fallback": "var(--text-md)" },
+  { "name": "--control-size-xl", "tier": "component", "group": "control", "fallback": "var(--text-md)" },
+  { "name": "--btn-xl-radius", "tier": "component", "group": "btn", "fallback": "var(--r-lg)" },
   { "name": "--icon-btn-radius", "tier": "component", "group": "icon-btn", "fallback": "var(--r-sm)" },
   { "name": "--icon-btn-fg", "tier": "component", "group": "icon-btn", "fallback": "var(--muted)" },
   { "name": "--icon-btn-hover-bg", "tier": "component", "group": "icon-btn", "fallback": "var(--surface-3)" },
@@ -1305,6 +1358,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--json-raw-bg", "tier": "component", "group": "json", "fallback": "var(--surface-sunk)" },
   { "name": "--tree-child-bg", "tier": "component", "group": "tree", "fallback": "transparent" },
   { "name": "--table-row-hover-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
+  { "name": "--popover-z", "tier": "component", "group": "popover", "fallback": "60" },
   { "name": "--popover-radius", "tier": "component", "group": "popover", "fallback": "var(--r-lg)" },
   { "name": "--popover-shadow", "tier": "component", "group": "popover", "fallback": "var(--shadow-pop)" },
   { "name": "--popover-item-radius", "tier": "component", "group": "popover", "fallback": "var(--r-sm)" },
@@ -1352,6 +1406,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--board-card-lift-shadow", "tier": "component", "group": "board", "fallback": "var(--shadow-pop)" },
   { "name": "--board-card-lift-rotate", "tier": "component", "group": "board", "fallback": "1.5deg" },
   { "name": "--board-col-width-narrow", "tier": "component", "group": "board", "fallback": "85%" },
+  { "name": "--tile-group-title-size", "tier": "component", "group": "tile", "fallback": "var(--text-md)" },
   { "name": "--tile-radius", "tier": "component", "group": "tile", "fallback": "var(--r-xl)" },
   { "name": "--tile-bg", "tier": "component", "group": "tile", "fallback": "transparent" },
   { "name": "--tile-fg", "tier": "component", "group": "tile", "fallback": "var(--text)" },
@@ -1407,6 +1462,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--side-panel-shadow", "tier": "component", "group": "side", "fallback": "var(--shadow-pop)" },
   { "name": "--floating-panel-border", "tier": "component", "group": "floating", "fallback": "var(--border-strong)" },
   { "name": "--floating-panel-bg", "tier": "component", "group": "floating", "fallback": "var(--surface)" },
+  { "name": "--panel-section-border", "tier": "component", "group": "panel", "fallback": "var(--divider)" },
+  { "name": "--panel-section-title-size", "tier": "component", "group": "panel", "fallback": "var(--text-sm)" },
   { "name": "--sortable-row-radius", "tier": "component", "group": "sortable", "fallback": "var(--r-md)" },
   { "name": "--sortable-row-bg", "tier": "component", "group": "sortable", "fallback": "transparent" },
   { "name": "--sortable-row-hover-bg", "tier": "component", "group": "sortable", "fallback": "var(--surface-3)" },
@@ -1461,6 +1518,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--topbar-bg", "tier": "component", "group": "topbar", "fallback": "var(--surface)" },
   { "name": "--topbar-border", "tier": "component", "group": "topbar", "fallback": "var(--border)" },
   { "name": "--page-title-font", "tier": "component", "group": "page", "fallback": "var(--font-display, inherit)" },
+  { "name": "--menu-z", "tier": "component", "group": "menu", "fallback": "60" },
   { "name": "--menu-bg", "tier": "component", "group": "menu", "fallback": "var(--surface)" },
   { "name": "--menu-border", "tier": "component", "group": "menu", "fallback": "var(--border)" },
   { "name": "--menu-radius", "tier": "component", "group": "menu", "fallback": "var(--r-lg)" },
@@ -1514,6 +1572,14 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--rail-bar-bg", "tier": "component", "group": "rail", "fallback": "var(--rail-bg, var(--bg-app))" },
   { "name": "--rail-sheet-radius", "tier": "component", "group": "rail", "fallback": "var(--r-2xl)" },
   { "name": "--rail-sheet-enter", "tier": "component", "group": "rail", "fallback": "pv-rail-sheet-in 0.2s cubic-bezier(0.2, 0, 0, 1)" },
+  { "name": "--page-bar-top", "tier": "component", "group": "page", "fallback": "0" },
+  { "name": "--page-bar-bleed-top", "tier": "component", "group": "page", "fallback": "0px" },
+  { "name": "--page-bar-bleed-x", "tier": "component", "group": "page", "fallback": "0px" },
+  { "name": "--page-bar-gap", "tier": "component", "group": "page", "fallback": "0px" },
+  { "name": "--page-bar-border", "tier": "component", "group": "page", "fallback": "var(--divider)" },
+  { "name": "--page-bar-bg", "tier": "component", "group": "page", "fallback": "color-mix(in srgb, var(--app-bg, var(--bg-app)) 80%, transparent)" },
+  { "name": "--page-bar-blur", "tier": "component", "group": "page", "fallback": "blur(14px) saturate(1.4)" },
+  { "name": "--page-bar-title-size", "tier": "component", "group": "page", "fallback": "var(--text-md)" },
   { "name": "--menu-check-size", "tier": "component", "group": "menu", "fallback": "16px" },
   { "name": "--menu-check-color", "tier": "component", "group": "menu", "fallback": "var(--accent)" },
   { "name": "--menu-checked-weight", "tier": "component", "group": "menu", "fallback": "var(--weight-medium)" },

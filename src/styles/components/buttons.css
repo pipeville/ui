@@ -11,10 +11,17 @@
     --btn-danger-fg: #fff;
     --btn-danger-hover-opacity: 0.9;
     --icon-btn-size: 28px;
+    --control-height-lg: 44px;
+    --control-height-xl: 56px;
+    --control-pad-lg: 20px;
+    --control-pad-xl: 26px;
+    --btn-success-fg: #fff;
+    --btn-success-hover-opacity: 0.9;
   }
   .pv-btn,
   .pv-btn2,
   .pv-btn-danger,
+  .pv-btn-ok,
   .pv-btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -69,6 +76,15 @@
     color: var(--btn-danger-fg);
     opacity: var(--btn-danger-hover-opacity);
   }
+  .pv-btn-ok {
+    border: var(--btn-border-width, 1px) solid var(--btn-success-bg, var(--ok-strong));
+    background: var(--btn-success-bg, var(--ok-strong));
+    color: var(--btn-success-fg);
+  }
+  .pv-btn-ok:hover {
+    color: var(--btn-success-fg);
+    opacity: var(--btn-success-hover-opacity);
+  }
   .pv-btn2.pv-danger {
     color: var(--btn-destructive-fg, var(--danger));
     border-color: var(--btn-destructive-border, var(--danger-border));
@@ -115,15 +131,34 @@
     font-size: var(--control-size-sm, var(--text-sm));
     padding: 0 var(--control-pad-xs);
   }
+  .pv-btn-lg {
+    height: var(--control-height-lg);
+    font-size: var(--control-size-lg, var(--text-md));
+    padding: 0 var(--control-pad-lg);
+  }
+  .pv-btn-xl {
+    height: var(--control-height-xl);
+    gap: 12px;
+    font-size: var(--control-size-xl, var(--text-md));
+    padding: 0 var(--control-pad-xl);
+    border-radius: var(--btn-xl-radius, var(--r-lg));
+  }
+  /* A small Select keeps room for its arrow (.pv-sm and .pv-xs reset the padding). */
+  select.pv-in.pv-sm,
+  select.pv-in.pv-xs {
+    padding-right: 32px;
+  }
   .pv-btn:disabled,
   .pv-btn2:disabled,
-  .pv-btn-danger:disabled {
+  .pv-btn-danger:disabled,
+  .pv-btn-ok:disabled {
     opacity: var(--btn-disabled-opacity);
     cursor: not-allowed;
   }
   .pv-btn[aria-busy='true'],
   .pv-btn2[aria-busy='true'],
-  .pv-btn-danger[aria-busy='true'] {
+  .pv-btn-danger[aria-busy='true'],
+  .pv-btn-ok[aria-busy='true'] {
     cursor: progress;
   }
   .pv-icon-btn {

@@ -1,9 +1,10 @@
 import { Menu as Base } from '@base-ui/react/menu';
-import { isValidElement, useRef, useState, type ReactElement, type ReactNode } from 'react';
+import { isValidElement, useState, type ReactElement, type ReactNode } from 'react';
 import { ICheck, IMonitor, IMore, IMoon, ISun } from '../icons.js';
 import { IconButton } from './Button.js';
 import { cx, UILink } from '../provider.js';
 import { useColorScheme, type SchemePreference } from '../color-scheme.js';
+import { useLayer } from '../internal/layer.js';
 
 type Placement = 'bottom-end' | 'bottom-start' | 'bottom-stretch' | 'top-stretch' | 'top-start' | 'right-end';
 const PLACE: Record<Placement, { side: 'top' | 'bottom' | 'right'; align: 'start' | 'end'; stretch?: boolean }> = {
@@ -15,11 +16,16 @@ const PLACE: Record<Placement, { side: 'top' | 'bottom' | 'right'; align: 'start
   'right-end': { side: 'right', align: 'end' },
 };
 
+/** The portal layer adds no box, whatever `className` sets. */
+const CONTENTS = { display: 'contents' } as const;
+
 /**
  * Dropdown menu on Base UI. `trigger` renders the button (given the open state); it must be one element that
  * takes a ref and spreads props, like a <button>, Button or IconButton. Arrow keys, Home/End and typing move
  * between items; Escape, an outside click or picking a MenuItem closes it and focus returns to the trigger.
- * The popup renders inside the `.pv-menu` wrapper, so `className` selectors still reach it.
+ * The popup portals out of the page (to the document, the nearest ThemeScope or the open dialog), so no
+ * stacking context, clipping tile or app rail can cover it. It sits in a box-less layer that carries
+ * `className` too, so `className` selectors and tokens set through it still reach the popup.
  */
 export function Menu({ trigger, header, footer, placement = 'bottom-end', className, label, children }: {
   trigger: (open: boolean) => ReactNode;
@@ -34,14 +40,15 @@ export function Menu({ trigger, header, footer, placement = 'bottom-end', classN
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const wrap = useRef<HTMLDivElement>(null);
+  const layer = useLayer();
   const t = trigger(open);
   const place = PLACE[placement];
   return (
-    <div className={cx('pv-menu', className)} ref={wrap} data-pv="menu">
+    <div className={cx('pv-menu', className)} data-pv="menu">
       <Base.Root open={open} onOpenChange={setOpen} modal={false}>
         {isValidElement(t) ? <Base.Trigger render={t as ReactElement<Record<string, unknown>>} /> : <Base.Trigger>{t}</Base.Trigger>}
-        <Base.Portal container={wrap}>
+        <Base.Portal container={layer ?? undefined}>
+          <div className={cx('pv-menu-layer', className)} data-pv="menu-layer" style={CONTENTS}>
           <Base.Positioner className="pv-menu-positioner" side={place.side} align={place.align} sideOffset={6} positionMethod="fixed">
             <Base.Popup className={cx('pv-menu-pop', place.stretch && 'pv-menu-pop-stretch')} aria-label={label} data-placement={placement}>
               {header && <div className="pv-who" data-part="header">{header}</div>}
@@ -49,6 +56,7 @@ export function Menu({ trigger, header, footer, placement = 'bottom-end', classN
               {footer && <div className="pv-menu-foot" data-part="footer" role="status">{footer}</div>}
             </Base.Popup>
           </Base.Positioner>
+          </div>
         </Base.Portal>
       </Base.Root>
     </div>

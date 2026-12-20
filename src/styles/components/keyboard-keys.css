@@ -19,4 +19,17 @@
   .pv-kbd + .pv-kbd {
     margin-left: 3px;
   }
+  /* The key hint at the end of a Button (kbd prop): takes the button's colour, so it reads on any variant.
+     Here rather than in buttons.css, because this layer comes later. */
+  .pv-btn-kbd {
+    border-color: color-mix(in srgb, currentcolor 35%, transparent);
+    background: transparent;
+    color: inherit;
+    opacity: 0.75;
+  }
+  .pv-btn-xl .pv-btn-kbd {
+    min-width: 24px;
+    height: 24px;
+    font-size: var(--text-xs);
+  }
 }

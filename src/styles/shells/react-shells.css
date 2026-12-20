@@ -51,4 +51,71 @@
   .pv-auth-head > * + .pv-auth-title {
     margin-top: 4px;
   }
+  /* ---------- PageBar: slim, sticky page header for workspace pages ---------- */
+  :where(:root) {
+    --page-bar-height: 52px;
+    --page-bar-space: 16px;
+    --page-bar-z: 20;
+  }
+  .pv-page-bar {
+    position: sticky;
+    top: var(--page-bar-top, 0);
+    z-index: var(--page-bar-z);
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--page-bar-height);
+    margin: calc(var(--page-bar-bleed-top, 0px) * -1) calc(var(--page-bar-bleed-x, 0px) * -1)
+      calc(var(--page-bar-space) - var(--page-bar-gap, 0px));
+    padding: 6px var(--page-bar-bleed-x, 0);
+    border-bottom: 1px solid var(--page-bar-border, var(--divider));
+    background: var(--page-bar-bg, color-mix(in srgb, var(--app-bg, var(--bg-app)) 80%, transparent));
+    backdrop-filter: var(--page-bar-blur, blur(14px) saturate(1.4));
+  }
+  .pv-page-bar-lead {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pv-page-bar-crumbs {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .pv-page-bar-crumbs a {
+    color: var(--muted);
+  }
+  .pv-page-bar-crumbs a:hover {
+    color: var(--text);
+  }
+  .pv-page-bar-title {
+    overflow: hidden;
+    margin: 0;
+    font-size: var(--page-bar-title-size, var(--text-md));
+    font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-page-bar-meta {
+    flex: none;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .pv-page-bar-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .pv-page-bar-crumbs,
+    .pv-page-bar-meta {
+      display: none;
+    }
+  }
 }

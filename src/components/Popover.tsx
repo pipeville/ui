@@ -3,6 +3,7 @@ import { createContext, useContext, useLayoutEffect, useRef, useState, type Form
 import { closerFor } from '../internal/popover-registry.js';
 import { cx } from '../provider.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
+import { useLayer } from '../internal/layer.js';
 
 /** The element a Popover positions against and treats as "inside" (set by PopoverAnchor). */
 const AnchorContext = createContext<HTMLElement | null>(null);
@@ -16,8 +17,9 @@ const AnchorContext = createContext<HTMLElement | null>(null);
  * Base UI does the rest: it positions the panel against the anchor (flipping above when there is no room below,
  * shifting to stay on screen), moves focus inside when it opens and gives it back when it closes, and reports
  * dismissals (outside click, Escape, focus leaving), which close it through `usePopover` or `onOpenChange`.
- * A press inside the anchor is not a dismissal, so the trigger's own toggle keeps working. It renders inside
- * the anchor, so your CSS selectors still see it.
+ * A press inside the anchor is not a dismissal, so the trigger's own toggle keeps working. The panel portals out
+ * of the page (to the document, the nearest ThemeScope or the open dialog), so no stacking context, clipping
+ * container or app rail covers it; style it through `className`.
  */
 export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded, label, className, children }: {
   open: boolean;
@@ -37,6 +39,7 @@ export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded,
   const fromContext = useContext(AnchorContext);
   const [parent, setParent] = useState<HTMLElement | null>(null);
   const host = fromContext ?? parent;
+  const layer = useLayer();
   // Focus goes back to whatever had it when the panel opened (normally the trigger that was just clicked).
   const opener = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => { if (open) opener.current = document.activeElement as HTMLElement | null; }, [open]);
@@ -53,7 +56,7 @@ export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded,
             if ((details.reason === 'outside-press' || details.reason === 'focus-out') && insideAnchor(host, details.event)) return;
             (onOpenChange ? () => onOpenChange(false) : closerFor(host))?.();
           }}>
-          <Base.Portal container={host}>
+          <Base.Portal container={layer ?? undefined}>
             <Base.Positioner className="pv-popover-positioner" anchor={host} side="bottom" align={align} sideOffset={6} positionMethod="fixed">
               <Base.Popup className={cls} data-pv="popover" data-align={align} aria-label={label} finalFocus={opener}
                 render={onSubmit ? <form onSubmit={onSubmit} /> : undefined}>

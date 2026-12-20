@@ -11,6 +11,10 @@
     --tile-body-pad: 8px 4px 2px;
     --tile-check-inset: 12px;
     --tile-intrinsic-height: 240px;
+    --tile-menu-bg: rgb(0 0 0 / 45%);
+    --tile-menu-fg: #fff;
+    --tile-menu-hover-bg: rgb(0 0 0 / 65%);
+    --tile-group-gap: 8px;
     --selection-bar-bottom: 12px;
   }
   .pv-tile-grid {
@@ -27,6 +31,37 @@
   .pv-tile-grid[data-size='l'] {
     grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-min-l), 100%), 1fr));
     gap: var(--tile-gap-l);
+  }
+  /* A titled group inside one grid: spans every column, so one selection covers all groups. */
+  .pv-tile-group-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+    padding-top: var(--tile-group-gap);
+  }
+  .pv-tile-group-head:first-child {
+    padding-top: 0;
+  }
+  .pv-tile-group-title {
+    font-weight: 600;
+    font-size: var(--tile-group-title-size, var(--text-md));
+    color: var(--text);
+  }
+  .pv-tile-group-meta {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .pv-tile-group-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  /* Stands in for rows a virtualised grid does not render. */
+  .pv-tile-spacer {
+    grid-column: 1 / -1;
   }
   .pv-tile-grid-selectable {
     user-select: none;
@@ -186,8 +221,22 @@
     top: var(--tile-check-inset);
     right: var(--tile-check-inset);
     z-index: 3;
+    display: flex;
+    border-radius: 999px;
+    background: var(--tile-menu-bg);
+    color: var(--tile-menu-fg);
+    backdrop-filter: blur(6px);
     opacity: 0;
     transition: opacity 0.15s;
+  }
+  /* The trigger sits on a picture: keep it readable on any image. */
+  .pv-tile-menu :where(button) {
+    border-radius: 999px;
+    color: inherit;
+  }
+  .pv-tile-menu :where(button):hover {
+    background: var(--tile-menu-hover-bg);
+    color: inherit;
   }
   .pv-tile-card:hover .pv-tile-menu,
   .pv-tile-card:focus-within .pv-tile-menu,
