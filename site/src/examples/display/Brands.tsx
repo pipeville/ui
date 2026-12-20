@@ -1,4 +1,4 @@
-import { Brand, Row } from '@pipeville/ui';
+import { Brand, Row, IKey, IChart } from '@pipeville/ui';
 
 export default function Example() {
   return (
@@ -7,6 +7,8 @@ export default function Example() {
       <Brand tag="id" />
       <Brand tag="dash" small caret={false} />
       <Brand tag="ui" href="/" />
+      <Brand tag="id" icon={<IKey />} />
+      <Brand tag="dash" small icon={<IChart />} />
     </Row>
   );
 }

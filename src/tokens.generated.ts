@@ -299,6 +299,8 @@ export type ComponentTokenName =
   | '--menu-pad'
   | '--menu-item-pad'
   | '--menu-item-gap'
+  | '--brand-mark-bg'
+  | '--brand-mark-fg'
   | '--label-font'
   | '--label-transform'
   | '--label-tracking'
@@ -785,6 +787,7 @@ export interface ComponentTokenGroups {
   main: 'pad' | 'pad-mobile' | 'gap';
   rail: 'width' | 'pad' | 'gap' | 'brand-gap' | 'item-width' | 'item-pad-y' | 'icon-item-size' | 'caption-size' | 'main-pad' | 'main-pad-mobile' | 'bar-height' | 'bar-caption-size' | 'bg' | 'border' | 'item-radius' | 'item-fg' | 'caption-weight' | 'item-hover-fg' | 'item-hover-bg' | 'item-active-fg' | 'item-active-bg' | 'badge-bg' | 'badge-fg' | 'item-drop-border' | 'item-drop-bg' | 'main-gap' | 'bar-bg' | 'sheet-radius' | 'sheet-enter';
   menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color' | 'check-size' | 'check-color' | 'checked-weight';
+  brand: 'mark-bg' | 'mark-fg';
   hint: 'size' | 'color';
   select: 'arrow-color';
   alert: 'radius' | 'pad';
@@ -1084,6 +1087,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--menu-pad", "tier": "component", "group": "menu", "value": "6px" },
   { "name": "--menu-item-pad", "tier": "component", "group": "menu", "value": "8px 10px" },
   { "name": "--menu-item-gap", "tier": "component", "group": "menu", "value": "10px" },
+  { "name": "--brand-mark-bg", "tier": "component", "group": "brand", "fallback": "var(--accent)" },
+  { "name": "--brand-mark-fg", "tier": "component", "group": "brand", "fallback": "var(--primary-fg)" },
   { "name": "--label-font", "tier": "component", "group": "label", "fallback": "inherit" },
   { "name": "--label-transform", "tier": "component", "group": "label", "fallback": "none" },
   { "name": "--label-tracking", "tier": "component", "group": "label", "fallback": "normal" },
