@@ -67,6 +67,10 @@
     padding: 12px var(--side-panel-pad);
     border-top: 1px solid var(--divider);
   }
+  /* The layout adds no gap around its page, so a PageBar in it keeps just --page-bar-space below. */
+  .pv-side-panel-layout {
+    --page-bar-gap: 0px;
+  }
   @media (min-width: 1024px) {
     .pv-side-panel-layout[data-panel='side'] {
       margin-right: var(--side-panel-width);
@@ -129,6 +133,7 @@
   :where(:root) {
     --panel-section-pad: 10px 0;
     --panel-section-gap: 10px;
+    --panel-section-indent: 22px;
   }
   .pv-panel-section {
     display: flex;
@@ -192,7 +197,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--panel-section-gap);
-    padding: 8px 0 4px 22px;
+    padding: 8px 0 4px var(--panel-section-indent);
   }
   .pv-panel-section-body[hidden] {
     display: none;
