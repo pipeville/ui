@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 type SettingsLayoutOwn = {
@@ -29,9 +29,10 @@ type SettingsNavOwn = {
   children: ReactNode;
 };
 /** The list of sections for SettingsLayout: SettingsNavItem entries (NavLabel works between them for groups). */
-export function SettingsNav({ label = 'Sections', heading, children, className, ...rest }: SettingsNavOwn & RootProps<'nav', SettingsNavOwn>) {
+export function SettingsNav({ label, heading, children, className, ...rest }: SettingsNavOwn & RootProps<'nav', SettingsNavOwn>) {
+  const m = useMessages();
   return (
-    <nav {...rest} aria-label={label} className={cx('pv-settings-nav', className)}>
+    <nav {...rest} aria-label={label ?? m.sections} className={cx('pv-settings-nav', className)}>
       {heading && <div className="pv-settings-nav-head">{heading}</div>}
       <div className="pv-settings-nav-items">{children}</div>
     </nav>

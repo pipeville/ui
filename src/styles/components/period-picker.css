@@ -1,0 +1,116 @@
+@layer pipeville.period-picker {
+  /* ---------- PeriodPicker (shares the calendar's head and colours) ---------- */
+  .pv-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+  }
+  .pv-in.pv-period-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .pv-in.pv-period-trigger:disabled {
+    cursor: not-allowed;
+  }
+  .pv-period-trigger[data-empty] .pv-period-text {
+    color: var(--muted);
+  }
+  .pv-period-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-period-chevron {
+    flex: none;
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .pv-field .pv-period {
+    display: flex;
+  }
+  .pv-field .pv-in.pv-period-trigger {
+    flex: 1;
+  }
+  .pv-period-step {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-period-step:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-period-step:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .pv-period-pop {
+    gap: 8px;
+    width: 236px;
+    padding: 10px;
+    font-size: var(--text-sm);
+  }
+  .pv-period-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pv-period-row {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+  }
+  .pv-period-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cal-radius, var(--r-sm));
+    background: none;
+    font: inherit;
+    color: var(--cal-day-color, var(--text));
+    cursor: pointer;
+  }
+  .pv-period-cell:hover:not(:disabled, [data-selected]) {
+    background: var(--cal-day-hover-bg, var(--surface-3));
+  }
+  .pv-period-cell[data-current] {
+    color: var(--cal-today-color, var(--accent));
+    font-weight: var(--weight-semibold);
+  }
+  .pv-period-cell[data-selected] {
+    background: var(--cal-selected-bg, var(--accent));
+    color: var(--cal-selected-fg, light-dark(#fff, var(--primary-fg)));
+    font-weight: var(--weight-semibold);
+  }
+  .pv-period-cell:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .pv-period-mark {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+  .pv-period-cell[data-selected] .pv-period-mark {
+    box-shadow: 0 0 0 1.5px var(--surface);
+  }
+}

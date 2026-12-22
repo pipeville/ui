@@ -1,0 +1,176 @@
+@layer pipeville.form-fields {
+  /* ---------- FormGrid ---------- */
+  :where(:root) {
+    --form-grid-gap: 16px;
+    --form-grid-row-gap: 16px;
+  }
+  .pv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--form-grid-min, 180px), 100%), 1fr));
+    gap: var(--form-grid-row-gap) var(--form-grid-gap);
+  }
+  /* Label row and control take a row of the grid each, so both line up across a line of fields. */
+  .pv-form-grid > .pv-field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+  }
+  .pv-form-grid > .pv-field > .pv-field-row {
+    align-items: end;
+  }
+  .pv-form-grid > :not(.pv-field, .pv-form-grid-full) {
+    grid-row: span 2;
+    align-self: end;
+  }
+  .pv-field-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pv-form-grid-full {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- variant="cell": an input that looks like the table cell it is in ---------- */
+  .pv-in.pv-in-cell {
+    height: var(--input-cell-height, 30px);
+    padding-inline: 8px;
+    border-color: transparent;
+    background-color: transparent;
+    font-size: inherit;
+    text-align: inherit;
+  }
+  .pv-in.pv-in-cell:hover:not(:focus, :disabled, [readonly], [aria-invalid='true']) {
+    border-color: var(--border-strong);
+  }
+  .pv-in.pv-in-cell:focus {
+    border-color: var(--input-focus-border, var(--accent));
+    background-color: var(--input-bg, var(--surface));
+  }
+  .pv-in.pv-in-cell[aria-invalid='true'] {
+    border-color: var(--input-invalid-border, var(--danger-ring));
+  }
+  select.pv-in.pv-in-cell {
+    padding-right: 26px;
+  }
+  select.pv-in.pv-in-cell:not(:hover, :focus) {
+    background-image: none;
+  }
+
+  /* ---------- NumberInput ---------- */
+  .pv-affix-input,
+  .pv-date-input {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .pv-in.pv-number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    padding-left: calc(var(--input-pad-x) + var(--prefix-chars, 0) * 1ch);
+    padding-right: calc(var(--input-pad-x) + var(--suffix-chars, 0) * 1ch);
+  }
+  .pv-in.pv-number.pv-in-cell {
+    padding-left: calc(8px + var(--prefix-chars, 0) * 1ch);
+    padding-right: calc(8px + var(--suffix-chars, 0) * 1ch);
+  }
+  .pv-affix-input:has(> .pv-affix-start) {
+    --input-pad-x: 14px;
+  }
+  .pv-affix-input:has(> .pv-affix-end) {
+    --input-pad-x: 14px;
+  }
+  .pv-affix {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    font-size: var(--text-sm);
+    color: var(--input-affix-color, var(--muted));
+    pointer-events: none;
+  }
+  .pv-affix-start {
+    left: 12px;
+  }
+  .pv-affix-end {
+    right: 10px;
+  }
+
+  /* ---------- DateInput ---------- */
+  .pv-date-input > .pv-in {
+    padding-right: 36px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-date-input-btn {
+    position: absolute;
+    inset-block: 0;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-block: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-date-input-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .pv-date-input-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* ---------- InfoHint: a 24px target that takes no more room than its icon ---------- */
+  .pv-info-hint {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: -5px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--info-hint-color, var(--muted));
+    vertical-align: middle;
+    cursor: pointer;
+  }
+  .pv-info-hint:hover,
+  .pv-info-hint[data-popup-open] {
+    color: var(--text);
+  }
+  .pv-info-hint-text {
+    display: block;
+    max-width: var(--info-hint-width, 300px);
+    padding: 10px 12px;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .pv-field-row:has(.pv-field-info) {
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .pv-field-row > .pv-field-info {
+    margin-top: calc(-5px - var(--label-gap));
+  }
+  .pv-field-row > .pv-field-info + * {
+    margin-left: auto;
+  }
+  .pv-sh-lead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+}

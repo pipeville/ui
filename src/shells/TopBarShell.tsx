@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 type TopBarOwn = { brand: ReactNode; children?: ReactNode };
@@ -32,12 +32,14 @@ export function TopBarShell({ topBar, column = true, wide, children, className, 
 }
 
 /** Avatar button that opens a dropdown menu (see Menu). */
-export function UserMenu({ initials, name, email, avatar, label = 'Account menu', className, children }: {
+export function UserMenu({ initials, name, email, avatar, label: ownLabel, className, children }: {
   initials: string; name?: ReactNode; email?: ReactNode;
   /** Replaces the initials in the button: `<Avatar initials="ML" src={photoUrl} />`. The button is then named after `name`. */
   avatar?: ReactNode;
   label?: string; className?: string; children: ReactNode;
 }) {
+  const m = useMessages();
+  const label = ownLabel ?? m.accountMenu;
   return (
     <Menu
       className={className}

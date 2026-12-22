@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 /* ---------- Figures ---------- */
@@ -7,6 +7,8 @@ import type { RootProps } from '../internal/props.js';
 type StatGridOwn = {
   variant?: 'joined' | 'cards';
   columns?: number;
+  /** As many columns as fit with each figure at least this wide in px, instead of a fixed `columns`. */
+  minWidth?: number;
   /** Joined, without its own border (when it sits inside a Card). */
   bare?: boolean;
   className?: string;
@@ -16,9 +18,9 @@ type StatGridOwn = {
  * A row of figures. `joined`: one bordered box with dividers (a KPI strip, or inside a Card with
  * `bare`); `cards`: one card per figure with a gap. Wraps to two columns on narrow screens.
  */
-export function StatGrid({ variant = 'joined', columns = 4, bare, className, children, style, ...rest }: StatGridOwn & RootProps<'div', StatGridOwn>) {
+export function StatGrid({ variant = 'joined', columns = 4, minWidth, bare, className, children, style, ...rest }: StatGridOwn & RootProps<'div', StatGridOwn>) {
   return (
-    <div {...rest} className={cx('pv-stats', `pv-stats-${variant}`, bare && 'pv-stats-bare', className)} style={{ '--stat-cols': columns, ...style } as CSSProperties}>
+    <div {...rest} className={cx('pv-stats', `pv-stats-${variant}`, bare && 'pv-stats-bare', minWidth !== undefined && 'pv-stats-fit', className)} style={{ '--stat-cols': columns, ...(minWidth !== undefined ? { '--stat-min': `${minWidth}px` } : {}), ...style } as CSSProperties}>
       {children}
     </div>
   );
@@ -35,8 +37,8 @@ type StatOwn = {
   foot?: ReactNode;
   /** bad: red. highlight: the figure that matters, on dark ink (`--stat-highlight-*`). */
   tone?: 'bad' | 'highlight' | 'none';
-  /** sm 22px, md 26px, lg 32px. */
-  size?: 'sm' | 'md' | 'lg';
+  /** xs 18px, sm 22px, md 26px, lg 32px. */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Columns the tile spans. */
   span?: number;
   className?: string;
@@ -142,7 +144,10 @@ export function ChartLegend({ items, className, ...rest }: ChartLegendOwn & Root
 
 type ChartEmptyOwn = { children?: ReactNode };
 /** Stands in for a chart with nothing to draw. */
-export const ChartEmpty = ({ children = 'No data in this range.', className, ...rest }: ChartEmptyOwn & RootProps<'div', ChartEmptyOwn>) => <div {...rest} className={cx('pv-chart-empty', className)}>{children}</div>;
+export function ChartEmpty({ children, className, ...rest }: ChartEmptyOwn & RootProps<'div', ChartEmptyOwn>) {
+  const m = useMessages();
+  return <div {...rest} className={cx('pv-chart-empty', className)}>{children ?? m.noDataInRange}</div>;
+}
 
 type SparklineOwn = {
   values: number[]; label: string; width?: number; height?: number; color?: string; fill?: string;

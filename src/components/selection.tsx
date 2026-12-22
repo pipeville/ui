@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { marqueeStyle, useMarquee } from '../internal/marquee.js';
 import { SelectionStore, type Box } from '../internal/selection-store.js';
 import { isMac } from '../internal/platform.js';
-import { cx } from '../provider.js';
+import { numberFormat } from '../internal/format.js';
+import { cx, useUI } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 import { Button } from './Button.js';
 import { IX } from '../icons.js';
@@ -221,17 +222,18 @@ type SelectionBarOwn = {
  * line for the last action's result. It stays in view at the bottom while the grid scrolls. Nothing is selected: nothing shows.
  */
 export function SelectionBar({ selection, label, children, note, error, compact, className, ...rest }: SelectionBarOwn & RootProps<'div', SelectionBarOwn>) {
+  const { locale, messages: m } = useUI();
   if (!selection.selecting) return null;
   const mod = isMac() ? '⌘A' : 'Ctrl A';
   return (
-    <div {...rest} className={cx('pv-selection-bar', className)} data-pv="selection-bar" role="region" aria-label="Selection">
-      <span className="pv-selection-count" data-part="count" aria-live="polite">{label ?? `${selection.count} selected`}</span>
+    <div {...rest} className={cx('pv-selection-bar', className)} data-pv="selection-bar" role="region" aria-label={m.selection}>
+      <span className="pv-selection-count" data-part="count" aria-live="polite">{label ?? m.selectedCount(selection.count, (n) => numberFormat(locale).format(n))}</span>
       {!selection.allSelected && !compact && (
-        <Button variant="ghost" size="xs" onClick={selection.selectAll}>Select all <kbd className="pv-kbd" aria-hidden="true">{mod}</kbd></Button>
+        <Button variant="ghost" size="xs" onClick={selection.selectAll}>{m.selectAll} <kbd className="pv-kbd" aria-hidden="true">{mod}</kbd></Button>
       )}
       <span className="pv-grow" />
       {children}
-      <Button variant="ghost" size="xs" onClick={selection.clear} aria-keyshortcuts="Escape"><IX size={14} />Clear</Button>
+      <Button variant="ghost" size="xs" onClick={selection.clear} aria-keyshortcuts="Escape"><IX size={14} />{m.clear}</Button>
       {(note || error) && <span className={cx('pv-selection-note', !!error && 'pv-selection-error')} data-part="note" role={error ? 'alert' : undefined}>{error ?? note}</span>}
     </div>
   );

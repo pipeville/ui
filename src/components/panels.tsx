@@ -1,6 +1,6 @@
-import { isValidElement, useEffect, useId, useRef, useState, type PointerEvent as RPointerEvent, type ReactElement, type ReactNode } from 'react';
+import { isValidElement, useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 import { useThemeScope } from '../theming.js';
 import { IconButton } from './Button.js';
@@ -11,8 +11,16 @@ export type SidePanelMode = 'side' | 'full';
 
 const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
+/** The width as the token both the panel and its layout read. */
+const panelWidth = (width: number | string | undefined) =>
+  (width === undefined ? undefined : { '--side-panel-width': typeof width === 'number' ? `min(${width}px, 100vw)` : width } as CSSProperties);
+
 type SidePanelOwn = {
   title: ReactNode;
+  /** A quieter line under the title: what kind of thing it is, where it belongs. */
+  subtitle?: ReactNode;
+  /** Width beside the page, in px or any CSS length (default `--side-panel-width`). SidePanelLayout makes the same room for it. */
+  width?: number | string;
   /** `side`: beside the page (full screen under 1024px). `full`: over the whole screen. Default side. */
   mode?: SidePanelMode;
   /** Shows the side / full switch (and the F key). */
@@ -33,7 +41,8 @@ type SidePanelOwn = {
  * the same thing over the whole screen. Put it in SidePanelLayout's `panel`, which makes room for it. Escape closes;
  * F switches side and full.
  */
-export function SidePanel({ title, mode = 'side', onModeChange, onClose, actions, footer, keys = true, className, children, ...rest }: SidePanelOwn & RootProps<'aside', SidePanelOwn>) {
+export function SidePanel({ title, subtitle, width, mode = 'side', onModeChange, onClose, actions, footer, keys = true, className, style, children, ...rest }: SidePanelOwn & RootProps<'aside', SidePanelOwn>) {
+  const m = useMessages();
   const tid = useId();
   const latest = useRef({ onClose, onModeChange, mode });
   useEffect(() => { latest.current = { onClose, onModeChange, mode }; });
@@ -53,16 +62,19 @@ export function SidePanel({ title, mode = 'side', onModeChange, onClose, actions
     return () => window.removeEventListener('keydown', onKey);
   }, [keys]);
   return (
-    <aside {...rest} className={cx('pv-side-panel', className)} data-pv="side-panel" data-mode={mode} aria-labelledby={tid}>
+    <aside {...rest} className={cx('pv-side-panel', className)} data-pv="side-panel" data-mode={mode} aria-labelledby={tid} style={{ ...panelWidth(width), ...style }}>
       <div className="pv-side-panel-head" data-part="head">
-        <div className="pv-side-panel-title" id={tid} data-part="title">{title}</div>
+        <div className="pv-side-panel-lead">
+          <div className="pv-side-panel-title" id={tid} data-part="title">{title}</div>
+          {subtitle != null && <div className="pv-side-panel-subtitle" data-part="subtitle">{subtitle}</div>}
+        </div>
         {actions}
         {onModeChange && (
-          <IconButton className="pv-side-panel-mode" label={mode === 'side' ? 'Full screen (F)' : 'Beside the page (F)'} onClick={() => onModeChange(mode === 'side' ? 'full' : 'side')}>
+          <IconButton className="pv-side-panel-mode" label={mode === 'side' ? m.fullScreen : m.besidePage} onClick={() => onModeChange(mode === 'side' ? 'full' : 'side')}>
             {mode === 'side' ? <IExpand size={16} /> : <IPanelRight size={16} />}
           </IconButton>
         )}
-        <IconButton label="Close (Esc)" onClick={onClose}><IX size={16} /></IconButton>
+        <IconButton label={m.closeEsc} onClick={onClose}><IX size={16} /></IconButton>
       </div>
       <div className="pv-side-panel-body" data-part="body">{children}</div>
       {footer && <div className="pv-side-panel-foot" data-part="footer">{footer}</div>}
@@ -78,10 +90,11 @@ type SidePanelLayoutOwn = {
 };
 
 /** A page with room for a SidePanel: while one is open beside it, the page narrows so nothing hides under it. */
-export function SidePanelLayout({ panel, className, children, ...rest }: SidePanelLayoutOwn & RootProps<'div', SidePanelLayoutOwn>) {
-  const mode = isValidElement(panel) ? ((panel as ReactElement<{ mode?: SidePanelMode }>).props.mode ?? 'side') : null;
+export function SidePanelLayout({ panel, className, style, children, ...rest }: SidePanelLayoutOwn & RootProps<'div', SidePanelLayoutOwn>) {
+  const open = isValidElement(panel) ? (panel as ReactElement<Pick<SidePanelOwn, 'mode' | 'width'>>).props : null;
+  const mode = open ? (open.mode ?? 'side') : null;
   return (
-    <div {...rest} className={cx('pv-side-panel-layout', className)} data-pv="side-panel-layout" data-panel={mode ?? undefined}>
+    <div {...rest} className={cx('pv-side-panel-layout', className)} data-pv="side-panel-layout" data-panel={mode ?? undefined} style={{ ...panelWidth(open?.width), ...style }}>
       {children}
       {panel}
     </div>
@@ -102,6 +115,7 @@ type FloatingPanelOwn = {
  * adjusting). Drag it by its title bar; Escape closes it.
  */
 export function FloatingPanel({ title, onClose, width = 368, className, children }: FloatingPanelOwn) {
+  const m = useMessages();
   const scope = useThemeScope();
   const tid = useId();
   const [pos, setPos] = useState(() => ({
@@ -135,7 +149,7 @@ export function FloatingPanel({ title, onClose, width = 368, className, children
       {/* The title bar is a pointer handle only; the panel itself is reached with Tab like any dialog. */}
       <div className="pv-floating-panel-head" data-part="head" onPointerDown={drag}>
         <div className="pv-floating-panel-title" id={tid}>{title}</div>
-        <IconButton label="Close (Esc)" onClick={onClose}><IX size={14} /></IconButton>
+        <IconButton label={m.closeEsc} onClick={onClose}><IX size={14} /></IconButton>
       </div>
       <div className="pv-floating-panel-body" data-part="body">{children}</div>
     </div>,

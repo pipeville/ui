@@ -3,7 +3,9 @@ import { formatRange, todayISO, type ISODate } from '../dates.js';
 import { filterRangePresets, rangeValue, resolveRange, type ActiveFilter, type RangePreset, type SavedViews as SavedViewsState } from '../filters.js';
 import { usePopover } from '../hooks.js';
 import { ICheck, IChevronDown, IFunnel, IPlus, ITrash, IX } from '../icons.js';
-import { cx } from '../provider.js';
+import { numberFormat } from '../internal/format.js';
+import { presetLabel } from '../messages.js';
+import { cx, useMessages, useUI } from '../provider.js';
 import { Button } from './Button.js';
 import { Calendar } from './Calendar.js';
 import { Empty } from './feedback.js';
@@ -19,7 +21,7 @@ import type { RootProps } from '../internal/props.js';
  * the right, applied filters as chips underneath. When the bar is narrow (a phone, a side panel) the filters
  * fold into one Filters button that opens them in a panel.
  */
-export function FilterBar({ label = 'Filters', search, children, more, moreLabel = 'More filters', actions, active, count = 0, className }: {
+export function FilterBar({ label: ownLabel, search, children, more, moreLabel, actions, active, count = 0, className }: {
   /** Accessible name of the bar. */
   label?: string;
   /** A FilterSearch (or any search box), first in the bar. */
@@ -37,6 +39,8 @@ export function FilterBar({ label = 'Filters', search, children, more, moreLabel
   count?: number;
   className?: string;
 }) {
+  const m = useMessages();
+  const label = ownLabel ?? m.filters;
   const [showMore, setShowMore] = useState(false);
   const fold = usePopover();
   return (
@@ -48,7 +52,7 @@ export function FilterBar({ label = 'Filters', search, children, more, moreLabel
             {children}
             {more && (
               <button type="button" className={cx('pv-ftrig', showMore && 'pv-on')} aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
-                <IFunnel size={14} />{moreLabel}
+                <IFunnel size={14} />{moreLabel ?? m.moreFilters}
               </button>
             )}
           </div>
@@ -75,10 +79,11 @@ export function FilterBar({ label = 'Filters', search, children, more, moreLabel
 // ---------- controls ----------
 
 /** The search box of a FilterBar. Typing waits `delay` ms before it calls onChange, so lists don't refetch per key. */
-export function FilterSearch({ label = 'Search', value, onChange, placeholder = 'Search', delay = 250, shortcut, className }: {
+export function FilterSearch({ label, value, onChange, placeholder, delay = 250, shortcut, className }: {
   label?: string; value: string; onChange: (value: string) => void; placeholder?: string;
   delay?: number; shortcut?: ReactNode; className?: string;
 }) {
+  const m = useMessages();
   const [draft, setDraft] = useState(value);
   const last = useRef(value);
   // Follow outside changes (Clear all, back button) without fighting the user's typing.
@@ -90,7 +95,7 @@ export function FilterSearch({ label = 'Search', value, onChange, placeholder = 
     const t = setTimeout(() => { last.current = draft; onChange(draft); }, delay);
     return () => clearTimeout(t);
   }, [draft, delay, onChange]);
-  return <SearchInput icon label={label} value={draft} onChange={setDraft} placeholder={placeholder} shortcut={shortcut} className={cx('fsearch', className)} />;
+  return <SearchInput icon label={label ?? m.search} value={draft} onChange={setDraft} placeholder={placeholder ?? m.search} shortcut={shortcut} className={cx('fsearch', className)} />;
 }
 
 export interface FilterOption<T extends string = string> { value: T; label: ReactNode; count?: number; disabled?: boolean }
@@ -123,6 +128,7 @@ const textOf = (n: ReactNode) => (typeof n === 'string' || typeof n === 'number'
 /** A dropdown filter: pick one value (or any), or several with `multiple`. The trigger shows what is picked. */
 export function FilterSelect<T extends string>(props: SelectProps<T>) {
   const { label, options, placeholder, align, initial, className } = props;
+  const { locale, messages: m } = useUI();
   const pop = usePopover();
   const [q, setQ] = useState('');
   const searchable = props.searchable ?? options.length > 8;
@@ -144,14 +150,14 @@ export function FilterSelect<T extends string>(props: SelectProps<T>) {
       <button type="button" className={cx('pv-ftrig', picked.length > 0 && !sameAs(picked, initial) && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => { setQ(''); pop.setOpen(!pop.open); }}>
         <span className="pv-ftrig-label">{label}</span>
         {picked.length > 0
-          ? <span className="pv-ftrig-value">{picked.length === 1 ? names[0] : `${picked.length} selected`}</span>
+          ? <span className="pv-ftrig-value">{picked.length === 1 ? names[0] : m.selectedCount(picked.length, (n) => numberFormat(locale).format(n))}</span>
           : placeholder && <span className="pv-ftrig-value pv-ftrig-placeholder">{placeholder}</span>}
         <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
       <Popover open={pop.open} align={align} label={label} className="pv-fpanel">
         {searchable && (
           <div className="pv-fpanel-search">
-            <SearchInput icon label={`Search ${label.toLowerCase()}`} value={q} onChange={setQ} placeholder="Search" autoFocus />
+            <SearchInput icon label={m.searchIn(label)} value={q} onChange={setQ} placeholder={m.search} autoFocus />
           </div>
         )}
         <div className="pv-fpanel-list" role="listbox" aria-multiselectable={props.multiple || undefined} aria-label={label}>
@@ -165,9 +171,9 @@ export function FilterSelect<T extends string>(props: SelectProps<T>) {
               </button>
             );
           })}
-          {!shown.length && <div className="pv-fpanel-empty">No matches</div>}
+          {!shown.length && <div className="pv-fpanel-empty">{m.noMatches}</div>}
         </div>
-        {picked.length > 0 && (<><PopoverSeparator /><button type="button" className="pv-popover-item pv-fpanel-clear" onClick={clear}>Clear</button></>)}
+        {picked.length > 0 && (<><PopoverSeparator /><button type="button" className="pv-popover-item pv-fpanel-clear" onClick={clear}>{m.clear}</button></>)}
       </Popover>
     </PopoverAnchor>
   );
@@ -193,7 +199,7 @@ export function FilterToggle({ label, value, onChange, className }: { label: Rea
  * A date range filter. Shortcuts (Last 7 days…) keep their id in the value, so a saved link still means "the
  * last 7 days" tomorrow; a custom pick is `YYYY-MM-DD..YYYY-MM-DD`. null is all time.
  */
-export function FilterDateRange({ label = 'Date', value, onChange, presets = filterRangePresets, allTime = 'All time', initial = null, today: todayProp, align, months = 2, className }: {
+export function FilterDateRange({ label: ownLabel, value, onChange, presets = filterRangePresets, allTime: ownAllTime, initial = null, today: todayProp, align, months = 2, className }: {
   label?: string;
   /** A useFilters `filter.range()` value. */
   value: string | null;
@@ -209,10 +215,13 @@ export function FilterDateRange({ label = 'Date', value, onChange, presets = fil
   className?: string;
 }) {
   const pop = usePopover();
+  const { locale, messages: m } = useUI();
+  const label = ownLabel ?? m.date;
+  const allTime = ownAllTime ?? m.allTime;
   const today = todayProp ?? todayISO();
   const range = resolveRange(value, today, presets);
   const preset = presets.find((p) => p.id === value);
-  const text = preset ? preset.label : range ? formatRange(range) : allTime || 'Pick dates';
+  const text = preset ? presetLabel(preset.label, m) : range ? formatRange(range, { locale }) : allTime || m.pickDates;
   return (
     <PopoverAnchor anchor={pop.anchor} className={cx('fdate', className)}>
       <button type="button" className={cx('pv-ftrig', value !== initial && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
@@ -230,11 +239,12 @@ export function FilterDateRange({ label = 'Date', value, onChange, presets = fil
 }
 
 /** A list of typed values (event types, paths, tags): type and press Enter to add one; suggestions to click. */
-export function FilterTokens({ label, value, onChange, suggestions = [], placeholder = 'Type and press Enter', align, className }: {
+export function FilterTokens({ label, value, onChange, suggestions = [], placeholder, align, className }: {
   label: string; value: string[]; onChange: (value: string[]) => void;
   suggestions?: string[]; placeholder?: string; align?: 'start' | 'end'; className?: string;
 }) {
   const pop = usePopover();
+  const m = useMessages();
   const [draft, setDraft] = useState('');
   const add = (v: string) => {
     const parts = [...new Set(v.split(',').map((x) => x.trim()))].filter((x) => x && !value.includes(x));
@@ -252,13 +262,13 @@ export function FilterTokens({ label, value, onChange, suggestions = [], placeho
         <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
       <Popover open={pop.open} align={align} label={label} className="pv-fpanel" onSubmit={submit}>
-        <input className="pv-in pv-sm" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} aria-label={label} autoFocus />
+        <input className="pv-in pv-sm" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder ?? m.typeAndEnter} aria-label={label} autoFocus />
         {value.length > 0 && (
           <div className="pv-ftoken-list">
             {value.map((v) => (
               <span key={v} className="pv-fchip">
                 <span className="pv-fchip-value">{v}</span>
-                <button type="button" aria-label={`Remove ${v}`} onClick={() => onChange(value.filter((x) => x !== v))}><IX size={12} /></button>
+                <button type="button" aria-label={m.removeItem(v)} onClick={() => onChange(value.filter((x) => x !== v))}><IX size={12} /></button>
               </span>
             ))}
           </div>
@@ -279,10 +289,12 @@ export interface AddFilterField { key: string; label: string; options?: FilterOp
  * "+ Add filter" for pages with many possible filters: pick a field, then a value (from its options, or
  * typed). Pair it with ActiveFilters, which shows what was added.
  */
-export function AddFilter({ fields, onAdd, label = 'Add filter', align, className }: {
+export function AddFilter({ fields, onAdd, label: ownLabel, align, className }: {
   fields: AddFilterField[]; onAdd: (key: string, value: string) => void; label?: string; align?: 'start' | 'end'; className?: string;
 }) {
   const pop = usePopover();
+  const m = useMessages();
+  const label = ownLabel ?? m.addFilter;
   const [field, setField] = useState<AddFilterField | null>(null);
   const [q, setQ] = useState('');
   const open = (o: boolean) => { pop.setOpen(o); setField(null); setQ(''); };
@@ -304,25 +316,25 @@ export function AddFilter({ fields, onAdd, label = 'Add filter', align, classNam
         {field && (
           <>
             <div className="pv-fpanel-head">
-              <button type="button" className="pv-fpanel-back" onClick={() => { setField(null); setQ(''); }} aria-label="Back to fields">‹</button>
+              <button type="button" className="pv-fpanel-back" onClick={() => { setField(null); setQ(''); }} aria-label={m.backToFields}>‹</button>
               <span>{field.label}</span>
             </div>
             {field.options ? (
               <>
-                {field.options.length > 8 && <div className="pv-fpanel-search"><SearchInput icon label={`Search ${field.label.toLowerCase()}`} value={q} onChange={setQ} placeholder="Search" autoFocus /></div>}
+                {field.options.length > 8 && <div className="pv-fpanel-search"><SearchInput icon label={m.searchIn(field.label)} value={q} onChange={setQ} placeholder={m.search} autoFocus /></div>}
                 <div className="pv-fpanel-list">
                   {opts!.map((o) => (
                     <button key={o.value} type="button" className="pv-popover-item pv-fopt" onClick={() => done(o.value)}>
                       <span className="pv-fopt-label">{o.label}</span>{o.count !== undefined && <span className="pv-fopt-count">{o.count}</span>}
                     </button>
                   ))}
-                  {!opts!.length && <div className="pv-fpanel-empty">No matches</div>}
+                  {!opts!.length && <div className="pv-fpanel-empty">{m.noMatches}</div>}
                 </div>
               </>
             ) : (
               <>
-                <input className="pv-in pv-sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder={field.placeholder ?? 'Value'} aria-label={field.label} autoFocus />
-                <Button type="submit" size="sm">Add</Button>
+                <input className="pv-in pv-sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder={field.placeholder ?? m.value} aria-label={field.label} autoFocus />
+                <Button type="submit" size="sm">{m.add}</Button>
               </>
             )}
           </>
@@ -340,24 +352,25 @@ export interface FilterChip { key: string; label: ReactNode; value?: ReactNode; 
  * Applied filters as removable chips, with Clear all and an optional result summary ("24 of 310 events").
  * Build chips by hand, or from useFilters with `filterChips`. Renders nothing when there are no chips and no summary.
  */
-export function ActiveFilters({ chips, onClear, summary, clearLabel = 'Clear all', className }: {
+export function ActiveFilters({ chips, onClear, summary, clearLabel, className }: {
   chips: FilterChip[]; onClear?: () => void; summary?: ReactNode; clearLabel?: string; className?: string;
 }) {
+  const m = useMessages();
   if (!chips.length && !summary) return null;
   return (
     <div className={cx('pv-factive', className)} data-pv="active-filters">
       {chips.length > 0 && (
-        <ul className="pv-factive-list" aria-label="Applied filters">
+        <ul className="pv-factive-list" aria-label={m.appliedFilters}>
           {chips.map((c, i) => (
             <li key={`${c.key}-${i}`} className="pv-fchip">
               <span className="pv-fchip-label">{c.label}</span>
               {c.value !== undefined && <span className="pv-fchip-value">{c.value}</span>}
-              <button type="button" aria-label={`Remove filter ${textOf(c.label)}${c.value !== undefined ? ` ${textOf(c.value)}` : ''}`} onClick={c.onRemove}><IX size={12} /></button>
+              <button type="button" aria-label={m.removeFilter(`${textOf(c.label)}${c.value !== undefined ? ` ${textOf(c.value)}` : ''}`)} onClick={c.onRemove}><IX size={12} /></button>
             </li>
           ))}
         </ul>
       )}
-      {chips.length > 1 && onClear && <button type="button" className="pv-factive-clear" onClick={onClear}>{clearLabel}</button>}
+      {chips.length > 1 && onClear && <button type="button" className="pv-factive-clear" onClick={onClear}>{clearLabel ?? m.clearAll}</button>}
       {summary && <span className="pv-factive-summary">{summary}</span>}
     </div>
   );
@@ -382,10 +395,11 @@ export function filterChips<K extends string>(
 
 /** The empty state for a filtered list with no results, with a Clear filters button. */
 type FilterEmptyOwn = { title?: ReactNode; onClear: () => void; children?: ReactNode; clearLabel?: string };
-export function FilterEmpty({ title = 'Nothing matches these filters', onClear, children, clearLabel = 'Clear filters', ...rest }: FilterEmptyOwn & RootProps<'div', FilterEmptyOwn>) {
+export function FilterEmpty({ title, onClear, children, clearLabel, ...rest }: FilterEmptyOwn & RootProps<'div', FilterEmptyOwn>) {
+  const m = useMessages();
   return (
-    <Empty {...rest} icon={<IFunnel size={18} />} title={title} action={<Button variant="secondary" size="sm" onClick={onClear}>{clearLabel}</Button>}>
-      {children ?? 'Remove a filter or widen the range to see more.'}
+    <Empty {...rest} icon={<IFunnel size={18} />} title={title ?? m.nothingMatchesFilters} action={<Button variant="secondary" size="sm" onClick={onClear}>{clearLabel ?? m.clearFilters}</Button>}>
+      {children ?? m.widenFilters}
     </Empty>
   );
 }
@@ -394,8 +408,10 @@ export function FilterEmpty({ title = 'Nothing matches these filters', onClear, 
  * A Views menu for a filter bar: the saved views (pick one to apply it; the matching one is ticked), "Save
  * current filters…" and deleting the view in use. State comes from useSavedViews. Put it in FilterBar's actions.
  */
-export function SavedViews({ views, label = 'Views', align = 'end', className }: { views: SavedViewsState; label?: string; align?: 'start' | 'end'; className?: string }) {
+export function SavedViews({ views, label: ownLabel, align = 'end', className }: { views: SavedViewsState; label?: string; align?: 'start' | 'end'; className?: string }) {
   const pop = usePopover();
+  const m = useMessages();
+  const label = ownLabel ?? m.views;
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState('');
   const open = (o: boolean) => { pop.setOpen(o); setNaming(false); setName(''); };
@@ -407,12 +423,12 @@ export function SavedViews({ views, label = 'Views', align = 'end', className }:
         {cur && <span className="pv-ftrig-value">{cur.name}</span>}
         <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
-      <Popover open={pop.open} align={align} label={naming ? 'Save view' : label} className="pv-fpanel"
+      <Popover open={pop.open} align={align} label={naming ? m.saveView : label} className="pv-fpanel"
         onSubmit={naming ? (e) => { e.preventDefault(); if (name.trim()) { views.saveCurrent(name); open(false); } } : undefined}>
         {naming ? (
           <>
-            <input className="pv-in pv-sm" value={name} onChange={(e) => setName(e.target.value)} placeholder="View name" aria-label="View name" autoFocus maxLength={60} />
-            <Button type="submit" size="sm" disabled={!name.trim()}>Save view</Button>
+            <input className="pv-in pv-sm" value={name} onChange={(e) => setName(e.target.value)} placeholder={m.viewName} aria-label={m.viewName} autoFocus maxLength={60} />
+            <Button type="submit" size="sm" disabled={!name.trim()}>{m.saveView}</Button>
           </>
         ) : (
           <>
@@ -423,16 +439,16 @@ export function SavedViews({ views, label = 'Views', align = 'end', className }:
                   <span className="pv-fopt-label">{v.name}</span>
                 </button>
               ))}
-              {!views.views.length && <div className="pv-fpanel-empty">No saved views yet.</div>}
+              {!views.views.length && <div className="pv-fpanel-empty">{m.noViews}</div>}
             </div>
             <PopoverSeparator />
             <div className="pv-fpanel-list">
               <button type="button" className="pv-popover-item pv-fopt" disabled={!views.isFiltered || !!cur} onClick={() => setNaming(true)}>
-                <span className="pv-fopt-check" aria-hidden="true"><IPlus size={14} /></span><span className="pv-fopt-label">Save current filters…</span>
+                <span className="pv-fopt-check" aria-hidden="true"><IPlus size={14} /></span><span className="pv-fopt-label">{m.saveFilters}</span>
               </button>
               {cur && (
                 <button type="button" className="pv-popover-item pv-fopt pv-fopt-danger" onClick={() => { views.remove(cur.id); open(false); }}>
-                  <span className="pv-fopt-check" aria-hidden="true"><ITrash size={14} /></span><span className="pv-fopt-label">Delete “{cur.name}”</span>
+                  <span className="pv-fopt-check" aria-hidden="true"><ITrash size={14} /></span><span className="pv-fopt-label">{m.deleteView(cur.name)}</span>
                 </button>
               )}
             </div>

@@ -3,7 +3,7 @@ import {
   type Announcements, type CollisionDetection, type DragEndEvent, type DragStartEvent, type DropAnimation,
 } from '@dnd-kit/core';
 import { useMemo, useState, type ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 
 export interface BoardColumn<C extends string = string> {
   id: C;
@@ -48,6 +48,7 @@ export interface BoardProps<T, C extends string> {
  * whatever order `items` has within a column.
  */
 export function Board<T, C extends string>({ columns, items, getId, getColumn, getLabel, renderItem, onMove, canMove, label, className }: BoardProps<T, C>) {
+  const m = useMessages();
   // Moves that are saving: item id -> column. The card shows there until `onMove` settles.
   const [pending, setPending] = useState<Record<string, C>>({});
   const [active, setActive] = useState<string | null>(null);
@@ -85,19 +86,19 @@ export function Board<T, C extends string>({ columns, items, getId, getColumn, g
   };
 
   const announcements: Announcements = {
-    onDragStart: ({ active: a }) => `Picked up ${labelOf(a.id)}.`,
-    onDragOver: ({ active: a, over }) => (over ? `${labelOf(a.id)} is over ${titleOf(over.id)}.` : `${labelOf(a.id)} is not over a column.`),
-    onDragEnd: ({ active: a, over }) => (over ? `Moved ${labelOf(a.id)} to ${titleOf(over.id)}.` : `${labelOf(a.id)} was dropped back.`),
-    onDragCancel: ({ active: a }) => `Cancelled. ${labelOf(a.id)} stays where it was.`,
+    onDragStart: ({ active: a }) => m.pickedUp(labelOf(a.id)),
+    onDragOver: ({ active: a, over }) => (over ? m.isOver(labelOf(a.id), titleOf(over.id)) : m.notOverColumn(labelOf(a.id))),
+    onDragEnd: ({ active: a, over }) => (over ? m.movedTo(labelOf(a.id), titleOf(over.id)) : m.droppedBack(labelOf(a.id))),
+    onDragCancel: ({ active: a }) => m.dragCancelled(labelOf(a.id)),
   };
   function labelOf(id: unknown) {
     const it = byId.get(String(id));
-    return it ? getLabel(it) : 'The card';
+    return it ? getLabel(it) : m.theCard;
   }
 
   return (
     <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActive(null)}
-      accessibility={{ announcements, screenReaderInstructions: { draggable: 'To move this card, press Space or Enter. Use the arrow keys to move it to another column, Space or Enter to drop it, Escape to cancel.' } }}>
+      accessibility={{ announcements, screenReaderInstructions: { draggable: m.dragCardHelp } }}>
       <div className={cx('pv-board', className)} data-pv="board" data-state={active ? 'dragging' : undefined} role="list" aria-label={label}>
         {columns.map((col) => {
           const colItems = items.filter((it) => colOf(it) === col.id);
@@ -134,6 +135,7 @@ function BoardColumnView({ col, accepts, held, home, children }: { col: BoardCol
 }
 
 function BoardCard({ id, label, children }: { id: string; label: string; children: (dragging: boolean) => ReactNode }) {
+  const m = useMessages();
   const { setNodeRef, setActivatorNodeRef, attributes, listeners, isDragging } = useDraggable({ id });
   // The card itself is the keyboard handle, so Enter on a link or menu inside it still does what it says.
   const ref = (el: HTMLDivElement | null) => {
@@ -142,7 +144,7 @@ function BoardCard({ id, label, children }: { id: string; label: string; childre
   };
   return (
     <div ref={ref} className="pv-board-card" data-part="card" data-state={isDragging ? 'placeholder' : undefined} {...attributes} {...listeners}
-      aria-roledescription="Movable card" aria-label={label}>
+      aria-roledescription={m.movableCard} aria-label={label}>
       {children(isDragging)}
     </div>
   );
