@@ -8,7 +8,7 @@ export default function Example() {
   return (
     <FormGrid className="pv-w-full">
       <NumberField label="Net, in cents" locale="en-US" value={net} onChange={setNet} scale={100} prefix="$" />
-      <NumberField label="The same amount in Polish" locale="pl" value={polish} onChange={setPolish} scale={100} suffix="zł" hint="Type 1,234 and it asks which you mean." />
+      <NumberField label="The same amount in Polish" locale="pl" value={polish} onChange={setPolish} scale={100} suffix="zł" hint="1,234 is refused: the comma is the decimal mark here." />
       <NumberField label="Hours" value={hours} onChange={setHours} decimals={2} min={0} max={24} />
       <FormGrid.Full><Text tone="muted" size="sm">Values: {String(net)}, {String(polish)}, {String(hours)}</Text></FormGrid.Full>
     </FormGrid>
