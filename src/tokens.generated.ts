@@ -155,6 +155,8 @@ export type ComponentTokenName =
   | '--table-row-pad'
   | '--table-gap'
   | '--table-head-pad-y'
+  | '--table-sticky-top'
+  | '--selection-bar-bottom'
   | '--dialog-backdrop'
   | '--dialog-offset'
   | '--dialog-edge'
@@ -172,6 +174,10 @@ export type ComponentTokenName =
   | '--dialog-title-size'
   | '--dialog-enter'
   | '--dialog-backdrop-enter'
+  | '--drawer-width'
+  | '--drawer-head-height'
+  | '--drawer-pad-x'
+  | '--drawer-enter'
   | '--toast-offset'
   | '--toast-gap'
   | '--toast-err-fg'
@@ -216,6 +222,10 @@ export type ComponentTokenName =
   | '--popover-form-pad'
   | '--popover-form-gap'
   | '--popover-item-pad'
+  | '--form-grid-gap'
+  | '--form-grid-row-gap'
+  | '--combobox-max-height'
+  | '--combobox-max-width'
   | '--tile-min-s'
   | '--tile-min-m'
   | '--tile-min-l'
@@ -230,7 +240,6 @@ export type ComponentTokenName =
   | '--tile-menu-fg'
   | '--tile-menu-hover-bg'
   | '--tile-group-gap'
-  | '--selection-bar-bottom'
   | '--slider-gap'
   | '--slider-track-height'
   | '--slider-thumb-size'
@@ -464,13 +473,29 @@ export type ComponentTokenName =
   | '--table-head-bg'
   | '--table-head-size'
   | '--table-head-fg'
+  | '--table-selected-bg'
+  | '--table-total-bg'
+  | '--table-total-weight'
   | '--table-dim-fg'
   | '--table-dim-bg'
+  | '--selection-bar-border'
+  | '--selection-bar-radius'
+  | '--selection-bar-bg'
+  | '--selection-bar-shadow'
+  | '--file-drop-pad'
+  | '--file-drop-border'
+  | '--file-drop-radius'
+  | '--file-drop-bg'
+  | '--step-line'
+  | '--step-current-bg'
+  | '--step-current-fg'
+  | '--step-gap'
   | '--dialog-bg'
   | '--dialog-border'
   | '--dialog-radius'
   | '--dialog-shadow'
   | '--dialog-title-weight'
+  | '--drawer-title-size'
   | '--toast-bg'
   | '--toast-fg'
   | '--toast-radius'
@@ -572,6 +597,13 @@ export type ComponentTokenName =
   | '--cal-today-color'
   | '--cal-selected-bg'
   | '--cal-selected-fg'
+  | '--form-grid-min'
+  | '--input-cell-height'
+  | '--prefix-chars'
+  | '--suffix-chars'
+  | '--input-affix-color'
+  | '--info-hint-color'
+  | '--info-hint-width'
   | '--board-col-width'
   | '--board-col-bg'
   | '--board-col-border'
@@ -618,10 +650,6 @@ export type ComponentTokenName =
   | '--drop-bg'
   | '--marquee-border'
   | '--marquee-bg'
-  | '--selection-bar-border'
-  | '--selection-bar-radius'
-  | '--selection-bar-bg'
-  | '--selection-bar-shadow'
   | '--slider-fill'
   | '--slider-track'
   | '--slider-thumb'
@@ -772,7 +800,7 @@ export interface ComponentTokenGroups {
   control: 'height' | 'height-md' | 'height-sm' | 'height-xs' | 'pad-sm' | 'pad-xs' | 'height-lg' | 'height-xl' | 'pad-lg' | 'pad-xl' | 'row-label-width' | 'row-gap' | 'row-pad-y' | 'radius' | 'size-sm' | 'size-lg' | 'size-xl' | 'row-label-color' | 'row-modified-color';
   label: 'gap' | 'font' | 'transform' | 'tracking' | 'size' | 'weight' | 'color';
   field: 'error-size' | 'error-color';
-  input: 'pad-x' | 'ring-width' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'placeholder' | 'focus-border' | 'focus-ring' | 'invalid-border' | 'invalid-ring' | 'disabled-bg' | 'disabled-fg';
+  input: 'pad-x' | 'ring-width' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'placeholder' | 'focus-border' | 'focus-ring' | 'invalid-border' | 'invalid-ring' | 'disabled-bg' | 'disabled-fg' | 'cell-height' | 'affix-color';
   textarea: 'min-height' | 'pad-y';
   check: 'size' | 'accent';
   btn: 'pad-x' | 'gap' | 'disabled-opacity' | 'primary-hover-opacity' | 'secondary-pad-x' | 'danger-pad-x' | 'danger-fg' | 'danger-hover-opacity' | 'success-fg' | 'success-hover-opacity' | 'height' | 'radius' | 'size' | 'weight' | 'font' | 'transform' | 'tracking' | 'shadow' | 'border-width' | 'primary-border' | 'primary-bg' | 'primary-fg' | 'secondary-border' | 'secondary-bg' | 'secondary-fg' | 'secondary-hover-bg' | 'secondary-hover-border' | 'danger-bg' | 'success-bg' | 'destructive-fg' | 'destructive-border' | 'destructive-hover-bg' | 'ghost-fg' | 'ghost-size' | 'ghost-hover-fg' | 'link-fg' | 'link-hover-fg' | 'xl-radius';
@@ -786,8 +814,10 @@ export interface ComponentTokenGroups {
   empty: 'pad' | 'icon-size' | 'color' | 'icon-bg' | 'sm-pad' | 'lg-pad' | 'lg-icon-size';
   seg: 'pad' | 'gap' | 'radius' | 'item-pad' | 'item-radius' | 'bg' | 'size' | 'item-color' | 'selected-bg' | 'selected-shadow' | 'selected-weight' | 'selected-color' | 'count-color' | 'sm-pad' | 'sm-radius' | 'sm-size' | 'sm-item-pad' | 'sm-item-radius';
   switch: 'width' | 'height' | 'thumb' | 'inset' | 'thumb-bg' | 'track-bg' | 'on-bg' | 'thumb-on-bg' | 'focus';
-  table: 'row-pad' | 'gap' | 'head-pad-y' | 'stripe-bg' | 'striped-bg' | 'border' | 'radius' | 'bg' | 'divider' | 'size' | 'head-bg' | 'head-size' | 'head-fg' | 'dim-fg' | 'dim-bg' | 'row-hover-bg';
+  table: 'row-pad' | 'gap' | 'head-pad-y' | 'sticky-top' | 'stripe-bg' | 'striped-bg' | 'border' | 'radius' | 'bg' | 'divider' | 'size' | 'head-bg' | 'head-size' | 'head-fg' | 'selected-bg' | 'total-bg' | 'total-weight' | 'dim-fg' | 'dim-bg' | 'row-hover-bg';
+  selection: 'bar-bottom' | 'bar-border' | 'bar-radius' | 'bar-bg' | 'bar-shadow';
   dialog: 'backdrop' | 'offset' | 'edge' | 'width' | 'width-wide' | 'max-height' | 'pad-x' | 'head-pad-top' | 'head-gap' | 'body-pad-y' | 'body-gap' | 'foot-pad-top' | 'foot-pad-bottom' | 'foot-gap' | 'title-size' | 'enter' | 'backdrop-enter' | 'desc-color' | 'bg' | 'border' | 'radius' | 'shadow' | 'title-weight';
+  drawer: 'width' | 'head-height' | 'pad-x' | 'enter' | 'title-size';
   toast: 'offset' | 'gap' | 'err-fg' | 'pad' | 'enter' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow' | 'swipe-movement-y' | 'err-bg';
   chart: 'bar-radius' | 'bar-gap' | 'line-width' | 'fill-top' | 'fill-bottom' | 'fill-stack' | 'stack-gap' | 'legend-gap' | 'tick' | 'tip-border' | 'tip-radius' | 'tip-bg' | 'tip-shadow' | 'empty' | 'gap-color';
   pie: 'legend-width';
@@ -800,8 +830,9 @@ export interface ComponentTokenGroups {
   json: 'key-width' | 'row-pad' | 'indent' | 'raw-max-height' | 'divider' | 'key' | 'guide' | 'raw-bg';
   tree: 'indent' | 'child-bg';
   popover: 'width' | 'form-width' | 'pad' | 'form-pad' | 'form-gap' | 'item-pad' | 'border' | 'bg' | 'z' | 'radius' | 'shadow' | 'item-radius' | 'item-size' | 'item-hover-bg' | 'sep-color';
+  form: 'grid-gap' | 'grid-row-gap' | 'grid-min';
+  combobox: 'max-height' | 'max-width';
   tile: 'min-s' | 'min-m' | 'min-l' | 'gap-s' | 'gap-m' | 'gap-l' | 'pad' | 'body-pad' | 'check-inset' | 'intrinsic-height' | 'menu-bg' | 'menu-fg' | 'menu-hover-bg' | 'group-gap' | 'group-title-size' | 'radius' | 'bg' | 'fg' | 'hover-bg' | 'selected-bg' | 'selected-border' | 'focus-border' | 'aspect' | 'media-radius' | 'media-bg' | 'media-fit' | 'title-size' | 'title-weight' | 'meta-fg' | 'check-border' | 'check-bg' | 'check-fg' | 'placeholder-opacity' | 'lift-bg' | 'lift-shadow' | 'stack-count-bg' | 'stack-count-fg' | 'stack-rotate';
-  selection: 'bar-bottom' | 'bar-border' | 'bar-radius' | 'bar-bg' | 'bar-shadow';
   slider: 'gap' | 'track-height' | 'thumb-size' | 'box-width' | 'box-height' | 'fill' | 'track' | 'thumb' | 'box-border' | 'box-bg';
   choice: 'pad' | 'gap' | 'border' | 'bg' | 'color' | 'on-border' | 'on-bg' | 'on-color';
   side: 'panel-width' | 'panel-head-height' | 'panel-pad' | 'panel-z' | 'width' | 'width-wide' | 'pad' | 'gap' | 'panel-border' | 'panel-bg' | 'panel-shadow' | 'bg' | 'border';
@@ -825,15 +856,19 @@ export interface ComponentTokenGroups {
   hint: 'size' | 'color';
   select: 'arrow-color';
   alert: 'radius' | 'pad';
-  info: 'soft' | 'border' | '';
+  info: 'soft' | 'border' | '' | 'hint-color' | 'hint-width';
   'section-head': 'pad' | 'divider' | 'bare-pad' | 'bare-divider';
   focus: 'width' | 'color' | 'offset';
+  file: 'drop-pad' | 'drop-border' | 'drop-radius' | 'drop-bg';
+  step: 'line' | 'current-bg' | 'current-fg' | 'gap';
   eyebrow: 'font' | 'size' | 'color' | 'transform' | 'tracking' | 'weight';
   stat: 'cols' | 'label-font' | 'label-transform' | 'label-tracking' | 'label-size' | 'label-color' | 'value-font' | 'value-weight' | 'value-tracking' | 'value-color' | 'highlight-bg' | 'highlight-radius' | 'highlight-fg' | 'highlight-muted';
   stats: 'bg' | 'border-width' | 'border' | 'radius' | 'shadow';
   font: 'display';
   heading: 'font' | 'weight' | 'style' | 'tracking' | 'transform' | 'leading' | 'color' | 'xl-size' | 'lg-size' | 'md-size' | 'sm-size' | 'xs-size';
   cal: 'preset-width' | 'month-gap' | 'gap' | 'cell' | 'weekday-color' | 'range-bg' | 'radius' | 'day-color' | 'outside-color' | 'outside-visibility' | 'day-hover-bg' | 'range-fg' | 'today-color' | 'selected-bg' | 'selected-fg';
+  prefix: 'chars';
+  suffix: 'chars';
   board: 'col-width' | 'col-bg' | 'col-border' | 'col-radius' | 'col-over-bg' | 'col-over-border' | 'card-gap' | 'card-bg' | 'card-border' | 'card-radius' | 'card-shadow' | 'card-lift-shadow' | 'card-lift-rotate' | 'col-width-narrow';
   drop: 'zone-pad' | 'zone-border' | 'zone-radius' | 'border' | 'border-over' | 'bg';
   marquee: 'border' | 'bg';
@@ -977,6 +1012,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--table-row-pad", "tier": "component", "group": "table", "value": "11px 16px" },
   { "name": "--table-gap", "tier": "component", "group": "table", "value": "12px" },
   { "name": "--table-head-pad-y", "tier": "component", "group": "table", "value": "10px" },
+  { "name": "--table-sticky-top", "tier": "component", "group": "table", "value": "0px" },
+  { "name": "--selection-bar-bottom", "tier": "component", "group": "selection", "value": "12px" },
   { "name": "--dialog-backdrop", "tier": "component", "group": "dialog", "value": "rgba(17, 17, 19, 0.36)" },
   { "name": "--dialog-offset", "tier": "component", "group": "dialog", "value": "12vh" },
   { "name": "--dialog-edge", "tier": "component", "group": "dialog", "value": "16px" },
@@ -994,6 +1031,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--dialog-title-size", "tier": "component", "group": "dialog", "value": "17px" },
   { "name": "--dialog-enter", "tier": "component", "group": "dialog", "value": "rise 0.14s ease-out" },
   { "name": "--dialog-backdrop-enter", "tier": "component", "group": "dialog", "value": "fade 0.12s ease-out" },
+  { "name": "--drawer-width", "tier": "component", "group": "drawer", "value": "520px" },
+  { "name": "--drawer-head-height", "tier": "component", "group": "drawer", "value": "60px" },
+  { "name": "--drawer-pad-x", "tier": "component", "group": "drawer", "value": "20px" },
+  { "name": "--drawer-enter", "tier": "component", "group": "drawer", "value": "drawer-in 0.18s ease-out" },
   { "name": "--toast-offset", "tier": "component", "group": "toast", "value": "16px" },
   { "name": "--toast-gap", "tier": "component", "group": "toast", "value": "8px" },
   { "name": "--toast-err-fg", "tier": "component", "group": "toast", "value": "#fff" },
@@ -1038,6 +1079,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--popover-form-pad", "tier": "component", "group": "popover", "value": "12px" },
   { "name": "--popover-form-gap", "tier": "component", "group": "popover", "value": "8px" },
   { "name": "--popover-item-pad", "tier": "component", "group": "popover", "value": "7px 10px" },
+  { "name": "--form-grid-gap", "tier": "component", "group": "form", "value": "16px" },
+  { "name": "--form-grid-row-gap", "tier": "component", "group": "form", "value": "16px" },
+  { "name": "--combobox-max-height", "tier": "component", "group": "combobox", "value": "320px" },
+  { "name": "--combobox-max-width", "tier": "component", "group": "combobox", "value": "460px" },
   { "name": "--tile-min-s", "tier": "component", "group": "tile", "value": "132px" },
   { "name": "--tile-min-m", "tier": "component", "group": "tile", "value": "176px" },
   { "name": "--tile-min-l", "tier": "component", "group": "tile", "value": "248px" },
@@ -1052,7 +1097,6 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--tile-menu-fg", "tier": "component", "group": "tile", "value": "#fff" },
   { "name": "--tile-menu-hover-bg", "tier": "component", "group": "tile", "value": "rgb(0 0 0 / 65%)" },
   { "name": "--tile-group-gap", "tier": "component", "group": "tile", "value": "8px" },
-  { "name": "--selection-bar-bottom", "tier": "component", "group": "selection", "value": "12px" },
   { "name": "--slider-gap", "tier": "component", "group": "slider", "value": "8px" },
   { "name": "--slider-track-height", "tier": "component", "group": "slider", "value": "4px" },
   { "name": "--slider-thumb-size", "tier": "component", "group": "slider", "value": "14px" },
@@ -1286,13 +1330,29 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--table-head-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--table-head-size", "tier": "component", "group": "table", "fallback": "var(--text-xs)" },
   { "name": "--table-head-fg", "tier": "component", "group": "table", "fallback": "var(--muted)" },
+  { "name": "--table-selected-bg", "tier": "component", "group": "table", "fallback": "var(--accent-tint)" },
+  { "name": "--table-total-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
+  { "name": "--table-total-weight", "tier": "component", "group": "table", "fallback": "var(--weight-semibold)" },
   { "name": "--table-dim-fg", "tier": "component", "group": "table", "fallback": "var(--muted)" },
   { "name": "--table-dim-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
+  { "name": "--selection-bar-border", "tier": "component", "group": "selection", "fallback": "var(--border)" },
+  { "name": "--selection-bar-radius", "tier": "component", "group": "selection", "fallback": "var(--r-2xl)" },
+  { "name": "--selection-bar-bg", "tier": "component", "group": "selection", "fallback": "var(--surface)" },
+  { "name": "--selection-bar-shadow", "tier": "component", "group": "selection", "fallback": "var(--shadow-pop)" },
+  { "name": "--file-drop-pad", "tier": "component", "group": "file", "fallback": "20px 16px" },
+  { "name": "--file-drop-border", "tier": "component", "group": "file", "fallback": "var(--border-strong)" },
+  { "name": "--file-drop-radius", "tier": "component", "group": "file", "fallback": "var(--r-lg)" },
+  { "name": "--file-drop-bg", "tier": "component", "group": "file", "fallback": "var(--surface)" },
+  { "name": "--step-line", "tier": "component", "group": "step", "fallback": "var(--border)" },
+  { "name": "--step-current-bg", "tier": "component", "group": "step", "fallback": "var(--primary-bg)" },
+  { "name": "--step-current-fg", "tier": "component", "group": "step", "fallback": "var(--primary-fg)" },
+  { "name": "--step-gap", "tier": "component", "group": "step", "fallback": "28px" },
   { "name": "--dialog-bg", "tier": "component", "group": "dialog", "fallback": "var(--surface)" },
   { "name": "--dialog-border", "tier": "component", "group": "dialog", "fallback": "var(--border)" },
   { "name": "--dialog-radius", "tier": "component", "group": "dialog", "fallback": "var(--r-2xl)" },
   { "name": "--dialog-shadow", "tier": "component", "group": "dialog", "fallback": "var(--shadow-pop)" },
   { "name": "--dialog-title-weight", "tier": "component", "group": "dialog", "fallback": "var(--weight-semibold)" },
+  { "name": "--drawer-title-size", "tier": "component", "group": "drawer", "fallback": "var(--text-md)" },
   { "name": "--toast-bg", "tier": "component", "group": "toast", "fallback": "var(--primary-bg)" },
   { "name": "--toast-fg", "tier": "component", "group": "toast", "fallback": "var(--primary-fg)" },
   { "name": "--toast-radius", "tier": "component", "group": "toast", "fallback": "var(--r-lg)" },
@@ -1394,6 +1454,13 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--cal-today-color", "tier": "component", "group": "cal", "fallback": "var(--accent)" },
   { "name": "--cal-selected-bg", "tier": "component", "group": "cal", "fallback": "var(--accent)" },
   { "name": "--cal-selected-fg", "tier": "component", "group": "cal", "fallback": "light-dark(#fff, var(--primary-fg))" },
+  { "name": "--form-grid-min", "tier": "component", "group": "form", "fallback": "180px" },
+  { "name": "--input-cell-height", "tier": "component", "group": "input", "fallback": "30px" },
+  { "name": "--prefix-chars", "tier": "component", "group": "prefix", "fallback": "0" },
+  { "name": "--suffix-chars", "tier": "component", "group": "suffix", "fallback": "0" },
+  { "name": "--input-affix-color", "tier": "component", "group": "input", "fallback": "var(--muted)" },
+  { "name": "--info-hint-color", "tier": "component", "group": "info", "fallback": "var(--muted)" },
+  { "name": "--info-hint-width", "tier": "component", "group": "info", "fallback": "300px" },
   { "name": "--board-col-width", "tier": "component", "group": "board", "fallback": "minmax(232px, 1fr)" },
   { "name": "--board-col-bg", "tier": "component", "group": "board", "fallback": "var(--surface-sunk)" },
   { "name": "--board-col-border", "tier": "component", "group": "board", "fallback": "var(--border)" },
@@ -1440,10 +1507,6 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--drop-bg", "tier": "component", "group": "drop", "fallback": "var(--accent-tint)" },
   { "name": "--marquee-border", "tier": "component", "group": "marquee", "fallback": "var(--accent)" },
   { "name": "--marquee-bg", "tier": "component", "group": "marquee", "fallback": "var(--accent-soft)" },
-  { "name": "--selection-bar-border", "tier": "component", "group": "selection", "fallback": "var(--border)" },
-  { "name": "--selection-bar-radius", "tier": "component", "group": "selection", "fallback": "var(--r-2xl)" },
-  { "name": "--selection-bar-bg", "tier": "component", "group": "selection", "fallback": "var(--surface)" },
-  { "name": "--selection-bar-shadow", "tier": "component", "group": "selection", "fallback": "var(--shadow-pop)" },
   { "name": "--slider-fill", "tier": "component", "group": "slider", "fallback": "var(--accent)" },
   { "name": "--slider-track", "tier": "component", "group": "slider", "fallback": "var(--surface-3)" },
   { "name": "--slider-thumb", "tier": "component", "group": "slider", "fallback": "var(--text)" },

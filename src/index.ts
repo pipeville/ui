@@ -1,7 +1,7 @@
 // Pipeville UI: the design system for Pipeville apps, with two built-in themes (Porcelain, the default, and Dusk).
 // Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
-export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo, type IdentityInfo } from './provider.js';
+export { UIProvider, UILink, useUI, useMessages, useLocale, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo, type IdentityInfo } from './provider.js';
 export {
   getColorScheme, applyColorScheme, useColorScheme, type SchemePreference,
   getTheme, applyTheme, useTheme, type Theme, // deprecated names
@@ -15,6 +15,8 @@ export { porcelain, dusk, themes, type ThemeName } from './themes.js';
 export * from './icons.js';
 export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, csvCell, toCsv, type Action, type ActionFeedback } from './hooks.js';
 
+export type { UIMessages } from './messages.js';
+
 // Buttons
 export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button.js';
 
@@ -24,8 +26,23 @@ export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, typ
 
 // UI kit
 export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback.js';
-export { Field, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input, type FieldProps, type FieldControlProps, type SelectOption } from './components/form.js';
+export {
+  Field, SelectField, TextareaField, FormGrid, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input,
+  type FieldProps, type FieldShellProps, type FieldControlProps, type SelectOption, type InputVariant,
+} from './components/form.js';
+export { InfoHint } from './components/InfoHint.js';
+export { Combobox, ComboboxField, type ComboboxProps, type ComboboxOption, type ComboboxAction } from './components/Combobox.js';
+export { DateInput, DateField, type DateInputProps } from './components/DateInput.js';
+export { NumberInput, NumberField, type NumberInputProps } from './components/NumberInput.js';
+export type { InputProblem } from './internal/draft.js';
+export { parseNumber, type ParsedNumber } from './numbers.js';
+export { PeriodPicker, type PeriodPickerProps } from './components/PeriodPicker.js';
+export { periodOf, periodRange, periodUnit, shiftPeriod, formatPeriod, type Period, type PeriodUnit } from './periods.js';
+export { FileButton, FileDrop, formatFileSize, type FileDropProps, type FileRejection } from './components/files.js';
+export { Stepper, type Step, type StepState } from './components/Stepper.js';
 export { Dialog, ConfirmDialog } from './components/Dialog.js';
+export { Drawer } from './components/Drawer.js';
+export type { BeforeClose } from './internal/Modal.js';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast.js';
 export { AppBrand, AppTile, Brand, appFullName, shortAppName, ThemeToggle } from './components/Brand.js';
 export { Card, CardBody, CardRow, CardFoot, Identity, AppLogo, Pill, Avatar, CodeBlock, initials, type CardProps, type PillTone } from './components/display.js';
@@ -33,7 +50,7 @@ export {
   Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, RowTitle, SettingRow, PickList, PickItem, Kbd,
   type IconTileTone,
 } from './components/primitives.js';
-export { Table, TableHead, TableRow, TableLinkRow, TableCell, type ColumnAlign } from './components/Table.js';
+export { Table, TableHead, TableRow, TableLinkRow, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns } from './components/Table.js';
 export { Popover, PopoverAnchor, PopoverItem, PopoverSeparator } from './components/Popover.js';
 export {
   Stat, StatGrid, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
@@ -41,7 +58,7 @@ export {
 } from './components/data.js';
 export { Calendar, DatePicker, DateRangePicker, type CalendarProps, type DatePickerVariant } from './components/Calendar.js';
 export {
-  parseISODate, toISODate, todayISO, addDays, addMonths, startOfMonth, endOfMonth, startOfWeek, daysBetween, formatDate, formatRange, rangePresets, datePresets,
+  parseISODate, toISODate, todayISO, addDays, addMonths, startOfMonth, endOfMonth, startOfWeek, daysBetween, formatDate, formatRange, formatDateInput, parseDateInput, rangePresets, datePresets,
   type ISODate, type DateRange, type DatePreset,
 } from './dates.js';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl.js';

@@ -10,7 +10,8 @@ import { IconTile } from '../components/primitives.js';
 import { useToast } from '../components/Toast.js';
 import { IAlert, IBan, ILock, ILogout, IUser } from '../icons.js';
 import { useHotkey } from '../hooks.js';
-import { useUI } from '../provider.js';
+import type { UIMessages } from '../messages.js';
+import { useMessages, useUI } from '../provider.js';
 import { AuthCard, CenteredShell } from './CenteredShell.js';
 import { SidebarShell, SidebarUserMenu } from './SidebarShell.js';
 
@@ -46,7 +47,7 @@ export interface AppShellUser {
  * navigation, ⌘K search, and the account menu (your account, sign out, theme). Apps pass their
  * nav items and, optionally, a palette; everything else is the same in every app.
  */
-export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, layout, topBar, children }: {
+export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, layout, chrome, topBarStart, topBar, children }: {
   /** NavItem / NavLabel elements. */
   nav: ReactNode;
   user: AppShellUser;
@@ -66,12 +67,16 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
   label?: string;
   /** `top-side`: the app's name moves into a full-width top bar, with the sidebar below it (SidebarShell `layout`). */
   layout?: 'side' | 'top-side';
+  /** `dark`: a dark sidebar and top bar around the page (SidebarShell `chrome`). */
+  chrome?: 'dark';
+  /** Right after the app's name in the `top-side` layout: a company switcher, a period. */
+  topBarStart?: ReactNode;
   /** Right side of the top bar in the `top-side` layout. */
   topBar?: ReactNode;
   children: ReactNode;
 }) {
   const app = useApp();
-  const { apps: uiApps, accountHref: uiAccount } = useUI();
+  const { apps: uiApps, accountHref: uiAccount, messages: m } = useUI();
   const menu_ = menuApps(uiApps ?? []);
   const account = accountHref ?? uiAccount;
   const toast = useToast();
@@ -83,7 +88,7 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
     try {
       await onSignOut?.();
     } catch {
-      toast("Couldn't sign out. Try again.", 'err');
+      toast(m.signOutFailed, 'err');
     }
   };
 
@@ -97,13 +102,13 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
         onSearch={search ? () => setOpen(true) : undefined}
         searchLabel={search?.label}
         closeKey={pathname}
-        layout={layout}
+        layout={layout} chrome={chrome} topBarStart={topBarStart}
         topBar={topBar}
         footer={(
-          <SidebarUserMenu initials={initials(user.name, user.email ?? undefined)} name={user.name || user.email || 'Signed in'} meta={user.email ?? undefined}>
-            {account && <MenuItem href={account} icon={<IUser size={15} />}>Your account</MenuItem>}
+          <SidebarUserMenu initials={initials(user.name, user.email ?? undefined)} name={user.name || user.email || m.signedIn} meta={user.email ?? undefined}>
+            {account && <MenuItem href={account} icon={<IUser size={15} />}>{m.yourAccount}</MenuItem>}
             {menu}
-            {onSignOut && <MenuItem icon={<ILogout size={15} />} onClick={signOut}>Sign out</MenuItem>}
+            {onSignOut && <MenuItem icon={<ILogout size={15} />} onClick={signOut}>{m.signOut}</MenuItem>}
             <MenuSeparator />
             <MenuThemeSwitch />
           </SidebarUserMenu>
@@ -135,11 +140,11 @@ function useIdentity() {
 
 function AppAuthShell({ children }: { children: ReactNode }) {
   const app = useApp();
-  const { brand } = useUI();
+  const { brand, messages: m } = useUI();
   const idp = useIdentity();
   const mark = brand ? <Brand name={app.name} tag={app.tag || undefined} label={app.fullName} logo={<AppTile app={app} />} /> : <Brand tag={app.tag} label={app.fullName} />;
   return (
-    <CenteredShell brand={mark} footer={app.id === idp.appId ? undefined : <>Signs in through {idp.name}</>}>
+    <CenteredShell brand={mark} footer={app.id === idp.appId ? undefined : m.signsInThrough(idp.name)}>
       <AuthCard>{children}</AuthCard>
     </CenteredShell>
   );
@@ -160,70 +165,73 @@ export function SignInButton({ href, children, variant = 'primary' }: { href: st
 export function AppSignIn({ signIn, returnTo, text }: { signIn: SignInHref; returnTo?: string; text?: ReactNode }) {
   const app = useApp();
   const idp = useIdentity();
-  useTitle('Sign in');
+  const m = useMessages();
+  useTitle(m.signIn);
   return (
     <AppAuthShell>
       <IconTile shape="square" tone="neutral"><ILock size={20} /></IconTile>
-      <CardHeader title={`Sign in to ${app.fullName}`} subtitle={text ?? `${app.description}. Sign in with your ${idp.name} account.`} />
-      <SignInButton href={signIn({ returnTo })}>Sign in with {idp.name}</SignInButton>
+      <CardHeader title={m.signInTo(app.fullName)} subtitle={text ?? m.signInText(app.description, idp.name)} />
+      <SignInButton href={signIn({ returnTo })}>{m.signInWith(idp.name)}</SignInButton>
     </AppAuthShell>
   );
 }
 
 /** Sign-in failures the app's server reports as `/signed-out?error=<code>`. */
-const problems = (idp: string): Record<string, { title: string; text: string }> => ({
-  expired: { title: 'That sign-in took too long', text: 'The sign-in started more than ten minutes ago, or in another tab or browser. Start again.' },
-  unreachable: { title: `Couldn't reach ${idp}`, text: 'The sign-in service did not answer. Try again in a moment.' },
-  unavailable: { title: 'Sign-in is not set up', text: `This server has no ${idp} client configured (OIDC_* variables), so nobody can sign in yet.` },
-  failed: { title: "Couldn't sign you in", text: `${idp} answered, but the sign-in could not be completed. Try again.` },
+const problems = (idp: string, m: UIMessages): Record<string, { title: string; text: string }> => ({
+  expired: { title: m.signInExpired, text: m.signInExpiredText },
+  unreachable: { title: m.signInUnreachable(idp), text: m.signInUnreachableText },
+  unavailable: { title: m.signInUnavailable, text: m.signInUnavailableText(idp) },
+  failed: { title: m.signInFailed, text: m.signInFailedText(idp) },
 });
 
 /** `/signed-out`: after signing out, or when the sign-in came back with `?error=<code>` (and maybe `&detail=`). */
 export function AppSignedOut({ signIn, error, detail }: { signIn: SignInHref; error?: string | null; detail?: string | null }) {
   const app = useApp();
   const idp = useIdentity();
-  useTitle(error ? 'Sign-in problem' : 'Signed out');
+  const m = useMessages();
+  useTitle(error ? m.signInProblem : m.signedOutTitle);
 
   if (error === 'access_denied') {
     return (
       <AppAuthShell>
         <IconTile shape="square" tone="bad"><IBan size={20} /></IconTile>
         <CardHeader
-          title={`You don't have access to ${app.fullName}`}
-          subtitle={`You're signed in to ${idp.name}, but none of your groups may use this app. Ask a ${idp.name} admin to add you to one that can, then sign in again.`}
+          title={m.noAccess(app.fullName)}
+          subtitle={m.noAccessText(idp.name)}
         />
-        <SignInButton href={signIn({ another: true })} variant="secondary">Sign in with another account</SignInButton>
+        <SignInButton href={signIn({ another: true })} variant="secondary">{m.signInAnother}</SignInButton>
         <p className="pv-mono pv-auth-ref">{error}</p>
       </AppAuthShell>
     );
   }
   if (error) {
-    const p = problems(idp.name)[error] ?? { title: "Couldn't sign you in", text: `${idp.name} sent the sign-in back with an error.` };
+    const p = problems(idp.name, m)[error] ?? { title: m.signInFailed, text: m.signInErrorText(idp.name) };
     return (
       <AppAuthShell>
         <IconTile shape="square" tone="warn"><IAlert size={20} /></IconTile>
         <CardHeader title={p.title} subtitle={p.text} />
         {detail && <div className="pv-panel pv-mono pv-small">{detail}</div>}
-        {error !== 'unavailable' && <SignInButton href={signIn()}>Sign in with {idp.name}</SignInButton>}
+        {error !== 'unavailable' && <SignInButton href={signIn()}>{m.signInWith(idp.name)}</SignInButton>}
         <p className="pv-mono pv-auth-ref">{error}</p>
       </AppAuthShell>
     );
   }
   return (
     <AppAuthShell>
-      <CardHeader title="You're signed out" subtitle={`You've left ${app.fullName} and ${idp.name} in this browser.`} />
-      <SignInButton href={signIn()}>Sign in with {idp.name}</SignInButton>
+      <CardHeader title={m.signedOut} subtitle={m.signedOutText(app.fullName, idp.name)} />
+      <SignInButton href={signIn()}>{m.signInWith(idp.name)}</SignInButton>
     </AppAuthShell>
   );
 }
 
 /** A path the app does not know. */
 export function AppNotFound({ home = '/' }: { home?: string }) {
-  useTitle('Not found');
+  const m = useMessages();
+  useTitle(m.notFoundTitle);
   return (
     <AppAuthShell>
-      <CardHeader title="Nothing here" subtitle="This page does not exist, or it has moved." />
-      <a className={buttonClass({ variant: 'secondary', block: true })} href={home}>Go to the start page</a>
+      <CardHeader title={m.notFound} subtitle={m.notFoundText} />
+      <a className={buttonClass({ variant: 'secondary', block: true })} href={home}>{m.goToStart}</a>
     </AppAuthShell>
   );
 }

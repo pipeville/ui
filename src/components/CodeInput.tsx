@@ -1,5 +1,5 @@
 import { type ComponentPropsWithRef, useEffect, useRef } from 'react';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 /**
@@ -11,7 +11,8 @@ type DigitsInputOwn = {
   invalid?: boolean; autoFocus?: boolean; disabled?: boolean; label?: string;
 };
 /** `className`, `ref` and the other root props go on the group around the digit boxes. */
-export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, autoFocus, disabled, label = 'Authentication code', className, ...rest }: DigitsInputOwn & RootProps<'div', DigitsInputOwn>) {
+export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, autoFocus, disabled, label, className, ...rest }: DigitsInputOwn & RootProps<'div', DigitsInputOwn>) {
+  const m = useMessages();
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const last = length - 1;
   const split = Math.ceil(length / 2);
@@ -29,7 +30,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
   };
 
   return (
-    <div role="group" {...rest} className={cx('pv-digits', className)} aria-label={label} data-invalid={invalid || undefined}>
+    <div role="group" {...rest} className={cx('pv-digits', className)} aria-label={label ?? m.authenticationCode} data-invalid={invalid || undefined}>
       {digits.map((d, i) => (
         <span key={i} className="pv-contents">
           {i === split && length > 4 && <span className="pv-sep" aria-hidden="true" />}
@@ -40,7 +41,7 @@ export function DigitsInput({ value, onChange, onComplete, length = 6, invalid, 
             autoComplete={i === 0 ? 'one-time-code' : 'off'}
             pattern="[0-9]*"
             maxLength={i === 0 ? length : 1}
-            aria-label={`Digit ${i + 1}`}
+            aria-label={m.digit(i + 1)}
             aria-invalid={invalid || undefined}
             value={d}
             disabled={disabled}

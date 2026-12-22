@@ -3,7 +3,8 @@ import {
   Area, AreaChart as RAreaChart, Bar, BarChart as RBarChart, CartesianGrid, Cell, ComposedChart, Line,
   Pie, PieChart as RPieChart, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
-import { cx } from '../provider.js';
+import { dateTimeFormat, numberFormat } from '../internal/format.js';
+import { cx, useLocale, useMessages } from '../provider.js';
 import { ChartEmpty, ChartLegend, ChartTooltip, chartStyle, type ChartTooltipRow } from './data.js';
 import { Disclosure } from './form.js';
 import { Table, TableCell, TableHead, TableRow } from './Table.js';
@@ -31,14 +32,13 @@ export interface ChartSeries<T> {
 /** Most charts have six or fewer series; past six, fold the rest into "Other". */
 export const seriesColor = (i: number) => (i < 6 ? `var(--series-${i + 1})` : 'var(--series-other, var(--faint))');
 
-const fullNumber: ChartFormat = (v) => v.toLocaleString();
-const compactFormat = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
-const compactNumber: ChartFormat = (v) => compactFormat.format(v);
+const fullNumber = (locale: string | undefined): ChartFormat => (v) => numberFormat(locale).format(v);
+const compactNumber = (locale: string | undefined): ChartFormat => (v) => numberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(v);
 
 const DAY = 86_400_000;
 /** Time tick text: a clock time for windows up to 36 hours, a date for longer ones. */
-export function timeTick(span: number): (t: number) => string {
-  const f = new Intl.DateTimeFormat(undefined, span > 1.5 * DAY ? { month: 'short', day: 'numeric' } : { hour: '2-digit', minute: '2-digit' });
+export function timeTick(span: number, locale?: string): (t: number) => string {
+  const f = dateTimeFormat(locale, span > 1.5 * DAY ? { month: 'short', day: 'numeric' } : { hour: '2-digit', minute: '2-digit' });
   return (t) => f.format(t);
 }
 const MIN = 60_000, HOUR = 3_600_000;
@@ -53,7 +53,7 @@ export function timeTicks(from: number, to: number, count = 6): number[] {
   for (let t = Math.ceil((from - off) / step) * step + off; t <= to - span * 0.04; t += step) out.push(t);
   return out;
 }
-const fullTime = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const fullTime = (locale: string | undefined) => dateTimeFormat(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 /** Theme values recharts needs as numbers (geometry can't be set from CSS). Read from the chart's own element. */
 function useChartGeometry(ref: RefObject<HTMLDivElement | null>) {
@@ -114,7 +114,8 @@ const GAP = Symbol('gap');
 type Row<T> = T & { [GAP]?: true };
 
 function useTooltip<T>(p: CartesianProps<T>, colors: string[], xText: (v: unknown) => string, extra?: (row: T) => ChartTooltipRow[], reverse?: boolean) {
-  const fmt = p.format ?? fullNumber;
+  const locale = useLocale();
+  const fmt = p.format ?? fullNumber(locale);
   return ({ active, payload }: { active?: boolean; payload?: readonly { payload?: unknown }[] }) => {
     const row = payload?.[0]?.payload as Row<T> | undefined;
     if (!active || !row || row[GAP]) return null;
@@ -134,10 +135,12 @@ function useTooltip<T>(p: CartesianProps<T>, colors: string[], xText: (v: unknow
 }
 
 function ChartTable<T>({ p, xText }: { p: CartesianProps<T>; xText: (v: unknown) => string }) {
-  const fmt = p.format ?? fullNumber;
+  const locale = useLocale();
+  const m = useMessages();
+  const fmt = p.format ?? fullNumber(locale);
   const cols = `minmax(120px, 1.4fr) ${p.series.map(() => 'minmax(80px, 1fr)').join(' ')}`;
   return (
-    <Disclosure summary="Show as table" className="pv-chart-table">
+    <Disclosure summary={m.showAsTable} className="pv-chart-table">
       <Table label={p.label} columns={cols} bare>
         <TableHead columns={['', ...p.series.map((s) => s.label)]} align={Object.fromEntries(p.series.map((_, i) => [i + 1, 'end']))} />
         {p.data.map((row, r) => (
@@ -200,11 +203,11 @@ function dataMax<T>(data: T[], keys: (keyof T)[], stacked?: boolean) {
   return max;
 }
 
-const axes = <T,>(p: CartesianProps<T>, xTick: ((v: never) => string) | undefined, top: number, time?: { domain: [number, number] }) => [
+const axes = <T,>(p: CartesianProps<T>, locale: string | undefined, xTick: ((v: never) => string) | undefined, top: number, time?: { domain: [number, number] }) => [
   <CartesianGrid key="grid" vertical={false} stroke={chartStyle.grid} />,
   <XAxis key="x" dataKey={p.x as never} tick={chartStyle.tick} tickLine={false} axisLine={{ stroke: chartStyle.axis }} tickFormatter={xTick as never}
     interval={time ? 0 : 'preserveStartEnd'} minTickGap={time ? 48 : 24} {...(time ? { type: 'number' as const, scale: 'time' as const, domain: time.domain, ticks: timeTicks(...time.domain) } : {})} />,
-  <YAxis key="y" tick={chartStyle.tick} tickLine={false} axisLine={false} width={p.yWidth ?? 40} tickFormatter={p.yFormat ?? compactNumber}
+  <YAxis key="y" tick={chartStyle.tick} tickLine={false} axisLine={false} width={p.yWidth ?? 40} tickFormatter={p.yFormat ?? compactNumber(locale)}
     ticks={valueTicks(p.yMax ?? top)} domain={[0, p.yMax ?? valueTicks(top).at(-1)!]} allowDataOverflow={p.yMax != null} />,
 ];
 
@@ -222,6 +225,7 @@ export interface BarChartProps<T> extends CartesianProps<T> {
 export function BarChart<T>(p: BarChartProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
   const g = useChartGeometry(ref);
+  const locale = useLocale();
   const layout = p.layout ?? 'grouped';
   const overlap = layout === 'overlap';
   const colors = p.series.map((s, i) => s.color ?? (overlap ? (i === 0 ? 'var(--chart-1)' : 'var(--chart-2)') : seriesColor(i)));
@@ -236,7 +240,7 @@ export function BarChart<T>(p: BarChartProps<T>) {
   return (
     <Frame p={p} colors={colors} xText={xText} frameRef={ref} kind={`bar pv-chart-${layout}`}>
       <RBarChart data={p.data} margin={{ top: 4, right: 4, bottom: 0, left: 0 }} barCategoryGap={`${g.barGap}%`} barGap={2} onClick={pick(p, p.data)}>
-        {axes(p, p.xFormat, dataMax(p.data, p.series.map((s) => s.key), layout === 'stacked'))}
+        {axes(p, locale, p.xFormat, dataMax(p.data, p.series.map((s) => s.key), layout === 'stacked'))}
         {overlap && <XAxis xAxisId="front" dataKey={p.x as never} hide />}
         <Tooltip cursor={{ fill: chartStyle.cursor, stroke: 'none', radius: r } as never} isAnimationActive={false} content={tip as never} />
         {order.map((i) => {
@@ -288,12 +292,13 @@ function withGaps<T>(data: T[], x: keyof T, keys: (keyof T)[], gap?: number): Ro
 }
 
 function useTimeSetup<T>(p: TimeProps<T>, colors: string[]) {
+  const locale = useLocale();
   const rows = useMemo(() => withGaps(p.data, p.x, p.series.map((s) => s.key), p.time ? p.gap : undefined), [p.data, p.x, p.series, p.time, p.gap]);
   const xs = p.data.map((r) => Number(r[p.x]));
   const domain: [number, number] = p.domain ?? (xs.length ? [Math.min(...xs), Math.max(...xs)] : [0, 0]);
   const span = domain[1] - domain[0];
-  const xTick = p.xFormat ?? (p.time ? (timeTick(span) as (v: never) => string) : undefined);
-  const xText = (p.xFormat ?? (p.time ? (v: number) => fullTime.format(v) : String)) as AnyFormat;
+  const xTick = p.xFormat ?? (p.time ? (timeTick(span, locale) as (v: never) => string) : undefined);
+  const xText = (p.xFormat ?? (p.time ? (v: number) => fullTime(locale).format(v) : String)) as AnyFormat;
   const marks = p.markers ? p.data.filter(p.markers) : [];
   const dots = marks.map((row) => {
     const v = row[p.series[0]!.key] as unknown;
@@ -328,18 +333,20 @@ export function LineChart<T>(p: LineChartProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
   const colors = p.series.map((s, i) => s.color ?? seriesColor(i));
   const t = useTimeSetup(p, colors);
-  const fmt = p.format ?? fullNumber;
+  const locale = useLocale();
+  const m = useMessages();
+  const fmt = p.format ?? fullNumber(locale);
   const band = p.band;
   const tip = useTooltip(p, colors, t.xText, band ? (row) => {
     const lo = row[band.lo] as unknown, hi = row[band.hi] as unknown;
-    return typeof lo === 'number' && typeof hi === 'number' ? [{ label: band.label ?? 'Low – high', value: `${fmt(lo)} – ${fmt(hi)}` }] : [];
+    return typeof lo === 'number' && typeof hi === 'number' ? [{ label: band.label ?? m.lowHigh, value: `${fmt(lo)} – ${fmt(hi)}` }] : [];
   } : undefined);
   const lastDot = p.lastDot ?? p.series.length === 1;
   const lastRow = p.data[p.data.length - 1];
   return (
     <Frame p={p} colors={colors} xText={t.xText} frameRef={ref} kind="line">
       <ComposedChart data={t.rows} margin={{ top: 8, right: 16, bottom: 0, left: 0 }} onClick={pick(p, t.rows)}>
-        {axes(p, t.xTick, dataMax(p.data, [...p.series.map((s) => s.key), ...(band ? [band.hi] : [])]), t.time)}
+        {axes(p, locale, t.xTick, dataMax(p.data, [...p.series.map((s) => s.key), ...(band ? [band.hi] : [])]), t.time)}
         <Tooltip cursor={lineCursor} isAnimationActive={false} content={tip as never} />
         {band && (
           <Area dataKey={(row: Row<T>) => (row[band.lo] == null ? null : [row[band.lo], row[band.hi]]) as never} stroke="none"
@@ -368,6 +375,7 @@ export interface AreaChartProps<T> extends TimeProps<T> {
 /** Lines with a soft fill under them: volume over time. Several series overlap, or stack with `stacked`. */
 export function AreaChart<T>(p: AreaChartProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
+  const locale = useLocale();
   const id = useId().replace(/:/g, '');
   const colors = p.series.map((s, i) => s.color ?? seriesColor(i));
   const t = useTimeSetup(p, colors);
@@ -383,7 +391,7 @@ export function AreaChart<T>(p: AreaChartProps<T>) {
             </linearGradient>
           ))}
         </defs>
-        {axes(p, t.xTick, dataMax(p.data, p.series.map((s) => s.key), p.stacked), t.time)}
+        {axes(p, locale, t.xTick, dataMax(p.data, p.series.map((s) => s.key), p.stacked), t.time)}
         <Tooltip cursor={lineCursor} isAnimationActive={false} content={tip as never} />
         {p.series.map((s, i) => (
           <Area key={s.key} dataKey={s.key as never} name={s.label} stroke={colors[i]} fill={`url(#${id}-${i})`} type={p.curve ?? 'monotone'}
@@ -428,7 +436,10 @@ export interface PieChartProps {
 }
 
 /** Shares of a whole as a donut (or a pie), slices parted by a thin surface gap, with a legend of values. */
-export function PieChart({ data, label, format = fullNumber, size = 180, hole = 0.62, center, legend = true, empty, className }: PieChartProps) {
+export function PieChart({ data, label, format: ownFormat, size = 180, hole = 0.62, center, legend = true, empty, className }: PieChartProps) {
+  const locale = useLocale();
+  const m = useMessages();
+  const format = ownFormat ?? fullNumber(locale);
   const total = data.reduce((n, d) => n + d.value, 0);
   const colors = data.map((d, i) => d.color ?? seriesColor(i));
   const pct = (v: number) => (total ? `${Math.round((v / total) * 100)}%` : '—');
@@ -446,7 +457,7 @@ export function PieChart({ data, label, format = fullNumber, size = 180, hole = 
             <Tooltip isAnimationActive={false} content={({ active, payload }) => {
               const d = payload?.[0]?.payload as PieSlice | undefined;
               if (!active || !d) return null;
-              return <ChartTooltip title={d.label} rows={[{ label: `${pct(d.value)} of all`, value: format(d.value), color: colors[data.indexOf(d)] }]} />;
+              return <ChartTooltip title={d.label} rows={[{ label: m.shareOfAll(pct(d.value)), value: format(d.value), color: colors[data.indexOf(d)] }]} />;
             }} />
           </RPieChart>
         </ResponsiveContainer>

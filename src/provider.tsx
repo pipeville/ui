@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, type AnchorHTMLAttributes, type ComponentPropsWithRef, type ComponentType, type ReactNode } from 'react';
 import type { PipevilleApp } from './apps.js';
+import { en, mergeMessages, type UIMessages } from './messages.js';
 import { ToastProvider } from './components/Toast.js';
 import { ThemeStyle, type PipevilleTheme } from './theming.js';
 
@@ -13,6 +14,15 @@ export interface UIConfig {
   link: LinkComponent;
   /** Turns a thrown value into a user-facing message (ErrorAlert, LoadError). */
   errorMessage: (error: unknown) => string;
+  /** The separate problems inside a thrown value (a server that refuses a form for four reasons): ErrorAlert lists them under the message. */
+  errorDetails?: (error: unknown) => string[] | null | undefined;
+  /**
+   * The language numbers and dates are written (and read) in, e.g. "pl". A `locale` prop on a component wins.
+   * Default: the browser's. It does not translate the kit's own text: that is `messages`.
+   */
+  locale?: string;
+  /** The kit's own words. UIProvider takes any part of it; the rest stays English. */
+  messages: UIMessages;
   /**
    * The app's own brand, for an app that is not in `apps`: its name, mark and tile colour in
    * AppShell, the sign-in screens and the tab title. Wins over the `app` entry it would otherwise come from.
@@ -57,25 +67,44 @@ export interface AppBrandInfo {
 // eslint-disable-next-line jsx-a11y-x/anchor-has-content -- children arrive in props
 const PlainLink: LinkComponent = (props) => <a {...props} />;
 
-export function defaultErrorMessage(error: unknown): string {
+/** An Error's message, a thrown string, or `fallback` (UIProvider passes the `genericError` message). */
+export function defaultErrorMessage(error: unknown, fallback: string = en.genericError): string {
   if (error instanceof Error && error.message) return error.message;
   if (typeof error === 'string' && error) return error;
-  return 'Something went wrong. Try again.';
+  return fallback;
 }
 
-const UICtx = createContext<UIConfig>({ link: PlainLink, errorMessage: defaultErrorMessage });
+const UICtx = createContext<UIConfig>({ link: PlainLink, errorMessage: (e) => defaultErrorMessage(e), messages: en });
 
 export const useUI = () => useContext(UICtx);
 
-/** Root provider: names the app and wires its router link and error formatting into the kit; hosts toasts. */
-export function UIProvider({ app, link, errorMessage, brand, apps, accountHref, identity, theme, children }: Partial<UIConfig> & {
+/** The kit's own words in the app's language (UIProvider `messages` over the English ones). */
+export const useMessages = (): UIMessages => useContext(UICtx).messages;
+
+/** The locale to format with: a component's own `locale` prop, else UIProvider's. Undefined means the browser's. */
+export function useLocale(own?: string): string | undefined {
+  const { locale } = useContext(UICtx);
+  return own ?? locale;
+}
+
+/** Root provider: names the app and wires its router link, language and error formatting into the kit; hosts toasts. */
+export function UIProvider({ app, link, errorMessage, errorDetails, locale, messages, brand, apps, accountHref, identity, theme, children }: Partial<Omit<UIConfig, 'messages'>> & {
+  /**
+   * The kit's own words in your language: a full dictionary (`pl` from @pipeville/ui/locales) or just the ones you
+   * change. Missing ones stay English. Keep it outside the component, so its identity only changes with the language.
+   */
+  messages?: Partial<UIMessages>;
   /** The app's theme (defineTheme), applied to the whole document. */
   theme?: PipevilleTheme;
   children: ReactNode;
 }) {
+  const words = useMemo(() => mergeMessages(messages), [messages]);
   const value = useMemo<UIConfig>(
-    () => ({ app, link: link ?? PlainLink, errorMessage: errorMessage ?? defaultErrorMessage, brand, apps, accountHref, identity }),
-    [app, link, errorMessage, brand, apps, accountHref, identity],
+    () => ({
+      app, link: link ?? PlainLink, errorMessage: errorMessage ?? ((e) => defaultErrorMessage(e, words.genericError)), errorDetails, locale, messages: words,
+      brand, apps, accountHref, identity,
+    }),
+    [app, link, errorMessage, errorDetails, locale, words, brand, apps, accountHref, identity],
   );
   return (
     <UICtx.Provider value={value}>

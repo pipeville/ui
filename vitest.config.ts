@@ -5,7 +5,7 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 // The docs examples import the kit by its package name; point it at the source, as the docs site does.
 const alias = [
   { find: /^@pipeville\/ui$/, replacement: r('./src/index.ts') },
-  { find: /^@pipeville\/ui\/(board|charts|dnd|theme|vite)$/, replacement: r('./src/$1.ts') },
+  { find: /^@pipeville\/ui\/(board|charts|dnd|locales|theme|vite)$/, replacement: r('./src/$1.ts') },
 ];
 
 // Pure helpers run in Node; components (*.test.tsx) in jsdom with Testing Library.

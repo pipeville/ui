@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { IChevronRight } from '../icons.js';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import { TableRow } from './Table.js';
 
 export interface TreeRowContext {
@@ -27,6 +27,7 @@ export function TreeRows<T>({ items, getId, getChildren, renderCells, defaultExp
   /** Extra props per row (onClick, dim). */
   rowProps?: (item: T, ctx: TreeRowContext) => { onClick?: () => void; dim?: boolean; className?: string };
 }) {
+  const m = useMessages();
   const [own, setOwn] = useState<string[] | true>(defaultExpanded);
   const open = expanded ?? own;
   const isOpen = (id: string) => open === true || open.includes(id);
@@ -51,7 +52,7 @@ export function TreeRows<T>({ items, getId, getChildren, renderCells, defaultExp
           className={cx('pv-tree-row', extra?.className)} data-depth={depth}>
           <span role="cell" className="pv-tree-cell" style={{ paddingLeft: `calc(${depth} * var(--tree-indent))` }}>
             {hasChildren ? (
-              <button type="button" className="pv-tree-toggle" aria-expanded={ctx.expanded} aria-label={ctx.expanded ? 'Collapse' : 'Expand'}
+              <button type="button" className="pv-tree-toggle" aria-expanded={ctx.expanded} aria-label={ctx.expanded ? m.collapse : m.expand}
                 onClick={(e) => { e.stopPropagation(); toggle(id); }}>
                 <IChevronRight size={14} />
               </button>

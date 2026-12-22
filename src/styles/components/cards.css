@@ -199,6 +199,9 @@
   .pv-disclosure > summary:hover {
     color: var(--text);
   }
+  .pv-disclosure[open] > summary > .pv-disclosure-badge {
+    display: none;
+  }
   .pv-disclosure-body {
     margin-top: 12px;
   }

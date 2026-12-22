@@ -5,7 +5,7 @@ import { Tooltip } from '../components/Tooltip.js';
 import { IMore } from '../icons.js';
 import { Modal } from '../internal/Modal.js';
 import { useMediaQuery } from '../internal/media.js';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink, useMessages } from '../provider.js';
 import { accountName } from './TopBarShell.js';
 import type { RootProps } from '../internal/props.js';
 
@@ -42,7 +42,10 @@ const propsOf = (c: ReactNode): ItemProps => (isValidElement(c) ? (c.props as It
  * handful of top-level places (a studio, a tool) where a full sidebar would take too much room from the work.
  * On phones (under 768px) the rail becomes a bar along the bottom of the screen with the same items.
  */
-export function RailShell({ brand, nav, top, extras, footer, label = 'Main', barItems = 4, moreLabel = 'More', className, children, ...rest }: RailShellOwn & RootProps<'div', RailShellOwn>) {
+export function RailShell({ brand, nav, top, extras, footer, label: ownLabel, barItems = 4, moreLabel: ownMore, className, children, ...rest }: RailShellOwn & RootProps<'div', RailShellOwn>) {
+  const m = useMessages();
+  const label = ownLabel ?? m.mainNavigation;
+  const moreLabel = ownMore ?? m.more;
   const phone = useMediaQuery('(max-width: 767px)');
   return (
     <div {...rest} className={cx('pv-rail-shell', className)} data-pv="rail-shell">
@@ -171,7 +174,9 @@ type RailUserMenuOwn = {
 };
 
 /** The signed-in user at the bottom of a RailShell: an avatar that opens the account menu beside the rail. */
-export function RailUserMenu({ initials, name, email, avatar, label = 'Account menu', className, children }: RailUserMenuOwn) {
+export function RailUserMenu({ initials, name, email, avatar, label: ownLabel, className, children }: RailUserMenuOwn) {
+  const m = useMessages();
+  const label = ownLabel ?? m.accountMenu;
   return (
     <Menu
       className={cx('pv-rail-user', className)}

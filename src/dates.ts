@@ -97,6 +97,72 @@ export function weekdayNames(locale?: string, weekStartsOn: 0 | 1 = 1): string[]
 }
 export const longDate = (v: ISODate, locale?: string) => fmt(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(parseISODate(v)!);
 
+// ---- typing ----
+
+/** The order the locale writes a date's parts in: 'dmy', 'mdy' or 'ymd'. */
+function dateOrder(locale: string | undefined): string {
+  return numericFormat(locale).formatToParts(new Date(Date.UTC(2026, 11, 22))).flatMap((p) => (p.type === 'day' || p.type === 'month' || p.type === 'year' ? p.type[0]! : [])).join('');
+}
+const numericFormat = (locale: string | undefined) => fmt(locale, { day: '2-digit', month: '2-digit', year: 'numeric', calendar: 'gregory', numberingSystem: 'latn' });
+
+/** The date in digits, the way the locale writes it: 22.12.2026 in Polish, 12/22/2026 in American English. */
+export function formatDateInput(v: ISODate, locale?: string): string {
+  const d = parseISODate(v);
+  return d ? numericFormat(locale).format(d).replace(/[\u200e\u200f]/g, '') : v;
+}
+
+/** The same with letters for the digits, for a placeholder: "DD.MM.YYYY". */
+export function dateInputPattern(locale: string | undefined, { day = 'DD', month = 'MM', year = 'YYYY' }: { day?: string; month?: string; year?: string } = {}): string {
+  const letters: Partial<Record<string, string>> = { day, month, year };
+  return numericFormat(locale).formatToParts(new Date(Date.UTC(2026, 11, 22))).map((p) => letters[p.type] ?? p.value).join('').replace(/[\u200e\u200f]/g, '');
+}
+
+/**
+ * Reads a typed or pasted date: 22.12.2026, 22-12-26, 22.12, 2212, or 2026-12-22 in any locale. Day and month are
+ * read in the locale's order only, so 03/04 is never taken the other way round; a date without a year gets the year
+ * of `referenceDate`. Null when it isn't a real date.
+ */
+export function parseDateInput(text: string, { locale, referenceDate = todayISO() }: { locale?: string; referenceDate?: ISODate } = {}): ISODate | null {
+  const t = text.replace(/[\u200e\u200f]/g, '').trim().replace(/^(\d{4}-\d{2}-\d{2})[T ].*$/, '$1');
+  const groups = t.split(/[^\d]+/).filter(Boolean);
+  if (!groups.length || /[^\d\s.,/\-\u5e74\u6708\u65e5\ub144\uc6d4\uc77c]/.test(t)) return null;
+  const order = dateOrder(locale);
+  const now = Number(referenceDate.slice(0, 4));
+  const make = (year: string, month: string, day: string): ISODate | null => {
+    let y = Number(year);
+    // Two digits: the century that lands closest, leaning to the past.
+    if (year.length === 2) { y += Math.floor(now / 100) * 100; if (y > now + 20) y -= 100; else if (y <= now - 80) y += 100; } else if (year.length !== 4) return null;
+    if (month.length > 2 || day.length > 2) return null;
+    return parseISODate(`${String(y).padStart(4, '0')}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`) && `${String(y).padStart(4, '0')}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  };
+  /** Digits in the given order of parts. */
+  const read = (parts: string[], by: string) => make(parts[by.indexOf('y')] ?? String(now), parts[by.indexOf('m')]!, parts[by.indexOf('d')]!);
+  const short = order.replace('y', '');
+
+  if (groups.length === 3) {
+    if (groups[0]!.length === 4) return read(groups, 'ymd');
+    // A year at the end where the locale puts it first: only a day over 12 tells which part is which.
+    if (order === 'ymd' && groups[2]!.length === 4) {
+      const [a, b] = [Number(groups[0]), Number(groups[1])];
+      return a > 12 ? read(groups, 'dmy') : b > 12 ? read(groups, 'mdy') : null;
+    }
+    return read(groups, order);
+  }
+  if (groups.length === 2) return read(groups, short);
+  if (groups.length !== 1) return null;
+  const digits = groups[0]!;
+  const pairs = digits.match(/../g) ?? [];
+  if (digits.length === 4) return read(pairs, short);
+  if (digits.length === 6) return read(pairs, order);
+  if (digits.length !== 8) return null;
+  const tries = [order === 'ymd' ? 'ymd' : order, 'ymd'].map((by) => {
+    const sizes = [...by].map((c) => (c === 'y' ? 4 : 2));
+    let at = 0;
+    return read(sizes.map((n) => digits.slice(at, (at += n))), by);
+  });
+  return tries.find((d) => d && d >= '1900' && d < '2200') ?? null;
+}
+
 // ---- shortcuts ----
 
 /** A shortcut in the list beside the calendar. `value` is computed when the list renders, from today. */

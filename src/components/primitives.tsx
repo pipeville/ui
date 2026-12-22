@@ -1,6 +1,6 @@
 import { Children, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { IX } from '../icons.js';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 /* ---------- Chips ---------- */
@@ -8,11 +8,12 @@ import type { RootProps } from '../internal/props.js';
 type ChipOwn = { href?: string; onRemove?: () => void; removeLabel?: string; className?: string; children: ReactNode };
 /** Small monospace tag. A link with `href`; shows a remove button with `onRemove`. */
 export function Chip({ href, onRemove, removeLabel, className, children, ...rest }: ChipOwn & RootProps<'span', ChipOwn>) {
+  const m = useMessages();
   if (href) return <UILink {...(rest as RootProps<'a'>)} href={href} className={cx('pv-chip', className)}>{children}</UILink>;
   return (
     <span {...rest} className={cx('pv-chip', className)}>
       {children}
-      {onRemove && <button type="button" aria-label={removeLabel ?? 'Remove'} onClick={onRemove}><IX size={12} /></button>}
+      {onRemove && <button type="button" aria-label={removeLabel ?? m.remove} onClick={onRemove}><IX size={12} /></button>}
     </span>
   );
 }

@@ -1,14 +1,16 @@
 import { Fragment, type ReactNode } from 'react';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
+import { InfoHint } from './InfoHint.js';
 
 export interface Crumb { label: ReactNode; href?: string }
 
 type BreadcrumbsOwn = { items: Crumb[] };
 /** Breadcrumb trail: links back up the hierarchy, then the current page. PageHeader renders one from `crumbs`; use it alone for loading and error states. */
 export function Breadcrumbs({ items, className, ...rest }: BreadcrumbsOwn & RootProps<'nav', BreadcrumbsOwn>) {
+  const m = useMessages();
   return (
-    <nav {...rest} className={cx('pv-crumbs', className)} aria-label="Breadcrumb">
+    <nav {...rest} className={cx('pv-crumbs', className)} aria-label={m.breadcrumb}>
       {items.map((c, i) => (
         <Fragment key={i}>
           {i > 0 && <span aria-hidden="true">/</span>}
@@ -26,9 +28,10 @@ type PageHeaderOwn = { title: ReactNode; description?: ReactNode; actions?: Reac
  * `className` and the other root props go on the header row (the crumbs sit above it).
  */
 export function PageHeader({ title, description, actions, crumbs, className, ...rest }: PageHeaderOwn & RootProps<'div', PageHeaderOwn>) {
+  const m = useMessages();
   return (
     <>
-      {Array.isArray(crumbs) ? <Breadcrumbs items={crumbs as Crumb[]} /> : crumbs && <nav className="pv-crumbs" aria-label="Breadcrumb">{crumbs}</nav>}
+      {Array.isArray(crumbs) ? <Breadcrumbs items={crumbs as Crumb[]} /> : crumbs && <nav className="pv-crumbs" aria-label={m.breadcrumb}>{crumbs}</nav>}
       <div {...rest} className={cx('pv-page-head', className)}>
         <div>
           <h1>{title}</h1>
@@ -58,11 +61,12 @@ type PageBarOwn = {
  * leaves 16px (--page-bar-space) above the content. When it runs out of room, the actions move to a second line.
  */
 export function PageBar({ title, label, crumbs, lead, meta, actions, className, ...rest }: PageBarOwn & RootProps<'header', PageBarOwn>) {
+  const m = useMessages();
   return (
     <header {...rest} className={cx('pv-page-bar', className)} data-pv="page-bar">
       <div className="pv-page-bar-lead" data-part="lead">
         {crumbs && crumbs.length > 0 && (
-          <nav className="pv-page-bar-crumbs" aria-label="Breadcrumb">
+          <nav className="pv-page-bar-crumbs" aria-label={m.breadcrumb}>
             {crumbs.map((c, i) => (
               <Fragment key={i}>
                 {c.href ? <UILink href={c.href}>{c.label}</UILink> : <span>{c.label}</span>}
@@ -105,15 +109,18 @@ export function CardHeader({ title, subtitle, above, className, ...rest }: CardH
 
 type SectionHeaderOwn = {
   title: ReactNode; count?: ReactNode; actions?: ReactNode; id?: string; as?: 'h2' | 'h3'; lg?: boolean; bare?: boolean;
+  /** An explanation behind an ⓘ button after the title (InfoHint). */
+  info?: ReactNode;
 };
 /**
  * Header row of a card section: title (+ optional count) on the left, actions on the right. `bare` drops the
  * card padding and divider, for a heading above content outside a card (`--section-head-bare-*`).
  */
-export function SectionHeader({ title, count, actions, id, as: H = 'h2', lg, bare, className, ...rest }: SectionHeaderOwn & RootProps<'div', SectionHeaderOwn>) {
+export function SectionHeader({ title, count, actions, info, id, as: H = 'h2', lg, bare, className, ...rest }: SectionHeaderOwn & RootProps<'div', SectionHeaderOwn>) {
+  const heading = <H className={cx('pv-h2', lg && 'pv-lg')} id={id}>{title}{count !== undefined && <> <span className="pv-count">{count}</span></>}</H>;
   return (
     <div {...rest} className={cx(cx('pv-sh', lg && 'pv-lg', bare && 'pv-sh-bare'), className)}>
-      <H className={cx('pv-h2', lg && 'pv-lg')} id={id}>{title}{count !== undefined && <> <span className="pv-count">{count}</span></>}</H>
+      {info ? <div className="pv-sh-lead">{heading}<InfoHint about={typeof title === 'string' ? title : undefined}>{info}</InfoHint></div> : heading}
       {actions}
     </div>
   );

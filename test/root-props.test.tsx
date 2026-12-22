@@ -33,6 +33,7 @@ const cases: [string, ComponentType<Record<string, unknown>>, Record<string, unk
   ['StackedBar', { parts: [{ label: 'a', value: 1 }] }], ['Heatmap', { values: [[1]], rows: ['r'], cols: ['c'], label: 'x' }],
   ['SettingsLayout', { nav: null, children: 'x' }], ['SettingsNav', { children: 'x' }], ['SettingsNavItem', { href: '/x', children: 'x' }],
   ['Table', { label: 'x', columns: '1fr', children: null }], ['TableHead', { columns: ['a'] }], ['TableRow', {}],
+  ['TableSelectCell', { id: 'a', label: 'x', selection: { has: () => false } }], ['Stepper', { label: 'x', steps: [] }],
   ['TableLinkRow', { href: '/x', children: 'x' }], ['TableCell', {}],
   ['TopBar', { brand: 'b' }], ['TopBarShell', { children: 'x' }], ['CenteredShell', { children: 'x' }],
   ['FullPageLoader', {}], ['CardLoader', {}], ['ThemeToggle', {}], ['NavLabel', { children: 'x' }], ['FilterEmpty', { onClear: () => {} }],
@@ -50,11 +51,14 @@ describe('root props', () => {
   });
 });
 
-// Form controls wrapped in a label: className styles the wrapper, every other prop and the ref reach the input.
+// Form controls with a box around the input: className styles the box, every other prop and the ref reach the input.
 const controls: [string, Record<string, unknown>][] = [
   ['Switch', { checked: false, onChange: () => {}, label: 'x' }],
   ['Checkbox', { children: 'x' }],
   ['SearchInput', { label: 'x', value: '', onChange: () => {} }],
+  ['NumberInput', { label: 'x', value: 1, onChange: () => {} }],
+  ['DateInput', { label: 'x', value: null, onChange: () => {} }],
+  ['Field', { label: 'x' }],
 ];
 
 describe('form control props', () => {

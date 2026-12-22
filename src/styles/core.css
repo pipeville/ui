@@ -16,6 +16,9 @@
 @import './components/keyboard-keys.css';
 @import './components/toggle-switch.css';
 @import './components/tables.css';
+@import './components/selection.css';
+@import './components/file-inputs.css';
+@import './components/stepper.css';
 @import './components/dialog.css';
 @import './components/toasts.css';
 @import './components/pick-list.css';
@@ -35,6 +38,9 @@
 @import './components/headings.css';
 @import './components/select-label.css';
 @import './components/calendar.css';
+@import './components/form-fields.css';
+@import './components/combobox.css';
+@import './components/period-picker.css';
 @import './components/theme-scope.css';
 @import './components/tooltip.css';
 @import './shells/tokens.css';

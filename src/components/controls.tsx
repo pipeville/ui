@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 import { IReset } from '../icons.js';
 
@@ -31,6 +31,7 @@ const round = (v: number, step: number, pct: boolean) => (pct ? Math.round(v * 1
  * the track. Drag for a feel, type for an exact value (clamped to min–max).
  */
 export function Slider({ value, onChange, min, max, step = 0.01, pct = false, unit, label, disabled, id, describedBy, className, ...rest }: SliderOwn & RootProps<'div', SliderOwn>) {
+  const m = useMessages();
   const shownUnit = pct ? '%' : unit;
   return (
     <div {...rest} className={cx('pv-slider', className)} data-pv="slider">
@@ -38,7 +39,7 @@ export function Slider({ value, onChange, min, max, step = 0.01, pct = false, un
         aria-label={id ? undefined : label} aria-describedby={describedBy} onChange={(e) => onChange(Number(e.target.value))} data-part="range" />
       <span className="pv-slider-box" data-part="number">
         <input type="number" className="pv-slider-num" value={round(value, step, pct)} step={pct ? step * 100 : step} disabled={disabled}
-          aria-label={`${label ?? 'Value'}${shownUnit ? ` (${shownUnit})` : ''}`}
+          aria-label={`${label ?? m.value}${shownUnit ? ` (${shownUnit})` : ''}`}
           onChange={(e) => {
             const n = Number(e.target.value);
             if (e.target.value !== '' && !Number.isNaN(n)) onChange(Math.min(max, Math.max(min, pct ? n / 100 : n)));
@@ -74,6 +75,7 @@ type SliderRowOwn = Omit<SliderOwn, 'label' | 'id' | 'describedBy'> & {
 export function SliderRow({ label, hint, def, className, ...slider }: SliderRowOwn) {
   const id = useId();
   const hid = useId();
+  const m = useMessages();
   const modified = def !== undefined && Math.abs(slider.value - def) > 1e-9;
   const shownUnit = slider.pct ? '%' : slider.unit ?? '';
   return (
@@ -81,8 +83,8 @@ export function SliderRow({ label, hint, def, className, ...slider }: SliderRowO
       <RowLabel hint={hint} hintId={hid} htmlFor={id}>{label}</RowLabel>
       <Slider {...slider} id={id} label={label} describedBy={hint ? hid : undefined} />
       {modified ? (
-        <button type="button" className="pv-control-row-reset" data-part="reset" aria-label={`Reset ${label}`}
-          title={`Reset to ${round(def, slider.step ?? 0.01, !!slider.pct)}${shownUnit}`} onClick={() => slider.onChange(def)}>
+        <button type="button" className="pv-control-row-reset" data-part="reset" aria-label={m.reset(label)}
+          title={m.resetTo(`${round(def, slider.step ?? 0.01, !!slider.pct)}${shownUnit}`)} onClick={() => slider.onChange(def)}>
           <IReset size={12} />
         </button>
       ) : <span />}
@@ -177,6 +179,7 @@ type SwatchPickerOwn = {
 
 /** Colour swatches to pick from, a "no colour" option and a well for any other colour. */
 export function SwatchPicker({ value, onChange, options, custom = true, none, label, className }: SwatchPickerOwn) {
+  const m = useMessages();
   const isCustom = value.startsWith('#') && !options.some((o) => o.value === value);
   return (
     <div className={cx('pv-swatch-picker', className)} data-pv="swatch-picker" role="group" aria-label={label}>
@@ -187,7 +190,7 @@ export function SwatchPicker({ value, onChange, options, custom = true, none, la
       {none && (
         <button type="button" className="pv-swatch-option pv-swatch-none" aria-label={none.label} title={none.label} aria-pressed={value === none.value} onClick={() => onChange(none.value)} />
       )}
-      {custom && <ColorWell value={isCustom ? value : ''} pressed={isCustom} label="Another colour" onPick={onChange} />}
+      {custom && <ColorWell value={isCustom ? value : ''} pressed={isCustom} label={m.anotherColour} onPick={onChange} />}
     </div>
   );
 }

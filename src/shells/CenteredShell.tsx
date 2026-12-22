@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Card } from '../components/display.js';
 import { Spinner } from '../components/feedback.js';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 type CenteredShellOwn = {
@@ -42,11 +42,12 @@ export function AuthCard({ wide, center, className, children }: { wide?: boolean
 
 type FullPageLoaderOwn = { label?: string };
 /** Whole-page loading state. */
-export function FullPageLoader({ label = 'Loading…', className, ...rest }: FullPageLoaderOwn & RootProps<'div', FullPageLoaderOwn>) {
+export function FullPageLoader({ label, className, ...rest }: FullPageLoaderOwn & RootProps<'div', FullPageLoaderOwn>) {
+  const m = useMessages();
   return (
     <div {...rest} className={cx('pv-auth pv-justify-center', className)} aria-busy="true">
       <span className="pv-loading-line">
-        <Spinner label="Loading" /> {label}
+        <Spinner label={m.loadingLabel} /> {label ?? m.loading}
       </span>
     </div>
   );
@@ -54,10 +55,11 @@ export function FullPageLoader({ label = 'Loading…', className, ...rest }: Ful
 
 type CardLoaderOwn = { label?: string };
 /** Card-sized loading placeholder that keeps the layout stable. */
-export function CardLoader({ label = 'Loading…', className, ...rest }: CardLoaderOwn & RootProps<'div', CardLoaderOwn>) {
+export function CardLoader({ label, className, ...rest }: CardLoaderOwn & RootProps<'div', CardLoaderOwn>) {
+  const m = useMessages();
   return (
     <div {...rest} className={cx('pv-auth-card pv-card-loader', className)} aria-busy="true">
-      <span className="pv-loading-line"><Spinner label={label} />{label}</span>
+      <span className="pv-loading-line"><Spinner label={label ?? m.loading} />{label ?? m.loading}</span>
     </div>
   );
 }
