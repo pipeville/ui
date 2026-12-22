@@ -47,7 +47,7 @@ export interface AppShellUser {
  * navigation, ⌘K search, and the account menu (your account, sign out, theme). Apps pass their
  * nav items and, optionally, a palette; everything else is the same in every app.
  */
-export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, layout, topBar, children }: {
+export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, onSignOut, search, label, layout, chrome, topBarStart, topBar, children }: {
   /** NavItem / NavLabel elements. */
   nav: ReactNode;
   user: AppShellUser;
@@ -67,6 +67,10 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
   label?: string;
   /** `top-side`: the app's name moves into a full-width top bar, with the sidebar below it (SidebarShell `layout`). */
   layout?: 'side' | 'top-side';
+  /** `dark`: a dark sidebar and top bar around the page (SidebarShell `chrome`). */
+  chrome?: 'dark';
+  /** Right after the app's name in the `top-side` layout: a company switcher, a period. */
+  topBarStart?: ReactNode;
   /** Right side of the top bar in the `top-side` layout. */
   topBar?: ReactNode;
   children: ReactNode;
@@ -98,7 +102,7 @@ export function AppShell({ nav, user, pathname, home = '/', accountHref, menu, o
         onSearch={search ? () => setOpen(true) : undefined}
         searchLabel={search?.label}
         closeKey={pathname}
-        layout={layout}
+        layout={layout} chrome={chrome} topBarStart={topBarStart}
         topBar={topBar}
         footer={(
           <SidebarUserMenu initials={initials(user.name, user.email ?? undefined)} name={user.name || user.email || m.signedIn} meta={user.email ?? undefined}>

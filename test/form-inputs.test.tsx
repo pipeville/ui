@@ -212,8 +212,9 @@ describe('DateInput', () => {
 });
 
 describe('PeriodPicker', () => {
+  type Loose = Omit<PeriodPickerProps, 'onChange'> & { onChange: (v: string | null) => void };
   const setup = (props: Partial<PeriodPickerProps> = {}) => {
-    const { onChange, Host } = kept<string | null, PeriodPickerProps>(PeriodPicker as (p: PeriodPickerProps) => ReactNode, { value: '2026-12', label: 'Okres', today: '2026-12-22', ...props } as PeriodPickerProps);
+    const { onChange, Host } = kept<string | null, Loose>(PeriodPicker as (p: Loose) => ReactNode, { value: '2026-12', label: 'Okres', today: '2026-12-22', ...props });
     render(<Polish><Host /></Polish>);
     return { onChange, trigger: screen.getByRole('button', { name: /^Okres/ }), user: userEvent.setup() };
   };
@@ -316,7 +317,7 @@ describe('Combobox', () => {
 
   it('Escape closes the list but not the dialog around it', async () => {
     const onClose = vi.fn();
-    const { input, user } = setup({}, (n) => <Dialog title="Faktura" onClose={onClose}>{n}</Dialog>);
+    const { input, user } = setup({ value: 'b' }, (n) => <Dialog title="Faktura" onClose={onClose}>{n}</Dialog>);
     await user.click(input);
     expect(screen.getByRole('listbox')).toBeTruthy();
     await user.keyboard('{Escape}');

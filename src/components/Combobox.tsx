@@ -1,5 +1,5 @@
 import { Combobox as Base } from '@base-ui/react/combobox';
-import { useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type Ref } from 'react';
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type Ref } from 'react';
 import { ICheck, IChevronDown, IX } from '../icons.js';
 import { numberFormat } from '../internal/format.js';
 import { useLayer } from '../internal/layer.js';
@@ -125,7 +125,14 @@ export function Combobox<T extends string = string>({
 
   // Base UI's hidden buttons that close the list for touch screen readers have a fixed English name.
   const nameDismiss = (el: HTMLElement | null) => el?.querySelectorAll('span[aria-label="Dismiss"]').forEach((b) => b.setAttribute('aria-label', m.close));
-  useLayoutEffect(() => { if (open) nameDismiss(box.current); });
+  useEffect(() => {
+    const el = box.current;
+    if (!open || !el) return;
+    nameDismiss(el);
+    const watch = new MutationObserver(() => nameDismiss(el));
+    watch.observe(el, { childList: true });
+    return () => watch.disconnect();
+  });
 
   const change = (next: string) => { setQuery(next); setLimit(PAGE); onQuery?.(next.trim()); };
   const toggle = (next: boolean) => {
@@ -167,7 +174,11 @@ export function Combobox<T extends string = string>({
       <Base.InputGroup ref={box} className={cx('pv-combobox', className)} data-pv="combobox" data-clearable={clearable && value !== null && !disabled ? '' : undefined}>
         <Base.Input {...aria} id={id} ref={refs} className={cx('pv-in', inputClasses(size, variant))} placeholder={placeholder} aria-label={label}
           title={query === null && text ? text : undefined}
-          onKeyDown={(e) => { if (e.key === 'Tab') toggle(false); }}
+          onKeyDown={(e) => {
+            if (e.key === 'Tab') toggle(false);
+            // Base UI would take Escape to empty a closed field; here it belongs to the dialog around it.
+            else if (e.key === 'Escape' && !open) e.preventBaseUIHandler();
+          }}
           onBlur={(e) => { if (clearable && query === '' && value !== null) onChange(null, null); setQuery(null); onBlur?.(e); }} />
         {clearable && value !== null && !disabled && (
           <button type="button" className="pv-combobox-btn pv-combobox-clear" data-part="clear" tabIndex={-1} aria-label={m.clear}
