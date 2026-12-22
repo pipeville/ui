@@ -2,7 +2,7 @@
 "@pipeville/ui": minor
 ---
 
-**Visual change:** none for existing screens, except that a QueryView inside a Table draws its loading, error and empty states as table rows, and FileDrop writes sizes from a gigabyte up in GB and TB.
+**Visual change:** none for existing screens, except that a QueryView inside a Table draws its loading, error and empty states as table rows.
 **Action needed:** none. If a CodeBlock has its own CopyButton beside it, `copy` replaces the pair.
 
 New components:
