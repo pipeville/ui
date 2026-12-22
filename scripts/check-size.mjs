@@ -27,7 +27,7 @@ const BUDGET = {
   'package (tarball)': 296_000,
   'styles.css (gzip, all files)': 30_000,
   'core.css (gzip)': 21_000,
-  'data.css (gzip)': 5_200,
+  'data.css (gzip)': 5_500,
   'workspace.css (gzip)': 6_500,
   'JS (gzip, all but charts)': 130_000,
   'JS charts entry (gzip)': 9_000,

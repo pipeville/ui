@@ -325,22 +325,32 @@
     padding: 0;
     border: 0;
     border-radius: var(--status-bars-radius, 2px);
-    background: var(--status-bar-off);
+    background: currentcolor;
+    color: var(--status-bar-off);
   }
   .pv-status-bar[data-tone='ok'] {
-    background: var(--status-bar-ok);
+    color: var(--status-bar-ok);
   }
   .pv-status-bar[data-tone='bad'] {
-    background: var(--status-bar-bad);
+    color: var(--status-bar-bad);
   }
   .pv-status-bar[data-tone='warn'] {
-    background: var(--status-bar-warn);
+    color: var(--status-bar-warn);
   }
   .pv-status-bar[data-tone='accent'] {
-    background: var(--status-bar-accent);
+    color: var(--status-bar-accent);
   }
   .pv-status-bar[data-tone='info'] {
-    background: var(--status-bar-info);
+    color: var(--status-bar-info);
+  }
+  /* Marks: cut across the bar, so they show at 2px wide too. On a legend's swatch as well. */
+  .pv-mark-split,
+  .pv-status-bar.pv-mark-split {
+    background: linear-gradient(to top, currentcolor 0 38%, transparent 38% 62%, currentcolor 62%);
+  }
+  .pv-mark-dashed,
+  .pv-status-bar.pv-mark-dashed {
+    background: repeating-linear-gradient(to top, currentcolor 0 3px, transparent 3px 5px);
   }
   .pv-status-bar:hover {
     opacity: 0.75;
@@ -365,7 +375,7 @@
     opacity: 0.7;
     transform: translateX(-50%);
   }
-  .pv-status-bars[data-time] .pv-status-bar:is([data-tone='bad'], [data-tone='warn']) {
+  .pv-status-bars[data-time] .pv-status-bar:is([data-tone='bad'], [data-tone='warn'], .pv-mark-split, .pv-mark-dashed) {
     z-index: 1;
     height: 100%;
     opacity: 1;

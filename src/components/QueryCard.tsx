@@ -7,6 +7,8 @@ import { QueryView, type QueryLike } from './QueryView.js';
 type QueryCardOwn<T> = {
   /** The heading. It stays in place while the card loads, fails or has nothing. */
   title: ReactNode;
+  /** The heading's level (default 2): 3 for a card under a section heading of its own. It looks the same. */
+  level?: 2 | 3 | 4;
   /** After the title: a number, or a function that gets it from the data (nothing shows until there is some). */
   count?: ReactNode | ((data: T) => ReactNode);
   /** At the right of the heading: Buttons, a SegmentedControl. */
@@ -32,14 +34,14 @@ type QueryCardOwn<T> = {
  * A Card for one query: a heading, and under it the skeleton, the error with Try again, the empty state or the data.
  * A `section` named by its title. For states inside a card you lay out yourself, use QueryView.
  */
-export function QueryCard<T>({ title, count, actions, info, query, loading, empty, isEmpty, errorTitle, foot, children, lg, ...rest }:
+export function QueryCard<T>({ title, level = 2, count, actions, info, query, loading, empty, isEmpty, errorTitle, foot, children, lg, ...rest }:
   QueryCardOwn<T> & Omit<CardProps, keyof QueryCardOwn<T> | 'padded' | 'center'>) {
   const id = useId();
   const { data } = query;
   const from = (part: ReactNode | ((data: T) => ReactNode)) => (typeof part !== 'function' ? part : data === undefined ? undefined : part(data));
   return (
     <Card as="section" aria-labelledby={id} data-pv="query-card" lg={lg} {...rest}>
-      <SectionHeader id={id} title={title} count={from(count)} actions={actions} info={info} lg={lg} />
+      <SectionHeader as={`h${level}`} id={id} title={title} count={from(count)} actions={actions} info={info} lg={lg} />
       <QueryView query={query} loading={loading ?? <SkeletonRows rows={3} />} empty={empty} isEmpty={isEmpty} errorTitle={errorTitle}>
         {(d) => <>{children(d)}{from(foot)}</>}
       </QueryView>

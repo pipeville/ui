@@ -98,8 +98,10 @@ interface CartesianProps<T> {
   tipNote?: (row: T) => ReactNode;
   /** Series names above the plot (default: when there are two or more series). */
   legend?: boolean;
-  /** A "Show as table" disclosure under the chart with every row (the chart's text alternative). */
+  /** A "Show as table" disclosure under the chart with every row (the chart's text alternative). Past 360px (`--chart-table-max-height`) it scrolls under its head. */
   table?: boolean;
+  /** With `table`: the last row of `data` on top, for the newest reading first. */
+  tableReverse?: boolean;
   /** With `table`: the page a row is about. The row links there; leave out (return undefined for) rows without one. */
   tableHref?: (row: T) => string | undefined;
   /** Clicking a bar or a point in time picks its row. */
@@ -145,7 +147,7 @@ function ChartTable<T>({ p, xText }: { p: CartesianProps<T>; xText: (v: unknown)
     <Disclosure summary={m.showAsTable} className="pv-chart-table">
       <Table label={p.label} columns={cols} bare>
         <TableHead columns={['', ...p.series.map((s) => s.label)]} align={Object.fromEntries(p.series.map((_, i) => [i + 1, 'end']))} />
-        {p.data.map((row, r) => {
+        {(p.tableReverse ? [...p.data].reverse() : p.data).map((row, r) => {
           const href = p.tableHref?.(row);
           const cells = (
             <>
@@ -164,7 +166,7 @@ function ChartTable<T>({ p, xText }: { p: CartesianProps<T>; xText: (v: unknown)
 }
 
 function Frame<T>({ p, colors, xText, frameRef, kind, children }: {
-  p: CartesianProps<T>; colors: string[]; xText: (v: unknown) => string; frameRef: RefObject<HTMLDivElement | null>; kind: string; children: ReactNode;
+  p: CartesianProps<T>; colors: string[]; xText: (v: unknown) => string; frameRef: RefObject<HTMLDivElement | null>; kind: 'line' | 'area' | `bar pv-chart-${NonNullable<BarChartProps<T>['layout']>}`; children: ReactNode;
 }) {
   const legend = p.legend ?? p.series.length > 1;
   return (

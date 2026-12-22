@@ -44,9 +44,15 @@
     top: 0;
     z-index: 15;
     pointer-events: none;
+    /* As wide as its text up to the maximum, wherever it stands; then the text wraps. */
+    width: max-content;
+  }
+  .pv-chart-tip-at .pv-chart-tip-row b {
     white-space: nowrap;
   }
   .pv-chart-tip-above {
+    /* Never past the ends of the bars it stands over. */
+    max-width: min(320px, 100%);
     top: -8px;
   }
   .pv-chart-tip-title {
@@ -56,6 +62,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .pv-chart-tip-row span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .pv-chart-tip-row i {
     width: 8px;
@@ -167,6 +177,21 @@
   }
   .pv-chart-table {
     margin-top: 4px;
+  }
+  /* A day of readings is hundreds of rows: they scroll in their own frame, under the head. */
+  .pv-chart-table .pv-table-wrap {
+    max-height: var(--chart-table-max-height, 360px);
+    overflow-y: auto;
+  }
+  .pv-chart-table .pv-tr.pv-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  @media print {
+    .pv-chart-table .pv-table-wrap {
+      max-height: none;
+    }
   }
   .pv-pie {
     flex-flow: row wrap;
