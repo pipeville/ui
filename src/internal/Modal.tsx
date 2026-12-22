@@ -4,7 +4,8 @@ import { cx } from '../ui-context.js';
 import { LayerContext } from './layer.js';
 import { useThemeScope } from '../theming.js';
 
-const FOCUSABLE = 'input:not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled):not([data-close])';
+/** What a dialog focuses when it opens: its first control, not a button inside a field's box. */
+const FOCUSABLE = ['input:not(:disabled)', 'select:not(:disabled)', 'textarea:not(:disabled)', 'button:not(:disabled, [data-close])'].map((s) => `${s}:not(.pv-in-addon *)`).join(', ');
 
 /**
  * Asked before a dialog closes by itself (Escape, the backdrop, its Close button). Return false, or a promise of

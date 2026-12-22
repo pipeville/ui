@@ -69,9 +69,13 @@ export const toCsv = (rows: CsvValue[][]) => rows.map((r) => r.map(csvCell).join
 
 /** Saves rows as a CSV file. Cells are escaped with `csvCell`. */
 export function downloadCsv(filename: string, rows: CsvValue[][]) {
-  const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' });
+  downloadFile(filename, toCsv(rows), 'text/csv;charset=utf-8');
+}
+
+/** Saves text or a Blob the page already has as a file: a report as JSON, recovery codes. `type` is the media type of a text. */
+export function downloadFile(filename: string, content: string | Blob, type = 'text/plain;charset=utf-8') {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(typeof content === 'string' ? new Blob([content], { type }) : content);
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);

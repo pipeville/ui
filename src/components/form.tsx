@@ -2,7 +2,8 @@ import { type ComponentPropsWithRef, createContext, type CSSProperties, type Rea
 import { ISearch } from '../icons.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { useStoredFlag } from '../internal/storage.js';
-import { cx } from '../ui-context.js';
+import { cx, useMessages } from '../ui-context.js';
+import { CopyButton } from './Button.js';
 import { InfoHint } from './InfoHint.js';
 
 /** What every field shares, whatever control it holds: the texts around it, and `className` on its outer box. */
@@ -19,7 +20,27 @@ export interface FieldShellProps {
   id?: string;
 }
 
-export type FieldProps = Omit<ComponentPropsWithRef<'input'>, keyof FieldShellProps | 'size'> & FieldShellProps & {
+/** What sits inside an input's box, before and after the text. */
+export interface InputAddons {
+  /** Inside the box before the text: "https://", an icon, a Button or Select that belongs to the value. */
+  start?: ReactNode;
+  /** Inside the box after the text: a unit, an IconButton, a CopyButton. */
+  end?: ReactNode;
+}
+
+/** @internal An input in one box with its add-ons; the box takes the border and the focus ring. */
+function withAddons(input: ReactNode, { start, end }: InputAddons, className?: string) {
+  if (start == null && end == null) return input;
+  return (
+    <span className={cx('pv-in-group', className)} data-pv="input-group">
+      {start != null && <span className="pv-in-addon" data-part="start">{start}</span>}
+      {input}
+      {end != null && <span className="pv-in-addon" data-part="end">{end}</span>}
+    </span>
+  );
+}
+
+export type FieldProps = Omit<ComponentPropsWithRef<'input'>, keyof FieldShellProps | keyof InputAddons | 'size'> & FieldShellProps & InputAddons & {
   /** sm: 34px, for dense forms and side panels. */
   size?: 'sm' | 'md';
   /** Monospaced value: codes, keys, account numbers. */
@@ -43,7 +64,7 @@ const GridContext = createContext(false);
  * Labelled text input with hint and error wiring (aria-describedby, aria-invalid). For other controls there are
  * SelectField, TextareaField, ComboboxField, DateField and NumberField, or `control` for anything else.
  */
-export function Field({ label, hint, error, aside, info, id, className, size, mono, inputClass, control, ...rest }: FieldProps) {
+export function Field({ label, hint, error, aside, info, id, className, size, mono, inputClass, start, end, control, ...rest }: FieldProps) {
   const auto = useId();
   const inGrid = useContext(GridContext);
   const fid = id ?? auto;
@@ -54,7 +75,7 @@ export function Field({ label, hint, error, aside, info, id, className, size, mo
     <>
       {control
         ? control({ id: fid, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy })
-        : <input id={fid} className={cx('pv-in', size && `pv-${size}`, mono && 'pv-mono', inputClass)} aria-invalid={error ? true : undefined} aria-describedby={describedBy} {...rest} />}
+        : withAddons(<input id={fid} className={cx('pv-in', size && `pv-${size}`, mono && 'pv-mono', inputClass)} aria-invalid={error ? true : undefined} aria-describedby={describedBy} {...rest} />, { start, end })}
       {error && <span id={eid} className="pv-field-error">{error}</span>}
       {hint && <span id={hid} className="pv-hint">{hint}</span>}
     </>
@@ -110,7 +131,12 @@ function FormGridFull({ className, children, ...rest }: ComponentPropsWithRef<'d
  */
 export const FormGrid = /* @__PURE__ */ Object.assign(FormGridRoot, { Full: FormGridFull });
 
-type SwitchOwn = { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean };
+type SwitchOwn = {
+  checked: boolean; onChange: (v: boolean) => void;
+  /** Accessible name (not shown). Leave it out only when a <label> points at the switch; SwitchField has a visible one. */
+  label?: string;
+  disabled?: boolean;
+};
 /** An on/off switch. Like the other form controls, `className` goes on the outer label and the other props (and `ref`) on the input. */
 export function Switch({ checked, onChange, label, disabled, className, ...rest }: SwitchOwn & Omit<ComponentPropsWithRef<'input'>, keyof SwitchOwn | 'type'>) {
   return (
@@ -119,6 +145,33 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
       <span className="pv-track" aria-hidden="true" />
       <span className="pv-thumb" aria-hidden="true" />
     </label>
+  );
+}
+
+type SwitchFieldOwn = Omit<FieldShellProps, 'aside'> & {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  /** `start`: the switch in front of its label, in a form. `end`: at the far end of the row, in a list of settings. */
+  side?: 'start' | 'end';
+  disabled?: boolean;
+};
+/** A switch with a visible label and a line on what it does; a click on the label turns it too. `className` goes on the outer box, the other props and `ref` on the input. */
+export function SwitchField({ label, hint, error, info, checked, onChange, side = 'start', disabled, id, className, ...rest }: SwitchFieldOwn & Omit<ComponentPropsWithRef<'input'>, keyof SwitchFieldOwn | 'type'>) {
+  const auto = useId();
+  const fid = id ?? auto;
+  const describedBy = [error && `${fid}-err`, hint && `${fid}-hint`].filter(Boolean).join(' ') || undefined;
+  return (
+    <div className={cx('pv-switch-field', className)} data-pv="switch-field" data-side={side}>
+      <Switch {...rest} id={fid} checked={checked} onChange={onChange} disabled={disabled} aria-describedby={describedBy} aria-invalid={error ? true : undefined} />
+      <div className="pv-switch-field-text">
+        <span className="pv-switch-field-row">
+          <label htmlFor={fid}>{label}</label>
+          {info && <InfoHint about={typeof label === 'string' ? label : undefined}>{info}</InfoHint>}
+        </span>
+        {hint && <span id={`${fid}-hint`} className="pv-hint">{hint}</span>}
+        {error && <span id={`${fid}-err`} className="pv-field-error">{error}</span>}
+      </div>
+    </div>
   );
 }
 
@@ -246,10 +299,32 @@ export function Select<T extends string>({ options, value, onChange, label, size
 
 /**
  * A bare text input in the kit's style, for a Field `control` that adds something under the input (a strength
- * meter) or an input outside a form row. Most inputs should be a Field.
+ * meter) or an input outside a form row. Most inputs should be a Field. `start` and `end` go inside its box; then
+ * `className` goes on the box.
  */
-export function Input({ size, variant, mono, invalid, className, ...rest }: Omit<ComponentPropsWithRef<'input'>, 'size'> & { size?: 'sm' | 'md'; variant?: InputVariant; mono?: boolean; invalid?: boolean }) {
-  return <input className={cx('pv-in', inputClasses(size, variant), mono && 'pv-mono', className)} aria-invalid={invalid || rest['aria-invalid'] || undefined} {...rest} />;
+export function Input({ size, variant, mono, invalid, start, end, className, ...rest }: Omit<ComponentPropsWithRef<'input'>, 'size' | keyof InputAddons> & InputAddons & { size?: 'sm' | 'md'; variant?: InputVariant; mono?: boolean; invalid?: boolean }) {
+  const boxed = start != null || end != null;
+  return withAddons(
+    <input className={cx('pv-in', inputClasses(size, variant), mono && 'pv-mono', !boxed && className)} aria-invalid={invalid || rest['aria-invalid'] || undefined} {...rest} />,
+    { start, end }, className,
+  );
+}
+
+type CopyFieldOwn = FieldShellProps & {
+  value: string;
+  size?: 'sm' | 'md';
+  /** Default true: keys, addresses and codes. */
+  mono?: boolean;
+  /** Accessible name of the copy button. Default: "Copy" and the label. */
+  copyLabel?: string;
+};
+/** A value to take elsewhere (a key, an address, a token): a labelled read-only field with a copy button in it. A click selects it all. */
+export function CopyField({ value, copyLabel, mono = true, onFocus, ...rest }: CopyFieldOwn & Omit<ComponentPropsWithRef<'input'>, keyof CopyFieldOwn | 'readOnly' | 'onChange' | 'type'>) {
+  const m = useMessages();
+  return (
+    <Field {...rest} value={value} mono={mono} readOnly onFocus={(e) => { e.currentTarget.select(); onFocus?.(e); }}
+      end={<CopyButton iconOnly value={value} ariaLabel={copyLabel ?? (typeof rest.label === 'string' ? m.copyItem(rest.label) : undefined)} />} />
+  );
 }
 
 /** Multi-line text input in the kit's input style. `mono` for keys, JSON and other machine text. */

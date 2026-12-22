@@ -4,6 +4,7 @@ import { todayISO, type ISODate } from '../dates.js';
 import { ICalendar, IChevronDown, IChevronLeft, IChevronRight } from '../icons.js';
 import { dateTimeFormat } from '../internal/format.js';
 import { PopupLayer } from '../internal/PopupLayer.js';
+import { StepButton } from '../internal/StepButton.js';
 import { formatPeriod, periodOf, periodUnit, shiftPeriod, type Period, type PeriodUnit } from '../periods.js';
 import { cx, useLocale, useMessages } from '../ui-context.js';
 import { StatusDot, type DotTone } from './data.js';
@@ -56,10 +57,10 @@ export function PeriodPicker({ unit = 'month', value, onChange, min, max, steppe
   const clamp = (p: Period) => (min && p < min ? min : max && p > max ? max : p);
   const text = picked ? name(picked) : placeholder ?? m.pickPeriod;
   const step = (by: number) => { if (picked) onChange(shiftPeriod(picked, by)); };
-  const cannot = (by: number) => disabled || !picked || off(shiftPeriod(picked, by));
+  const cannot = (by: number) => !!disabled || !picked || off(shiftPeriod(picked, by));
   return (
     <span className={cx('pv-period', size === 'sm' && 'pv-period-sm', className)} data-pv="period-picker">
-      {steppers && <button type="button" className="pv-period-step" data-part="previous" aria-label={m.previousPeriod} disabled={cannot(-1)} onClick={() => step(-1)}><IChevronLeft size={15} /></button>}
+      {steppers && <StepButton back label={m.previousPeriod} disabled={cannot(-1)} onClick={() => step(-1)} />}
       <Base.Root open={open} onOpenChange={setOpen} modal={false}>
         <Base.Trigger type="button" id={id} {...aria} className={cx('pv-in pv-period-trigger', size && `pv-${size}`)} data-part="trigger" disabled={disabled} aria-haspopup="dialog"
           aria-label={label ? `${label}: ${text}` : undefined} data-empty={picked ? undefined : ''}>
@@ -72,7 +73,7 @@ export function PeriodPicker({ unit = 'month', value, onChange, min, max, steppe
             onPick={(p) => { setOpen(false); if (p !== value) onChange(p); }} />
         </PopupLayer>
       </Base.Root>
-      {steppers && <button type="button" className="pv-period-step" data-part="next" aria-label={m.nextPeriod} disabled={cannot(1)} onClick={() => step(1)}><IChevronRight size={15} /></button>}
+      {steppers && <StepButton label={m.nextPeriod} disabled={cannot(1)} onClick={() => step(1)} />}
     </span>
   );
 }

@@ -32,6 +32,7 @@
 @import './components/status-dot.css';
 @import './components/tree-rows.css';
 @import './components/card-footer.css';
+@import './components/list-foot.css';
 @import './components/popover.css';
 @import './components/card-options.css';
 @import './components/identity.css';
@@ -39,6 +40,7 @@
 @import './components/select-label.css';
 @import './components/calendar.css';
 @import './components/form-fields.css';
+@import './components/input-groups.css';
 @import './components/combobox.css';
 @import './components/period-picker.css';
 @import './components/theme-scope.css';

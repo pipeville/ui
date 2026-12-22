@@ -14,7 +14,7 @@ export {
 } from './theming.js';
 export { porcelain, dusk, themes, type ThemeName } from './themes.js';
 export * from './icons.js';
-export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, csvCell, toCsv, type Action, type ActionFeedback } from './hooks.js';
+export { useHotkey, useNow, usePopover, useAction, useSearch, isMac, modKey, downloadCsv, downloadFile, csvCell, toCsv, type Action, type ActionFeedback } from './hooks.js';
 
 export type { UIMessages } from './messages.js';
 
@@ -29,11 +29,12 @@ export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, typ
 export { Spinner } from './components/Spinner.js';
 export { Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback.js';
 export {
-  Field, SelectField, TextareaField, FormGrid, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input,
-  type FieldProps, type FieldShellProps, type FieldControlProps, type SelectOption, type InputVariant,
+  Field, SelectField, TextareaField, CopyField, FormGrid, Switch, SwitchField, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input,
+  type FieldProps, type FieldShellProps, type FieldControlProps, type InputAddons, type SelectOption, type InputVariant,
 } from './components/form.js';
 export { InfoHint } from './components/InfoHint.js';
 export { Combobox, ComboboxField, type ComboboxProps, type ComboboxOption, type ComboboxAction } from './components/Combobox.js';
+export { MultiCombobox, MultiComboboxField, type MultiComboboxProps } from './components/MultiCombobox.js';
 export { DateInput, DateField, type DateInputProps } from './components/DateInput.js';
 export { NumberInput, NumberField, type NumberInputProps } from './components/NumberInput.js';
 export type { InputProblem } from './internal/draft.js';
@@ -43,6 +44,7 @@ export { periodOf, periodRange, periodUnit, shiftPeriod, formatPeriod, type Peri
 export { FileButton, FileDrop, formatFileSize, type FileDropProps, type FileRejection } from './components/files.js';
 export { Stepper, type Step, type StepState } from './components/Stepper.js';
 export { Dialog, ConfirmDialog } from './components/Dialog.js';
+export { FormDialog, type FormDialogState } from './components/FormDialog.js';
 export { Drawer } from './components/Drawer.js';
 export type { BeforeClose } from './internal/Modal.js';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast.js';
@@ -52,15 +54,17 @@ export {
   Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, RowTitle, SettingRow, PickList, PickItem, Kbd,
   type IconTileTone,
 } from './components/primitives.js';
-export { Table, TableHead, TableRow, TableLinkRow, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns } from './components/Table.js';
+export { RelativeTime } from './components/RelativeTime.js';
+export { formatRelativeTime, formatDuration, type TimeValue, type RelativeTimeOptions } from './time.js';
+export { Table, TableHead, TableRow, TableLinkRow, TableExpandRow, TableGroup, TableFullRow, TableSkeleton, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns } from './components/Table.js';
 export { Popover, PopoverAnchor, PopoverItem, PopoverSeparator } from './components/Popover.js';
 export {
-  Stat, StatGrid, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
+  Stat, StatGrid, Delta, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
   type DotTone, type ChartTooltipRow,
 } from './components/data.js';
 export { Calendar, DatePicker, DateRangePicker, type CalendarProps, type DatePickerVariant } from './components/Calendar.js';
 export {
-  parseISODate, toISODate, todayISO, addDays, addMonths, startOfMonth, endOfMonth, startOfWeek, daysBetween, formatDate, formatRange, formatDateInput, parseDateInput, rangePresets, datePresets,
+  parseISODate, toISODate, todayISO, addDays, addMonths, startOfMonth, endOfMonth, startOfWeek, daysBetween, shiftRange, formatDate, formatRange, formatDateInput, parseDateInput, rangePresets, datePresets,
   type ISODate, type DateRange, type DatePreset,
 } from './dates.js';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl.js';
@@ -72,7 +76,7 @@ export {
   useFilters, filter, urlFilterStore, memoryFilterStore, resolveRange, rangeValue, filterRangePresets, useSavedViews, localViewStore,
   type FilterField, type FilterSchema, type FilterValues, type FilterStore, type Filters, type ActiveFilter, type RangePreset, type SavedView, type ViewStore, type SavedViews as SavedViewsState,
 } from './filters.js';
-export { TabNav, Pagination, pageWindow, type TabNavItem } from './components/nav.js';
+export { TabNav, Pagination, LoadMore, PrevNext, pageWindow, type TabNavItem, type TabNavLinkProps } from './components/nav.js';
 export { DigitsInput, CodeInput } from './components/CodeInput.js';
 export { Tooltip } from './components/Tooltip.js';
 export { CommandPalette, type PaletteItem } from './components/CommandPalette.js';
@@ -92,7 +96,7 @@ export { menuApps, type PipevilleApp } from './apps.js';
 export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell.js';
 
 // Figures, bars and other data views
-export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type MeterTone, type BarListItem, type StackedBarPart } from './components/bars.js';
+export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, StatusBars, Heatmap, type MeterTone, type BarListItem, type StackedBarPart, type StatusBarsItem } from './components/bars.js';
 export { TileGrid, Tile, TileGroup, TileGridSpacer, useTileColumns, TileMosaic, TileSizeSwitch, useTileSize, type TileSize, type TileAspect, type TileGridDrag, type TileDragRender } from './components/Tile.js';
 export { Slider, SliderRow, ControlRow, ChoiceChips, ColorWell, SwatchPicker, type ChoiceOption, type SwatchOption } from './components/controls.js';
 export { SidePanel, SidePanelLayout, FloatingPanel, PanelSection, type SidePanelMode } from './components/panels.js';

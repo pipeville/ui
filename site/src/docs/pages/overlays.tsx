@@ -75,6 +75,16 @@ export const overlays: DocPage[] = [
       ['--dialog-enter, --dialog-backdrop-enter', 'CSS', 'rise 0.14s, fade 0.12s', 'Entry animations; set to none to turn them off.'],
     ] }],
     notes: <>Mounted means open: render it conditionally and unmount it in <code>onClose</code>. Buttons marked <code>data-close</code> are skipped when choosing the element to focus first. Tokens apply to CommandPalette too; set them on <code>:root</code>, a parent, or <code>[data-pv=&quot;dialog&quot;]</code> / <code>[data-pv=&quot;command-palette&quot;]</code>. Parts carry <code>data-part</code> (head, body, footer).</> },
+  { slug: 'form-dialog', title: 'FormDialog', group: 'Overlays', imports: ['FormDialog'],
+    summary: 'A dialog with a form, without the usual wiring. Enter submits, the button is busy while `onSubmit` runs, the dialog closes when it is done, and what it throws shows in the dialog. With `fieldErrors` on UIProvider, a refused form puts each message under its field.',
+    examples: [{ id: 'overlay/FormDialogExample', title: 'A new project', description: 'The first refused field gets the focus. A message for a field the form doesn’t show goes in the alert, so none is lost.' }],
+    props: [{ name: 'FormDialog', rows: [
+      ['title / description', 'ReactNode', '—', 'As on Dialog; title is required.'], ['submitLabel', 'ReactNode', '—', 'Required. What it does: "Create project".'], ['cancelLabel', 'ReactNode', "'Cancel'", ''],
+      ['onSubmit', '() => unknown', '—', 'Required. Saves the form; may be async. Throw to show an error, return false to stay open without one.'], ['onClose', '() => void', '—', 'Required. Also called after a submit that worked.'],
+      ['children', 'ReactNode | (form) => ReactNode', '—', 'The fields. The function gets { fieldError(name), error, busy }.'],
+      ['canSubmit', 'boolean', 'true', 'False turns the submit button off.'], ['danger', 'boolean', 'false', 'A red submit button.'], ['wide, beforeClose, className', '', '', 'As on Dialog.'],
+      ['gap', 'number', '16', 'Between the fields, in px.'], ['noValidate', 'boolean', 'false', 'Skips the browser’s own checks (`required`, type="email").'],
+    ] }] },
   { slug: 'confirm-dialog', title: 'ConfirmDialog', group: 'Overlays', imports: ['ConfirmDialog'],
     summary: 'A ready-made confirmation. onConfirm may be async: the confirm button stays busy, and if it throws, the error appears inside the dialog instead of closing it. Optionally asks for the password again.',
     examples: [

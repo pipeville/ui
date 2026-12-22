@@ -1,10 +1,25 @@
-import type { ComponentPropsWithRef, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import { createContext, useContext, useId, useMemo, useState, type ComponentPropsWithRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { IChevronRight } from '../icons.js';
 import { useScrollTabStop } from '../internal/scroll.js';
 import { cx, UILink, useMessages } from '../ui-context.js';
+import { Skeleton } from './feedback.js';
 import { Checkbox } from './form.js';
 import type { GridSelection } from './selection.js';
 import { textClass, type TextSize, type TextStyle } from './text.js';
 import type { RootProps } from '../internal/props.js';
+
+/** How many columns a grid-template-columns value makes: its parts outside parentheses, with repeat(n, …) written out. */
+export function countColumns(template: string): number {
+  const parts: string[] = template.replace(/\[[^\]]*\]/g, ' ').match(/(?:[^\s()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+/g) ?? [];
+  return Math.max(1, parts.reduce((n, part) => {
+    const repeat = /^repeat\(\s*(\d+)\s*,([\s\S]*)\)$/.exec(part);
+    return n + (repeat ? Number(repeat[1]) * countColumns(repeat[2]!) : 1);
+  }, 0));
+}
+/** The number of columns of the Table around, for rows that span all of them; null outside one. */
+const ColumnsContext = createContext<number | null>(null);
+/** @internal */
+export const useTableColumns = () => useContext(ColumnsContext);
 
 type TableOwn = {
   label: string; columns: string; minWidth?: number; bare?: boolean;
@@ -27,10 +42,11 @@ type TableOwn = {
 export function Table({ label, columns, minWidth, bare, striped, tree, align, stickyHead, className, style, children, ...rest }: TableOwn & RootProps<'div', TableOwn>) {
   // A table wider than its frame scrolls sideways: the frame becomes a named tab stop so the keyboard can scroll it.
   const [setFrame, frameTab] = useScrollTabStop();
+  const count = useMemo(() => countColumns(columns), [columns]);
   return (
     <div className={cx('pv-table-wrap', bare && 'pv-table-bare', striped && 'pv-table-striped', stickyHead && 'pv-table-sticky')} data-fits={frameTab !== 0 ? '' : undefined} ref={setFrame} tabIndex={frameTab}
       role={frameTab === 0 ? 'region' : undefined} aria-label={frameTab === 0 ? label : undefined}>
-      <div role={tree ? 'treegrid' : 'table'} aria-label={label} data-align-end={columnsAt(align, 'end')} data-align-center={columnsAt(align, 'center')} {...rest} className={className} style={{ '--cols': columns, minWidth, ...style } as CSSProperties}>{children}</div>
+      <div role={tree ? 'treegrid' : 'table'} aria-label={label} data-align-end={columnsAt(align, 'end')} data-align-center={columnsAt(align, 'center')} {...rest} className={className} style={{ '--cols': columns, minWidth, ...style } as CSSProperties}><ColumnsContext.Provider value={count}>{children}</ColumnsContext.Provider></div>
     </div>
   );
 }
@@ -89,6 +105,114 @@ type TableLinkRowOwn = { href: string; dim?: boolean; children: ReactNode };
 /** Body row that is a link to a detail page: the whole row navigates, and keeps the text colour. */
 export function TableLinkRow({ href, dim, className, children, ...rest }: TableLinkRowOwn & RootProps<'a', TableLinkRowOwn>) {
   return <UILink role="row" {...rest} href={href} className={cx('pv-tr pv-click pv-link', dim && 'pv-dim', className)}>{children}</UILink>;
+}
+
+type TableFullRowOwn = { children: ReactNode };
+/** A row with one cell across every column: a note, an Empty, a LoadError, a form that adds a row. */
+export function TableFullRow({ className, children, ...rest }: TableFullRowOwn & RootProps<'div', TableFullRowOwn>) {
+  return (
+    <div role="row" {...rest} className={cx('pv-table-full', className)}>
+      <div role="cell" aria-colspan={useTableColumns() ?? undefined}>{children}</div>
+    </div>
+  );
+}
+
+type TableSkeletonOwn = { rows?: number };
+/** Placeholder rows in the Table's own columns while its data loads. QueryView draws them by itself inside a Table. */
+export function TableSkeleton({ rows = 5, className, ...rest }: TableSkeletonOwn & RootProps<'div', TableSkeletonOwn>) {
+  const m = useMessages();
+  const columns = useTableColumns() ?? 1;
+  return (
+    <div role="rowgroup" aria-busy="true" {...rest} className={className} data-pv="table-skeleton">
+      {Array.from({ length: rows }, (_, r) => (
+        <div key={r} role="row" className="pv-tr">
+          {Array.from({ length: columns }, (_, c) => (
+            <span key={c} role="cell">{r === 0 && c === 0 && <span className="pv-sr-only">{m.loading}</span>}<Skeleton h={12} w={`${(c ? 45 : 60) + ((r * 17 + c * 23) % 35)}%`} /></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Open state that the app may hold. */
+function useOpen(open: boolean | undefined, defaultOpen: boolean, onOpenChange: ((open: boolean) => void) | undefined) {
+  const [own, setOwn] = useState(defaultOpen);
+  const shown = open ?? own;
+  return [shown, () => { if (open === undefined) setOwn(!shown); onOpenChange?.(!shown); }] as const;
+}
+
+type TableExpandRowOwn = {
+  /** What opens under the row, across the table. Rendered only while it is open. */
+  detail: ReactNode;
+  /** What the row is, for screen readers: the button in front says "Details: …". */
+  label: string;
+  defaultOpen?: boolean;
+  /** Controlled: whether it is open. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  dim?: boolean;
+  size?: TextSize;
+  selected?: boolean;
+  /** The row's cells. */
+  children: ReactNode;
+};
+/**
+ * A row that opens to show more under it: a log entry, a failed run. A click anywhere on the row turns it; its own
+ * links and buttons stay theirs. It puts an arrow in front as the row's first cell, so start the Table's `columns` with 20px and
+ * its head with ''.
+ */
+export function TableExpandRow({ detail, label, defaultOpen = false, open, onOpenChange, children, ...rest }: TableExpandRowOwn & Omit<RootProps<'div', TableExpandRowOwn>, 'onClick'>) {
+  const m = useMessages();
+  const id = useId();
+  const [shown, toggle] = useOpen(open, defaultOpen, onOpenChange);
+  return (
+    <>
+      {/* The arrow is the Tab stop; the row itself only takes clicks. */}
+      <TableRow data-pv="table-expand-row" data-state={shown ? 'open' : 'closed'} {...rest} onClick={toggle} tabIndex={-1}>
+        <span role="cell" className="pv-table-expand">
+          <button type="button" className="pv-tree-toggle" aria-expanded={shown} aria-controls={shown ? id : undefined} aria-label={m.detailsOf(label)} onClick={toggle}><IChevronRight size={14} /></button>
+        </span>
+        {children}
+      </TableRow>
+      {shown && <TableFullRow id={id} className="pv-table-detail" data-part="detail">{detail}</TableFullRow>}
+    </>
+  );
+}
+
+type TableGroupOwn = {
+  /** The group's name, on a row across the table above its rows. */
+  label: ReactNode;
+  /** After the name: a count, a total. */
+  meta?: ReactNode;
+  /** At the right end: Buttons, an ActionMenu. */
+  actions?: ReactNode;
+  /** The heading folds the group. */
+  collapsible?: boolean;
+  defaultOpen?: boolean;
+  /** Controlled: whether its rows show. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** The group's rows. */
+  children?: ReactNode;
+};
+/** Rows of a Table under a heading: services by project, events by day. The groups share the table's columns and head. */
+export function TableGroup({ label, meta, actions, collapsible, defaultOpen = true, open, onOpenChange, className, children, ...rest }: TableGroupOwn & RootProps<'div', TableGroupOwn>) {
+  const id = useId();
+  const [state, toggle] = useOpen(open, defaultOpen, onOpenChange);
+  const shown = !collapsible || state;
+  return (
+    <div role="rowgroup" aria-labelledby={id} {...rest} className={cx('pv-table-group', className)} data-pv="table-group">
+      <TableFullRow className="pv-table-group-head">
+        {collapsible
+          ? <button type="button" className="pv-table-group-toggle" aria-expanded={shown} onClick={toggle}><IChevronRight size={14} /><span id={id} data-part="title">{label}</span></button>
+          : <span id={id} className="pv-table-group-title" data-part="title">{label}</span>}
+        {meta != null && <span className="pv-table-group-meta" data-part="meta">{meta}</span>}
+        {actions && <span className="pv-table-group-actions" data-part="actions">{actions}</span>}
+      </TableFullRow>
+      {shown && children}
+    </div>
+  );
 }
 
 type SelectAllOwn = { selection: GridSelection; label?: string };

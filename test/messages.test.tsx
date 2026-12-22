@@ -78,13 +78,16 @@ const query = { data: undefined, error: null, isPending: true };
 /** What is rendered, and what to click so that text behind a click shows as well. */
 const scenes: Record<string, { ui: ReactNode; open?: (string | RegExp)[] }> = {
   feedback: { ui: <><K.Spinner /><K.Loading /><K.Alert>{t}</K.Alert><K.ErrorAlert error={{}} /><K.InlineError>{t}</K.InlineError><K.Skeleton /><K.SkeletonRows /><K.Empty>{t}</K.Empty><K.LoadError error={{}} onRetry={none} /><K.QueryView query={query}>{() => t}</K.QueryView></> },
-  buttons: { ui: <><K.Button busy>{t}</K.Button><K.ButtonLink href="/">{t}</K.ButtonLink><K.IconButton label={t}>{icon}</K.IconButton><K.CopyButton value="1" /><K.ThemeToggle /></> },
+  buttons: { ui: <><K.Button busy>{t}</K.Button><K.ButtonLink href="/">{t}</K.ButtonLink><K.IconButton label={t}>{icon}</K.IconButton><K.CopyButton value="1" /><K.ThemeToggle /><K.RelativeTime at={Date.now()} /><K.RelativeTime at={Date.now() - 7_200_000} /></> },
   text: { ui: <><K.Stack><K.Row><K.Spacer /></K.Row><K.Grid /><K.Columns><K.Column /></K.Columns></K.Stack><K.Toolbar><K.ToolbarSeparator /></K.Toolbar><K.Bento><K.BentoCell>{t}</K.BentoCell></K.Bento><K.Text>{t}</K.Text><K.TextLink href="/">{t}</K.TextLink><K.ExternalLink href="/">{t}</K.ExternalLink><K.Glyph>{icon}</K.Glyph><K.Meta>{t}</K.Meta><K.Heading>{t}</K.Heading></> },
   fields: { ui: <>
     <K.Field label={t} info={t} /><K.SelectField label={t} value="1" onChange={none} options={options} /><K.TextareaField label={t} /><K.FormGrid><K.Field label={t} /></K.FormGrid><K.Switch label={t} checked onChange={none} /><K.Checkbox>{t}</K.Checkbox>
     <K.Fieldset legend={t}>{t}</K.Fieldset><K.Disclosure summary={t}>{t}</K.Disclosure><K.SearchInput label={t} value="" onChange={none} /><K.Select aria-label={t} value="1" onChange={none} options={options} /><K.Textarea aria-label={t} /><K.Input aria-label={t} /><K.InfoHint>{t}</K.InfoHint>
     <K.DigitsInput value="" onChange={none} /><K.CodeInput aria-label={t} />
   </>, open: ['⟦moreInformation⟧'] },
+  addons: { ui: <><K.Field label={t} start={t} end={t} /><K.SwitchField label={t} hint={t} info={t} checked onChange={none} /><K.CopyField label={t} value="1" /></> },
+  multiCombobox: { ui: <K.MultiCombobox label={t} value={['1']} onChange={none} options={options} onLoadMore={none} total={1300} />, open: ['⟦showOptions⟧'] },
+  multiComboboxField: { ui: <K.MultiComboboxField label={t} value={[]} onChange={none} options={[]} />, open: ['⟦showOptions⟧'] },
   combobox: { ui: <K.Combobox label={t} value="1" clearable onChange={none} options={options} recent={['2']} onLoadMore={none} total={1300} />, open: ['⟦showOptions⟧'] },
   comboboxField: { ui: <K.ComboboxField label={t} value={null} onChange={none} options={[]} loading />, open: ['⟦showOptions⟧'] },
   comboboxEmpty: { ui: <K.Combobox label={t} value={null} onChange={none} options={[]} />, open: ['⟦showOptions⟧'] },
@@ -92,6 +95,7 @@ const scenes: Record<string, { ui: ReactNode; open?: (string | RegExp)[] }> = {
   dateInput: { ui: <><K.DateInput label={t} value="2026-12-22" clearable presets onChange={none} /></>, open: ['⟦openCalendar⟧'] },
   dateField: { ui: <K.DateField label={t} value={null} onChange={none} /> },
   datePicker: { ui: <K.DatePicker value={null} presets onChange={none} />, open: ['⟦pickDate⟧'] },
+  dateRangeSteps: { ui: <K.DateRangePicker value={{ start: '2026-12-01', end: '2026-12-31' }} steppers onChange={none} /> },
   dateRange: { ui: <K.DateRangePicker value={null} onChange={none} />, open: ['⟦pickDates⟧', /15日/] },
   calendar: { ui: <><K.Calendar value={null} onChange={none} /><K.Calendar mode="range" value={null} onChange={none} /></> },
   month: { ui: <K.PeriodPicker value={null} steppers onChange={none} />, open: ['⟦pickPeriod⟧'] },
@@ -101,19 +105,21 @@ const scenes: Record<string, { ui: ReactNode; open?: (string | RegExp)[] }> = {
   stepper: { ui: <><K.Stepper label={t} steps={(['done', 'current', 'todo', 'locked', 'error'] as const).map((state) => ({ key: state, title: t, state, summary: t, content: t }))} /></> },
   dialog: { ui: <K.Dialog title={t} onClose={none}>{t}</K.Dialog> },
   confirm: { ui: <K.ConfirmDialog title={t} confirmLabel={t} password onConfirm={none} onClose={none} /> },
+  formDialog: { ui: <K.FormDialog title={t} submitLabel={t} onSubmit={none} onClose={none}>{t}</K.FormDialog> },
   drawer: { ui: <K.Drawer title={t} onClose={none}>{t}</K.Drawer> },
   toasts: { ui: <K.ToastProvider>{t}</K.ToastProvider> },
   brand: { ui: <><K.AppBrand app={apps[0]!} href="/" /><K.AppTile app={apps[0]!} /><K.Brand name={t} href="/" /></> },
   display: { ui: <>
-    <K.Card><K.CardBody /><K.CardRow /><K.CardFoot /></K.Card><K.Identity name={t} /><K.AppLogo name={t} /><K.Pill>{t}</K.Pill><K.Avatar initials={t} /><K.CodeBlock>{t}</K.CodeBlock><K.ChipList><K.Chip onRemove={none}>{t}</K.Chip></K.ChipList><K.KeyValue label={t}>{t}</K.KeyValue>
+    <K.Card><K.CardBody /><K.CardRow /><K.CardFoot /></K.Card><K.Identity name={t} /><K.AppLogo name={t} /><K.Pill>{t}</K.Pill><K.Avatar initials={t} /><K.CodeBlock copy>{t}</K.CodeBlock><K.ChipList><K.Chip onRemove={none}>{t}</K.Chip></K.ChipList><K.KeyValue label={t}>{t}</K.KeyValue>
     <K.Panel><K.PanelRow label={t}>{t}</K.PanelRow></K.Panel><K.IconTile>{icon}</K.IconTile><K.TextDivider>{t}</K.TextDivider><K.Eyebrow>{t}</K.Eyebrow><K.ContextPill>{t}</K.ContextPill><K.OptionButton>{t}</K.OptionButton><K.RowTitle title={t} /><K.SettingRow title={t} /><K.PickList><K.PickItem>{t}</K.PickItem></K.PickList><K.Kbd>K</K.Kbd>
     <K.Timeline label={t}><K.TimelineDay>{t}</K.TimelineDay><K.TimelineItem title={t} /></K.Timeline><K.TileMosaic images={[null]} /><K.TileSizeSwitch value="s" onChange={none} />
   </> },
   table: { ui: <K.Table label={t} columns="1fr" tree><K.TableHead columns={[t]} /><K.TableRow><K.TableCell>{t}</K.TableCell></K.TableRow><K.TableLinkRow href="/">{t}</K.TableLinkRow>
     <K.TreeRows items={[{ id: '1', kids: [{ id: '2', kids: [] }] }, { id: '3', kids: [{ id: '4', kids: [] }] }]} expanded={['1']} onExpandedChange={none} getId={(n) => n.id} getChildren={(n) => n.kids as never} renderCells={(n) => [n.id]} /></K.Table> },
+  tableRows: { ui: <K.Table label={t} columns="20px 1fr"><K.TableHead columns={['', t]} /><K.TableExpandRow label={t} detail={t}><K.TableCell>{t}</K.TableCell></K.TableExpandRow><K.TableGroup label={t} collapsible>{null}</K.TableGroup><K.TableFullRow>{t}</K.TableFullRow><K.TableSkeleton rows={1} /></K.Table>, open: [/detailsOf/] },
   selection: { ui: <Selection />, open: ['1'] },
   popover: { ui: <Pop /> },
-  figures: { ui: <><K.StatGrid><K.Stat label={t} value={1} /></K.StatGrid><K.StatusDot /><K.ChartTooltip title={t} /><K.ChartLegend items={[]} /><K.ChartEmpty /><K.Sparkline label={t} values={[1, 2]} /><K.Swatch color="red" /><K.Meter label={t} value={null} /><K.MeterStat label={t} value={1} bar={{ value: 1, max: 2 }} /><K.BarList items={[{ key: '1', label: t, value: 1, share: 1 }]} /><K.StackedBar label={t} parts={[{ key: '1', label: t, value: 1200 }]} /><K.Heatmap values={[[1200]]} rows={[t]} cols={[t]} label={t} /></> },
+  figures: { ui: <><K.StatGrid><K.Stat label={t} value={1} /></K.StatGrid><K.Stat label={t} value={1} loading /><K.Delta value={2} previous={1}>{t}</K.Delta><K.Delta value={1} previous={2} /><K.Delta value={1} previous={0} /><K.StatusBars label={t} items={[{ key: '1', tone: 'ok', label: t }]} onSelect={none} /><K.StatusDot /><K.ChartTooltip title={t} /><K.ChartLegend items={[]} /><K.ChartEmpty /><K.Sparkline label={t} values={[1, 2]} /><K.Swatch color="red" /><K.Meter label={t} value={null} /><K.MeterStat label={t} value={1} bar={{ value: 1, max: 2 }} /><K.BarList items={[{ key: '1', label: t, value: 1, share: 1 }]} /><K.StackedBar label={t} parts={[{ key: '1', label: t, value: 1200 }]} /><K.Heatmap values={[[1200]]} rows={[t]} cols={[t]} label={t} /></> },
   json: { ui: <><K.JsonView value={{ 甲: true, 乙: null, 丙: '', 丁: 1200, 戊: false, 己: '2026-12-22T10:00:00Z', 庚: [] }} raw /><K.JsonView value={null} /></> },
   segmented: { ui: <K.SegmentedControl label={t} value="1" onChange={none} options={options} /> },
   filters: { ui: <K.FilterBar more={t}><K.FilterSearch value="" onChange={none} /><K.FilterSegment label={t} value="1" onChange={none} options={options} /><K.FilterToggle label={t} value={false} onChange={none} /></K.FilterBar> },
@@ -123,7 +129,7 @@ const scenes: Record<string, { ui: ReactNode; open?: (string | RegExp)[] }> = {
   addFilter: { ui: <K.AddFilter fields={[{ key: '1', label: t }]} onAdd={none} />, open: ['⟦addFilter⟧', new RegExp(t)] },
   activeFilters: { ui: <><K.ActiveFilters chips={[{ key: '1', label: t, value: t, onRemove: none }]} onClear={none} /><K.FilterEmpty onClear={none} /></> },
   views: { ui: <Views />, open: ['⟦views⟧', '⟦saveFilters⟧'] },
-  nav: { ui: <><K.TabNav label={t} items={[]} /><K.Pagination page={2} pageSize={10} total={12000} onChange={none} /><K.Tooltip content={t}><button type="button">1</button></K.Tooltip></> },
+  nav: { ui: <><K.LoadMore hasMore shown={1} total={1200} onLoadMore={none} /><K.LoadMore hasMore error={{}} onLoadMore={none} /><K.PrevNext /><K.PrevNext iconOnly /><K.TabNav label={t} items={[]} /><K.Pagination page={2} pageSize={10} total={12000} onChange={none} /><K.Tooltip content={t}><button type="button">1</button></K.Tooltip></> },
   palette: { ui: <K.CommandPalette items={[]} onClose={none} /> },
   paletteLoading: { ui: <K.CommandPalette items={[]} loading onClose={none} /> },
   headers: { ui: <><K.Breadcrumbs items={[{ label: t }]} /><K.PageHeader title={t} crumbs={[{ label: t }]} /><K.PageBar title={t} crumbs={[{ label: t }]} /><K.PageTitle title={t} /><K.CardHeader title={t} /><K.SectionHeader title={t} info={t} /></> },

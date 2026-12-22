@@ -37,6 +37,10 @@ export const en = {
   digit: (n: number) => `Digit ${n}`,
   notifications: 'Notifications',
 
+  /** The first minute after something happened. */
+  justNow: 'just now',
+  copyItem: (name: string) => `Copy ${name}`,
+
   // ---- shells and navigation ----
   skipToContent: 'Skip to content',
   mainNavigation: 'Main',
@@ -163,6 +167,12 @@ export const en = {
   previousPage: 'Previous page',
   nextPage: 'Next page',
   paginationRange: (from: number, to: number, total: number, format: Format) => `${format(from)}–${format(to)} of ${format(total)}`,
+  loadMore: 'Load more',
+  shownOf: (shown: number, total: number, format: Format) => `${format(shown)} of ${format(total)}`,
+  previous: 'Previous',
+  next: 'Next',
+  /** The button that opens the details under a table row. */
+  detailsOf: (name: string) => `Details: ${name}`,
   expand: 'Expand',
   collapse: 'Collapse',
   selection: 'Selection',
@@ -195,6 +205,10 @@ export const en = {
   deleteView: (name: string) => `Delete “${name}”`,
 
   // ---- data ----
+  /** A change from nothing, where a percentage makes no sense. */
+  deltaNew: 'new',
+  deltaUp: 'up',
+  deltaDown: 'down',
   noData: 'No data.',
   showFields: 'Show as fields',
   showJson: 'Show JSON',

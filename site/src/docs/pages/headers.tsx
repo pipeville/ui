@@ -29,7 +29,7 @@ export const headers: DocPage[] = [
     examples: [{ id: 'headers/TabNavExample', title: 'Tabs under a page header, with counts' }],
     props: [
       { name: 'TabNav', rows: [['label', 'string', '—', 'Required. Accessible name of the <nav>.'], ['items', 'TabNavItem[]', '—', 'Required.'], ['flush', 'boolean', 'false', 'No rule or gap under the row, for a header that draws its own.'], ['className', 'string', '—', '']] },
-      { name: 'TabNavItem', rows: [['href', 'string', '—', 'Required. Opened through the UIProvider link.'], ['label', 'ReactNode', '—', 'Required.'], ['current', 'boolean', 'false', 'The open tab.'], ['count', 'ReactNode', '—', 'After the label, e.g. Services 12.']] },
+      { name: 'TabNavItem', rows: [['href', 'string', '—', 'Required. Opened through the UIProvider link.'], ['label', 'ReactNode', '—', 'Required.'], ['current', 'boolean', 'false', 'The open tab.'], ['count', 'ReactNode', '—', 'After the label, e.g. Services 12.'], ['render', '(props: TabNavLinkProps) => ReactNode', '—', 'Draws the link yourself, e.g. a router link that keeps the current search: `render: (p) => <Link to="/runs" search={(s) => s} {...p} />`.']] },
     ] },
   { slug: 'section-header', title: 'SectionHeader', group: 'View headers', imports: ['SectionHeader'],
     summary: 'The header row of a card section: title with an optional count on the left, actions on the right.',

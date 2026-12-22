@@ -156,4 +156,32 @@
       font-size: 19px !important;
     }
   }
+
+  .pv-stat-wait {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+    vertical-align: top;
+  }
+  .pv-delta-change {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-delta-change svg {
+    margin-right: 2px;
+    vertical-align: -0.125em;
+  }
+  .pv-delta[data-tone='ok'] .pv-delta-change {
+    color: var(--delta-ok, var(--ok));
+  }
+  .pv-delta[data-tone='bad'] .pv-delta-change {
+    color: var(--delta-bad, var(--danger));
+  }
+  .pv-delta-note {
+    color: var(--delta-note, var(--muted));
+  }
+  /* Green and red do not read on the dark figure. */
+  .pv-stat-highlight .pv-delta > * {
+    color: inherit;
+  }
 }

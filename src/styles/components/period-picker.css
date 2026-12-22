@@ -114,4 +114,10 @@
   .pv-period-cell[data-selected] .pv-period-mark {
     box-shadow: 0 0 0 1.5px var(--surface);
   }
+
+  /* DateRangePicker and FilterDateRange with `steppers`. */
+  .pv-period > .pv-datepicker {
+    flex: 1;
+    min-width: 0;
+  }
 }

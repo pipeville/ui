@@ -104,6 +104,7 @@ export const shells: DocPage[] = [
         ['link', 'ComponentType<AnchorHTMLAttributes & { href: string }>', 'plain <a>', 'Renders every link the kit draws.'],
         ['errorMessage', '(error: unknown) => string', 'defaultErrorMessage', 'Turns a thrown value into a message. defaultErrorMessage uses an Error’s message, or a generic line.'],
         ['errorDetails', '(error: unknown) => string[] | null', '—', 'The separate problems inside an error, for ErrorAlert to list.'],
+        ['fieldErrors', '(error: unknown) => Record<string, string> | null', '—', 'The messages for single fields inside an error your API throws, by field name. FormDialog puts them under the fields.'],
         ['locale', 'string', 'browser', 'How dates and numbers are written and read, e.g. "pl". A component’s own `locale` wins.'],
         ['messages', 'Partial<UIMessages>', 'English', 'The kit’s own words (see Languages). What you leave out stays English.'],
         ['app', 'string', '—', 'Your app’s id in `apps`. AppShell, useApp and useTitle read it.'],

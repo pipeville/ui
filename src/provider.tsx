@@ -5,7 +5,7 @@ import { ThemeStyle, type PipevilleTheme } from './theming.js';
 import { defaultErrorMessage, PlainLink, UICtx, type UIConfig } from './ui-context.js';
 
 /** Root provider: names the app and wires its router link, language and error formatting into the kit; hosts toasts. */
-export function UIProvider({ app, link, errorMessage, errorDetails, locale, messages, brand, apps, accountHref, identity, theme, children }: Partial<Omit<UIConfig, 'messages'>> & {
+export function UIProvider({ app, link, errorMessage, errorDetails, fieldErrors, locale, messages, brand, apps, accountHref, identity, theme, children }: Partial<Omit<UIConfig, 'messages'>> & {
   /**
    * The kit's own words in your language: a full dictionary (`pl` from @pipeville/ui/locales) or just the ones you
    * change. Missing ones stay English. Keep it outside the component, so its identity only changes with the language.
@@ -18,10 +18,10 @@ export function UIProvider({ app, link, errorMessage, errorDetails, locale, mess
   const words = useMemo(() => mergeMessages(messages), [messages]);
   const value = useMemo<UIConfig>(
     () => ({
-      app, link: link ?? PlainLink, errorMessage: errorMessage ?? ((e) => defaultErrorMessage(e, words.genericError)), errorDetails, locale, messages: words,
+      app, link: link ?? PlainLink, errorMessage: errorMessage ?? ((e) => defaultErrorMessage(e, words.genericError)), errorDetails, fieldErrors, locale, messages: words,
       brand, apps, accountHref, identity,
     }),
-    [app, link, errorMessage, errorDetails, locale, words, brand, apps, accountHref, identity],
+    [app, link, errorMessage, errorDetails, fieldErrors, locale, words, brand, apps, accountHref, identity],
   );
   return (
     <UICtx.Provider value={value}>

@@ -1,7 +1,8 @@
-import type { ComponentPropsWithRef, ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
+import { useRef, useState, type ComponentPropsWithRef, type ElementType, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { useScrollTabStop } from '../internal/scroll.js';
 import { cx, UILink } from '../ui-context.js';
+import { CopyButton } from './Button.js';
 
 export type CardProps = HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> } & {
   as?: 'div' | 'section' | 'article' | 'form';
@@ -96,17 +97,25 @@ export function Avatar({ initials, src, size, dark, className, ...rest }: Avatar
   );
 }
 
-type AppLogoOwn = { name: string; src?: string | null; size?: 'md' | 'lg'; className?: string };
+type AppLogoOwn = {
+  name: string; src?: string | null;
+  /** Drawn when there is no logo, instead of the letters: a mark for a kind of thing. */
+  icon?: ReactNode;
+  size?: 'sm' | 'md' | 'lg'; className?: string;
+};
 /**
- * The mark of a third-party app (an OIDC client, a client's site): its logo when there is one, else one or
- * two letters from its name on a grey tile. md is 36px (lists, cards), lg 40px (the sign-in banner).
+ * The mark of a third-party app, a site or a company: its logo when there is one and it loads, else `icon`, else one
+ * or two letters from its name on a grey tile. sm is 24px (table rows, menus), md 36px (lists, cards), lg 40px (the
+ * sign-in banner).
  */
-export function AppLogo({ name, src, size = 'md', className, ...rest }: AppLogoOwn & RootProps<'span', AppLogoOwn>) {
+export function AppLogo({ name, src, icon, size = 'md', className, ...rest }: AppLogoOwn & RootProps<'span', AppLogoOwn>) {
   const words = name.trim().split(/\s+/);
+  // The address that failed, so a new one is tried again.
+  const [broken, setBroken] = useState<string | null>(null);
   const letters = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0, 1).toUpperCase();
   return (
-    <span {...rest} className={cx('pv-app-ini', size === 'lg' && 'pv-app-ini-lg', className)} aria-hidden="true">
-      {src ? <img src={src} alt="" referrerPolicy="no-referrer" /> : letters}
+    <span {...rest} className={cx('pv-app-ini', size !== 'md' && `pv-app-ini-${size}`, className)} aria-hidden="true">
+      {src && src !== broken ? <img src={src} alt="" referrerPolicy="no-referrer" onError={() => setBroken(src)} /> : icon ?? letters}
     </span>
   );
 }
@@ -161,10 +170,24 @@ export function Identity({ name, detail, initials: ini, email, avatar = 'default
 /**
  * Preformatted monospace text in a sunken box: a snippet to copy, a request body, raw JSON. Long lines
  * wrap unless `nowrap` (then the box scrolls sideways, for code that must stay on one line); `scroll`
- * caps the height and scrolls the rest.
+ * caps the height and scrolls the rest. `copy` adds a copy button in the corner.
  */
-export function CodeBlock({ nowrap, scroll, className, ref, ...rest }: ComponentPropsWithRef<'pre'> & { nowrap?: boolean; scroll?: boolean }) {
+export function CodeBlock({ nowrap, scroll, copy, copyLabel, className, ref, ...rest }: ComponentPropsWithRef<'pre'> & {
+  nowrap?: boolean; scroll?: boolean;
+  /** A button that copies the text shown, or the text given here (a command without its prompt, a key shown in part). */
+  copy?: boolean | string;
+  /** Accessible name of the copy button, when a page has several: "Copy snippet". */
+  copyLabel?: string;
+}) {
   const [setPre, preTab] = useScrollTabStop();
-  const refs = useMergedRefs<HTMLPreElement>(setPre, ref);
-  return <pre tabIndex={preTab} {...rest} ref={refs} className={cx('pv-code-block', nowrap && 'pv-code-nowrap', scroll && 'pv-code-scroll', className)} />;
+  const own = useRef<HTMLPreElement>(null);
+  const refs = useMergedRefs<HTMLPreElement>(setPre, own, ref);
+  const pre = <pre tabIndex={preTab} {...rest} ref={refs} className={cx('pv-code-block', nowrap && 'pv-code-nowrap', scroll && 'pv-code-scroll', className)} />;
+  if (!copy && copy !== '') return pre;
+  return (
+    <div className="pv-code-copy">
+      {pre}
+      <CopyButton iconOnly className="pv-code-copy-btn" ariaLabel={copyLabel} value={typeof copy === 'string' ? copy : () => own.current?.textContent ?? ''} />
+    </div>
+  );
 }

@@ -19,7 +19,7 @@ type TimelineItemOwn = {
   compact?: boolean;
   title?: ReactNode;
   meta?: ReactNode;
-  /** When, at the end of the meta line (e.g. <Ago at={…} />). */
+  /** When, at the end of the meta line (e.g. <RelativeTime at={…} />). */
   time?: ReactNode;
   actions?: ReactNode;
   className?: string;

@@ -18,6 +18,11 @@ export interface UIConfig {
   /** The separate problems inside a thrown value (a server that refuses a form for four reasons): ErrorAlert lists them under the message. */
   errorDetails?: (error: unknown) => string[] | null | undefined;
   /**
+   * The message of each form field a thrown value is about, by field name (a server's validation answer): FormDialog
+   * hands them to its fields and leaves the rest in its alert.
+   */
+  fieldErrors?: (error: unknown) => Record<string, string> | null | undefined;
+  /**
    * The language numbers and dates are written (and read) in, e.g. "pl". A `locale` prop on a component wins.
    * Default: the browser's. It does not translate the kit's own text: that is `messages`.
    */

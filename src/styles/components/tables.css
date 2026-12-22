@@ -96,6 +96,72 @@
     text-underline-offset: 2px;
   }
 
+  /* ---------- Rows across the table: notes, states, details, group headings ---------- */
+  .pv-table-full {
+    border-top: 1px solid var(--table-divider, var(--divider));
+    padding: var(--table-row-pad);
+    font-size: var(--table-size, var(--text-base));
+  }
+  .pv-table-state {
+    padding: 0;
+  }
+  .pv-tr.pv-head + .pv-table-full,
+  .pv-tr.pv-head + [role='rowgroup'] > :first-child {
+    border-top: 0;
+  }
+  .pv-table-detail {
+    background: var(--table-detail-bg, var(--surface-2));
+  }
+  .pv-table-expand {
+    display: flex;
+    /* The arrow is 20px to press in a line of text; it does not make the row taller. */
+    margin-block: -4px;
+  }
+  .pv-table-group-head {
+    padding-block: var(--table-group-pad-y, 8px);
+    background: var(--table-group-bg, var(--surface-2));
+    font-size: var(--text-sm);
+  }
+  .pv-table-group-head > [role='cell'] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pv-table-group-title,
+  .pv-table-group-toggle {
+    color: var(--table-group-fg, var(--text));
+    font: inherit;
+    font-weight: var(--weight-medium);
+  }
+  .pv-table-group-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: -4px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: var(--r-xs);
+    background: none;
+    cursor: pointer;
+  }
+  .pv-table-group-toggle svg {
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.12s;
+  }
+  .pv-table-group-toggle[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  .pv-table-group-meta {
+    color: var(--muted);
+  }
+  .pv-table-group-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+
   /* Table align: one selector per column, up to 20. */
   [data-align-end~='1'] .pv-tr > :nth-child(1),
   [data-align-end~='2'] .pv-tr > :nth-child(2),
