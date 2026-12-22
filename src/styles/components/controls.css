@@ -12,8 +12,8 @@
     --control-row-pad-y: 4px;
     --choice-pad: 4px 11px;
     --choice-gap: 6px;
-    --swatch-size: 24px;
-    --swatch-gap: 6px;
+    --swatch-picker-size: 24px;
+    --swatch-picker-gap: 6px;
   }
 
   .pv-slider {
@@ -198,16 +198,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--swatch-gap);
+    gap: var(--swatch-picker-gap);
   }
   .pv-swatch-option,
   .pv-color-well {
     position: relative;
     flex: none;
-    width: var(--swatch-size);
-    height: var(--swatch-size);
+    width: var(--swatch-picker-size);
+    height: var(--swatch-picker-size);
     padding: 0;
-    border: 1px solid var(--swatch-border, var(--border-strong));
+    border: 1px solid var(--swatch-picker-border, var(--border-strong));
     border-radius: 50%;
     cursor: pointer;
   }
@@ -215,7 +215,7 @@
   .pv-color-well[data-state='on'] {
     box-shadow:
       0 0 0 2px var(--bg),
-      0 0 0 4px var(--swatch-on-ring, var(--accent));
+      0 0 0 4px var(--swatch-picker-on-ring, var(--accent));
   }
   .pv-swatch-option:focus-visible,
   .pv-color-well:focus-within {

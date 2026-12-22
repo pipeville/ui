@@ -7,7 +7,7 @@ import { dateTimeFormat, numberFormat } from '../internal/format.js';
 import { cx, useLocale, useMessages } from '../ui-context.js';
 import { ChartEmpty, ChartLegend, ChartTooltip, chartStyle, type ChartTooltipRow } from './data.js';
 import { Disclosure } from './form.js';
-import { Table, TableCell, TableHead, TableRow } from './Table.js';
+import { Table, TableCell, TableHead, TableLinkRow, TableRow } from './Table.js';
 
 /* ---------- Shared ---------- */
 
@@ -100,6 +100,8 @@ interface CartesianProps<T> {
   legend?: boolean;
   /** A "Show as table" disclosure under the chart with every row (the chart's text alternative). */
   table?: boolean;
+  /** With `table`: the page a row is about. The row links there; leave out (return undefined for) rows without one. */
+  tableHref?: (row: T) => string | undefined;
   /** Clicking a bar or a point in time picks its row. */
   onSelect?: (row: T, index: number) => void;
   /** Shown instead of the plot when `data` is empty. */
@@ -143,15 +145,19 @@ function ChartTable<T>({ p, xText }: { p: CartesianProps<T>; xText: (v: unknown)
     <Disclosure summary={m.showAsTable} className="pv-chart-table">
       <Table label={p.label} columns={cols} bare>
         <TableHead columns={['', ...p.series.map((s) => s.label)]} align={Object.fromEntries(p.series.map((_, i) => [i + 1, 'end']))} />
-        {p.data.map((row, r) => (
-          <TableRow key={r}>
-            <TableCell tone="muted">{xText(row[p.x])}</TableCell>
-            {p.series.map((s) => {
-              const v = row[s.key] as unknown;
-              return <TableCell key={s.key} align="end" numeric>{typeof v === 'number' ? (s.format ?? fmt)(v) : '—'}</TableCell>;
-            })}
-          </TableRow>
-        ))}
+        {p.data.map((row, r) => {
+          const href = p.tableHref?.(row);
+          const cells = (
+            <>
+              <TableCell tone="muted">{xText(row[p.x])}</TableCell>
+              {p.series.map((s) => {
+                const v = row[s.key] as unknown;
+                return <TableCell key={s.key} align="end" numeric>{typeof v === 'number' ? (s.format ?? fmt)(v) : '—'}</TableCell>;
+              })}
+            </>
+          );
+          return href === undefined ? <TableRow key={r}>{cells}</TableRow> : <TableLinkRow key={r} href={href}>{cells}</TableLinkRow>;
+        })}
       </Table>
     </Disclosure>
   );

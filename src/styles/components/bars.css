@@ -348,6 +348,38 @@
   button.pv-status-bar {
     cursor: pointer;
   }
+  /* On a time axis: each bar at its own time over a baseline, the ones that went wrong taller, silences hatched. */
+  .pv-status-bars[data-time] .pv-status-bars-row {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .pv-status-bars[data-time] .pv-status-bars-row[data-select] {
+    cursor: pointer;
+  }
+  .pv-status-bars[data-time] .pv-status-bar {
+    position: absolute;
+    bottom: 0;
+    width: clamp(2px, var(--status-bar-share), 6px);
+    height: 55%;
+    border-radius: 1px;
+    opacity: 0.7;
+    transform: translateX(-50%);
+  }
+  .pv-status-bars[data-time] .pv-status-bar:is([data-tone='bad'], [data-tone='warn']) {
+    z-index: 1;
+    height: 100%;
+    opacity: 1;
+  }
+  .pv-status-bars[data-time] .pv-status-bar:is([data-state='active'], :focus-visible) {
+    z-index: 2;
+    height: 100%;
+    opacity: 1;
+  }
+  .pv-status-gap {
+    position: absolute;
+    inset-block: 0;
+    opacity: 0.6;
+  }
   .pv-status-bars-ends {
     display: flex;
     justify-content: space-between;

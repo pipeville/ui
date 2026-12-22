@@ -15,7 +15,7 @@ export default function SignIn() {
           <Field label="Password" type="password" autoComplete="current-password" required autoFocus
             value={s.password} onChange={(e) => s.setPassword(e.target.value)} aria-invalid={s.failed || undefined}
             aside={<Button variant="link">Forgot password?</Button>} />
-          <Button type="submit" block busy={s.busy} className="pv-mt-4">Sign in</Button>
+          <Button type="submit" block busy={s.busy}>Sign in</Button>
         </form>
         <InviteOnly />
       </AuthCard>

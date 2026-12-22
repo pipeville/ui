@@ -81,12 +81,6 @@
     background: currentcolor;
     flex: none;
   }
-  .pv-dot-ok {
-    background: var(--ok-dot);
-  }
-  .pv-dot-off {
-    background: var(--border-hover);
-  }
   .pv-av {
     width: var(--avatar-size);
     height: var(--avatar-size);

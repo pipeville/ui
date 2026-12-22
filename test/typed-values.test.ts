@@ -100,7 +100,13 @@ it('search ignores case, accents and word order', () => {
 });
 
 it('file sizes follow the locale', () => {
-  expect(formatFileSize(999, 'en')).toBe('999 byte');
+  expect(formatFileSize(999, 'en')).toBe('999 bytes');
+  expect(formatFileSize(1, 'en')).toBe('1 byte');
+  expect(formatFileSize(120, 'pl')).toMatch(/^120\sbajtów$/);
+  expect(formatFileSize(21_700_000_000, 'en')).toBe('21.7 GB');
+  expect(formatFileSize(217_400_000_000, 'en')).toBe('217 GB');
+  expect(formatFileSize(999_600, 'en')).toBe('1 MB');
+  expect(formatFileSize(999_400, 'en')).toBe('999 kB');
   expect(formatFileSize(340_000, 'en')).toBe('340 kB');
   expect(formatFileSize(1_240_000, 'pl')).toMatch(/^1,2\sMB$/);
 });

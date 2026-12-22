@@ -260,14 +260,13 @@ export const display: DocPage[] = [
     { name: 'shortAppName(name)', rows: [['name', 'string', '—', '"Pipeville Watchtower" → "Watchtower".']] },
     { name: 'AppTile', rows: [['app', 'PipevilleApp', '—', 'Required: its Icon and color.'], ['size', 'number', '16', 'Icon size in px; size the tile with a class.'], ['box', "'md'", '—', 'A 36px tile, as big as an AppLogo, for lists that mix both.'], ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'Drawn over the tile, e.g. a badge.']] },
   ] },
-  { slug: 'theme', title: 'Light & dark', group: 'Display', imports: ['useColorScheme', 'ThemeToggle', 'MenuThemeSwitch', 'getColorScheme', 'applyColorScheme', 'useTheme', 'getTheme', 'applyTheme'],
+  { slug: 'theme', title: 'Light & dark', group: 'Display', imports: ['useColorScheme', 'ThemeToggle', 'MenuThemeSwitch', 'getColorScheme', 'applyColorScheme'],
     summary: 'System, light or dark: the person\'s colour scheme, not the theme (themes are defineTheme objects, see Theming). The choice is stored under the pv-theme key in localStorage and applied as data-theme on <html>.',
     examples: [{ id: 'display/Theme', title: 'useColorScheme and ThemeToggle', description: 'Every control reading useColorScheme stays in sync: change it here and the toggles follow.' }],
     props: [
       { name: 'useColorScheme()', rows: [['returns', "[SchemePreference, (t: SchemePreference) => void]", '—', "The stored choice ('system' | 'light' | 'dark') and a setter that applies and stores it."]] },
       { name: 'ThemeToggle', rows: [['compact', 'boolean', 'false', '28px instead of 32px.']] },
       { name: 'Functions', rows: [['getColorScheme()', "() => 'system' | 'light' | 'dark'", '—', 'Reads the stored choice.'], ['applyColorScheme(t)', '(t: SchemePreference) => void', '—', 'Applies and stores it, and notifies every useColorScheme.']] },
-      { name: 'Old names', rows: [['useTheme, getTheme, applyTheme, Theme', '', '', 'The same functions and type under their names before 0.15. Deprecated; they will be removed in a later minor.']] },
     ],
     notes: <>The shells don't show a theme button. Put <code>MenuThemeSwitch</code> in the user menu instead (see <a href="#/docs/menu">Menu</a>). Call <code>applyColorScheme(getColorScheme())</code> before the first render to avoid a flash of the wrong scheme.</> },
 ];

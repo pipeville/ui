@@ -57,15 +57,21 @@
     color: var(--faint);
     font-family: var(--font-mono);
   }
-  .pv-auth-note {
-    font-size: var(--text-sm);
-    color: var(--muted);
-    text-align: center;
-  }
   .pv-auth form {
     display: flex;
     flex-direction: column;
     gap: 16px;
     margin: 0;
+  }
+  @media (max-width: 640px) {
+    .pv-auth {
+      padding: 32px 16px 24px;
+    }
+    .pv-auth-card {
+      padding: 22px 18px;
+    }
+    .pv-auth-card.pv-center {
+      padding-top: 32px;
+    }
   }
 }

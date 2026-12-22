@@ -20,6 +20,9 @@
     overflow-x: auto;
     background: var(--table-bg, var(--surface));
   }
+  .pv-table {
+    min-width: var(--table-min-width);
+  }
   .pv-tr {
     display: grid;
     grid-template-columns: var(--cols);
@@ -206,6 +209,59 @@
   [data-align-center~='19'] .pv-tr > :nth-child(19),
   [data-align-center~='20'] .pv-tr > :nth-child(20) {
     text-align: center;
+  }
+
+  /* Table phone: drops columns. A table in another one's detail row is under .pv-table-full, and hides its own. */
+  @media (max-width: 640px) {
+    .pv-table[data-phone-hide] {
+      min-width: var(--table-min-width-phone);
+    }
+    .pv-table[data-phone-hide] > .pv-tr,
+    .pv-table[data-phone-hide] > [role='rowgroup'] > .pv-tr {
+      grid-template-columns: var(--cols-phone);
+    }
+    [data-phone-hide~='1'] .pv-tr > :nth-child(1):not(.pv-table-full *),
+    [data-phone-hide~='2'] .pv-tr > :nth-child(2):not(.pv-table-full *),
+    [data-phone-hide~='3'] .pv-tr > :nth-child(3):not(.pv-table-full *),
+    [data-phone-hide~='4'] .pv-tr > :nth-child(4):not(.pv-table-full *),
+    [data-phone-hide~='5'] .pv-tr > :nth-child(5):not(.pv-table-full *),
+    [data-phone-hide~='6'] .pv-tr > :nth-child(6):not(.pv-table-full *),
+    [data-phone-hide~='7'] .pv-tr > :nth-child(7):not(.pv-table-full *),
+    [data-phone-hide~='8'] .pv-tr > :nth-child(8):not(.pv-table-full *),
+    [data-phone-hide~='9'] .pv-tr > :nth-child(9):not(.pv-table-full *),
+    [data-phone-hide~='10'] .pv-tr > :nth-child(10):not(.pv-table-full *),
+    [data-phone-hide~='11'] .pv-tr > :nth-child(11):not(.pv-table-full *),
+    [data-phone-hide~='12'] .pv-tr > :nth-child(12):not(.pv-table-full *),
+    [data-phone-hide~='13'] .pv-tr > :nth-child(13):not(.pv-table-full *),
+    [data-phone-hide~='14'] .pv-tr > :nth-child(14):not(.pv-table-full *),
+    [data-phone-hide~='15'] .pv-tr > :nth-child(15):not(.pv-table-full *),
+    [data-phone-hide~='16'] .pv-tr > :nth-child(16):not(.pv-table-full *),
+    [data-phone-hide~='17'] .pv-tr > :nth-child(17):not(.pv-table-full *),
+    [data-phone-hide~='18'] .pv-tr > :nth-child(18):not(.pv-table-full *),
+    [data-phone-hide~='19'] .pv-tr > :nth-child(19):not(.pv-table-full *),
+    [data-phone-hide~='20'] .pv-tr > :nth-child(20):not(.pv-table-full *),
+    .pv-table-full [data-phone-hide~='1'] .pv-tr > :nth-child(1),
+    .pv-table-full [data-phone-hide~='2'] .pv-tr > :nth-child(2),
+    .pv-table-full [data-phone-hide~='3'] .pv-tr > :nth-child(3),
+    .pv-table-full [data-phone-hide~='4'] .pv-tr > :nth-child(4),
+    .pv-table-full [data-phone-hide~='5'] .pv-tr > :nth-child(5),
+    .pv-table-full [data-phone-hide~='6'] .pv-tr > :nth-child(6),
+    .pv-table-full [data-phone-hide~='7'] .pv-tr > :nth-child(7),
+    .pv-table-full [data-phone-hide~='8'] .pv-tr > :nth-child(8),
+    .pv-table-full [data-phone-hide~='9'] .pv-tr > :nth-child(9),
+    .pv-table-full [data-phone-hide~='10'] .pv-tr > :nth-child(10),
+    .pv-table-full [data-phone-hide~='11'] .pv-tr > :nth-child(11),
+    .pv-table-full [data-phone-hide~='12'] .pv-tr > :nth-child(12),
+    .pv-table-full [data-phone-hide~='13'] .pv-tr > :nth-child(13),
+    .pv-table-full [data-phone-hide~='14'] .pv-tr > :nth-child(14),
+    .pv-table-full [data-phone-hide~='15'] .pv-tr > :nth-child(15),
+    .pv-table-full [data-phone-hide~='16'] .pv-tr > :nth-child(16),
+    .pv-table-full [data-phone-hide~='17'] .pv-tr > :nth-child(17),
+    .pv-table-full [data-phone-hide~='18'] .pv-tr > :nth-child(18),
+    .pv-table-full [data-phone-hide~='19'] .pv-tr > :nth-child(19),
+    .pv-table-full [data-phone-hide~='20'] .pv-tr > :nth-child(20) {
+      display: none !important;
+    }
   }
 
   @keyframes fade {

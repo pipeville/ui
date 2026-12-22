@@ -220,6 +220,7 @@ export const en = {
   fewer: 'Fewer',
   /** The other end of a heatmap's key. */
   moreOf: 'More',
+  noReadings: 'Nothing recorded',
   noDataInRange: 'No data in this range.',
   showAsTable: 'Show as table',
   lowHigh: 'Low – high',

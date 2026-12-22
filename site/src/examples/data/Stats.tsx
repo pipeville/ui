@@ -1,8 +1,8 @@
-import { IGauge, IPulse, IWarning, Stat, StatGrid } from '@pipeville/ui';
+import { IGauge, IPulse, IWarning, Stack, Stat, StatGrid } from '@pipeville/ui';
 
 export default function Example() {
   return (
-    <div className="pv-stack pv-gap-16 pv-w-full">
+    <Stack gap={16} className="pv-w-full">
       <StatGrid variant="cards">
         <Stat size="sm" label="Uptime · 24h" icon={<IPulse size={16} />} value="99.98%" sub="Across 12 monitors" />
         <Stat size="sm" label="Response time" icon={<IGauge size={16} />} value={<>212<small> ms</small></>} sub="Average of latest checks" />
@@ -14,6 +14,6 @@ export default function Example() {
         <Stat label="Page views" value="64.9k" sub={<span className="pv-bad-text">−3%</span>} />
         <Stat label="Bounce rate" value="41%" foot="Updated 2 min ago" />
       </StatGrid>
-    </div>
+    </Stack>
   );
 }

@@ -8,18 +8,28 @@ import type { GridSelection } from './selection.js';
 import { textClass, type TextSize, type TextStyle } from './text.js';
 import type { RootProps } from '../internal/props.js';
 
-/** How many columns a grid-template-columns value makes: its parts outside parentheses, with repeat(n, …) written out. */
-export function countColumns(template: string): number {
+/** The columns of a grid-template-columns value, one by one: its parts outside parentheses, with repeat(n, …) written out. */
+export function splitColumns(template: string): string[] {
   const parts: string[] = template.replace(/\[[^\]]*\]/g, ' ').match(/(?:[^\s()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+/g) ?? [];
-  return Math.max(1, parts.reduce((n, part) => {
+  return parts.flatMap((part) => {
     const repeat = /^repeat\(\s*(\d+)\s*,([\s\S]*)\)$/.exec(part);
-    return n + (repeat ? Number(repeat[1]) * countColumns(repeat[2]!) : 1);
-  }, 0));
+    return repeat ? Array.from({ length: Number(repeat[1]) }, () => splitColumns(repeat[2]!)).flat() : [part];
+  });
 }
 /** The number of columns of the Table around, for rows that span all of them; null outside one. */
 const ColumnsContext = createContext<number | null>(null);
 /** @internal */
 export const useTableColumns = () => useContext(ColumnsContext);
+
+/** How a Table changes on a phone (up to 640px wide). */
+export interface TablePhone {
+  /** The columns to leave out, by index: `[1, 3]` drops the second and the fourth from the head and every row. */
+  hide: number[];
+  /** grid-template-columns for the ones that stay. Default: their part of `columns`. */
+  columns?: string;
+  /** Default 0: the table fits the screen. */
+  minWidth?: number;
+}
 
 type TableOwn = {
   label: string; columns: string; minWidth?: number; bare?: boolean;
@@ -31,6 +41,11 @@ type TableOwn = {
   align?: ColumnAligns;
   /** Keeps the head in view while the page scrolls (`--table-sticky-top` below a sticky bar). Not while the table is too wide for its frame: then the frame scrolls it. */
   stickyHead?: boolean;
+  /**
+   * Drops columns on a phone, so the table fits instead of scrolling sideways: `{ hide: [1, 3] }`. Leave out what the
+   * row's own page or its `detail` shows too: nothing else tells the reader that there was more.
+   */
+  phone?: TablePhone;
   children: ReactNode;
 };
 /**
@@ -39,14 +54,22 @@ type TableOwn = {
  * frame (border, radius, background) for a table that sits inside a Card.
  * `className`, `ref` and the other root props go on the table element itself (inside its scrolling frame).
  */
-export function Table({ label, columns, minWidth, bare, striped, tree, align, stickyHead, className, style, children, ...rest }: TableOwn & RootProps<'div', TableOwn>) {
+export function Table({ label, columns, minWidth, bare, striped, tree, align, stickyHead, phone, className, style, children, ...rest }: TableOwn & RootProps<'div', TableOwn>) {
   // A table wider than its frame scrolls sideways: the frame becomes a named tab stop so the keyboard can scroll it.
   const [setFrame, frameTab] = useScrollTabStop();
-  const count = useMemo(() => countColumns(columns), [columns]);
+  const template = useMemo(() => splitColumns(columns), [columns]);
+  const count = Math.max(1, template.length);
+  const vars = {
+    '--cols': columns, '--table-min-width': `${minWidth ?? 0}px`,
+    ...(phone && {
+      '--cols-phone': phone.columns ?? template.filter((_, i) => !phone.hide.includes(i)).join(' '),
+      '--table-min-width-phone': `${phone.minWidth ?? 0}px`,
+    }),
+  };
   return (
     <div className={cx('pv-table-wrap', bare && 'pv-table-bare', striped && 'pv-table-striped', stickyHead && 'pv-table-sticky')} data-fits={frameTab !== 0 ? '' : undefined} ref={setFrame} tabIndex={frameTab}
       role={frameTab === 0 ? 'region' : undefined} aria-label={frameTab === 0 ? label : undefined}>
-      <div role={tree ? 'treegrid' : 'table'} aria-label={label} data-align-end={columnsAt(align, 'end')} data-align-center={columnsAt(align, 'center')} {...rest} className={className} style={{ '--cols': columns, minWidth, ...style } as CSSProperties}><ColumnsContext.Provider value={count}>{children}</ColumnsContext.Provider></div>
+      <div role={tree ? 'treegrid' : 'table'} aria-label={label} data-align-end={columnsAt(align, 'end')} data-align-center={columnsAt(align, 'center')} data-phone-hide={phone?.hide.map((i) => i + 1).join(' ')} {...rest} className={cx('pv-table', className)} style={{ ...vars, ...style } as CSSProperties}><ColumnsContext.Provider value={count}>{children}</ColumnsContext.Provider></div>
     </div>
   );
 }

@@ -5,15 +5,13 @@
 // Known problems are listed in scripts/a11y-baseline.json; the check fails only on new ones (a new rule on a
 // page, or more elements failing it). Fix one, then shrink the baseline with `--update-baseline`.
 // Run `npm run site:build` first. `--report` prints everything without failing; `--page=<slug>` checks one page.
-import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { serveSite } from './site-server.mjs';
 
 const require = createRequire(import.meta.url);
-const root = fileURLToPath(new URL('../site/dist/', import.meta.url));
 const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
 const report = process.argv.includes('--report');
 const update = process.argv.includes('--update-baseline');
@@ -21,18 +19,7 @@ const baselineFile = fileURLToPath(new URL('./a11y-baseline.json', import.meta.u
 const baseline = JSON.parse(await readFile(baselineFile, 'utf8').catch(() => '{}'));
 const only = process.argv.find((a) => a.startsWith('--page='))?.slice(7);
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
-const server = createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
-  try {
-    const file = path === '/' || path === '\\' ? 'index.html' : path;
-    const body = await readFile(join(root, file));
-    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
-  } catch {
-    res.writeHead(404).end();
-  }
-}).listen(0);
-const base = `http://localhost:${server.address().port}/`;
+const { base, close } = await serveSite();
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
@@ -58,7 +45,7 @@ for (const scheme of ['light', 'dark']) {
   }
 }
 await browser.close();
-server.close();
+close();
 
 // One key per rule, page and scheme; the value is how many elements fail it.
 const key = (p) => `${p.id} ${p.slug} ${p.scheme}`;

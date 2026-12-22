@@ -259,4 +259,11 @@
   .pv-empty-lg b {
     font-size: var(--text-md);
   }
+  @media (max-width: 640px) {
+    .pv-sh.pv-lg,
+    .pv-row.pv-lg {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
 }

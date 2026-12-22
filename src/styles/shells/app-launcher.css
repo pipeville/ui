@@ -26,19 +26,6 @@
   .pv-launcher-cell:hover .pv-launcher-tile {
     transform: translateY(-1px);
   }
-  .pv-app-tile.pv-launcher-tile {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    transition: transform 0.12s;
-  }
-  .pv-launcher-tile .pv-app-cell-ext {
-    width: 20px;
-    height: 20px;
-    padding: 4px;
-    top: -5px;
-    right: -5px;
-  }
   .pv-launcher-name {
     font-size: var(--text-base);
     line-height: 1.25;
@@ -50,17 +37,6 @@
     font-size: 28px;
     font-weight: var(--weight-semibold);
     letter-spacing: -0.025em;
-  }
-  .pv-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .pv-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    align-items: end;
   }
   /* Menu (Base UI). Component tokens with zero specificity: set them on :root, a ThemeScope or the Menu’s className (the popup portals out of the page). */
   :where(:root) {
@@ -151,39 +127,8 @@
     border-radius: var(--r-pill);
   }
   @media (max-width: 640px) {
-    .pv-topbar {
-      padding: 12px 16px;
-    }
-    .pv-acct-main {
-      padding: 28px 16px 48px;
-    }
-    .pv-settings-nav-items {
-      margin: 0 -16px;
-      padding: 0 16px 2px;
-    }
-    .pv-grid-2,
-    .pv-grid-3 {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .pv-card-body {
-      padding: 16px;
-    }
-    .pv-sh.pv-lg,
-    .pv-row.pv-lg {
-      padding-left: 16px;
-      padding-right: 16px;
-    }
-    .pv-auth {
-      padding: 32px 16px 24px;
-    }
-    .pv-auth-card {
-      padding: 22px 18px;
-    }
     .pv-page-title {
       font-size: 24px;
-    }
-    .pv-hide-sm {
-      display: none !important;
     }
   }
 }

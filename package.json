@@ -48,7 +48,6 @@
     "./workspace.css": "./dist/styles/workspace.css",
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
-    "./legacy-classes.css": "./dist/styles/legacy-classes.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -69,7 +68,8 @@
     "format": "prettier --write \"src/styles/**/*.css\" \"site/src/**/*.css\" && stylelint --fix \"src/styles/**/*.css\" \"site/src/**/*.css\"",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:browser": "node scripts/check-a11y-browser.mjs",
+    "test:browser": "npm run test:cascade && node scripts/check-a11y-browser.mjs",
+    "test:cascade": "node scripts/check-cascade.mjs",
     "check:docs": "node scripts/check-docs.mjs && node scripts/check-doc-props.mjs && node scripts/gen-tokens.mjs --check && node scripts/gen-css-entries.mjs --check",
     "gen:tokens": "node scripts/gen-tokens.mjs",
     "site:dev": "vite --config site/vite.config.ts",
@@ -77,7 +77,7 @@
     "site:preview": "vite preview --config site/vite.config.ts",
     "changeset": "changeset",
     "prepublishOnly": "npm run build",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css core.css data.css workspace.css tokens.css fonts.css legacy-classes.css && node scripts/check-size.mjs"
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css core.css data.css workspace.css tokens.css fonts.css && node scripts/check-size.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

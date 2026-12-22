@@ -1,5 +1,5 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
-import { numberFormat } from '../internal/format.js';
+import { useMemo, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { dateTimeFormat, numberFormat } from '../internal/format.js';
 import { cx, useMessages, useUI } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 import { ChartTooltip, type DotTone } from './data.js';
@@ -251,43 +251,151 @@ export interface StatusBarsItem {
   value?: string;
   /** More about it: "1,440 checks". */
   note?: string;
+  /** With `time`: when it was, in ms. */
+  at?: number;
 }
 
 type StatusBarsOwn = {
-  /** Oldest first. Give every slot a bar, with tone `off` where there is nothing. */
+  /** Oldest first. Give every slot a bar, with tone `off` where there is nothing; with `time`, leave those times out. */
   items: StatusBarsItem[];
   /** What the bars show as a whole: "Daily uptime, last 90 days". */
   label: string;
   /** md is 24px, lg 48px. */
   size?: 'md' | 'lg';
-  /** Words under the two ends: ["90 days ago", "Today"]. */
+  /** Words under the two ends: ["90 days ago", "Today"]. With `time` the default is the window's start, middle and end. */
   ends?: [ReactNode, ReactNode];
+  /** Places each item at its own time (`at`) instead of side by side, so the times between them show as they were. */
+  time?: boolean;
+  /** With `time`: the window shown, in ms (default: first to last item). End it now, so that a silence up to now shows. */
+  domain?: [number, number];
+  /** With `time`: hatches every stretch without an item that is longer than this many ms: about three times the usual interval. */
+  gap?: number;
+  /** With `gap`: nothing was expected before this time (the monitor was added then), so the time before it isn't a gap. */
+  since?: number;
+  /** What a gap means, in its tooltip (default "Nothing recorded"). */
+  gapLabel?: string;
   /** Every bar becomes a button: open the day or the run. */
   onSelect?: (key: string) => void;
   className?: string;
 };
+/** The bar's reading, over the chart. */
+const barTip = (item: StatusBarsItem, x: number) => (
+  <ChartTooltip aria-hidden="true" at={{ x, above: true }} title={item.label}
+    rows={item.value || item.note ? [{ color: `var(--status-bar-${item.tone})`, label: item.note ?? item.value, value: item.note ? item.value : undefined }] : []} />
+);
+const barName = (it: StatusBarsItem) => [it.label, it.value, it.note].filter(Boolean).join(', ');
+
 /**
  * One bar per day, check or run, coloured by how it went: uptime by day, the last deploys. Hovering a bar shows its
  * reading; put the figure that sums them up beside it. The bars share the width, so use as many as fit.
+ *
+ * `time` puts them on a time axis instead, for runs and checks that may not have happened: each stands where it
+ * started, and `gap` hatches the stretches where nothing did.
  */
-export function StatusBars({ items, label, size = 'md', ends, onSelect, className, ...rest }: StatusBarsOwn & RootProps<'div', StatusBarsOwn>) {
+export function StatusBars({ items, label, size = 'md', ends, time, domain, gap, since, gapLabel, onSelect, className, ...rest }: StatusBarsOwn & RootProps<'div', StatusBarsOwn>) {
   const [at, setAt] = useState<number | null>(null);
+  const root = { ...rest, className: cx('pv-status-bars', `pv-status-bars-${size}`, className), 'data-pv': 'status-bars' };
+  if (time) return <div {...root} data-time=""><TimeBars {...{ items, label, ends, domain, gap, since, gapLabel, onSelect }} /></div>;
   const shown = at === null ? undefined : items[at];
   const bars = items.map((it, i) => {
     const bar = { className: 'pv-status-bar', 'data-tone': it.tone, 'data-part': 'bar', onMouseEnter: () => setAt(i) };
     return onSelect
-      ? <button key={it.key} type="button" {...bar} aria-label={[it.label, it.value, it.note].filter(Boolean).join(', ')} onClick={() => onSelect(it.key)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} />
+      ? <button key={it.key} type="button" {...bar} aria-label={barName(it)} onClick={() => onSelect(it.key)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} />
       : <span key={it.key} {...bar} />;
   });
   return (
-    <div {...rest} className={cx('pv-status-bars', `pv-status-bars-${size}`, className)} data-pv="status-bars" data-dense={items.length > 45 ? '' : undefined}>
+    <div {...root} data-dense={items.length > 45 ? '' : undefined}>
       {/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions -- the row has a role either way; it only hides the tooltip */}
       <div className="pv-status-bars-row" role={onSelect ? 'group' : 'img'} aria-label={label} onMouseLeave={() => setAt(null)}>{bars}</div>
-      {shown && (
-        <ChartTooltip aria-hidden="true" at={{ x: (at! + 0.5) / items.length, above: true }} title={shown.label}
-          rows={shown.value || shown.note ? [{ color: `var(--status-bar-${shown.tone})`, label: shown.note ?? shown.value, value: shown.note ? shown.value : undefined }] : []} />
-      )}
+      {shown && barTip(shown, (at! + 0.5) / items.length)}
       {ends && <div className="pv-status-bars-ends"><span>{ends[0]}</span><span>{ends[1]}</span></div>}
     </div>
+  );
+}
+
+interface Span { from: number; to: number }
+/** The stretches of a window longer than `gap` without an item. `times` in order. */
+function silences(times: number[], [from, to]: [number, number], gap: number | undefined, since = -Infinity): Span[] {
+  if (!gap) return [];
+  const out: Span[] = [];
+  let prev = Math.max(from, since);
+  for (const t of [...times, to]) {
+    if (t - prev > gap) out.push({ from: prev, to: t });
+    prev = Math.max(prev, t);
+  }
+  return out;
+}
+
+/** What the pointer or the focus is on: a bar or a gap, by index. */
+type Over = { item: number } | { gap: number };
+const NEAR = 6; // px from a bar that still count as on it: they can be 2px wide
+
+function TimeBars({ items, label, ends, domain, gap, since, gapLabel, onSelect }: Omit<StatusBarsOwn, 'size' | 'time' | 'className'>) {
+  const { locale, messages: m } = useUI();
+  const [over, setOver] = useState<Over | null>(null);
+  // The one bar that Tab reaches; the arrow keys go to the others (there can be hundreds).
+  const [stop, setStop] = useState<string | null>(null);
+  const [start, end] = domain ?? [undefined, undefined];
+  const { bars, from, to, gaps, width } = useMemo(() => {
+    const timed = items.filter((it): it is StatusBarsItem & { at: number } => it.at !== undefined).sort((a, b) => a.at - b.at);
+    const from = start ?? timed[0]?.at ?? 0;
+    const to = end ?? timed.at(-1)?.at ?? 0;
+    const bars = timed.filter((it) => it.at >= from && it.at <= to);
+    const steps = bars.slice(1).map((it, i) => it.at - bars[i]!.at).sort((a, b) => a - b);
+    // Bars as wide as 60% of the usual distance between two; the CSS keeps them between 2px and 6px.
+    const width = to > from && steps.length ? (steps[steps.length >> 1]! / (to - from)) * 60 : 100;
+    return { bars, from, to, gaps: silences(bars.map((it) => it.at), [from, to], gap, since), width };
+  }, [items, start, end, gap, since]);
+
+  const x = (t: number) => (to > from ? (t - from) / (to - from) : 0.5);
+  const long = to - from > 129_600_000; // 36 hours, as on the charts' time axis
+  const tick = dateTimeFormat(locale, long ? { month: 'short', day: 'numeric' } : { hour: '2-digit', minute: '2-digit' });
+  const full = dateTimeFormat(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const spanText = (g: Span) => full.formatRange(g.from, g.to);
+
+  const find = (e: MouseEvent<HTMLElement>): Over | null => {
+    const box = e.currentTarget.getBoundingClientRect();
+    if (!box.width) return null;
+    const px = e.clientX - box.left;
+    let near = -1;
+    bars.forEach((it, i) => { if (near < 0 || Math.abs(x(it.at) * box.width - px) < Math.abs(x(bars[near]!.at) * box.width - px)) near = i; });
+    if (near >= 0 && Math.abs(x(bars[near]!.at) * box.width - px) <= NEAR) return { item: near };
+    const g = gaps.findIndex((s) => px >= x(s.from) * box.width && px <= x(s.to) * box.width);
+    return g < 0 ? null : { gap: g };
+  };
+  const move = (e: KeyboardEvent<HTMLElement>) => {
+    const all = [...e.currentTarget.querySelectorAll<HTMLElement>('button')];
+    const at = all.indexOf(e.target as HTMLElement);
+    const next = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: all.length - 1 }[e.key];
+    if (next === undefined || at < 0) return;
+    e.preventDefault();
+    all[next]?.focus();
+  };
+
+  const item = over && 'item' in over ? bars[over.item] : undefined;
+  const silent = over && 'gap' in over ? gaps[over.gap] : undefined;
+  const reachable = bars.some((it) => it.key === stop) ? stop : bars.at(-1)?.key;
+  const name = [label, ...gaps.map((g) => `${gapLabel ?? m.noReadings}: ${spanText(g)}`)].join('. ');
+  return (
+    <>
+      {/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions -- the bars are the buttons; the row only makes them easier to hit */}
+      <div className="pv-status-bars-row" role={onSelect ? 'group' : 'img'} aria-label={name} data-select={onSelect ? '' : undefined} style={{ '--status-bar-share': `${width}%` } as CSSProperties}
+        onMouseMove={(e) => setOver(find(e))} onMouseLeave={() => setOver(null)} onKeyDown={onSelect ? move : undefined}
+        onClick={onSelect && ((e) => { const hit = find(e); if (hit && 'item' in hit) onSelect(bars[hit.item]!.key); })}>
+        {gaps.map((g) => <span key={g.from} className="pv-status-gap pv-hatched" data-part="gap" style={{ left: `${x(g.from) * 100}%`, width: `${(x(g.to) - x(g.from)) * 100}%` }} />)}
+        {bars.map((it, i) => {
+          const bar = { className: 'pv-status-bar', 'data-tone': it.tone, 'data-part': 'bar', 'data-state': item === it ? 'active' : undefined, style: { left: `${x(it.at) * 100}%` } };
+          return onSelect
+            ? <button key={it.key} type="button" {...bar} tabIndex={it.key === reachable ? 0 : -1} aria-label={barName(it)} onClick={(e) => { e.stopPropagation(); onSelect(it.key); }}
+                onFocus={() => { setStop(it.key); setOver({ item: i }); }} onBlur={() => setOver(null)} />
+            : <span key={it.key} {...bar} />;
+        })}
+      </div>
+      {item && barTip(item, x(item.at))}
+      {silent && <ChartTooltip aria-hidden="true" at={{ x: (x(silent.from) + x(silent.to)) / 2, above: true }} title={spanText(silent)} rows={[{ label: gapLabel ?? m.noReadings }]} />}
+      <div className="pv-status-bars-ends">
+        {ends ? <><span>{ends[0]}</span><span>{ends[1]}</span></> : to > from && [from, (from + to) / 2, to].map((t) => <span key={t}>{tick.format(t)}</span>)}
+      </div>
+    </>
   );
 }

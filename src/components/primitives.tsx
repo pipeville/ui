@@ -106,7 +106,7 @@ type RowTitleOwn = { title: ReactNode; description?: ReactNode; size?: 'sm'; cla
  */
 export function RowTitle({ title, description, size, className, ...rest }: RowTitleOwn & RootProps<'div', RowTitleOwn>) {
   return (
-    <div {...rest} className={cx('pv-grow', size === 'sm' && 'pv-text-sm', className)}>
+    <div {...rest} className={cx('pv-row-title', size === 'sm' && 'pv-text-sm', className)}>
       <div className="pv-medium">{title}</div>
       {description && <div className={cx('pv-muted', size === 'sm' ? 'pv-text-xs' : 'pv-text-sm')}>{description}</div>}
     </div>

@@ -14,37 +14,6 @@
   .pv-flex:not(.pv-col) > .pv-context-pill {
     align-self: auto;
   }
-  .pv-round-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--r-pill);
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .pv-round-icon.pv-ok {
-    background: var(--ok-soft);
-    color: var(--ok);
-  }
-  .pv-square-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--r-xl);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .pv-square-icon.pv-bad {
-    background: var(--danger-soft);
-    border: 1px solid var(--danger-border);
-    color: var(--danger);
-  }
-  .pv-square-icon.pv-warn {
-    background: var(--warn-soft);
-    color: var(--warn);
-  }
   .pv-or {
     display: flex;
     align-items: center;
@@ -84,9 +53,6 @@
   .pv-alt:hover {
     color: var(--text);
     background: var(--surface-2);
-  }
-  .pv-alt .pv-sub {
-    color: var(--muted);
   }
   .pv-alt:disabled {
     opacity: 0.6;

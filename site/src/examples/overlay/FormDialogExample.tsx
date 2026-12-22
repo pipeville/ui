@@ -14,10 +14,11 @@ function NewProject({ onClose }: { onClose: () => void }) {
     if (name === 'shop') throw new Refused({ name: 'There is a project with this name already.' });
   };
   return (
-    <FormDialog title="New project" description="Save it as “shop” to see an error." submitLabel="Create project" onSubmit={save} onClose={onClose}>
+    <FormDialog title="New project" description="Save it as “shop” to see an error." submitLabel="Create project"
+      note="You can change both later." initialFocus="name" onSubmit={save} onClose={onClose}>
       {({ fieldError }) => (
         <>
-          <Field label="Name" required value={name} onChange={(e) => setName(e.target.value)} error={fieldError('name')} />
+          <Field label="Name" name="name" required value={name} onChange={(e) => setName(e.target.value)} error={fieldError('name')} />
           <SwitchField label="Open to the whole team" checked={open} onChange={setOpen} />
         </>
       )}

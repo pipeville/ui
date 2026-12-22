@@ -40,6 +40,10 @@ runs one file. The coverage report is in `coverage/index.html`.
 minutes. Runs every docs page in real Chromium, in the light and the dark scheme, through axe: colour
 contrast, links told apart from text, scrollable regions, anything that needs real layout.
 
+It starts with `npm run test:cascade`, which opens every example at a desktop and a phone width and fails
+when a style loses to a less specific one in a later file. Each stylesheet is its own cascade layer, so
+that can happen without either file looking wrong. Move the two rules into one file to fix it.
+
 It runs only:
 
 - on a PR labelled **`heavy-checks`**. Add the label when a PR changes colours, tokens, themes, CSS or

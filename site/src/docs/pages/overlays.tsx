@@ -49,7 +49,7 @@ export const overlays: DocPage[] = [
     examples: [{ id: 'overlay/DrawerExample', title: 'Editing, with a question before closing', description: '`beforeClose` keeps it open while there are unsaved changes. Dialogs open above it, and Escape closes only the top one.' }],
     props: [{ name: 'Drawer', rows: [
       ['title', 'ReactNode', '—', 'Required.'], ['subtitle', 'ReactNode', '—', 'Muted, under the title.'], ['actions', 'ReactNode', '—', 'In the header, before the close button.'], ['footer', 'ReactNode', '—', 'Buttons that stay in view.'],
-      ['onClose', '() => void', '—', 'Required. Unmount it here: mounted means open.'], ['beforeClose', '() => boolean | void | Promise<boolean | void>', '—', 'As on Dialog.'], ['width', 'number', '520', 'In px, never wider than the screen. Themes set --drawer-width.'], children,
+      ['onClose', '() => void', '—', 'Required. Unmount it here: mounted means open.'], ['beforeClose', '() => boolean | void | Promise<boolean | void>', '—', 'As on Dialog.'], ['initialFocus', 'string | RefObject<HTMLElement>', 'first control', 'As on Dialog.'], ['width', 'number', '520', 'In px, never wider than the screen. Themes set --drawer-width.'], children,
     ] }] },
   { slug: 'dialog', title: 'Dialog', group: 'Overlays', imports: ['Dialog'],
     summary: 'A modal dialog on Base UI. It traps focus, makes the page behind it inert, closes on Escape and backdrop click, locks page scroll and gives focus back to where it was on close. Date pickers and other panels opened inside it stay inside its focus trap.',
@@ -65,6 +65,7 @@ export const overlays: DocPage[] = [
       ['footer', 'ReactNode', '—', 'Right-aligned buttons.'],
       ['onClose', '() => void', '—', 'Required. Escape, backdrop click.'],
       ['beforeClose', '() => boolean | void | Promise<boolean | void>', '—', 'Asked before Escape, a click outside or a close button closes it. Return false to stay open, e.g. with unsaved changes. Your own buttons call onClose themselves. Also on Drawer.'],
+      ['initialFocus', 'string | RefObject<HTMLElement>', 'first control', 'What gets the focus when it opens: a field’s `name` or `id`, or a ref.'],
       ['wide', 'boolean', 'false', '560px instead of 440px.'],
       ['labelledBy', 'string', '—', 'Use your own heading id instead of the title.'],
     ] }, { name: 'Tokens', rows: [
@@ -82,7 +83,7 @@ export const overlays: DocPage[] = [
       ['title / description', 'ReactNode', '—', 'As on Dialog; title is required.'], ['submitLabel', 'ReactNode', '—', 'Required. What it does: "Create project".'], ['cancelLabel', 'ReactNode', "'Cancel'", ''],
       ['onSubmit', '() => unknown', '—', 'Required. Saves the form; may be async. Throw to show an error, return false to stay open without one.'], ['onClose', '() => void', '—', 'Required. Also called after a submit that worked.'],
       ['children', 'ReactNode | (form) => ReactNode', '—', 'The fields. The function gets { fieldError(name), error, busy }.'],
-      ['canSubmit', 'boolean', 'true', 'False turns the submit button off.'], ['danger', 'boolean', 'false', 'A red submit button.'], ['wide, beforeClose, className', '', '', 'As on Dialog.'],
+      ['canSubmit', 'boolean', 'true', 'False turns the submit button off.'], ['note', 'ReactNode', '—', 'Beside the buttons; above them when there is no room.'], ['initialFocus', 'string | RefObject<HTMLElement>', 'first control', 'The field to start in: its `name` or `id`, or a ref.'], ['danger', 'boolean', 'false', 'A red submit button.'], ['wide, beforeClose, className', '', '', 'As on Dialog.'],
       ['gap', 'number', '16', 'Between the fields, in px.'], ['noValidate', 'boolean', 'false', 'Skips the browser’s own checks (`required`, type="email").'],
     ] }] },
   { slug: 'confirm-dialog', title: 'ConfirmDialog', group: 'Overlays', imports: ['ConfirmDialog'],

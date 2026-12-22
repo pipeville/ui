@@ -10,7 +10,7 @@ export default function Example() {
       <div className="pv-or">or use another account</div>
       <button type="button" className="pv-alt">
         <IMail size={18} style={{ color: 'var(--muted)' }} />
-        <span className="pv-grow">Email me a code <span className="pv-sub">· ma•••@pipeville.io</span></span>
+        <span className="pv-grow">Email me a code <span className="pv-muted">· ma•••@pipeville.io</span></span>
         <IChevronRight size={14} style={{ color: 'var(--faint)' }} />
       </button>
       <button type="button" className="pv-alt">

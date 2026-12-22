@@ -5,7 +5,6 @@ export { UIProvider } from './provider.js';
 export { UILink, useUI, useMessages, useLocale, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo, type IdentityInfo } from './ui-context.js';
 export {
   getColorScheme, applyColorScheme, useColorScheme, type SchemePreference,
-  getTheme, applyTheme, useTheme, type Theme, // deprecated names
 } from './color-scheme.js';
 export {
   defineTheme, ThemeScope, ThemeStyle, readToken, isDarkAt, themeId, appThemeCss, useThemeScope, TOKENS,
@@ -46,7 +45,7 @@ export { Stepper, type Step, type StepState } from './components/Stepper.js';
 export { Dialog, ConfirmDialog } from './components/Dialog.js';
 export { FormDialog, type FormDialogState } from './components/FormDialog.js';
 export { Drawer } from './components/Drawer.js';
-export type { BeforeClose } from './internal/Modal.js';
+export type { BeforeClose, InitialFocus } from './internal/Modal.js';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast.js';
 export { AppBrand, AppTile, Brand, appFullName, shortAppName, ThemeToggle } from './components/Brand.js';
 export { Card, CardBody, CardRow, CardFoot, Identity, AppLogo, Pill, Avatar, CodeBlock, initials, type CardProps, type PillTone } from './components/display.js';
@@ -56,7 +55,7 @@ export {
 } from './components/primitives.js';
 export { RelativeTime } from './components/RelativeTime.js';
 export { formatRelativeTime, formatDuration, type TimeValue, type RelativeTimeOptions } from './time.js';
-export { Table, TableHead, TableRow, TableLinkRow, TableExpandRow, TableGroup, TableFullRow, TableSkeleton, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns } from './components/Table.js';
+export { Table, TableHead, TableRow, TableLinkRow, TableExpandRow, TableGroup, TableFullRow, TableSkeleton, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns, type TablePhone } from './components/Table.js';
 export { Popover, PopoverAnchor, PopoverItem, PopoverSeparator } from './components/Popover.js';
 export {
   Stat, StatGrid, Delta, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
@@ -104,4 +103,5 @@ export { useGridSelection, SelectionBar, type GridSelection, type GridSelectionO
 export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';
 export { JsonView, humanKey } from './components/JsonView.js';
 export { QueryView, type QueryLike } from './components/QueryView.js';
+export { QueryCard } from './components/QueryCard.js';
 export { TreeRows, type TreeRowContext } from './components/TreeRows.js';

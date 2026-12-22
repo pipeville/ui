@@ -18,19 +18,18 @@ const styles = join(dist, 'styles');
 const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 
 // Budgets in bytes, a little above what the kit measures now. Why each was raised is in CHANGELOG.md ("Size budgets").
-// - Package: what npm stores, not what apps ship (they tree-shake the JS). About 98 kB of it is legacy-classes.css, the
-//   old unprefixed class names (opt-in, left out of the styles budget): lower it when that file goes.
+// - Package: what npm stores, not what apps ship (they tree-shake the JS).
 // - CSS: measured without comments and formatting whitespace, as bundlers ship it, and each entry with layers.css, as an
 //   app gets it. The entries have their own budgets so growth in one can't hide behind another.
 // - JS: every file gzipped on its own. Charts, dnd and locales are apart: only apps that import them load them.
 const BUDGET = {
-  'package (unpacked)': 1_220_000,
-  'package (tarball)': 315_000,
+  'package (unpacked)': 1_115_000,
+  'package (tarball)': 296_000,
   'styles.css (gzip, all files)': 30_000,
   'core.css (gzip)': 21_000,
   'data.css (gzip)': 5_200,
   'workspace.css (gzip)': 6_500,
-  'JS (gzip, all but charts)': 128_000,
+  'JS (gzip, all but charts)': 130_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
   'JS locales entry (gzip)': 5_000,

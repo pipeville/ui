@@ -11,10 +11,6 @@ export default function Example() {
         <div className="pv-col-main"><div className="pv-card"><SectionHeader title=".pv-col-main" /><div className="pv-row pv-mut">Grows first, at least 480px.</div></div></div>
         <div className="pv-col-side"><div className="pv-card"><SectionHeader title=".pv-col-side" /><div className="pv-row pv-mut">300px, wraps below.</div></div></div>
       </div>
-      <div className="pv-grid-2">
-        <div className="pv-panel">.pv-grid-2</div>
-        <div className="pv-panel">One column under 640px</div>
-      </div>
     </div>
   );
 }

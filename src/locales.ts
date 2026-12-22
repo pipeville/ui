@@ -204,6 +204,7 @@ export const pl: UIMessages = {
   noReading: (name) => `${name}: brak odczytu`,
   fewer: 'Mniej',
   moreOf: 'Więcej',
+  noReadings: 'Brak zapisu',
   noDataInRange: 'Brak danych w tym zakresie.',
   showAsTable: 'Pokaż jako tabelę',
   lowHigh: 'Min. – maks.',

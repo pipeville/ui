@@ -56,6 +56,17 @@ export const feedback: DocPage[] = [
       ['loading', 'ReactNode', '<SkeletonRows />', 'Inside a Table, a TableSkeleton.'], ['empty', 'ReactNode', '—', 'Shown when the data is empty; a string becomes an Empty. Leave out to render children anyway.'],
       ['isEmpty', '(data: T) => boolean', 'empty array or null', ''], ['errorTitle', 'ReactNode', "\"Couldn't load this\"", ''],
     ] }] },
+  { slug: 'query-card', title: 'QueryCard', group: 'Feedback', imports: ['QueryCard'],
+    summary: 'A Card for one query, with its loading, failed, empty and data states built in. The heading and its actions stay in place while the content changes.',
+    examples: [{ id: 'insight/QueryCardExample', title: 'Every state', description: '`count` and `foot` can take a function of the data. For states inside a card you lay out yourself, use QueryView.' }],
+    props: [{ name: 'QueryCard<T>', rows: [
+      ['title', 'ReactNode', '—', 'Required. Names the section too.'], ['query', '{ data, error, isPending, refetch? }', '—', 'Required. A TanStack Query result fits.'],
+      ['children', '(data: T) => ReactNode', '—', 'Required. CardRows, a bare Table, or a CardBody.'],
+      ['count', 'ReactNode | (data: T) => ReactNode', '—', 'After the title.'], ['actions / info', 'ReactNode', '—', 'As on SectionHeader.'],
+      ['loading', 'ReactNode', '<SkeletonRows rows={3} />', 'For a chart, a CardBody with a Skeleton as high as the plot.'],
+      ['empty', 'ReactNode', '—', 'Shown when the data is empty; a string becomes an Empty. Leave out to render children anyway.'], ['isEmpty', '(data: T) => boolean', 'empty array or null', ''],
+      ['errorTitle', 'ReactNode', "\"Couldn't load this\"", ''], ['foot', 'ReactNode | (data: T) => ReactNode', '—', 'Under the content, only with data.'], ['…rest', 'Card props', '—', 'lg, danger, width and so on; a section by default.'],
+    ] }] },
   { slug: 'empty', title: 'Empty & LoadError', group: 'Feedback', imports: ['Empty', 'LoadError'],
     summary: 'Empty states for lists, and the same shape for a failed load with a retry.',
     examples: [

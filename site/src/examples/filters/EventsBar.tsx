@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ActiveFilters, Button, Card, FilterBar, FilterDateRange, FilterEmpty, FilterSearch, FilterSegment, FilterSelect, FilterToggle, FilterTokens,
-  IDownload, IRefresh, Pill, Table, TableCell, TableHead, TableRow, filter, filterChips, filterRangePresets, memoryFilterStore, resolveRange, todayISO, useFilters,
+  IDownload, IRefresh, Pill, Stack, Table, TableCell, TableHead, TableRow, filter, filterChips, filterRangePresets, memoryFilterStore, resolveRange, todayISO, useFilters,
 } from '@pipeville/ui';
 
 type Level = 'all' | 'error' | 'warn';
@@ -35,7 +35,7 @@ export default function Example() {
   ), [v, range]);
 
   return (
-    <div className="pv-stack pv-gap-12 pv-w-full">
+    <Stack gap={12} className="pv-w-full">
       <FilterBar label="Filter events" count={f.count}
         search={<FilterSearch label="Search events" placeholder="Type or actor" value={v.q} onChange={(q) => f.set({ q })} />}
         actions={<>
@@ -71,6 +71,6 @@ export default function Example() {
           ))}
         </Table>
       ) : <Card><FilterEmpty onClear={f.clear} /></Card>}
-    </div>
+    </Stack>
   );
 }

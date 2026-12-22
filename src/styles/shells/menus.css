@@ -259,6 +259,20 @@
     box-shadow: 0 0 0 1px var(--border);
     color: var(--muted);
   }
+  /* On AppLauncher (after the plain tile and badge, which they resize) */
+  .pv-app-tile.pv-launcher-tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    transition: transform 0.12s;
+  }
+  .pv-launcher-tile .pv-app-cell-ext {
+    width: 20px;
+    height: 20px;
+    padding: 4px;
+    top: -5px;
+    right: -5px;
+  }
   @media (prefers-reduced-motion: reduce) {
     .pv-app-brand {
       transition: none;

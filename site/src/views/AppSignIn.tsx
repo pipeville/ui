@@ -21,7 +21,7 @@ export default function AppSignIn() {
         <form onSubmit={(e) => e.preventDefault()}>
           <Field label="Email" type="email" autoComplete="username" />
           <Field label="Password" type="password" autoComplete="current-password" aside={<Button variant="link">Forgot password?</Button>} />
-          <Button type="submit" variant="secondary" block className="pv-mt-4">Continue to Grafana</Button>
+          <Button type="submit" variant="secondary" block>Continue to Grafana</Button>
         </form>
         <InviteOnly />
       </AuthCard>
