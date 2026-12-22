@@ -8,7 +8,7 @@ const RUNS: StatusBarsItem[] = Array.from({ length: 73 }, (_, i) => i).filter((i
   const at = START + i * 10 * MIN;
   const tone = i === 26 ? 'bad' : i === 58 || i === 12 ? 'warn' : 'ok';
   if (i === 12) return { key: String(i), at, tone, mark: 'split' as const, label: `Run ${800 + i} · ${clock.format(at)}`, value: '0.4s', note: 'Interrupted by a restart' };
-  return { key: String(i), at, tone, label: `Run ${800 + i} · ${clock.format(at)}`, value: '1.2s', note: { ok: 'Done', bad: 'Failed: the server closed the connection before the last page arrived, https://api.example.com/v1/projects?cursor=eyJwYWdlIjo0MSwic29ydCI6InVwZGF0ZWRfYXQifQ', warn: 'Partial' }[tone] };
+  return { key: String(i), at, tone, label: `Run ${800 + i} · ${clock.format(at)}`, value: '1.2s', note: { ok: 'Done', bad: 'Failed: the server closed the connection', warn: 'Partial' }[tone] };
 });
 
 export default function Example() {
