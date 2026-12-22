@@ -1,6 +1,6 @@
 import { type ComponentPropsWithRef, type ReactNode, useEffect, useRef, useState } from 'react';
 import { ICheck, ICopy } from '../icons.js';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink, useMessages } from '../provider.js';
 import { Spinner } from './feedback.js';
 import { Kbd } from './primitives.js';
 import { useToast } from './Toast.js';
@@ -13,8 +13,8 @@ export type ButtonSize = 'xs' | 'sm' | 'lg' | 'xl';
 const VARIANT_CLASS: Record<ButtonVariant, string> = { primary: 'pv-btn', secondary: 'pv-btn2', danger: 'pv-btn-danger', success: 'pv-btn-ok', ghost: 'pv-btn-ghost', link: 'pv-btn-ghost pv-btn-link' };
 
 /** Class list for button-looking elements, e.g. a router link styled as a button. */
-export function buttonClass({ variant = 'primary', size, block, destructive, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; className?: string } = {}) {
-  return cx(VARIANT_CLASS[variant], size && (size === 'lg' || size === 'xl' ? `pv-btn-${size}` : `pv-${size}`), block && 'pv-btn-block', destructive && 'pv-danger', className);
+export function buttonClass({ inline, variant = inline ? 'link' : 'primary', size, block, destructive, className }: { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; inline?: boolean; className?: string } = {}) {
+  return cx(VARIANT_CLASS[variant], size && (size === 'lg' || size === 'xl' ? `pv-btn-${size}` : `pv-${size}`), block && 'pv-btn-block', destructive && 'pv-danger', inline && 'pv-btn-inline', className);
 }
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
@@ -26,6 +26,8 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
   block?: boolean;
   /** Red text on a secondary or ghost button: a destructive action that isn't the main one (Disable, Delete in a header). */
   destructive?: boolean;
+  /** Part of a sentence: no height or padding, the text's own size, underlined. The variant is `link` unless you set one. */
+  inline?: boolean;
   /**
    * The key that runs it, shown as a hint at the end ("A", "⌘↵"). Only the hint: bind the key with useHotkey.
    * A single character is also announced (aria-keyshortcuts); pass aria-keyshortcuts yourself for combinations.
@@ -33,9 +35,9 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
   kbd?: string;
 };
 
-export function Button({ busy, variant = 'primary', size, block, destructive, kbd, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
+export function Button({ busy, inline, variant = inline ? 'link' : 'primary', size, block, destructive, kbd, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
   return (
-    <button type={type} className={buttonClass({ variant, size, block, destructive, className })} data-pv="button" data-variant={variant} data-size={size} disabled={disabled || busy} aria-busy={busy || undefined}
+    <button type={type} className={buttonClass({ variant, size, block, destructive, inline, className })} data-pv="button" data-variant={variant} data-size={size} disabled={disabled || busy} aria-busy={busy || undefined}
       aria-keyshortcuts={kbd && [...kbd].length === 1 ? kbd : undefined} {...rest}>
       {busy && <Spinner />}
       {children}
@@ -48,10 +50,10 @@ export function Button({ busy, variant = 'primary', size, block, destructive, kb
  * A link that looks like a button. Navigates with the app's link component; `reload` makes it a plain
  * <a> for a full page load (a server-rendered route outside the app, like /login after an OIDC logout).
  */
-export function ButtonLink({ variant = 'primary', size, block, destructive, reload, className, ...rest }: ComponentPropsWithRef<'a'> & {
-  href: string; variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; reload?: boolean;
+export function ButtonLink({ inline, variant = inline ? 'link' : 'primary', size, block, destructive, reload, className, ...rest }: ComponentPropsWithRef<'a'> & {
+  href: string; variant?: ButtonVariant; size?: ButtonSize; block?: boolean; destructive?: boolean; reload?: boolean; inline?: boolean;
 }) {
-  const cls = buttonClass({ variant, size, block, destructive, className });
+  const cls = buttonClass({ variant, size, block, destructive, inline, className });
   const attrs = { 'data-pv': 'button', 'data-variant': variant, 'data-size': size };
   // eslint-disable-next-line jsx-a11y-x/anchor-has-content -- children arrive in rest
   return reload ? <a className={cls} {...attrs} {...rest} /> : <UILink className={cls} {...attrs} {...rest} />;
@@ -71,7 +73,9 @@ export function IconButton({ label, href, className, children, type = 'button', 
 }
 
 type CopyButtonOwn = { value: string; label?: string; variant?: 'primary' | 'secondary'; size?: ButtonSize; iconOnly?: boolean; ariaLabel?: string };
-export function CopyButton({ value, label = 'Copy', variant = 'secondary', size, iconOnly, ariaLabel, ...rest }: CopyButtonOwn & Omit<RootProps<'button', CopyButtonOwn>, 'onClick' | 'children'>) {
+export function CopyButton({ value, label: ownLabel, variant = 'secondary', size, iconOnly, ariaLabel, ...rest }: CopyButtonOwn & Omit<RootProps<'button', CopyButtonOwn>, 'onClick' | 'children'>) {
+  const m = useMessages();
+  const label = ownLabel ?? m.copy;
   const [done, setDone] = useState(false);
   const toast = useToast();
   // "Copied" goes back to the label after a moment; the timer is dropped if the button unmounts first.
@@ -84,12 +88,12 @@ export function CopyButton({ value, label = 'Copy', variant = 'secondary', size,
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setDone(false), 1600);
     } catch {
-      toast('Copy failed. Select the text and copy it manually.', 'err');
+      toast(m.copyFailed, 'err');
     }
   };
   if (iconOnly) {
     return (
-      <IconButton {...rest} onClick={copy} label={ariaLabel ?? label} title={done ? 'Copied' : label}>
+      <IconButton {...rest} onClick={copy} label={ariaLabel ?? label} title={done ? m.copied : label}>
         {done ? <ICheck size={14} /> : <ICopy size={14} />}
       </IconButton>
     );
@@ -97,7 +101,7 @@ export function CopyButton({ value, label = 'Copy', variant = 'secondary', size,
   return (
     <Button {...rest} variant={variant} size={size} onClick={copy} aria-label={ariaLabel}>
       {done ? <ICheck size={14} /> : <ICopy size={14} />}
-      {done ? 'Copied' : label}
+      {done ? m.copied : label}
     </Button>
   );
 }

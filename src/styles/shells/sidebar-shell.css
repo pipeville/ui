@@ -1,5 +1,29 @@
 @layer pipeville.sidebar-shell {
   /* ---------- Sidebar shell ---------- */
+  .pv-skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 70;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-pop);
+    color: var(--text);
+    font-size: var(--text-sm);
+  }
+  .pv-skip-link:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .pv-main:focus {
+    outline: none;
+  }
   .pv-admin {
     display: flex;
     min-height: 100vh;
@@ -267,6 +291,8 @@
   }
   /* Top bar above the sidebar (layout="top-side"). */
   .pv-admin-top {
+    --table-sticky-top: var(--admin-topbar-height);
+
     flex-direction: column;
   }
   .pv-admin-topbar {
@@ -284,6 +310,13 @@
   }
   .pv-admin-topbar-right {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    font-size: var(--text-sm);
+  }
+  .pv-admin-topbar-start {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -309,6 +342,10 @@
   @media (max-width: 900px) {
     .pv-admin {
       flex-direction: column;
+    }
+    /* The height of the mobile bar, which sticks to the top. */
+    .pv-admin:not(.pv-admin-top) {
+      --table-sticky-top: 49px;
     }
     .pv-side {
       display: none;
@@ -365,12 +402,23 @@
   @media print {
     .pv-print-hide,
     .pv-topbar,
+    .pv-side,
+    .pv-side-scrim,
+    .pv-mobile-bar,
+    .pv-admin-topbar,
+    .pv-skip-link,
+    .pv-page-head-actions,
+    .pv-page-bar-actions,
     .pv-toasts {
       display: none !important;
     }
     body,
+    .pv-admin,
     .pv-auth {
       background: #fff !important;
+    }
+    .pv-main {
+      padding: 0;
     }
     .pv-auth-card {
       box-shadow: none !important;

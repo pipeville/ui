@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { dateTimeFormat, numberFormat } from '../internal/format.js';
+import { cx, useUI } from '../provider.js';
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isEmpty = (v: unknown[] | Record<string, unknown>) => (Array.isArray(v) ? !v.length : !Object.keys(v).length);
 const isScalar = (v: unknown) => v === null || typeof v !== 'object';
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
-const local = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' });
 
 /** Turns `intervalSeconds` into "interval seconds" and `client_id` into "client id". */
 export const humanKey = (k: string) => k.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
@@ -15,7 +15,7 @@ export const humanKey = (k: string) => k.replace(/([a-z0-9])([A-Z])/g, '$1 $2').
  * their key (each one collapsible). Strings show without quotes, lists of plain values as chips, booleans
  * as yes/no, timestamps also in local time. `raw` adds a toggle to the JSON text itself.
  */
-export function JsonView({ value, keys = 'human', collapseFrom, raw, empty = 'No data.', className }: {
+export function JsonView({ value, keys = 'human', collapseFrom, raw, empty, className }: {
   value: unknown;
   /** Key labels: as people say them ("client id"), or as written. */
   keys?: 'human' | 'raw';
@@ -26,15 +26,16 @@ export function JsonView({ value, keys = 'human', collapseFrom, raw, empty = 'No
   empty?: ReactNode;
   className?: string;
 }) {
+  const { messages: m } = useUI();
   const [showRaw, setShowRaw] = useState(false);
   const label = keys === 'human' ? humanKey : (k: string) => k;
   const body = !isObj(value) && !Array.isArray(value) ? <Scalar v={value} />
-    : isEmpty(value) ? <span className="pv-json-empty">{empty}</span>
+    : isEmpty(value) ? <span className="pv-json-empty">{empty ?? m.noData}</span>
     : <Entries value={value} depth={0} label={label} collapseFrom={collapseFrom} />;
   return (
     <div className={cx('pv-json', className)} data-pv="json-view">
       {raw && (
-        <button type="button" className="pv-json-toggle" aria-pressed={showRaw} onClick={() => setShowRaw(!showRaw)}>{showRaw ? 'Show as fields' : 'Show JSON'}</button>
+        <button type="button" className="pv-json-toggle" aria-pressed={showRaw} onClick={() => setShowRaw(!showRaw)}>{showRaw ? m.showFields : m.showJson}</button>
       )}
       {showRaw ? <pre className="pv-json-raw">{JSON.stringify(value, null, 2)}</pre> : body}
     </div>
@@ -68,16 +69,17 @@ function Entries({ value, depth, label, collapseFrom }: { value: unknown[] | Rec
 }
 
 function Scalar({ v }: { v: unknown }): ReactNode {
-  if (v === null || v === undefined) return <span className="pv-json-faint">none</span>;
-  if (typeof v === 'boolean') return <span className={v ? 'pv-json-yes' : 'pv-json-faint'}>{v ? 'yes' : 'no'}</span>;
-  if (typeof v === 'number') return <span className="pv-json-num">{v.toLocaleString()}</span>;
+  const { locale, messages: m } = useUI();
+  if (v === null || v === undefined) return <span className="pv-json-faint">{m.none}</span>;
+  if (typeof v === 'boolean') return <span className={v ? 'pv-json-yes' : 'pv-json-faint'}>{v ? m.yes : m.no}</span>;
+  if (typeof v === 'number') return <span className="pv-json-num">{numberFormat(locale).format(v)}</span>;
   if (typeof v === 'string') {
-    if (!v) return <span className="pv-json-faint">empty</span>;
-    if (ISO.test(v) && !Number.isNaN(Date.parse(v))) return <span>{local.format(new Date(v))} <span className="pv-json-faint pv-json-mono">{v}</span></span>;
+    if (!v) return <span className="pv-json-faint">{m.empty}</span>;
+    if (ISO.test(v) && !Number.isNaN(Date.parse(v))) return <span>{dateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(v))} <span className="pv-json-faint pv-json-mono">{v}</span></span>;
     if (/^https?:\/\//.test(v)) return <span className="pv-json-mono">{v}</span>;
     return <span>{v}</span>;
   }
-  if (Array.isArray(v)) return v.length ? <span className="pv-json-list">{v.map((x, i) => <span key={i} className="pv-chip">{String(x)}</span>)}</span> : <span className="pv-json-faint">none</span>;
-  if (isObj(v)) return <span className="pv-json-faint">empty</span>;
+  if (Array.isArray(v)) return v.length ? <span className="pv-json-list">{v.map((x, i) => <span key={i} className="pv-chip">{String(x)}</span>)}</span> : <span className="pv-json-faint">{m.none}</span>;
+  if (isObj(v)) return <span className="pv-json-faint">{m.empty}</span>;
   return <span>{String(v)}</span>;
 }

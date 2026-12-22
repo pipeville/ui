@@ -1,0 +1,85 @@
+@layer pipeville.file-inputs {
+  /* ---------- FileDrop ---------- */
+  .pv-file-drop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pv-file-drop-zone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: var(--file-drop-pad, 20px 16px);
+    border: 1px dashed var(--file-drop-border, var(--border-strong));
+    border-radius: var(--file-drop-radius, var(--r-lg));
+    background: var(--file-drop-bg, var(--surface));
+    font-size: var(--text-sm);
+    text-align: center;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pv-file-drop-zone b {
+    font-weight: var(--weight-medium);
+    color: var(--text);
+  }
+  .pv-file-drop-zone:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-2);
+  }
+  .pv-file-drop[data-over] .pv-file-drop-zone {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+  }
+  .pv-file-drop-zone:has(:focus-visible) {
+    outline: var(--focus-width, 2px) solid var(--focus-color, var(--accent));
+    outline-offset: var(--focus-offset, 1px);
+  }
+  .pv-file-drop-zone:has([aria-invalid='true']) {
+    border-color: var(--input-invalid-border, var(--danger-ring));
+  }
+  .pv-file-drop[data-disabled] .pv-file-drop-zone {
+    background: var(--surface-sunk);
+    cursor: not-allowed;
+  }
+  .pv-file-drop-icon {
+    display: inline-flex;
+    margin-bottom: 2px;
+  }
+  .pv-file-drop-note {
+    font-size: var(--text-xs);
+  }
+  .pv-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pv-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 3px 4px 3px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    font-size: var(--text-sm);
+  }
+  .pv-file-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-file-size {
+    flex: none;
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+}

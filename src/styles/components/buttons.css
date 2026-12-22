@@ -143,6 +143,18 @@
     padding: 0 var(--control-pad-xl);
     border-radius: var(--btn-xl-radius, var(--r-lg));
   }
+  /* Inside a sentence. */
+  .pv-btn-inline {
+    display: inline;
+    height: auto;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: normal;
+  }
   /* A small Select keeps room for its arrow (.pv-sm and .pv-xs reset the padding). */
   select.pv-in.pv-sm,
   select.pv-in.pv-xs {

@@ -39,19 +39,25 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 // The split adds the entries and a layer name per file: styles 25 kB, package 910 / 230 kB.
 // Tile groups, PageBar, PanelSection, big and success buttons: core.css 17 kB, workspace.css 6.5 kB, JS 91 kB,
 // styles 25.5 kB, package 950 / 240 kB.
+// Form-heavy apps (Dec 22): Combobox, typed dates and numbers, PeriodPicker, file inputs, Drawer, Stepper, table
+// selection and totals, and every built-in text in a dictionary: core.css 21 kB, styles 29 kB, JS 117 kB,
+// package 1,140 / 290 kB. The Polish dictionary is its own entry with its own budget.
 const BUDGET = {
-  'package (unpacked)': 950_000,
-  'package (tarball)': 240_000,
-  'styles.css (gzip, all files)': 25_500,
-  'core.css (gzip)': 17_000,
+  'package (unpacked)': 1_140_000,
+  'package (tarball)': 290_000,
+  'styles.css (gzip, all files)': 29_000,
+  'core.css (gzip)': 21_000,
   'data.css (gzip)': 5_000,
   'workspace.css (gzip)': 6_500,
-  'JS (gzip, all but charts)': 91_000,
+  'JS (gzip, all but charts)': 117_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
+  'JS locales entry (gzip)': 5_000,
 };
 const isCharts = (f) => /[/\\](charts\.js|components[/\\]Charts\.js)$/.test(f);
 const isDnd = (f) => /[/\\](dnd\.js|components[/\\]TileDnd\.js)$/.test(f);
+
+const isLocales = (f) => /[/\\]locales\.js$/.test(f);
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
@@ -71,9 +77,10 @@ const sizes = {
   'package (tarball)': pack.size,
   ...Object.fromEntries([['styles.css (gzip, all files)', 'index.css'], ...['core', 'data', 'workspace'].map((e) => [`${e}.css (gzip)`, `${e}.css`])]
     .map(([name, entry]) => [name, cssGz(['layers.css', ...cssFiles(styles, entry)].map((f) => join(styles, f)))])),
-  'JS (gzip, all but charts)': gz(files.filter((f) => f.endsWith('.js') && !isCharts(f) && !isDnd(f))),
+  'JS (gzip, all but charts)': gz(files.filter((f) => f.endsWith('.js') && !isCharts(f) && !isDnd(f) && !isLocales(f))),
   'JS charts entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isCharts(f))),
   'JS dnd entry (gzip)': gz(files.filter((f) => f.endsWith('.js') && isDnd(f))),
+  'JS locales entry (gzip)': gz(files.filter((f) => isLocales(f))),
 };
 
 if (process.argv.includes('--json')) {

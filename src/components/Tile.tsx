@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentType, type HTMLAttributes, type MouseEvent, type ReactNode, type RefCallback } from 'react';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink, useMessages } from '../provider.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { readStored, writeStored } from '../internal/storage.js';
 import { ICheck } from '../icons.js';
@@ -135,6 +135,7 @@ export function Tile(props: TileOwn & RootProps<'div', TileOwn>) {
 
 function TileView({ id, title, label, href, onClick, media, aspect = 'square', meta, badges, status, menu, selected, selectable = true, children, className, drag, ref, ...rest }: TileOwn & RootProps<'div', TileOwn> & { label: string; drag: TileDragRender | null }) {
   const { grid } = useContext(TileCtx);
+  const m = useMessages();
   const sel = selectable && id !== undefined ? grid : undefined;
   const on = useTileSelected(sel, id);
   const selecting = useSelecting(sel);
@@ -168,7 +169,7 @@ function TileView({ id, title, label, href, onClick, media, aspect = 'square', m
       onClickCapture={onClickCapture}
     >
       {sel && id !== undefined && (
-        <button type="button" className="pv-tile-check" data-part="check" data-no-marquee aria-pressed={on} aria-label={`Select ${label}`}
+        <button type="button" className="pv-tile-check" data-part="check" data-no-marquee aria-pressed={on} aria-label={m.selectItem(label)}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); sel.toggle(id, e.shiftKey); }}>
           <ICheck size={12} />
         </button>
@@ -282,12 +283,12 @@ export function useTileSize(key = 'pv-tile-size', initial: TileSize = 'm'): [Til
   return [size, set];
 }
 
-const SIZE_OPTIONS = ([['s', 'Small'], ['m', 'Medium'], ['l', 'Large']] as const).map(([value, name]) => ({
-  value,
-  label: <><span aria-hidden="true">{value.toUpperCase()}</span><span className="pv-sr-only">{name}</span></>,
-}));
-
 /** The S / M / L switch for a TileGrid's size, for a toolbar. */
-export function TileSizeSwitch({ value, onChange, label = 'Tile size', className }: { value: TileSize; onChange: (size: TileSize) => void; label?: string; className?: string }) {
-  return <SegmentedControl kind="radio" size="sm" label={label} value={value} onChange={onChange} options={SIZE_OPTIONS} className={className} />;
+export function TileSizeSwitch({ value, onChange, label, className }: { value: TileSize; onChange: (size: TileSize) => void; label?: string; className?: string }) {
+  const m = useMessages();
+  const options = ([['s', m.small], ['m', m.medium], ['l', m.large]] as const).map(([size, name]) => ({
+    value: size,
+    label: <><span aria-hidden="true">{size.toUpperCase()}</span><span className="pv-sr-only">{name}</span></>,
+  }));
+  return <SegmentedControl kind="radio" size="sm" label={label ?? m.tileSize} value={value} onChange={onChange} options={options} className={className} />;
 }

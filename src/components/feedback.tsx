@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { RootProps } from '../internal/props.js';
 import { IAlert, ICheck, IRefresh } from '../icons.js';
-import { cx, useUI } from '../provider.js';
+import { cx, useMessages, useUI } from '../provider.js';
 import { Button } from './Button.js';
 
 type SpinnerOwn = { label?: string };
@@ -11,10 +11,11 @@ export function Spinner({ label, className, ...rest }: SpinnerOwn & RootProps<'s
 
 /** A loading line in place of a page's or a card's content, padded to sit inside the shell or a card. */
 type LoadingOwn = { label?: string };
-export function Loading({ label = 'Loading…', className, ...rest }: LoadingOwn & RootProps<'div', LoadingOwn>) {
+export function Loading({ label, className, ...rest }: LoadingOwn & RootProps<'div', LoadingOwn>) {
+  const m = useMessages();
   return (
     <div aria-busy="true" {...rest} className={cx('pv-loading-line pv-p-16', className)}>
-      <Spinner label="Loading" /> {label}
+      <Spinner label={m.loadingLabel} /> {label ?? m.loading}
     </div>
   );
 }
@@ -33,12 +34,21 @@ export function Alert({ kind = 'error', title, action, children, className, ...r
   );
 }
 
-/** Error alert for a thrown value; renders nothing when `error` is falsy. */
+/**
+ * Error alert for a thrown value; renders nothing when `error` is falsy. With UIProvider `errorDetails`, the separate
+ * problems it returns are listed under the message.
+ */
 type ErrorAlertOwn = { error: unknown };
 export function ErrorAlert({ error, ...rest }: ErrorAlertOwn & RootProps<'div', ErrorAlertOwn & { kind?: never; action?: never }>) {
-  const { errorMessage } = useUI();
+  const { errorMessage, errorDetails } = useUI();
   if (!error) return null;
-  return <Alert {...rest}>{errorMessage(error)}</Alert>;
+  const details = errorDetails?.(error) ?? [];
+  return (
+    <Alert {...rest}>
+      {errorMessage(error)}
+      {details.length > 0 && <ul className="pv-alert-list" data-part="details">{details.map((d, i) => <li key={i}>{d}</li>)}</ul>}
+    </Alert>
+  );
 }
 
 type InlineErrorOwn = { children: ReactNode };
@@ -58,8 +68,9 @@ export function Skeleton({ w = '100%', h = 14, round, card, className, style, ..
 /** Placeholder list rows (avatar + two lines) while a list loads. */
 type SkeletonRowsOwn = { rows?: number; pad?: string };
 export function SkeletonRows({ rows = 4, pad = '12px 18px', ...rest }: SkeletonRowsOwn & RootProps<'div', SkeletonRowsOwn>) {
+  const m = useMessages();
   return (
-    <div role="status" aria-busy="true" aria-label="Loading" {...rest}>
+    <div role="status" aria-busy="true" aria-label={m.loadingLabel} {...rest}>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="pv-skeleton-row" style={{ padding: pad }}>
           <Skeleton w={30} h={30} className="pv-skeleton-avatar" />
@@ -95,14 +106,14 @@ export function Empty({ icon, title, children, action, size, className, ...rest 
 
 /** Empty-state shaped error for a failed load, with an optional retry. */
 type LoadErrorOwn = { error: unknown; onRetry?: () => void; title?: ReactNode };
-export function LoadError({ error, onRetry, title = "Couldn't load this", className, ...rest }: LoadErrorOwn & RootProps<'div', LoadErrorOwn>) {
-  const { errorMessage } = useUI();
+export function LoadError({ error, onRetry, title, className, ...rest }: LoadErrorOwn & RootProps<'div', LoadErrorOwn>) {
+  const { errorMessage, messages: m } = useUI();
   return (
     <div role="alert" {...rest} className={cx('pv-empty', className)}>
       <span className="pv-empty-icon pv-bad"><IAlert size={18} /></span>
-      <b>{title}</b>
+      <b>{title ?? m.loadFailed}</b>
       <span>{errorMessage(error)}</span>
-      {onRetry && <div className="pv-mt-8"><Button variant="secondary" size="sm" onClick={onRetry}><IRefresh size={14} />Try again</Button></div>}
+      {onRetry && <div className="pv-mt-8"><Button variant="secondary" size="sm" onClick={onRetry}><IRefresh size={14} />{m.tryAgain}</Button></div>}
     </div>
   );
 }

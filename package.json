@@ -30,6 +30,10 @@
       "types": "./dist/charts.d.ts",
       "import": "./dist/charts.js"
     },
+    "./locales": {
+      "types": "./dist/locales.d.ts",
+      "import": "./dist/locales.js"
+    },
     "./theme": {
       "types": "./dist/theme-entry.d.ts",
       "import": "./dist/theme-entry.js"

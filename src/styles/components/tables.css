@@ -4,6 +4,7 @@
     --table-row-pad: 11px 16px;
     --table-gap: 12px;
     --table-head-pad-y: 10px;
+    --table-sticky-top: 0px;
   }
   /* Zebra rows: off until a theme sets --table-stripe-bg or the table is `striped`. Zero specificity, so dim
    and hovered rows keep their own background. */
@@ -41,6 +42,35 @@
   .pv-tr.pv-head + .pv-tr {
     border-top: 0;
   }
+  .pv-tr.pv-selected {
+    background: var(--table-selected-bg, var(--accent-tint));
+  }
+  /* The sum at the foot. */
+  .pv-tr.pv-total {
+    border-top: 1px solid var(--table-border, var(--border));
+    background: var(--table-total-bg, var(--surface-2));
+    font-weight: var(--table-total-weight, var(--weight-semibold));
+  }
+  /* A clipped frame does not scroll, so the head sticks to the page. A frame that has to scroll sideways keeps its head. */
+  .pv-table-sticky[data-fits] {
+    overflow: clip;
+  }
+  .pv-table-sticky .pv-tr.pv-head {
+    position: sticky;
+    top: var(--table-sticky-top);
+    z-index: 2;
+  }
+  .pv-check.pv-table-select {
+    display: inline-flex;
+    /* A bigger target than the box, without a taller row. */
+    margin: -8px;
+    padding: 8px;
+    user-select: none;
+    vertical-align: middle;
+  }
+  .pv-check.pv-table-select input {
+    margin: 0;
+  }
   .pv-table-bare {
     border: 0;
     border-radius: 0;
@@ -64,6 +94,52 @@
   .pv-tr a.pv-cell-link:hover .pv-name {
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  /* Table align: one selector per column, up to 20. */
+  [data-align-end~='1'] .pv-tr > :nth-child(1),
+  [data-align-end~='2'] .pv-tr > :nth-child(2),
+  [data-align-end~='3'] .pv-tr > :nth-child(3),
+  [data-align-end~='4'] .pv-tr > :nth-child(4),
+  [data-align-end~='5'] .pv-tr > :nth-child(5),
+  [data-align-end~='6'] .pv-tr > :nth-child(6),
+  [data-align-end~='7'] .pv-tr > :nth-child(7),
+  [data-align-end~='8'] .pv-tr > :nth-child(8),
+  [data-align-end~='9'] .pv-tr > :nth-child(9),
+  [data-align-end~='10'] .pv-tr > :nth-child(10),
+  [data-align-end~='11'] .pv-tr > :nth-child(11),
+  [data-align-end~='12'] .pv-tr > :nth-child(12),
+  [data-align-end~='13'] .pv-tr > :nth-child(13),
+  [data-align-end~='14'] .pv-tr > :nth-child(14),
+  [data-align-end~='15'] .pv-tr > :nth-child(15),
+  [data-align-end~='16'] .pv-tr > :nth-child(16),
+  [data-align-end~='17'] .pv-tr > :nth-child(17),
+  [data-align-end~='18'] .pv-tr > :nth-child(18),
+  [data-align-end~='19'] .pv-tr > :nth-child(19),
+  [data-align-end~='20'] .pv-tr > :nth-child(20) {
+    text-align: right;
+  }
+  [data-align-center~='1'] .pv-tr > :nth-child(1),
+  [data-align-center~='2'] .pv-tr > :nth-child(2),
+  [data-align-center~='3'] .pv-tr > :nth-child(3),
+  [data-align-center~='4'] .pv-tr > :nth-child(4),
+  [data-align-center~='5'] .pv-tr > :nth-child(5),
+  [data-align-center~='6'] .pv-tr > :nth-child(6),
+  [data-align-center~='7'] .pv-tr > :nth-child(7),
+  [data-align-center~='8'] .pv-tr > :nth-child(8),
+  [data-align-center~='9'] .pv-tr > :nth-child(9),
+  [data-align-center~='10'] .pv-tr > :nth-child(10),
+  [data-align-center~='11'] .pv-tr > :nth-child(11),
+  [data-align-center~='12'] .pv-tr > :nth-child(12),
+  [data-align-center~='13'] .pv-tr > :nth-child(13),
+  [data-align-center~='14'] .pv-tr > :nth-child(14),
+  [data-align-center~='15'] .pv-tr > :nth-child(15),
+  [data-align-center~='16'] .pv-tr > :nth-child(16),
+  [data-align-center~='17'] .pv-tr > :nth-child(17),
+  [data-align-center~='18'] .pv-tr > :nth-child(18),
+  [data-align-center~='19'] .pv-tr > :nth-child(19),
+  [data-align-center~='20'] .pv-tr > :nth-child(20) {
+    text-align: center;
   }
 
   @keyframes fade {

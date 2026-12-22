@@ -102,6 +102,7 @@ export const IBook = (p: IconProps) => <Svg {...p}><path d="M5 4.5A1.5 1.5 0 0 1
 export const ILogs = (p: IconProps) => <Svg {...p}><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 9l2.5 2.5L7 14" /><path d="M12 14h5" /></Svg>;
 export const IGlobe = (p: IconProps) => <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" /></Svg>;
 export const ICloud = (p: IconProps) => <Svg {...p}><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.4 9.1 4.75 4.75 0 0 0 7 18.5z" /></Svg>;
+export const IUpload = (p: IconProps) => <Svg {...p}><path d="M12 15V4" /><path d="M7.5 8.5L12 4l4.5 4.5" /><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" /></Svg>;
 export const IExpand = (p: IconProps) => <Svg {...p}><path d="M14 4h6v6" /><path d="M20 4l-7 7" /><path d="M10 20H4v-6" /><path d="M4 20l7-7" /></Svg>;
 export const IPanelRight = (p: IconProps) => <Svg {...p}><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M14.5 4.5v15" /></Svg>;
 export const IReset = (p: IconProps) => <Svg strokeWidth={2.2} {...p}><path d="M4 12a8 8 0 1 0 2.3-5.7" /><path d="M4 4v4h4" /></Svg>;

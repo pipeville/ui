@@ -34,11 +34,20 @@
     padding: 0 10px 0 var(--side-panel-pad);
     border-bottom: 1px solid var(--divider);
   }
-  .pv-side-panel-title {
+  .pv-side-panel-lead {
     flex: 1 1 auto;
     min-width: 0;
+  }
+  .pv-side-panel-title {
     overflow: hidden;
     font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-side-panel-subtitle {
+    overflow: hidden;
+    font-size: var(--text-xs);
+    color: var(--muted);
     text-overflow: ellipsis;
     white-space: nowrap;
   }

@@ -5,7 +5,7 @@ import {
 import { SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
 import { useState, type ReactNode } from 'react';
 import { IGrip } from '../icons.js';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 
 /** What a SortableList row gets to draw itself with. */
 export interface SortableRow {
@@ -46,6 +46,7 @@ const still = () => null;
  * cancel. For a grid of tiles use useTileDrag instead. Needs `@dnd-kit/core` and `@dnd-kit/sortable`.
  */
 export function SortableList<T>({ items, getId, onMove, label, itemLabel, disabled, className, children }: SortableListProps<T>) {
+  const m = useMessages();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [drop, setDrop] = useState<Drop>(null);
   const ids = items.map(getId);
@@ -56,14 +57,14 @@ export function SortableList<T>({ items, getId, onMove, label, itemLabel, disabl
   );
   const nameOf = (id: unknown) => {
     const i = ids.indexOf(String(id));
-    return i < 0 ? 'the row' : itemLabel?.(items[i]!) ?? String(id);
+    return i < 0 ? m.theRow : itemLabel?.(items[i]!) ?? String(id);
   };
-  const pos = (id: unknown) => `position ${ids.indexOf(String(id)) + 1} of ${ids.length}`;
+  const pos = (id: unknown) => m.position(ids.indexOf(String(id)) + 1, ids.length);
   const announcements: Announcements = {
-    onDragStart: ({ active }) => `Picked up ${nameOf(active.id)}, ${pos(active.id)}.`,
-    onDragOver: ({ active, over }) => (over ? `${nameOf(active.id)} moves to ${pos(over.id)}.` : `${nameOf(active.id)} is outside the list.`),
-    onDragEnd: ({ active, over }) => (over ? `Dropped ${nameOf(active.id)} at ${pos(over.id)}.` : `${nameOf(active.id)} was dropped back.`),
-    onDragCancel: ({ active }) => `Cancelled. ${nameOf(active.id)} stays at ${pos(active.id)}.`,
+    onDragStart: ({ active }) => m.pickedUpAt(nameOf(active.id), pos(active.id)),
+    onDragOver: ({ active, over }) => (over ? m.movesTo(nameOf(active.id), pos(over.id)) : m.outsideList(nameOf(active.id))),
+    onDragEnd: ({ active, over }) => (over ? m.droppedAt(nameOf(active.id), pos(over.id)) : m.droppedBack(nameOf(active.id))),
+    onDragCancel: ({ active }) => m.dragCancelledAt(nameOf(active.id), pos(active.id)),
   };
   const sideOf = (active: string, over: string): Drop => {
     const from = ids.indexOf(active);
@@ -85,7 +86,7 @@ export function SortableList<T>({ items, getId, onMove, label, itemLabel, disabl
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd}
       onDragCancel={() => { setActiveId(null); setDrop(null); }}
-      accessibility={{ announcements, screenReaderInstructions: { draggable: 'To move this row, press Space or Enter. Use the arrow keys to move it, Space or Enter to drop it, Escape to cancel.' } }}>
+      accessibility={{ announcements, screenReaderInstructions: { draggable: m.dragRowHelp } }}>
       <SortableContext items={ids} strategy={still} disabled={disabled}>
         <ul className={cx('pv-sortable', className)} aria-label={label} data-pv="sortable-list" data-dragging={activeId ? '' : undefined}>
           {items.map((item, index) => (
@@ -110,10 +111,11 @@ function Row({ id, name, index, drop, disabled, children }: {
   id: string; name: string; index: number; drop?: 'before' | 'after'; disabled?: boolean;
   children: (handle: ReactNode, dragging: boolean) => ReactNode;
 }) {
+  const m = useMessages();
   const { setNodeRef, setActivatorNodeRef, attributes, listeners, isDragging } = useSortable({ id, disabled });
   const handle = (
     <button type="button" ref={setActivatorNodeRef} className="pv-sortable-handle" data-part="handle" {...attributes} {...listeners}
-      aria-roledescription="Drag handle" aria-label={`Move ${name}`} disabled={disabled}>
+      aria-roledescription={m.dragHandle} aria-label={m.moveItem(name)} disabled={disabled}>
       <IGrip size={16} />
     </button>
   );

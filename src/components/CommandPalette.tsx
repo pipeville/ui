@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ISearch } from '../icons.js';
 import { Modal } from '../internal/Modal.js';
-import { UILink } from '../provider.js';
+import { UILink, useMessages } from '../provider.js';
 
 export interface PaletteItem {
   /** Where the item goes (through the app's link component). Give `href` or `onSelect`. */
@@ -24,7 +24,7 @@ export interface PaletteItem {
  * link through the app's link component (UIProvider) or runs the item's action; Escape or a backdrop click closes.
  * Sits on the same Base UI modal as Dialog, so focus is trapped and returns where it was.
  */
-export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ€¦', label = 'Search', limit = 20, initialLimit = 12, empty }: {
+export function CommandPalette({ items, onClose, loading, placeholder, label: ownLabel, limit = 20, initialLimit = 12, empty }: {
   items: PaletteItem[];
   onClose: () => void;
   /** Shows "Loadingâ€¦" instead of "No matches" while more items are coming. */
@@ -38,6 +38,8 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
   /** Replaces the "No matches" text; gets the query. */
   empty?: (query: string) => ReactNode;
 }) {
+  const m = useMessages();
+  const label = ownLabel ?? m.search;
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -56,7 +58,7 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
     <Modal part="command-palette" className="pv-wide palette" label={label} onClose={onClose}>
       <div className="pv-palette-head">
         <ISearch size={16} />
-        <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder={placeholder} aria-label={label}
+        <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder={placeholder ?? m.searchPlaceholder} aria-label={label}
           role="combobox" aria-expanded="true" aria-controls={listId} aria-activedescendant={hits[sel] ? `${listId}-${sel}` : undefined}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(hits.length - 1, s + 1)); }
@@ -81,8 +83,15 @@ export function CommandPalette({ items, onClose, loading, placeholder = 'Searchâ
             <button key={(h.kind ?? '') + h.label} type="button" tabIndex={-1} {...common} onClick={() => { onClose(); h.onSelect?.(); }}>{body}</button>
           );
         })}
-        {!hits.length && <div className="pv-empty">{loading ? 'Loadingâ€¦' : empty ? empty(q) : <span>No matches for <span className="pv-mono">{q}</span></span>}</div>}
+        {!hits.length && <div className="pv-empty">{loading ? m.loading : empty ? empty(q) : <NoMatches text={m.noMatchesFor(q)} query={q} />}</div>}
       </div>
     </Modal>
   );
+}
+
+/** The message with the query set in mono, wherever the language puts it. */
+function NoMatches({ text, query }: { text: string; query: string }) {
+  const at = query ? text.indexOf(query) : -1;
+  if (at < 0) return <span>{text}</span>;
+  return <span>{text.slice(0, at)}<span className="pv-mono">{query}</span>{text.slice(at + query.length)}</span>;
 }

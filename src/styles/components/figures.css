@@ -72,6 +72,12 @@
     letter-spacing: 0;
     color: var(--muted);
   }
+  .pv-stat-xs .pv-stat-value {
+    font-size: 18px;
+  }
+  .pv-stat-xs .pv-stat-value small {
+    font-size: var(--text-sm);
+  }
   .pv-stat-sm .pv-stat-value {
     font-size: 22px;
   }
@@ -130,6 +136,15 @@
       grid-template-columns: repeat(min(var(--stat-cols, 4), 2), minmax(0, 1fr));
     }
   }
+  /* minWidth: as many columns as fit. A joined row that wraps gets a line above it too. */
+  .pv-stats.pv-stats-fit {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--stat-min), 100%), 1fr));
+  }
+  .pv-stats-joined.pv-stats-fit > .pv-stat {
+    box-shadow:
+      -1px 0 0 var(--divider),
+      0 -1px 0 var(--divider);
+  }
   @media (max-width: 480px) {
     .pv-stats-cards {
       gap: 8px;
@@ -137,7 +152,7 @@
     .pv-stat {
       padding: 12px;
     }
-    .pv-stat-value {
+    .pv-stat:not(.pv-stat-xs) .pv-stat-value {
       font-size: 19px !important;
     }
   }

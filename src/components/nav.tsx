@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { cx, UILink } from '../provider.js';
+import { numberFormat } from '../internal/format.js';
+import { cx, UILink, useUI } from '../provider.js';
 import { IChevronLeft, IChevronRight } from '../icons.js';
 import type { RootProps } from '../internal/props.js';
 
@@ -55,27 +56,31 @@ type PaginationOwn = {
   total: number;
   onChange: (page: number) => void;
   label?: string;
+  /** How the numbers are written. Default: UIProvider's `locale`. */
+  locale?: string;
   className?: string;
 };
 /**
  * Numbered pages under a table: where this page sits ("51–100 of 1,234"), Previous / Next and the page
  * numbers around the current one. Shows nothing when everything fits on one page.
  */
-export function Pagination({ page, pageSize, total, onChange, label = 'Pages', className, ...rest }: PaginationOwn & RootProps<'nav', PaginationOwn>) {
+export function Pagination({ page, pageSize, total, onChange, label, locale: ownLocale, className, ...rest }: PaginationOwn & RootProps<'nav', PaginationOwn>) {
+  const { locale, messages: m } = useUI();
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (pages <= 1) return null;
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(total, page * pageSize);
-  const fmt = (n: number) => n.toLocaleString('en-US');
+  // Without a locale the kit's own English text sets the numbers too.
+  const fmt = (n: number) => numberFormat(ownLocale ?? locale ?? 'en-US').format(n);
   return (
-    <nav {...rest} aria-label={label} className={cx('pv-pager', className)}>
-      <span className="pv-pager-range">{fmt(first)}–{fmt(last)} of {fmt(total)}</span>
+    <nav {...rest} aria-label={label ?? m.pages} className={cx('pv-pager', className)}>
+      <span className="pv-pager-range">{m.paginationRange(first, last, total, fmt)}</span>
       <span className="pv-pager-pages">
-        <button type="button" className="pv-pager-btn" aria-label="Previous page" disabled={page <= 1} onClick={() => onChange(page - 1)}><IChevronLeft size={14} /></button>
+        <button type="button" className="pv-pager-btn" aria-label={m.previousPage} disabled={page <= 1} onClick={() => onChange(page - 1)}><IChevronLeft size={14} /></button>
         {pageWindow(page, pages).map((p, i) => p == null
           ? <span key={`gap${i}`} className="pv-pager-gap" aria-hidden="true">…</span>
-          : <button key={p} type="button" className="pv-pager-btn" aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => onChange(p)}>{fmt(p)}</button>)}
-        <button type="button" className="pv-pager-btn" aria-label="Next page" disabled={page >= pages} onClick={() => onChange(page + 1)}><IChevronRight size={14} /></button>
+          : <button key={p} type="button" className="pv-pager-btn" aria-current={p === page ? 'page' : undefined} aria-label={m.page(fmt(p))} onClick={() => onChange(p)}>{fmt(p)}</button>)}
+        <button type="button" className="pv-pager-btn" aria-label={m.nextPage} disabled={page >= pages} onClick={() => onChange(page + 1)}><IChevronRight size={14} /></button>
       </span>
     </nav>
   );

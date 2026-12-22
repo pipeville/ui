@@ -15,7 +15,7 @@
   .pv-tr.pv-click {
     cursor: pointer;
   }
-  .pv-tr.pv-click:hover {
+  .pv-tr.pv-click:hover:not(.pv-selected) {
     background: var(--table-row-hover-bg, var(--surface-2));
   }
 }

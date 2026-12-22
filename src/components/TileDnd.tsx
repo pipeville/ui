@@ -4,7 +4,7 @@ import {
 } from '@dnd-kit/core';
 import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx, useMessages } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 import type { GridSelection } from './selection.js';
 import type { TileDragRender, TileGridDrag } from './Tile.js';
@@ -51,6 +51,7 @@ type DragAreaOwn = { children: ReactNode };
  * around it gets one of its own, for reordering within the grid.
  */
 export function DragArea({ children }: DragAreaOwn) {
+  const m = useMessages();
   const [active, setActive] = useState<AreaApi['active']>(null);
   const [registry] = useState(() => ({ sources: new Map<string, Source>(), targets: new Map<string, Target>() }));
   const api = useMemo<AreaApi>(() => ({ ...registry, active }), [registry, active]);
@@ -99,15 +100,15 @@ export function DragArea({ children }: DragAreaOwn) {
 
   const labelOfOver = (raw: unknown) => {
     const o = parse(raw);
-    if (o.kind === 'target') return registry.targets.get(o.key)?.label ?? 'the target';
-    return registry.sources.get(o.source)?.labelOf(o.id) ?? 'a tile';
+    if (o.kind === 'target') return registry.targets.get(o.key)?.label ?? m.theTarget;
+    return registry.sources.get(o.source)?.labelOf(o.id) ?? m.aTile;
   };
-  const what = () => active?.payload.label ?? 'The tile';
+  const what = () => active?.payload.label ?? m.theTile;
   const announcements: Announcements = {
-    onDragStart: () => `Picked up ${what()}.`,
-    onDragOver: ({ over }) => (over ? `${what()} is over ${labelOfOver(over.id)}.` : `${what()} is not over a place it can go.`),
-    onDragEnd: ({ over }) => (over ? `Dropped ${what()} on ${labelOfOver(over.id)}.` : `${what()} was dropped back.`),
-    onDragCancel: () => `Cancelled. ${what()} stays where it was.`,
+    onDragStart: () => m.pickedUp(what()),
+    onDragOver: ({ over }) => (over ? m.isOver(what(), labelOfOver(over.id)) : m.notOverPlace(what())),
+    onDragEnd: ({ over }) => (over ? m.droppedOn(what(), labelOfOver(over.id)) : m.droppedBack(what())),
+    onDragCancel: () => m.dragCancelled(what()),
   };
 
   const overlay = active ? registry.sources.get(active.source) : undefined;
@@ -115,7 +116,7 @@ export function DragArea({ children }: DragAreaOwn) {
   return (
     <AreaCtx.Provider value={api}>
       <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActive(null)}
-        accessibility={{ announcements, screenReaderInstructions: { draggable: 'To move this tile, press Space or Enter. Use the arrow keys to move it, Space or Enter to drop it, Escape to cancel.' } }}>
+        accessibility={{ announcements, screenReaderInstructions: { draggable: m.dragTileHelp } }}>
         {children}
         <DragOverlay dropAnimation={count > 1 ? null : dropAnimation}>
           {active && overlay ? (
@@ -175,8 +176,9 @@ let sourceSeq = 0;
 export function useTileDrag({ ids, type = 'tile', selection, label, labelMany, onReorder }: TileDragOptions): TileGridDrag {
   const [key] = useState(() => `g${++sourceSeq}`);
   const [pending, setPending] = useState<string[] | null>(null);
-  const latest = useRef({ ids, type, selection, label, labelMany, onReorder });
-  useEffect(() => { latest.current = { ids, type, selection, label, labelMany, onReorder }; });
+  const { tileCount } = useMessages();
+  const latest = useRef({ ids, type, selection, label, labelMany, onReorder, tileCount });
+  useEffect(() => { latest.current = { ids, type, selection, label, labelMany, onReorder, tileCount }; });
   // Render functions of the mounted tiles, for the copy under the pointer.
   const [renders] = useState(() => new Map<string, () => ReactNode>());
   // A saved order that the data now shows (or that went back) stops overriding it.
@@ -190,7 +192,7 @@ export function useTileDrag({ ids, type = 'tile', selection, label, labelMany, o
     payloadFor: (id) => {
       const { selection: sel, ids: all, type: t, label: one, labelMany: many } = latest.current;
       const list = sel?.has(id) && sel.count > 1 ? all.filter((x) => sel.has(x)) : [id];
-      return { type: t, ids: list, label: list.length > 1 ? (many?.(list.length) ?? `${list.length} tiles`) : (one?.(id) ?? id) };
+      return { type: t, ids: list, label: list.length > 1 ? (many ?? latest.current.tileCount)(list.length) : (one?.(id) ?? id) };
     },
     reorder: (moved, over) => {
       const { onReorder: save, ids: all } = latest.current;
@@ -237,6 +239,7 @@ function Registered({ area, g, children }: { area: AreaApi; g: GridDrag; childre
 }
 
 function DragItem({ id, label, children }: { id: string; label: string; children: (d: TileDragRender | null) => ReactNode }) {
+  const m = useMessages();
   const g = useContext(GridCtx);
   const area = useContext(AreaCtx);
   const key = g?.key ?? '';
@@ -264,7 +267,7 @@ function DragItem({ id, label, children }: { id: string; label: string; children
   };
   const render: TileDragRender = {
     ref: (el) => { setNodeRef(el); setActivatorNodeRef(el); },
-    props: { ...attributes, ...listeners, style, 'aria-roledescription': 'Movable tile', 'aria-label': label } as TileDragRender['props'],
+    props: { ...attributes, ...listeners, style, 'aria-roledescription': m.movableTile, 'aria-label': label } as TileDragRender['props'],
     state: isDragging || (riding && id === active.id) ? 'placeholder' : riding ? 'carried' : undefined,
   };
   return children(render);

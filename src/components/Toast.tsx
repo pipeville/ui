@@ -1,6 +1,7 @@
 import { Toast as Base } from '@base-ui/react/toast';
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { IAlert, ICheck } from '../icons.js';
+import { useMessages } from '../provider.js';
 
 export type ToastKind = 'ok' | 'err';
 export type ToastFn = (msg: string, kind?: ToastKind) => void;
@@ -16,11 +17,12 @@ export const useToast = () => useContext(ToastCtx);
  * announced assertively, confirmations politely.
  */
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const m = useMessages();
   return (
     <Base.Provider limit={3} timeout={3800}>
       <Bridge>{children}</Bridge>
       <Base.Portal>
-        <Base.Viewport className="pv-toasts" data-pv="toasts">
+        <Base.Viewport className="pv-toasts" data-pv="toasts" aria-label={m.notifications}>
           <ToastList />
         </Base.Viewport>
       </Base.Portal>

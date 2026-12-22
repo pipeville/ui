@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { numberFormat } from '../internal/format.js';
+import { cx, useMessages, useUI } from '../provider.js';
 import type { RootProps } from '../internal/props.js';
 
 const clamp01 = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
@@ -30,11 +31,12 @@ type MeterOwn = {
  * is decorative (the numbers beside it say it). `size="sm"` is the thin bar for table cells.
  */
 export function Meter({ value, max = 1, tone = 'accent', label, size, className, ...rest }: MeterOwn & RootProps<'span', MeterOwn>) {
+  const m = useMessages();
   const share = value == null ? 0 : clamp01(value / max);
   const a11y = !label
     ? { 'aria-hidden': true as const }
     : value == null
-      ? { role: 'img', 'aria-label': `${label}: no reading` }
+      ? { role: 'img', 'aria-label': m.noReading(label) }
       : { role: 'meter', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': value };
   return (
     <span {...rest} className={cx('pv-meter', size && `pv-meter-${size}`, className)} data-pv="meter" data-tone={tone} {...a11y}>
@@ -161,7 +163,9 @@ type StackedBarOwn = {
  * Shares of a whole in one bar (device split, pass/average/fail, log levels), parts in the given order with
  * a thin surface gap between them, and a legend with each part's value and share.
  */
-export function StackedBar({ parts, label, format = (v) => v.toLocaleString(), legend = true, size, className, ...rest }: StackedBarOwn & RootProps<'div', StackedBarOwn>) {
+export function StackedBar({ parts, label, format: ownFormat, legend = true, size, className, ...rest }: StackedBarOwn & RootProps<'div', StackedBarOwn>) {
+  const { locale } = useUI();
+  const format = ownFormat ?? ((v: number) => numberFormat(locale).format(v));
   const total = parts.reduce((n, p) => n + Math.max(0, p.value), 0);
   const color = (p: StackedBarPart, i: number) => p.color ?? `var(--series-${(i % 6) + 1})`;
   const pct = (v: number) => (total ? `${Math.round((v / total) * 100)}%` : '—');
@@ -205,7 +209,9 @@ type HeatmapOwn = {
  * A grid of cells shaded by value on the theme's ramp (--ramp-0 … --ramp-5), with row and column labels and a
  * Fewer/More key. `values[row][col]`; e.g. visitors by weekday (rows) and hour (columns).
  */
-export function Heatmap({ values, rows, cols, label, describe, colTicks, legend = ['Fewer', 'More'], loading, className, style, ...rest }: HeatmapOwn & RootProps<'div', HeatmapOwn>) {
+export function Heatmap({ values, rows, cols, label, describe, colTicks, legend: ownLegend, loading, className, style, ...rest }: HeatmapOwn & RootProps<'div', HeatmapOwn>) {
+  const { locale, messages: m } = useUI();
+  const legend = ownLegend ?? [m.fewer, m.moreOf];
   const max = Math.max(1, ...values.flat());
   const level = (v: number) => (v > 0 ? 1 + Math.min(4, Math.floor((v / max) * 4.999)) : 0);
   const ticks = colTicks ?? [0, 1, 2, 3, 4].map((i) => Math.round((i * (cols.length - 1)) / 4));
@@ -216,7 +222,7 @@ export function Heatmap({ values, rows, cols, label, describe, colTicks, legend 
           <span className="pv-heat-label">{r}</span>
           {cols.map((c, ci) => {
             const v = values[ri]?.[ci] ?? 0;
-            return <span key={c} className="pv-heat-cell" data-level={loading ? undefined : level(v)} title={loading ? undefined : describe ? describe(v, ri, ci) : `${r} ${c} · ${v.toLocaleString()}`} />;
+            return <span key={c} className="pv-heat-cell" data-level={loading ? undefined : level(v)} title={loading ? undefined : describe ? describe(v, ri, ci) : `${r} ${c} · ${numberFormat(locale).format(v)}`} />;
           })}
         </div>
       ))}

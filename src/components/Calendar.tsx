@@ -6,7 +6,8 @@ import {
   rangePresets as defaultRangePresets, sameMonth, startOfMonth, startOfWeek, todayISO, weekdayNames, type DatePreset, type DateRange, type ISODate,
 } from '../dates.js';
 import { ICalendar, IChevronLeft, IChevronRight, IX } from '../icons.js';
-import { cx } from '../provider.js';
+import { presetLabel } from '../messages.js';
+import { cx, useLocale, useMessages } from '../provider.js';
 
 /** What the calendar shows and how it reads dates. Shared by Calendar, DatePicker and DateRangePicker. */
 interface CalendarBase {
@@ -17,7 +18,7 @@ interface CalendarBase {
   max?: ISODate;
   /** 1: weeks start on Monday (default). 0: on Sunday. */
   weekStartsOn?: 0 | 1;
-  /** Month and weekday names; the browser's language by default. */
+  /** Month and weekday names. Default: UIProvider's `locale`, else the browser's language. */
   locale?: string;
   /** Today, for tests and stories; the browser's date by default. */
   today?: ISODate;
@@ -45,7 +46,9 @@ export type CalendarProps = CalendarBase & {
  * Usually opened from a DatePicker or DateRangePicker; render it directly to embed it in a page or panel.
  */
 export function Calendar(props: CalendarProps) {
-  const { months = 1, min, max, weekStartsOn = 1, locale, label, className, footer } = props;
+  const { months = 1, min, max, weekStartsOn = 1, label, className, footer } = props;
+  const m = useMessages();
+  const locale = useLocale(props.locale);
   const today = props.today ?? todayISO();
   const range = props.mode === 'range';
   const selected: ISODate | null = range ? (props.value?.start ?? null) : props.value;
@@ -144,12 +147,12 @@ export function Calendar(props: CalendarProps) {
   const names = weekdayNames(locale, weekStartsOn);
 
   return (
-    <div className={cx('pv-cal', !!presets?.length && 'cal-with-presets', className)} data-pv="calendar" data-mode={range ? 'range' : 'single'} role="group" aria-label={label ?? (range ? 'Choose dates' : 'Choose a date')}>
+    <div className={cx('pv-cal', !!presets?.length && 'cal-with-presets', className)} data-pv="calendar" data-mode={range ? 'range' : 'single'} role="group" aria-label={label ?? (range ? m.chooseDates : m.chooseDate)}>
       {!!presets?.length && (
-        <div className="pv-cal-presets" data-part="presets" role="listbox" aria-label="Shortcuts">
+        <div className="pv-cal-presets" data-part="presets" role="listbox" aria-label={m.shortcuts}>
           {presets.map((p) => (
             <button key={p.label} type="button" role="option" className="pv-cal-preset" data-part="preset" aria-selected={activePreset(p)} data-state={activePreset(p) ? 'on' : undefined}
-              onClick={() => applyPreset(p)}>{p.label}</button>
+              onClick={() => applyPreset(p)}>{presetLabel(p.label, m)}</button>
           ))}
         </div>
       )}
@@ -157,23 +160,23 @@ export function Calendar(props: CalendarProps) {
         {/* Arrow keys for the day grid are handled once here; each day is a real button. */}
         {/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions */}
         <div className="pv-cal-months" data-part="months" ref={grid} onKeyDown={onKey} onMouseLeave={() => anchor && setHover(null)}>
-          {shown.map((m, i) => {
-            const days = monthGrid(m, weekStartsOn);
+          {shown.map((month, i) => {
+            const days = monthGrid(month, weekStartsOn);
             return (
-              <div key={m} className="pv-cal-month" data-part="month">
+              <div key={month} className="pv-cal-month" data-part="month">
                 <div className="pv-cal-head" data-part="head">
-                  {i === 0 ? <button type="button" className="pv-cal-nav" data-part="prev" aria-label="Previous month" disabled={!!min && addMonths(m, -1) < startOfMonth(min)} onClick={() => turn(-1)}><IChevronLeft size={15} /></button> : <span className="pv-cal-nav-space" />}
-                  <span className="pv-cal-title" data-part="title" aria-live="polite">{monthTitle(m, locale)}</span>
-                  {i === shown.length - 1 ? <button type="button" className="pv-cal-nav" data-part="next" aria-label="Next month" disabled={!!max && addMonths(m, 1) > max} onClick={() => turn(1)}><IChevronRight size={15} /></button> : <span className="pv-cal-nav-space" />}
+                  {i === 0 ? <button type="button" className="pv-cal-nav" data-part="prev" aria-label={m.previousMonth} disabled={!!min && addMonths(month, -1) < startOfMonth(min)} onClick={() => turn(-1)}><IChevronLeft size={15} /></button> : <span className="pv-cal-nav-space" />}
+                  <span className="pv-cal-title" data-part="title" aria-live="polite">{monthTitle(month, locale)}</span>
+                  {i === shown.length - 1 ? <button type="button" className="pv-cal-nav" data-part="next" aria-label={m.nextMonth} disabled={!!max && addMonths(month, 1) > max} onClick={() => turn(1)}><IChevronRight size={15} /></button> : <span className="pv-cal-nav-space" />}
                 </div>
-                <div className="pv-cal-grid" role="grid" aria-label={monthTitle(m, locale)} data-part="grid">
+                <div className="pv-cal-grid" role="grid" aria-label={monthTitle(month, locale)} data-part="grid">
                   <div className="pv-cal-row" role="row">
                     {names.map((n) => <span key={n} className="pv-cal-wd" role="columnheader" data-part="weekday" aria-label={n}>{n.slice(0, 2)}</span>)}
                   </div>
                   {Array.from({ length: 6 }, (_, w) => (
                     <div key={w} className="pv-cal-row" role="row">
                       {days.slice(w * 7, w * 7 + 7).map((d) => {
-                        const outside = !sameMonth(d, m);
+                        const outside = !sameMonth(d, month);
                         const inSel = range ? inRange(d, preview) : d === selected;
                         const isStart = range && preview?.start === d;
                         const isEnd = range && preview?.end === d;
@@ -201,7 +204,7 @@ export function Calendar(props: CalendarProps) {
         </div>
         {(footer || (range && anchor)) && (
           <div className="pv-cal-foot" data-part="footer">
-            {range && anchor ? <span className="pv-cal-hint">Pick the {hover && hover < anchor ? 'start' : 'end'} date</span> : null}
+            {range && anchor ? <span className="pv-cal-hint">{hover && hover < anchor ? m.pickStartDate : m.pickEndDate}</span> : null}
             {footer}
           </div>
         )}
@@ -241,6 +244,7 @@ function PickerShell({ text, empty, base, children }: {
   text: string; empty: boolean; base: PickerBase;
   children: (close: () => void) => ReactNode;
 }) {
+  const m = useMessages();
   const [open, setOpen] = useState(false);
   const layer = useLayer();
   const variant = base.variant ?? 'field';
@@ -257,7 +261,7 @@ function PickerShell({ text, empty, base, children }: {
         </Base.Trigger>
         <Base.Portal container={layer ?? undefined}>
           <Base.Positioner className="pv-popover-positioner" side="bottom" align={base.align ?? 'start'} sideOffset={6} collisionPadding={8} positionMethod="fixed">
-            <Base.Popup ref={popup} className="pv-popover pv-popover-calendar" data-pv="date-popover" aria-label={base.label ?? 'Calendar'}
+            <Base.Popup ref={popup} className="pv-popover pv-popover-calendar" data-pv="date-popover" aria-label={base.label ?? m.calendar}
               initialFocus={() => popup.current?.querySelector<HTMLElement>('.pv-cal-day[tabindex="0"]') ?? true}>
               {children(close)}
             </Base.Popup>
@@ -268,29 +272,32 @@ function PickerShell({ text, empty, base, children }: {
   );
 }
 
-const clearButton = (onClear: () => void) => (
-  <button type="button" className="pv-cal-clear" data-part="clear" onClick={onClear}><IX size={13} />Clear</button>
-);
+export function CalendarClear({ onClear }: { onClear: () => void }) {
+  const m = useMessages();
+  return <button type="button" className="pv-cal-clear" data-part="clear" onClick={onClear}><IX size={13} />{m.clear}</button>;
+}
 
 /**
  * A date field: shows the date (or `placeholder`) and opens a Calendar under it. Picking a day closes
  * it. Use inside a Field via `control`, or `variant="inline"` for a detail row you click to change.
  */
-export function DatePicker({ value, onChange, placeholder = 'Pick a date', clearable, presets, ...base }: PickerBase & {
+export function DatePicker({ value, onChange, placeholder, clearable, presets, ...base }: PickerBase & {
   value: ISODate | null;
   onChange: (value: ISODate | null) => void;
   /** Shortcuts on the left. `true` uses the defaults (Today, Tomorrow, Next Monday…). */
   presets?: DatePreset<ISODate>[] | true;
 }) {
+  const m = useMessages();
+  const locale = useLocale(base.locale);
   const valid = parseISODate(value) ? value : null;
-  const text = valid ? formatDate(valid, { locale: base.locale }) : placeholder;
+  const text = valid ? formatDate(valid, { locale }) : placeholder ?? m.pickDate;
   return (
     <PickerShell text={text} empty={!valid} base={base}>
       {(close) => (
         <Calendar value={valid} months={base.months} min={base.min} max={base.max} weekStartsOn={base.weekStartsOn} locale={base.locale} today={base.today} label={base.label}
           presets={presets === true ? defaultDatePresets : presets}
           onChange={(d) => { onChange(d); close(); }}
-          footer={clearable && valid ? clearButton(() => { onChange(null); close(); }) : undefined} />
+          footer={clearable && valid ? <CalendarClear onClear={() => { onChange(null); close(); }} /> : undefined} />
       )}
     </PickerShell>
   );
@@ -300,20 +307,22 @@ export function DatePicker({ value, onChange, placeholder = 'Pick a date', clear
  * A date range field: two months side by side with shortcuts on the left ("Last 7 days", "This month").
  * Closes once both ends are picked or a shortcut is chosen.
  */
-export function DateRangePicker({ value, onChange, placeholder = 'Pick dates', clearable, presets = true, months = 2, ...base }: PickerBase & {
+export function DateRangePicker({ value, onChange, placeholder, clearable, presets = true, months = 2, ...base }: PickerBase & {
   value: DateRange | null;
   onChange: (value: DateRange | null) => void;
   /** Shortcuts on the left; `true` (default) uses the standard list, `false` hides it. */
   presets?: DatePreset<DateRange>[] | boolean;
 }) {
-  const text = value ? formatRange(value, { locale: base.locale }) : placeholder;
+  const m = useMessages();
+  const locale = useLocale(base.locale);
+  const text = value ? formatRange(value, { locale }) : placeholder ?? m.pickDates;
   return (
     <PickerShell text={text} empty={!value} base={base}>
       {(close) => (
         <Calendar mode="range" value={value} months={months} min={base.min} max={base.max} weekStartsOn={base.weekStartsOn} locale={base.locale} today={base.today} label={base.label}
           presets={presets === true ? defaultRangePresets : presets || undefined}
           onChange={(r) => { onChange(r); close(); }}
-          footer={clearable && value ? clearButton(() => { onChange(null); close(); }) : undefined} />
+          footer={clearable && value ? <CalendarClear onClear={() => { onChange(null); close(); }} /> : undefined} />
       )}
     </PickerShell>
   );

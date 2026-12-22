@@ -19,6 +19,7 @@ export default defineConfig({
       { find: /^@pipeville\/ui\/board$/, replacement: r('../src/board.ts') },
       { find: /^@pipeville\/ui\/dnd$/, replacement: r('../src/dnd.ts') },
       { find: /^@pipeville\/ui\/charts$/, replacement: r('../src/charts.ts') },
+      { find: /^@pipeville\/ui\/locales$/, replacement: r('../src/locales.ts') },
       { find: /^@pipeville\/ui\/theme$/, replacement: r('../src/theme-entry.ts') },
       { find: /^@pipeville\/ui\/vite$/, replacement: r('../src/vite.ts') },
       { find: /^@pipeville\/ui\/styles\.css$/, replacement: r('../src/styles/index.css') },

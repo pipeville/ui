@@ -1,0 +1,35 @@
+@layer pipeville.selection {
+  /* ---------- Selection bar: the actions for the selected tiles or rows ---------- */
+  :where(:root) {
+    --selection-bar-bottom: 12px;
+  }
+  .pv-selection-bar {
+    position: sticky;
+    bottom: var(--selection-bar-bottom);
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 8px 8px 8px 16px;
+    border: 1px solid var(--selection-bar-border, var(--border));
+    border-radius: var(--selection-bar-radius, var(--r-2xl));
+    background: var(--selection-bar-bg, var(--surface));
+    box-shadow: var(--selection-bar-shadow, var(--shadow-pop));
+  }
+  .pv-selection-count {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-selection-note {
+    width: 100%;
+    padding: 0 4px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .pv-selection-error {
+    color: var(--danger);
+  }
+}

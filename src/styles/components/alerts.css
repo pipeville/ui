@@ -16,6 +16,11 @@
   .pv-alert b {
     font-weight: var(--weight-semibold);
   }
+  .pv-alert-list {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+  }
   .pv-alert-error {
     background: var(--danger-soft);
     border: 1px solid var(--danger-border);
