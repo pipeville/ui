@@ -29,6 +29,9 @@ applyColorScheme(getColorScheme());
 <UIProvider link={Link} errorMessage={errorMessage}>…</UIProvider>
 ```
 
+For an app in another language, add `locale` (dates and numbers) and `messages` (the kit's own words). Polish is in
+`@pipeville/ui/locales`: `<UIProvider locale="pl" messages={pl}>`.
+
 Without a `link`, kit links render plain `<a>` (full page loads).
 
 `styles.css` has every component's styles. To ship less, import `@pipeville/ui/core.css` instead, plus
@@ -45,11 +48,11 @@ only when the app uses those. The cascade is the same with any of them, in any o
 | Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `RailShell`, `RailItem`, `RailUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
 | View headers | `PageHeader` (crumbs, title, description, actions) · `PageTitle` · `CardHeader` · `SectionHeader` |
 | Buttons | `Button` (primary / secondary / danger / ghost / link, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` |
-| Forms | `Field` (with `control` for other inputs), `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` · `Calendar`, `DatePicker`, `DateRangePicker` and date helpers |
+| Forms | `Field` (with `control` for other inputs), `SelectField`, `TextareaField`, `FormGrid`, `Combobox`, `DateInput`, `NumberInput`, `PeriodPicker`, `FileButton`, `FileDrop`, `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` · `Calendar`, `DatePicker`, `DateRangePicker` and date helpers |
 | Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
-| Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
-| Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
-| Data | `Stat`, `StatGrid`, `StatusDot`, chart pieces · `BarChart`, `LineChart`, `AreaChart`, `PieChart` from `@pipeville/ui/charts` · `Board` from `@pipeville/ui/board` (drag and drop columns) |
+| Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell`, `TableSelectAll`, `TableSelectCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
+| Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Drawer`, `InfoHint`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
+| Data | `Stat`, `StatGrid`, `StatusDot`, `Stepper`, chart pieces · `BarChart`, `LineChart`, `AreaChart`, `PieChart` from `@pipeville/ui/charts` · `Board` from `@pipeville/ui/board` (drag and drop columns) |
 | Tiles | `TileGrid`, `Tile`, `TileMosaic`, `TileSizeSwitch`, `useTileSize` · `useGridSelection`, `SelectionBar` · `DragArea`, `useTileDrag`, `useDropTarget`, `DropZone` from `@pipeville/ui/dnd` |
 | Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
 

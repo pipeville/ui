@@ -102,6 +102,14 @@
     color: var(--accent);
   }
   .pv-combobox-rest,
+  /* In view however long the list is. */
+  .pv-combobox-actions {
+    position: sticky;
+    bottom: calc(-1 * var(--popover-pad));
+    margin-bottom: calc(-1 * var(--popover-pad));
+    padding-bottom: var(--popover-pad);
+    background: var(--popover-bg, var(--surface));
+  }
   .pv-combobox-actions:not(:first-child) {
     margin-top: 4px;
     padding-top: 4px;

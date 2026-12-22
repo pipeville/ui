@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 
 /** Text in a DateInput or NumberInput that could not be taken. */
 export interface InputProblem {
@@ -34,6 +35,14 @@ export function useDraft<V extends string | number>(input: RefObject<HTMLInputEl
   const [last, setLast] = useState(value);
   if (value !== last) { setLast(value); setDraft(null); setProblem(null); }
   const opened = useRef<string | null>(null);
+  /** Focus is coming from a click, which puts the cursor where it lands. */
+  const pressed = useRef(false);
+  useEffect(() => {
+    const el = input.current;
+    const press = () => { pressed.current = true; requestAnimationFrame(() => { pressed.current = false; }); };
+    el?.addEventListener('pointerdown', press);
+    return () => el?.removeEventListener('pointerdown', press);
+  }, [input]);
 
   // The browser won't submit a form while the text can't be read.
   useLayoutEffect(() => { input.current?.setCustomValidity(problem?.message ?? ''); });
@@ -73,10 +82,16 @@ export function useDraft<V extends string | number>(input: RefObject<HTMLInputEl
         // An error goes as soon as the text is right again; it only appears on leaving.
         if (problem && (!text.trim() || !('problem' in parse(text)))) setProblem(null);
       },
-      onFocus: (_: FocusEvent<HTMLInputElement>) => {
+      onFocus: (e: FocusEvent<HTMLInputElement>) => {
         if (locked || draft !== null || editing === shown) return;
+        const el = e.currentTarget;
         opened.current = editing;
-        setDraft(editing);
+        if (pressed.current) { setDraft(editing); return; }
+        // Reached with Tab or from a script, the text is selected; swapping it would drop that, and typing would add to
+        // the old value. Select it again now, and once a script's own select() is through.
+        flushSync(() => setDraft(editing));
+        el.select();
+        queueMicrotask(() => { if (el.ownerDocument.activeElement === el) el.select(); });
       },
       onBlur: () => { commit(); },
       /** Enter takes the text; when it can't be read, the form is not submitted either. */

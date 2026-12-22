@@ -22,6 +22,17 @@ function kept<V, P extends { value: V; onChange: (v: V, ...rest: never[]) => voi
 }
 
 describe('NumberInput', () => {
+  it('typing after Tab or a script focus replaces the number, a click keeps the cursor', async () => {
+    const onChange = vi.fn();
+    const user = userEvent.setup();
+    render(<><button type="button">a</button><NumberInput label="n" value={1234567} scale={100} locale="pl" onChange={onChange} /></>);
+    const input = screen.getByRole<HTMLInputElement>('textbox');
+    screen.getByRole('button').focus();
+    await user.tab();
+    expect([input.value, input.selectionStart, input.selectionEnd]).toEqual(['12345,67', 0, 8]);
+    await user.keyboard('99,5{Enter}');
+    expect(onChange).toHaveBeenLastCalledWith(9950);
+  });
   const setup = (props: Partial<NumberInputProps> = {}, wrap = true) => {
     const { onChange, Host } = kept<number | null, NumberInputProps>(NumberInput, { value: 1234.5, decimals: 2, label: 'Kwota', ...props });
     render(wrap ? <Polish><Host /></Polish> : <Host />);

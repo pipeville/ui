@@ -57,6 +57,11 @@
   select.pv-in.pv-in-cell:not(:hover, :focus) {
     background-image: none;
   }
+  /* The text lines up with the plain cells above and below; the box reaches into the gap between columns. */
+  [role='cell'] > :is(.pv-in-cell, :has(> .pv-in-cell)) {
+    width: calc(100% + 18px);
+    margin-inline: -9px;
+  }
 
   /* ---------- NumberInput ---------- */
   .pv-affix-input,
@@ -157,14 +162,16 @@
     line-height: 1.5;
     color: var(--text);
   }
+  /* The button is 24px to press, on a label of 19px: it may reach up, never over the input under it. */
   .pv-field-row:has(.pv-field-info) {
-    align-items: center;
+    align-items: flex-end;
     justify-content: flex-start;
   }
   .pv-field-row > .pv-field-info {
-    margin-top: calc(-5px - var(--label-gap));
+    margin-bottom: calc(var(--label-gap) - 3px);
   }
   .pv-field-row > .pv-field-info + * {
+    align-self: baseline;
     margin-left: auto;
   }
   .pv-sh-lead {

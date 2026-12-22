@@ -102,6 +102,7 @@ export function Combobox<T extends string = string>({
   const refs = useMergedRefs<HTMLInputElement>(input, ref);
   const box = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const justOpened = useRef(false);
   /** The text being typed; null while the field shows the picked option. */
   const [query, setQuery] = useState<string | null>(null);
   const [limit, setLimit] = useState(PAGE);
@@ -138,7 +139,7 @@ export function Combobox<T extends string = string>({
   const toggle = (next: boolean) => {
     if (next === open) return;
     setOpen(next);
-    if (next) { setLimit(PAGE); if (query === null) { onQuery?.(''); input.current?.select(); } } else setQuery(null);
+    if (next) { setLimit(PAGE); if (query === null) { onQuery?.(''); input.current?.select(); justOpened.current = true; } } else setQuery(null);
   };
   const pick = (option: ComboboxOption<T>) => {
     if (option.value !== value) onChange(option.value, option);
@@ -174,7 +175,10 @@ export function Combobox<T extends string = string>({
       <Base.InputGroup ref={box} className={cx('pv-combobox', className)} data-pv="combobox" data-clearable={clearable && value !== null && !disabled ? '' : undefined}>
         <Base.Input {...aria} id={id} ref={refs} className={cx('pv-in', inputClasses(size, variant))} placeholder={placeholder} aria-label={label}
           title={query === null && text ? text : undefined}
+          // The click that opens the list also puts the cursor somewhere: select again, so typing replaces the pick.
+          onClick={() => { if (justOpened.current) requestAnimationFrame(() => input.current?.select()); justOpened.current = false; }}
           onKeyDown={(e) => {
+            justOpened.current = false;
             if (e.key === 'Tab') toggle(false);
             // Base UI would take Escape to empty a closed field; here it belongs to the dialog around it.
             else if (e.key === 'Escape' && !open) e.preventBaseUIHandler();
