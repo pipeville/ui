@@ -127,4 +127,46 @@
     font-size: var(--text-sm);
     color: var(--muted);
   }
+
+  /* ---------- MultiCombobox ---------- */
+  .pv-multi-combobox {
+    position: relative;
+    min-height: var(--input-height, var(--control-height));
+    padding-right: 32px;
+  }
+  .pv-multi-combobox.pv-md {
+    min-height: var(--control-height-md);
+  }
+  .pv-multi-combobox.pv-sm {
+    min-height: var(--control-height-sm);
+  }
+  .pv-multi-combobox-chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 4px 0 4px 5px;
+  }
+  .pv-multi-combobox-chip {
+    max-width: 100%;
+    font-family: inherit;
+    line-height: 1.3;
+    outline: none;
+  }
+  .pv-multi-combobox-chip:is(:focus, [data-highlighted]) {
+    border-color: var(--input-focus-border, var(--accent));
+    background: var(--accent-tint);
+  }
+  .pv-multi-combobox .pv-in {
+    flex: 1 1 60px;
+    width: auto;
+    height: 26px;
+    padding: 0 6px;
+  }
+  .pv-multi-combobox.pv-sm .pv-in {
+    height: 22px;
+    font-size: var(--control-size-sm, var(--text-sm));
+  }
 }

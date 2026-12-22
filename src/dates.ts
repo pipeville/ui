@@ -63,6 +63,19 @@ export const inRange = (v: ISODate, r: DateRange | null) => !!r && v >= r.start 
 /** A range from two picks in either order. */
 export const orderedRange = (a: ISODate, b: ISODate): DateRange => (a <= b ? { start: a, end: b } : { start: b, end: a });
 
+/**
+ * The range before (`by` -1) or after (`by` 1) this one, of the same length: the previous 7 days, the next 30. Whole
+ * calendar months move by months, so December goes to November, not to 31 days earlier.
+ */
+export function shiftRange(r: DateRange, by: number): DateRange {
+  if (r.start === startOfMonth(r.start) && r.end === endOfMonth(r.end)) {
+    const months = (Number(r.end.slice(0, 4)) - Number(r.start.slice(0, 4))) * 12 + Number(r.end.slice(5, 7)) - Number(r.start.slice(5, 7)) + 1;
+    return { start: addMonths(r.start, by * months), end: endOfMonth(addMonths(startOfMonth(r.end), by * months)) };
+  }
+  const days = daysBetween(r.start, r.end) + 1;
+  return { start: addDays(r.start, by * days), end: addDays(r.end, by * days) };
+}
+
 /** The 6×7 days shown for a month (always six weeks, so two months side by side line up). */
 export function monthGrid(month: ISODate, weekStartsOn: 0 | 1 = 1): ISODate[] {
   const first = startOfWeek(startOfMonth(month), weekStartsOn);

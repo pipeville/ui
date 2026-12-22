@@ -37,6 +37,9 @@ export const pl: UIMessages = {
   digit: (n) => `Cyfra ${n}`,
   notifications: 'Powiadomienia',
 
+  justNow: 'przed chwilą',
+  copyItem: (name) => `Kopiuj: ${name}`,
+
   skipToContent: 'Przejdź do treści',
   mainNavigation: 'Główna nawigacja',
   openNavigation: 'Otwórz nawigację',
@@ -153,6 +156,11 @@ export const pl: UIMessages = {
   previousPage: 'Poprzednia strona',
   nextPage: 'Następna strona',
   paginationRange: (from, to, total, format) => `${format(from)}–${format(to)} z ${format(total)}`,
+  loadMore: 'Wczytaj więcej',
+  shownOf: (shown, total, format) => `${format(shown)} z ${format(total)}`,
+  previous: 'Poprzednie',
+  next: 'Następne',
+  detailsOf: (name) => `Szczegóły: ${name}`,
   expand: 'Rozwiń',
   collapse: 'Zwiń',
   selection: 'Zaznaczenie',
@@ -183,6 +191,9 @@ export const pl: UIMessages = {
   saveFilters: 'Zapisz bieżące filtry…',
   deleteView: (name) => `Usuń „${name}”`,
 
+  deltaNew: 'nowe',
+  deltaUp: 'wzrost o',
+  deltaDown: 'spadek o',
   noData: 'Brak danych.',
   showFields: 'Pokaż jako pola',
   showJson: 'Pokaż JSON',

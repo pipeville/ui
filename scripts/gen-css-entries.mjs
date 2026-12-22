@@ -22,7 +22,7 @@ const dir = fileURLToPath(new URL('../src/styles', import.meta.url));
 /** Files (relative to src/styles) that are left out of core.css, by entry. */
 export const GROUPS = {
   data: {
-    about: 'Data views: the charts, Sparkline, ChartTooltip, ChartLegend, ChartEmpty, Swatch, BarList, Meter, MeterStat,\n   StackedBar, Heatmap, Timeline, JsonView and the filter bar',
+    about: 'Data views: the charts, Sparkline, ChartTooltip, ChartLegend, ChartEmpty, Swatch, BarList, Meter, MeterStat,\n   StackedBar, StatusBars, Heatmap, Timeline, JsonView and the filter bar',
     files: ['components/charts.css', 'components/bars.css', 'components/timeline.css', 'components/json-view.css', 'components/filters.css'],
   },
   workspace: {

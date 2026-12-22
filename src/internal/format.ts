@@ -15,3 +15,12 @@ export function dateTimeFormat(locale: string | undefined, options: Intl.DateTim
   if (!f) dates.set(key, (f = new Intl.DateTimeFormat(locale, options)));
   return f;
 }
+
+const relatives = new Map<string, Intl.RelativeTimeFormat>();
+
+export function relativeTimeFormat(locale: string | undefined, options: Intl.RelativeTimeFormatOptions): Intl.RelativeTimeFormat {
+  const key = `${locale ?? ''}|${JSON.stringify(options)}`;
+  let f = relatives.get(key);
+  if (!f) relatives.set(key, (f = new Intl.RelativeTimeFormat(locale, options)));
+  return f;
+}

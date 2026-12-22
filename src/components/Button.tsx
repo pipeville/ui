@@ -75,7 +75,11 @@ export function IconButton({ label, href, className, children, type = 'button', 
   );
 }
 
-type CopyButtonOwn = { value: string; label?: string; variant?: 'primary' | 'secondary'; size?: ButtonSize; iconOnly?: boolean; ariaLabel?: string };
+type CopyButtonOwn = {
+  /** The text, or a function that gives it when the button is pressed. */
+  value: string | (() => string);
+  label?: string; variant?: 'primary' | 'secondary'; size?: ButtonSize; iconOnly?: boolean; ariaLabel?: string;
+};
 /** Copies `value` to the clipboard and says so for a moment. With `iconOnly` it is an IconButton. */
 export function CopyButton({ value, label: ownLabel, variant = 'secondary', size, iconOnly, ariaLabel, ...rest }: CopyButtonOwn & Omit<RootProps<'button', CopyButtonOwn>, 'onClick' | 'children'>) {
   const m = useMessages();
@@ -87,7 +91,7 @@ export function CopyButton({ value, label: ownLabel, variant = 'secondary', size
   useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(typeof value === 'string' ? value : value());
       setDone(true);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setDone(false), 1600);

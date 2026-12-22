@@ -3,16 +3,21 @@ import type { DocPage } from './types';
 
 /** The "Data & charts" pages, in sidebar order. */
 export const data: DocPage[] = [
-  { slug: 'stats', title: 'Stat & StatGrid', group: 'Data & charts', imports: ['Stat', 'StatGrid'],
-    summary: 'Figures with a label: KPI strips, summary tiles, a value with a change under it.',
-    examples: [{ id: 'data/Stats', title: 'Cards and a joined strip', description: '`variant="cards"` gives each figure its own tile; the default joins them in one box with dividers. Put units in <small>.' }, { id: 'data/StatFit', title: 'As many as fit', description: '`minWidth` instead of `columns`: the strip wraps to the room it has. `size="xs"` for long amounts in a narrow column.' }, { id: 'data/StatHighlight', title: 'Highlight', description: '`tone="highlight"` puts the figure that matters on dark ink. Themes set --stat-highlight-bg, -fg, -muted and -radius.' }],
+  { slug: 'stats', title: 'Stat, StatGrid & Delta', group: 'Data & charts', imports: ['Stat', 'StatGrid', 'Delta'],
+    summary: 'Figures with a label: KPI strips, summary tiles, a value with a change under it. Delta writes that change.',
+    examples: [{ id: 'data/Stats', title: 'Cards and a joined strip', description: '`variant="cards"` gives each figure its own tile; the default joins them in one box with dividers. Put units in <small>.' }, { id: 'data/Deltas', title: 'Change against the period before, and loading', description: 'Delta is green when the change is good: `better="lower"` for errors and load times. `loading` keeps a figure’s label and height while it is on its way.' }, { id: 'data/StatFit', title: 'As many as fit', description: '`minWidth` instead of `columns`: the strip wraps to the room it has. `size="xs"` for long amounts in a narrow column.' }, { id: 'data/StatHighlight', title: 'Highlight', description: '`tone="highlight"` puts the figure that matters on dark ink. Themes set --stat-highlight-bg, -fg, -muted and -radius.' }],
     props: [
       { name: 'StatGrid', rows: [['variant', "'joined' | 'cards'", "'joined'", ''], ['columns', 'number', '4', 'Two columns on narrow screens.'], ['minWidth', 'number', '—', 'As many columns as fit at this width in px, instead of `columns`.'], ['bare', 'boolean', 'false', 'Joined, without the outer border: inside a Card.'], ['className', 'string', '—', ''], children] },
       { name: 'Stat', rows: [
         ['label', 'ReactNode', '—', 'Required.'], ['value', 'ReactNode', '—', 'Required.'], ['icon', 'ReactNode', '—', 'Right of the label.'],
         ['sub', 'ReactNode', '—', 'Line under the value, e.g. a change.'], ['foot', 'ReactNode', '—', 'Faint last line, e.g. when it was measured.'],
         ['tone', "'bad' | 'highlight' | 'none'", '—', 'bad: something is wrong. highlight: the one figure that matters, on dark ink (--stat-highlight-*). none: no reading yet (ghost value).'],
-        ['size', "'xs' | 'sm' | 'md' | 'lg'", "'md'", 'Value size: 18, 22, 26 or 32px.'], ['span', 'number', '—', 'Grid columns to span.'], ['className', 'string', '—', ''],
+        ['size', "'xs' | 'sm' | 'md' | 'lg'", "'md'", 'Value size: 18, 22, 26 or 32px.'], ['loading', 'boolean', 'false', 'Grey bars in place of the value, `sub` and `foot`.'], ['span', 'number', '—', 'Grid columns to span.'], ['className', 'string', '—', ''],
+      ] },
+      { name: 'Delta', rows: [
+        ['value / previous', 'number | null', '—', 'Required. The figure, and the same one for the period before. A dash when one is missing, "new" when it was 0.'],
+        ['better', "'higher' | 'lower' | 'neither'", "'higher'", 'Which way is good. neither: no colour.'], ['format', '(difference: number) => string', 'a percentage', 'Writes the difference itself: points, a duration.'],
+        ['locale', 'string', 'UIProvider’s', ''], ['children', 'ReactNode', '—', 'Muted, after it: "vs last week".'],
       ] },
     ] },
   { slug: 'stepper', title: 'Stepper', group: 'Data & charts', imports: ['Stepper'],
@@ -134,6 +139,16 @@ export const data: DocPage[] = [
       { name: 'Swatch', rows: [['color', 'string', '—', 'Required.'], ['shape', "'square' | 'dot'", "'square'", '']] },
       { name: 'Tokens', rows: [['--stacked-height, --stacked-gap, --stacked-radius, --swatch-size, --swatch-radius', 'CSS', '10px, 2px, 999px, 8px, 2px', 'Parts: data-part segment.']] },
     ] },
+  { slug: 'status-bars', title: 'StatusBars', group: 'Data & charts', imports: ['StatusBars'],
+    summary: 'One bar per day, check or run, coloured by how it went: uptime by day, the last deploys. Each bar has a tooltip; with onSelect it is a button that opens the day or the run.',
+    examples: [{ id: 'insight/StatusBarsExample', title: 'Uptime by day and the last runs', description: 'The kit draws the tones you give it; what counts as down is up to the app. Give a day without a reading the tone `off`.' }],
+    props: [
+      { name: 'StatusBars', rows: [
+        ['items', '{ key, tone, label, value?, note? }[]', '—', "Required, oldest first. tone as on StatusDot: 'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info'."], ['label', 'string', '—', 'Required. What they show as a whole. Without onSelect it is all a screen reader gets, so put the sum in it.'],
+        ['size', "'md' | 'lg'", "'md'", '24px or 48px high.'], ['ends', '[ReactNode, ReactNode]', '—', 'Under the two ends.'], ['onSelect', '(key: string) => void', '—', 'Bars become buttons.'], ['className', 'string', '—', ''],
+      ] },
+      { name: 'Tokens', rows: [['--status-bars-height, --status-bars-lg-height, --status-bars-gap, --status-bars-radius, --status-bars-ok, --status-bars-bad, --status-bars-warn, --status-bars-off, --status-bars-accent, --status-bars-info', 'CSS', '24px, 48px, 3px, 2px, the StatusDot colours', 'Parts: data-part bar, with data-tone.']] },
+    ] },
   { slug: 'heatmap', title: 'Heatmap', group: 'Data & charts', imports: ['Heatmap'],
     summary: 'A grid of cells shaded on the theme ramp (--ramp-1…5; --ramp-0 for zero), with row labels, a few column labels and a Fewer/More key. Every cell has a tooltip.',
     examples: [{ id: 'insight/HeatmapExample', title: 'Visitors by weekday and hour' }],
@@ -184,9 +199,9 @@ export const data: DocPage[] = [
       { name: 'chartStyle', rows: [['tick, grid, axis, cursor, dotRing', 'object', '', 'Spread into recharts props: <XAxis tick={chartStyle.tick} />.']] },
       { name: 'niceMax(v)', rows: [['v', 'number', '', 'Returns a round axis maximum at or above v.']] },
     ] },
-  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadCsv', 'csvCell', 'toCsv', 'modKey', 'isMac', 'cx'],
+  { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadFile', 'downloadCsv', 'csvCell', 'toCsv', 'modKey', 'isMac', 'cx'],
     summary: 'Small helpers every app needed its own copy of. useAction keeps busy and error state for anything the user starts, so a view has no try/catch or busy flags of its own; useSearch is on the SearchInput page.',
-    examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }],
+    examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }, { id: 'hooks/DownloadFile', title: 'downloadFile' }],
     props: [
       { name: 'useAction(fn, feedback?)', rows: [
         ['fn', '(...args) => Promise<R> | R', '—', 'The action. Always the latest one is called.'],
@@ -197,6 +212,7 @@ export const data: DocPage[] = [
       { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },
       { name: 'useNow(ms?)', rows: [['ms', 'number', '10000', 'Re-renders on this interval and returns Date.now(); for “3 min ago” labels.']] },
       { name: 'usePopover()', rows: [['returns', '{ open, setOpen, anchor }', '', 'See Popover.']] },
+      { name: 'downloadFile(filename, content, type?)', rows: [['content', 'string | Blob', '', 'Saves it from the browser under this name. `type` is the MIME type of text, plain text by default.']] },
       { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Cells go through csvCell.']] },
       { name: 'csvCell(value) / toCsv(rows)', rows: [['value', 'string | number | boolean | null', '', "One escaped cell: quoted when it holds a comma, quote or line break; text starting with = + - @ gets a leading ' so spreadsheets don't run it as a formula. toCsv joins rows into CSV text."]] },
       { name: 'modKey() / isMac()', rows: [['', '', '', "'⌘' on Apple platforms, 'Ctrl' elsewhere; for shortcut hints."]] },

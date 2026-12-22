@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { formatRange, todayISO, type ISODate } from '../dates.js';
+import { formatRange, todayISO, type DateRange, type ISODate } from '../dates.js';
 import { filterRangePresets, rangeValue, resolveRange, type ActiveFilter, type RangePreset, type SavedViews as SavedViewsState } from '../filters.js';
 import { usePopover } from '../hooks.js';
 import { ICheck, IChevronDown, IFunnel, IPlus, ITrash, IX } from '../icons.js';
 import { numberFormat } from '../internal/format.js';
+import { RangeSteps } from '../internal/RangeSteps.js';
 import { matching } from '../internal/search.js';
 import { presetLabel } from '../messages.js';
 import { cx, useMessages, useUI } from '../ui-context.js';
@@ -199,7 +200,7 @@ export function FilterToggle({ label, value, onChange, className }: { label: Rea
  * A date range filter. Shortcuts (Last 7 days…) keep their id in the value, so a saved link still means "the
  * last 7 days" tomorrow; a custom pick is `YYYY-MM-DD..YYYY-MM-DD`. null is all time.
  */
-export function FilterDateRange({ label: ownLabel, value, onChange, presets = filterRangePresets, allTime: ownAllTime, initial = null, today: todayProp, align, months = 2, className }: {
+export function FilterDateRange({ label: ownLabel, value, onChange, presets = filterRangePresets, allTime: ownAllTime, initial = null, today: todayProp, min, max, steppers, align, months = 2, className }: {
   label?: string;
   /** A useFilters `filter.range()` value. */
   value: string | null;
@@ -210,6 +211,11 @@ export function FilterDateRange({ label: ownLabel, value, onChange, presets = fi
   /** The value the page starts on (useFilters' initial). The trigger is highlighted only when the value differs. */
   initial?: string | null;
   today?: ISODate;
+  /** The first and last day that can be picked. Give `max` today's date for things that have already happened. */
+  min?: ISODate;
+  max?: ISODate;
+  /** Arrows on both sides that go one range back or forward. Off while there is no range. */
+  steppers?: boolean;
   align?: 'start' | 'end';
   months?: 1 | 2;
   className?: string;
@@ -222,7 +228,8 @@ export function FilterDateRange({ label: ownLabel, value, onChange, presets = fi
   const range = resolveRange(value, today, presets);
   const preset = presets.find((p) => p.id === value);
   const text = preset ? presetLabel(preset.label, m) : range ? formatRange(range, { locale }) : allTime || m.pickDates;
-  return (
+  const set = (r: DateRange) => onChange(rangeValue(r, today, presets));
+  const field = (
     <PopoverAnchor anchor={pop.anchor} className={className}>
       <button type="button" className={cx('pv-ftrig', value !== initial && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
         <span className="pv-ftrig-label">{label}</span>
@@ -230,12 +237,13 @@ export function FilterDateRange({ label: ownLabel, value, onChange, presets = fi
         <IChevronDown size={14} className="pv-ftrig-caret" />
       </button>
       <Popover open={pop.open} align={align} label={label} className="pv-fpanel pv-fpanel-cal">
-        <Calendar mode="range" value={range} months={months} today={today} label={label} presets={presets}
-          onChange={(r) => { onChange(r ? rangeValue(r, today, presets) : null); pop.setOpen(false); }}
+        <Calendar mode="range" value={range} months={months} min={min} max={max} today={today} label={label} presets={presets}
+          onChange={(r) => { if (r) set(r); else onChange(null); pop.setOpen(false); }}
           footer={allTime && value ? <Button variant="ghost" size="sm" onClick={() => { onChange(null); pop.setOpen(false); }}>{allTime}</Button> : undefined} />
       </Popover>
     </PopoverAnchor>
   );
+  return steppers ? <RangeSteps range={range} onStep={set} min={min} max={max}>{field}</RangeSteps> : field;
 }
 
 /** A list of typed values (event types, paths, tags): type and press Enter to add one; suggestions to click. */

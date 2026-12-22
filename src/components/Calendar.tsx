@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Popover as Base } from '@base-ui/react/popover';
 import { PopupLayer } from '../internal/PopupLayer.js';
+import { RangeSteps } from '../internal/RangeSteps.js';
 import {
   addDays, addMonths, clampDate, datePresets as defaultDatePresets, formatDate, formatRange, inRange, longDate, monthGrid, monthTitle, orderedRange, parseISODate,
   rangePresets as defaultRangePresets, sameMonth, startOfMonth, startOfWeek, todayISO, weekdayNames, type DatePreset, type DateRange, type ISODate,
@@ -304,16 +305,18 @@ export function DatePicker({ value, onChange, placeholder, clearable, presets, .
  * A date range field: two months side by side with shortcuts on the left ("Last 7 days", "This month").
  * Closes once both ends are picked or a shortcut is chosen.
  */
-export function DateRangePicker({ value, onChange, placeholder, clearable, presets = true, months = 2, ...base }: PickerBase & {
+export function DateRangePicker({ value, onChange, placeholder, clearable, presets = true, months = 2, steppers, ...base }: PickerBase & {
   value: DateRange | null;
   onChange: (value: DateRange | null) => void;
   /** Shortcuts on the left; `true` (default) uses the standard list, `false` hides it. */
   presets?: DatePreset<DateRange>[] | boolean;
+  /** Arrows on both sides that go one range back or forward: the previous 7 days, the month after. */
+  steppers?: boolean;
 }) {
   const m = useMessages();
   const locale = useLocale(base.locale);
   const text = value ? formatRange(value, { locale }) : placeholder ?? m.pickDates;
-  return (
+  const field = (
     <PickerShell text={text} empty={!value} base={base}>
       {(close) => (
         <Calendar mode="range" value={value} months={months} min={base.min} max={base.max} weekStartsOn={base.weekStartsOn} locale={base.locale} today={base.today} label={base.label}
@@ -323,4 +326,5 @@ export function DateRangePicker({ value, onChange, placeholder, clearable, prese
       )}
     </PickerShell>
   );
+  return steppers ? <RangeSteps range={value} onStep={onChange} min={base.min} max={base.max} disabled={base.disabled}>{field}</RangeSteps> : field;
 }

@@ -63,6 +63,41 @@
     margin-inline: -9px;
   }
 
+  /* ---------- SwitchField ---------- */
+  .pv-switch-field {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--switch-field-gap, 10px);
+  }
+  .pv-switch-field[data-side='end'] {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pv-switch-field-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pv-switch-field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--switch-height);
+    font-size: var(--text-base);
+    line-height: 1.4;
+  }
+  .pv-switch-field-row > label {
+    cursor: pointer;
+  }
+  .pv-switch-field:has(input:disabled) label {
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+  .pv-switch-field-text > :is(.pv-hint, .pv-field-error) {
+    margin-top: 2px;
+  }
+
   /* ---------- NumberInput ---------- */
   .pv-affix-input,
   .pv-date-input {

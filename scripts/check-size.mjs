@@ -24,13 +24,13 @@ const kB = (n) => `${(n / 1000).toFixed(1)} kB`;
 //   app gets it. The entries have their own budgets so growth in one can't hide behind another.
 // - JS: every file gzipped on its own. Charts, dnd and locales are apart: only apps that import them load them.
 const BUDGET = {
-  'package (unpacked)': 1_140_000,
-  'package (tarball)': 290_000,
-  'styles.css (gzip, all files)': 29_000,
+  'package (unpacked)': 1_220_000,
+  'package (tarball)': 315_000,
+  'styles.css (gzip, all files)': 30_000,
   'core.css (gzip)': 21_000,
-  'data.css (gzip)': 5_000,
+  'data.css (gzip)': 5_200,
   'workspace.css (gzip)': 6_500,
-  'JS (gzip, all but charts)': 117_000,
+  'JS (gzip, all but charts)': 128_000,
   'JS charts entry (gzip)': 9_000,
   'JS dnd entry (gzip)': 6_000,
   'JS locales entry (gzip)': 5_000,

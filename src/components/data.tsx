@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { cx, useMessages } from '../ui-context.js';
+import { IArrowDown, IArrowUp } from '../icons.js';
+import { numberFormat } from '../internal/format.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
+import { Skeleton } from './feedback.js';
 import type { RootProps } from '../internal/props.js';
 
 /* ---------- Figures ---------- */
@@ -39,6 +42,8 @@ type StatOwn = {
   tone?: 'bad' | 'highlight' | 'none';
   /** xs 18px, sm 22px, md 26px, lg 32px. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Grey bars in place of the value and the lines under it while the figure loads; the label stays. */
+  loading?: boolean;
   /** Columns the tile spans. */
   span?: number;
   className?: string;
@@ -47,14 +52,63 @@ type StatOwn = {
  * One figure: a label, the value, and up to two lines under it. Put the value's unit in <small>.
  * `tone="bad"` marks something wrong (red tile in `cards` grids).
  */
-export function Stat({ label, value, icon, sub, foot, tone, size = 'md', span, className, style, ...rest }: StatOwn & RootProps<'div', StatOwn>) {
+export function Stat({ label, value, icon, sub, foot, tone, size = 'md', loading, span, className, style, ...rest }: StatOwn & RootProps<'div', StatOwn>) {
+  const m = useMessages();
   return (
-    <div {...rest} className={cx('pv-stat', `pv-stat-${size}`, tone && `pv-stat-${tone}`, className)} style={span ? { gridColumn: `span ${span}`, ...style } : style}>
+    <div aria-busy={loading || undefined} {...rest} className={cx('pv-stat', `pv-stat-${size}`, tone && `pv-stat-${tone}`, className)} style={span ? { gridColumn: `span ${span}`, ...style } : style}>
       <div className="pv-stat-label"><span className="pv-trunc">{label}</span>{icon}</div>
-      <div className="pv-stat-value">{value}</div>
-      {sub != null && <div className="pv-stat-sub">{sub}</div>}
-      {foot != null && <div className="pv-stat-foot">{foot}</div>}
+      {/* The bars keep the lines' height, so nothing moves when the figure arrives. */}
+      <div className="pv-stat-value">{loading ? <><span className="pv-sr-only">{m.loading}</span><span className="pv-stat-wait"><Skeleton w={84} h={18} /></span></> : value}</div>
+      {sub != null && <div className="pv-stat-sub">{loading ? <span className="pv-stat-wait"><Skeleton w={96} h={10} /></span> : sub}</div>}
+      {foot != null && <div className="pv-stat-foot">{loading ? <span className="pv-stat-wait"><Skeleton w={72} h={10} /></span> : foot}</div>}
     </div>
+  );
+}
+
+type DeltaOwn = {
+  value: number | null | undefined;
+  /** The same figure for the period before. */
+  previous: number | null | undefined;
+  /** Which way is good: `higher` (visitors), `lower` (errors, load time), `neither` (no colour). */
+  better?: 'higher' | 'lower' | 'neither';
+  /** Writes the difference itself instead of a percentage: percentage points, a duration. It gets the difference without its sign. */
+  format?: (difference: number) => string;
+  /** How the percentage is written. Default: UIProvider's `locale`. */
+  locale?: string;
+  /** After the change, in faint text: "vs last week". */
+  children?: ReactNode;
+};
+/**
+ * The change of a figure against the period before: "↑ 12.5%", green when it is good and red when it is bad. From
+ * nothing it says "new"; with a side missing, a dash. Made for Stat `sub`.
+ */
+export function Delta({ value, previous, better = 'higher', format, locale: ownLocale, children, className, ...rest }: DeltaOwn & RootProps<'span', DeltaOwn>) {
+  const m = useMessages();
+  const locale = useLocale(ownLocale);
+  // The kit's own English sets the numbers too when there is no locale, as in Pagination.
+  const percent = (share: number) => numberFormat(locale ?? 'en-US', { style: 'percent', maximumFractionDigits: share < 10 ? 1 : 0 }).format(share);
+  let text = '—';
+  let way = 0;
+  if (value != null && previous != null) {
+    const change = value - previous;
+    if (!format && previous === 0 && change !== 0) text = m.deltaNew;
+    else {
+      const write = format ?? percent;
+      const size = Math.abs(format || !change ? change : change / previous);
+      text = write(size);
+      // A change too small to show is no change.
+      if (text !== write(0)) way = Math.sign(change);
+    }
+  }
+  const tone = !way || better === 'neither' ? 'none' : (way > 0) === (better === 'higher') ? 'ok' : 'bad';
+  return (
+    <span {...rest} className={cx('pv-delta', className)} data-pv="delta" data-tone={tone}>
+      <span className="pv-delta-change" data-part="change">
+        {way !== 0 && <>{way > 0 ? <IArrowUp size={12} /> : <IArrowDown size={12} />}<span className="pv-sr-only">{way > 0 ? m.deltaUp : m.deltaDown} </span></>}
+        {text}
+      </span>
+      {children != null && <> <span className="pv-delta-note" data-part="note">{children}</span></>}
+    </span>
   );
 }
 

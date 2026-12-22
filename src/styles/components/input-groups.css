@@ -1,0 +1,68 @@
+@layer pipeville.input-groups {
+  /* ---------- An input in one box with what belongs to it (Field start / end, CopyField, MultiCombobox) ---------- */
+  .pv-in-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--input-border, var(--border-strong));
+    border-radius: var(--input-radius, var(--control-radius, var(--r-md)));
+    background: var(--input-bg, var(--surface));
+    color: var(--input-fg, var(--text));
+    cursor: text;
+    transition:
+      border-color 0.12s,
+      box-shadow 0.12s;
+  }
+  .pv-in-group .pv-in {
+    flex: 1;
+    min-width: 0;
+    /* The box's border is outside the input's height. */
+    margin-block: -1px;
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .pv-in-group:has(.pv-in:focus) {
+    border-color: var(--input-focus-border, var(--accent));
+    box-shadow: 0 0 0 var(--input-ring-width) var(--input-focus-ring, var(--focus-ring));
+  }
+  .pv-in-group:has(.pv-in[aria-invalid='true']) {
+    border-color: var(--input-invalid-border, var(--danger-ring));
+    box-shadow: 0 0 0 var(--input-ring-width) var(--input-invalid-ring, var(--danger-focus));
+  }
+  .pv-in-group:has(.pv-in:is([readonly], :disabled)) {
+    background: var(--input-disabled-bg, var(--surface-sunk));
+  }
+  .pv-in-addon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--text-sm);
+    color: var(--input-affix-color, var(--muted));
+    white-space: nowrap;
+    cursor: default;
+  }
+  .pv-in-addon:where(:first-child) {
+    padding-left: var(--input-pad-x);
+  }
+  .pv-in-addon:first-child + .pv-in {
+    padding-left: 6px;
+  }
+  .pv-in-addon:where(:last-child) {
+    padding-right: var(--input-pad-x);
+  }
+  .pv-in:has(+ .pv-in-addon) {
+    padding-right: 6px;
+  }
+  /* A control sits close to the edge, inside the box's rounding. */
+  .pv-in-addon:has(> :is(button, a, select)) {
+    padding-inline: 4px;
+  }
+  .pv-in-addon > .pv-in {
+    width: auto;
+    height: 28px;
+    margin-block: 0;
+  }
+}

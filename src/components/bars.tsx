@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { numberFormat } from '../internal/format.js';
 import { cx, useMessages, useUI } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
+import { ChartTooltip, type DotTone } from './data.js';
 
 const clamp01 = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
 
@@ -234,6 +235,59 @@ export function Heatmap({ values, rows, cols, label, describe, colTicks, legend:
           {legend[0]}{[1, 2, 3, 4, 5].map((l) => <span key={l} className="pv-heat-cell" data-level={l} />)}{legend[1]}
         </div>
       )}
+    </div>
+  );
+}
+
+/* ---------- StatusBars ---------- */
+
+export interface StatusBarsItem {
+  key: string;
+  /** The bar's colour, as on a StatusDot. `off` is a time without a reading. */
+  tone: DotTone;
+  /** What the bar stands for: "Tue 16 Dec", "Run 412". The title of its tooltip. */
+  label: string;
+  /** The reading: "99.98%", "Failed". */
+  value?: string;
+  /** More about it: "1,440 checks". */
+  note?: string;
+}
+
+type StatusBarsOwn = {
+  /** Oldest first. Give every slot a bar, with tone `off` where there is nothing. */
+  items: StatusBarsItem[];
+  /** What the bars show as a whole: "Daily uptime, last 90 days". */
+  label: string;
+  /** md is 24px, lg 48px. */
+  size?: 'md' | 'lg';
+  /** Words under the two ends: ["90 days ago", "Today"]. */
+  ends?: [ReactNode, ReactNode];
+  /** Every bar becomes a button: open the day or the run. */
+  onSelect?: (key: string) => void;
+  className?: string;
+};
+/**
+ * One bar per day, check or run, coloured by how it went: uptime by day, the last deploys. Hovering a bar shows its
+ * reading; put the figure that sums them up beside it. The bars share the width, so use as many as fit.
+ */
+export function StatusBars({ items, label, size = 'md', ends, onSelect, className, ...rest }: StatusBarsOwn & RootProps<'div', StatusBarsOwn>) {
+  const [at, setAt] = useState<number | null>(null);
+  const shown = at === null ? undefined : items[at];
+  const bars = items.map((it, i) => {
+    const bar = { className: 'pv-status-bar', 'data-tone': it.tone, 'data-part': 'bar', onMouseEnter: () => setAt(i) };
+    return onSelect
+      ? <button key={it.key} type="button" {...bar} aria-label={[it.label, it.value, it.note].filter(Boolean).join(', ')} onClick={() => onSelect(it.key)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} />
+      : <span key={it.key} {...bar} />;
+  });
+  return (
+    <div {...rest} className={cx('pv-status-bars', `pv-status-bars-${size}`, className)} data-pv="status-bars" data-dense={items.length > 45 ? '' : undefined}>
+      {/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions -- the row has a role either way; it only hides the tooltip */}
+      <div className="pv-status-bars-row" role={onSelect ? 'group' : 'img'} aria-label={label} onMouseLeave={() => setAt(null)}>{bars}</div>
+      {shown && (
+        <ChartTooltip aria-hidden="true" at={{ x: (at! + 0.5) / items.length, above: true }} title={shown.label}
+          rows={shown.value || shown.note ? [{ color: `var(--status-bar-${shown.tone})`, label: shown.note ?? shown.value, value: shown.note ? shown.value : undefined }] : []} />
+      )}
+      {ends && <div className="pv-status-bars-ends"><span>{ends[0]}</span><span>{ends[1]}</span></div>}
     </div>
   );
 }
