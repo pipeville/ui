@@ -2,7 +2,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { IAlert, ICheck, IChevronDown, ILock } from '../icons.js';
 import type { RootProps } from '../internal/props.js';
 import type { UIMessages } from '../messages.js';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 
 export type StepState = 'done' | 'current' | 'todo' | 'locked' | 'error';
 

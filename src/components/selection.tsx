@@ -3,7 +3,7 @@ import { marqueeStyle, useMarquee } from '../internal/marquee.js';
 import { SelectionStore, type Box } from '../internal/selection-store.js';
 import { isMac } from '../internal/platform.js';
 import { numberFormat } from '../internal/format.js';
-import { cx, useUI } from '../provider.js';
+import { cx, useUI } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 import { Button } from './Button.js';
 import { IX } from '../icons.js';

@@ -2,7 +2,7 @@ import { type ComponentPropsWithRef, createContext, type CSSProperties, type Rea
 import { ISearch } from '../icons.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { useStoredFlag } from '../internal/storage.js';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 import { InfoHint } from './InfoHint.js';
 
 /** What every field shares, whatever control it holds: the texts around it, and `className` on its outer box. */
@@ -122,6 +122,7 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
   );
 }
 
+/** A checkbox with its label. Like Switch, `className` goes on the outer label and the other props (and `ref`) on the input. */
 export function Checkbox({ children, description, hideLabel, indeterminate, className, ref, ...rest }: Omit<ComponentPropsWithRef<'input'>, 'type'> & {
   children: ReactNode;
   /** Muted line under the label that explains the option. */
@@ -181,10 +182,11 @@ export function Disclosure({ summary, badge, open, onOpenChange, remember, onTog
   );
 }
 
+type FieldsetOwn = { legend: ReactNode; hint?: ReactNode; className?: string; children: ReactNode };
 /** A group of controls under one label: the legend names them all (digit boxes, a radio group, related switches). */
-export function Fieldset({ legend, hint, className, children }: { legend: ReactNode; hint?: ReactNode; className?: string; children: ReactNode }) {
+export function Fieldset({ legend, hint, className, children, ...rest }: FieldsetOwn & RootProps<'fieldset', FieldsetOwn>) {
   return (
-    <fieldset className={cx('pv-fieldset', className)}>
+    <fieldset {...rest} className={cx('pv-fieldset', className)}>
       <legend>{legend}</legend>
       {children}
       {hint && <span className="pv-hint">{hint}</span>}

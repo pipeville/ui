@@ -184,10 +184,8 @@ function readValues<S extends FilterSchema>(fields: S, search: string, prefix: s
 /** A date range shortcut with a stable id, so the URL keeps "last 7 days" rather than fixed dates. */
 export interface RangePreset extends DatePreset<DateRange> { id: string }
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
 /** The Calendar's standard range shortcuts, with ids: today, yesterday, last-7-days, last-30-days… */
-export const filterRangePresets: RangePreset[] = rangePresets.map((p) => ({ ...p, id: slug(p.label) }));
+export const filterRangePresets: RangePreset[] = rangePresets;
 
 /** A range filter's value as dates: a preset id resolved against today, a written range, or null (all time). */
 export function resolveRange(value: string | null, today: ISODate, presets: readonly RangePreset[] = filterRangePresets): DateRange | null {

@@ -12,7 +12,7 @@ export type TokenValue = string | { light: string; dark: string };
  */
 export type ComponentTokens = { [C in keyof ComponentTokenGroups]?: { [K in ComponentTokenGroups[C]]?: TokenValue } };
 
-/** Color scheme a theme or scope forces. Omit to follow the user's choice (ThemeSwitch, or the OS). */
+/** Color scheme a theme or scope forces. Omit to follow the user's choice (ThemeToggle or MenuThemeSwitch, else the OS). */
 export type ColorScheme = 'light' | 'dark';
 
 /** The token part of a theme: base tokens by name, component tokens nested, the app's own variables. */
@@ -28,7 +28,7 @@ export interface ThemeTokens {
 export interface ThemeDefinition extends ThemeTokens {
   /** Themes to start from, applied in order; this definition's values win. */
   extends?: PipevilleTheme | readonly PipevilleTheme[];
-  /** Pin the scheme (sets color-scheme). Omitted: light or dark follows ThemeSwitch or the OS. */
+  /** Pin the scheme (sets color-scheme). Omitted: light or dark follows the user's choice or the OS. */
   scheme?: ColorScheme;
   /**
    * Values that depend on the app's scheme around the scope (ThemeScope only). A scope that pins its own

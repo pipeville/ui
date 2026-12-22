@@ -184,9 +184,9 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Three tiers, all overridable</h2>
-        <p className="sb-p"><b>Base</b> tokens are the scales and semantic colours (<code>--surface</code>, <code>--accent</code>, <code>--r-md</code>, <code>--text-sm</code>). <b>Component</b> tokens name one part, variant or state of one component (<code>--btn-primary-hover-bg</code>, <code>--card-radius</code>, <code>--nav-active-fg</code>). A component token defaults to a base token, so changing <code>--accent</code> moves every accent in the kit, and changing <code>--btn-primary-bg</code> moves only that. Every token is listed in the <Link href="/docs/tokens">token reference</Link>.</p>
+        <p className="sb-p"><b>Base</b> tokens are the scales and semantic colours (<code>--surface</code>, <code>--accent</code>, <code>--r-md</code>, <code>--text-sm</code>). <b>Component</b> tokens name one part, variant or state of one component (<code>--btn-primary-bg</code>, <code>--card-radius</code>, <code>--nav-active-fg</code>). A component token defaults to a base token, so changing <code>--accent</code> moves every accent in the kit, and changing <code>--btn-primary-bg</code> moves only that. Every token is listed in the <Link href="/docs/tokens">token reference</Link>.</p>
         <p className="sb-p">Overrides cascade like any CSS variable: set a token on <code>:root</code>, on any parent, or on the element itself. Component tokens that point at a base token are not declared anywhere (their default sits in the <code>var()</code> fallback), so a base token changed on a subtree still reaches every component inside it.</p>
-        <p className="sb-p">Colours are <code>light-dark(light, dark)</code>: they follow <code>color-scheme</code>, which ThemeSwitch sets through <code>data-theme</code> on the root. Put <code>data-theme="dark"</code> (or a ThemeScope with <code>scheme</code>) on any element and that subtree goes dark.</p>
+        <p className="sb-p">Colours are <code>light-dark(light, dark)</code>: they follow <code>color-scheme</code>, which ThemeToggle and MenuThemeSwitch set through <code>data-theme</code> on the root. Put <code>data-theme="dark"</code> (or a ThemeScope with <code>scheme</code>) on any element and that subtree goes dark.</p>
         <div className="sb-theme-pair">
           <Sample />
           <ThemeScope theme={brand}><Sample /></ThemeScope>
@@ -249,7 +249,7 @@ export function ThemingPage() {
 
 const isColor = (v: string) => /^(#|rgb|hsl|light-dark|transparent)/.test(v);
 const shown = (t: TokenInfo) => t.value ?? (t.light !== undefined ? `${t.light} / ${t.dark}` : t.fallback ?? '');
-const GROUP_ORDER = ['Colours', 'Type', 'Radii', 'Shadows', 'Data', 'App colours'];
+const GROUP_ORDER = ['Colours', 'Type', 'Radii', 'Shadows', 'Data'];
 
 export function TokensPage() {
   const [q, setQ] = useState('');
@@ -268,7 +268,7 @@ export function TokensPage() {
   return (
     <>
       <section className="sb-section">
-        <p className="sb-p">Generated from the stylesheets, so it is always complete: {TOKENS.length} tokens. <b>Value</b> is declared on <code>:root</code>; <b>light / dark</b> is a <code>light-dark()</code> colour; <b>default</b> is the fallback of a token that is not declared until you set it.</p>
+        <p className="sb-p">Generated from the stylesheets and components, so it is always complete: {TOKENS.length} tokens. <b>Value</b> is declared on <code>:root</code>; <b>light / dark</b> is a <code>light-dark()</code> colour; <b>default</b> is the fallback of a token that is not declared until you set it.</p>
         <Row gap={12} wrap>
           <SearchInput label="Filter tokens" placeholder="Filter by name or value" value={q} onChange={setQ} icon className="pv-grow" />
           <SegmentedControl label="Tier" value={tier} onChange={setTier} options={[{ value: 'all', label: 'All' }, { value: 'base', label: 'Base' }, { value: 'component', label: 'Component' }]} />

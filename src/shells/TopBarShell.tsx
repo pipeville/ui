@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 type TopBarOwn = { brand: ReactNode; children?: ReactNode };

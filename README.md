@@ -12,9 +12,12 @@ headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (th
 npm install @pipeville/ui
 ```
 
-Needs React 19. The package ships ESM. `Board` lives at `@pipeville/ui/board` and needs `@dnd-kit/core` installed, tile drag and drop lives at `@pipeville/ui/dnd` and needs `@dnd-kit/core` and `@dnd-kit/sortable`,
-and the charts live at `@pipeville/ui/charts` and need `recharts` (both optional peer dependencies), so apps without
-a board or charts don't install them.
+Needs React 19. The package ships ESM. Three entry points need a library of their own, declared as optional peer
+dependencies, so apps that don't use them don't install it:
+
+- `@pipeville/ui/charts`: `recharts`
+- `@pipeville/ui/board`: `@dnd-kit/core`
+- `@pipeville/ui/dnd`: `@dnd-kit/core` and `@dnd-kit/sortable`
 
 ## Use it
 
@@ -41,23 +44,23 @@ only when the app uses those. The cascade is the same with any of them, in any o
 
 ## What's in it
 
-| Area | Exports |
-| --- | --- |
-| Layout | `Stack`, `Row`, `Spacer`, `Grid`, `Columns`, `Column`, `Toolbar` |
-| Text | `Text`, `Heading`, `Meta` · `ContextPill`, `Eyebrow`, `TextDivider`, `Kbd` |
-| Shells | `AppShell`, `AppSignIn`, `AppSignedOut`, `AppNotFound`, `useApp`, `useTitle` · `SidebarShell`, `NavItem`, `NavLabel`, `SidebarUserMenu` · `RailShell`, `RailItem`, `RailUserMenu` · `TopBarShell`, `TopBar`, `UserMenu` · `CenteredShell`, `AuthCard` · `UIProvider` |
-| View headers | `PageHeader` (crumbs, title, description, actions) · `PageTitle` · `CardHeader` · `SectionHeader` |
-| Buttons | `Button` (primary / secondary / danger / ghost / link, `sm`/`xs`, `block`, `busy`) · `ButtonLink` · `IconButton` · `CopyButton` |
-| Forms | `Field` (with `control` for other inputs), `SelectField`, `TextareaField`, `FormGrid`, `Combobox`, `DateInput`, `NumberInput`, `PeriodPicker`, `FileButton`, `FileDrop`, `Select`, `Textarea`, `SearchInput`, `Fieldset`, `Switch`, `Checkbox`, `SegmentedControl`, `DigitsInput`, `CodeInput` · `Calendar`, `DatePicker`, `DateRangePicker` and date helpers |
-| Display | `Card` (+ `CardBody`, `CardRow`), `Identity`, `Pill`, `Chip`, `Avatar`, `IconTile`, `Brand`, `AppBrand` |
-| Lists and tables | `Table`, `TableHead`, `TableRow`, `TableLinkRow`, `TableCell`, `TableSelectAll`, `TableSelectCell` · `KeyValue`, `Panel`, `SettingRow`, `RowTitle`, `PickList`, `OptionButton` |
-| Feedback and overlays | `Alert`, `ErrorAlert`, `InlineError`, `Empty`, `LoadError`, `Skeleton`, `Spinner` · `Dialog`, `ConfirmDialog`, `Drawer`, `InfoHint`, `Menu`, `ActionMenu`, `Popover`, `CommandPalette`, `useToast` |
-| Data | `Stat`, `StatGrid`, `StatusDot`, `Stepper`, chart pieces · `BarChart`, `LineChart`, `AreaChart`, `PieChart` from `@pipeville/ui/charts` · `Board` from `@pipeville/ui/board` (drag and drop columns) |
-| Tiles | `TileGrid`, `Tile`, `TileMosaic`, `TileSizeSwitch`, `useTileSize` · `useGridSelection`, `SelectionBar` · `DragArea`, `useTileDrag`, `useDropTarget`, `DropZone` from `@pipeville/ui/dnd` |
-| Hooks | `useAction` (busy + error for a submit), `useSearch` (text filter), `useHotkey`, `useNow`, `usePopover` |
+The [docs site](https://pipeville.github.io/ui/) has a page for every export, with live examples and props. In short:
 
-The docs site has a page for every export. `npm run check:docs` (run by CI) fails when an export has
-no page, so a new component needs one before it can be merged.
+| Area | For example |
+| --- | --- |
+| App shells | `AppShell`, `SidebarShell`, `RailShell`, `TopBarShell`, `CenteredShell`, the sign-in screens |
+| View headers | `PageHeader`, `PageBar`, `SectionHeader`, `TabNav`, `Breadcrumbs` |
+| Layout and text | `Stack`, `Row`, `Grid`, `Bento`, `Toolbar`, `Text`, `Heading` |
+| Buttons and forms | `Button`, `Field` and its variants, `Combobox`, `DateInput`, `NumberInput`, `PeriodPicker`, `Calendar`, `FileDrop`, sliders and swatches |
+| Feedback and overlays | `Alert`, `Empty`, `useToast`, `Dialog`, `Drawer`, `SidePanel`, `FloatingPanel`, `Menu`, `Popover`, `CommandPalette` |
+| Lists and tables | `Table`, `Pagination`, `FilterBar` with `useFilters`, `KeyValue`, `TreeRows`, settings pages |
+| Data | `Stat`, `Meter`, `BarList`, `Heatmap`, `Timeline`, `JsonView`, `Stepper` |
+| Tiles | `TileGrid`, `Tile`, `TileGroup`, `useGridSelection` |
+| Theming | `defineTheme`, `ThemeScope`, `porcelain`, `dusk`, `TOKENS` |
+| Hooks | `useAction`, `useSearch`, `useHotkey`, `useNow` |
+| Own entry points | `/charts` (bar, line, area, pie), `/board`, `/dnd` (tile drag and drop, `SortableList`), `/locales`, `/theme` (theming without React), `/vite` (static theme CSS) |
+
+`npm run check:docs` (run by CI) fails when an export has no page or a props table no longer matches its component.
 
 The CSS classes behind the components (`.pv-card`, `.pv-row`, `.pv-kv`, `.pv-tr`, `.pv-chip`, `.pv-seg`, `.pv-panel`, …)
 are public too, for markup no component covers. Prefer the components: a view should need neither
@@ -98,21 +101,26 @@ Run `npm run dev` here so the app sees changes as you make them.
 
 - **Components take their root element's props.** Type them `Own & RootProps<'div', Own>` (`src/internal/props.ts`),
   merge `className` with `cx`, spread the rest and pass `ref` on the root. Where the root isn't the obvious
-  element (a label around an input), the doc comment says where props go. `test/root-props.test.tsx` checks every leaf.
-- **One floating-panel system:** Base UI (Popover, Menu, Dialog, Tooltip). Don't hand-roll portals or positioning.
+  element (a label around an input), the doc comment says where props go. `test/root-props.test.tsx`
+  checks them: add a new one to its list. Components made of several parts (menus, filters, AppShell) take only their own props.
+- **One floating-panel system:** Base UI (Popover, Menu, Dialog, Tooltip). Don't hand-roll portals or positioning: a
+  panel under a trigger is a `PopupLayer` (`src/internal/PopupLayer.tsx`).
 - **CSS:** one file per component group in `src/styles/components/` or `shells/`, imported in cascade order
-  by `components.css`/`shells.css`, all inside `@layer pipeville` so any app rule wins. Classes start with `pv-`.
-  Sizes and colours go through tokens (`var(--card-radius, var(--r-md))`); `npm run gen:tokens` rebuilds the
+  by `components.css`/`shells.css`. Each file is its own layer, `@layer pipeville.<file name>`, so any app rule wins.
+  After adding or moving a file run `node scripts/gen-css-entries.mjs`: it rebuilds `layers.css` and the `core.css`,
+  `data.css` and `workspace.css` entries (a new file lands in core unless it is listed under `GROUPS` there).
+  Classes start with `pv-`. Sizes and colours go through tokens (`var(--card-radius, var(--r-md))`); `npm run gen:tokens` rebuilds the
   token reference, and `check:docs` fails when it is stale.
 - **Logic in hooks:** generic ones in `src/hooks.ts` and `src/filters.ts`; localStorage through `src/internal/storage.ts`.
-- **Every export has a docs page** and a real example module (`site/src/examples/`), axe-checked in tests.
+- **Every export has a docs page** (`site/src/docs/pages/`, one file per sidebar group) and a real example module
+  (`site/src/examples/`), axe-checked in tests.
 - **Changesets** start with the Visual change / Action needed lines ([.changeset/README.md](.changeset/README.md)).
 
 ### Releasing
 
 Each PR that changes the package adds a changeset (`npm run changeset`). Merging to `main` keeps a
 "Release" PR open with the next version and the changelog; merging that PR publishes to npm through
-[`.github/workflows/release.yml`](.github/workflows/release.yml) (npm trusted publishing, no token).
+[`.github/workflows/release.yml`](.github/workflows/release.yml) (npm trusted publishing, no token), then pushes the version's tag and creates the GitHub release from its changelog.
 Apps pick the new version up through Dependabot. Run the heavy checks on the Release PR's branch before merging
 it (see [TESTING.md](TESTING.md)).
 

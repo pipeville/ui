@@ -1,6 +1,6 @@
 import { Children, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { IX } from '../icons.js';
-import { cx, UILink, useMessages } from '../provider.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 /* ---------- Chips ---------- */

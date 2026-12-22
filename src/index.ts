@@ -1,7 +1,8 @@
 // Pipeville UI: the design system for Pipeville apps, with two built-in themes (Porcelain, the default, and Dusk).
 // Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
-export { UIProvider, UILink, useUI, useMessages, useLocale, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo, type IdentityInfo } from './provider.js';
+export { UIProvider } from './provider.js';
+export { UILink, useUI, useMessages, useLocale, defaultErrorMessage, cx, type LinkComponent, type UIConfig, type AppBrandInfo, type IdentityInfo } from './ui-context.js';
 export {
   getColorScheme, applyColorScheme, useColorScheme, type SchemePreference,
   getTheme, applyTheme, useTheme, type Theme, // deprecated names
@@ -25,7 +26,8 @@ export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, ToolbarSeparator, B
 export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text.js';
 
 // UI kit
-export { Spinner, Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback.js';
+export { Spinner } from './components/Spinner.js';
+export { Loading, Alert, ErrorAlert, InlineError, Skeleton, SkeletonRows, Empty, LoadError, type AlertKind } from './components/feedback.js';
 export {
   Field, SelectField, TextareaField, FormGrid, Switch, Checkbox, Fieldset, Disclosure, SearchInput, Select, Textarea, Input,
   type FieldProps, type FieldShellProps, type FieldControlProps, type SelectOption, type InputVariant,
@@ -89,7 +91,7 @@ export { SettingsLayout, SettingsNav, SettingsNavItem } from './components/Setti
 export { menuApps, type PipevilleApp } from './apps.js';
 export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, useTitle, type AppShellUser, type SignInHref } from './shells/AppShell.js';
 
-// Data bits moved in from the apps (v0.7)
+// Figures, bars and other data views
 export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, Heatmap, type MeterTone, type BarListItem, type StackedBarPart } from './components/bars.js';
 export { TileGrid, Tile, TileGroup, TileGridSpacer, useTileColumns, TileMosaic, TileSizeSwitch, useTileSize, type TileSize, type TileAspect, type TileGridDrag, type TileDragRender } from './components/Tile.js';
 export { Slider, SliderRow, ControlRow, ChoiceChips, ColorWell, SwatchPicker, type ChoiceOption, type SwatchOption } from './components/controls.js';

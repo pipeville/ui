@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ISearch } from '../icons.js';
 import { Modal } from '../internal/Modal.js';
-import { UILink, useMessages } from '../provider.js';
+import { matching } from '../internal/search.js';
+import { UILink, useMessages } from '../ui-context.js';
 
 export interface PaletteItem {
   /** Where the item goes (through the app's link component). Give `href` or `onSelect`. */
@@ -46,16 +47,13 @@ export function CommandPalette({ items, onClose, loading, placeholder, label: ow
   const list = useRef<HTMLDivElement>(null);
   const listId = useId();
   const hits = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) return items.slice(0, initialLimit);
-    // Every typed word must appear in the label, sub or keywords.
-    const words = t.split(/\s+/);
-    return items.filter((h) => { const hay = `${h.label} ${h.sub ?? ''} ${h.keywords ?? ''}`.toLowerCase(); return words.every((w) => hay.includes(w)); }).slice(0, limit);
+    if (!q.trim()) return items.slice(0, initialLimit);
+    return matching(items, q, (h) => `${h.label} ${h.sub ?? ''} ${h.keywords ?? ''}`).slice(0, limit);
   }, [q, items, limit, initialLimit]);
   useEffect(() => { list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }); }, [sel]);
   const go = () => list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.click();
   return (
-    <Modal part="command-palette" className="pv-wide palette" label={label} onClose={onClose}>
+    <Modal part="command-palette" className="pv-wide" label={label} onClose={onClose}>
       <div className="pv-palette-head">
         <ISearch size={16} />
         <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder={placeholder ?? m.searchPlaceholder} aria-label={label}

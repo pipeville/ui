@@ -4,7 +4,7 @@ import {
 } from '@dnd-kit/core';
 import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 import type { GridSelection } from './selection.js';
 import type { TileDragRender, TileGridDrag } from './Tile.js';

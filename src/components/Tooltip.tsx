@@ -1,6 +1,6 @@
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import { cloneElement, type ReactElement, type ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 import { useThemeScope } from '../theming.js';
 
 /**

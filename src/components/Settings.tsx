@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx, UILink, useMessages } from '../provider.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 type SettingsLayoutOwn = {
@@ -39,8 +39,8 @@ export function SettingsNav({ label, heading, children, className, ...rest }: Se
   );
 }
 
-/** One section in a SettingsNav: icon, name and an optional count or badge at the end. */
 type SettingsNavItemOwn = { href: string; icon?: ReactNode; count?: ReactNode; active?: boolean; children: ReactNode };
+/** One section in a SettingsNav: icon, name and an optional count or badge at the end. */
 export function SettingsNavItem({ href, icon, count, active, className, children, ...rest }: SettingsNavItemOwn & RootProps<'a', SettingsNavItemOwn>) {
   return (
     <UILink {...rest} className={cx('pv-nav', 'pv-settings-nav-item', className)} href={href} aria-current={active ? 'page' : undefined}>

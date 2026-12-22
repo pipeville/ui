@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { numberFormat } from '../internal/format.js';
-import { cx, useMessages, useUI } from '../provider.js';
+import { cx, useMessages, useUI } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 const clamp01 = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
@@ -58,7 +58,7 @@ type MeterStatOwn = {
   note?: ReactNode; className?: string;
 };
 /**
- * A pv-meter with its figures: the name (and a badge) on top, the used amount and limit, the bar, and a note.
+ * A Meter with its figures: the name (and a badge) on top, the used amount and limit, the bar, and a note.
  * For plan limits, quotas and disk use; lay several out in a Grid.
  */
 export function MeterStat({ label, badge, value, limit, bar, tone, note, className, ...rest }: MeterStatOwn & RootProps<'div', MeterStatOwn>) {
@@ -86,7 +86,7 @@ export interface BarListItem {
   pct?: ReactNode;
   /** Small mono text after the label (a code, a path). */
   sub?: ReactNode;
-  /** A pv-swatch before the label. */
+  /** A colour swatch before the label. */
   color?: string;
   /** Full text for the tooltip when the label is cut off. */
   title?: string;

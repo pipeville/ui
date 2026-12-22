@@ -4,8 +4,9 @@ import { filterRangePresets, rangeValue, resolveRange, type ActiveFilter, type R
 import { usePopover } from '../hooks.js';
 import { ICheck, IChevronDown, IFunnel, IPlus, ITrash, IX } from '../icons.js';
 import { numberFormat } from '../internal/format.js';
+import { matching } from '../internal/search.js';
 import { presetLabel } from '../messages.js';
-import { cx, useMessages, useUI } from '../provider.js';
+import { cx, useMessages, useUI } from '../ui-context.js';
 import { Button } from './Button.js';
 import { Calendar } from './Calendar.js';
 import { Empty } from './feedback.js';
@@ -95,7 +96,7 @@ export function FilterSearch({ label, value, onChange, placeholder, delay = 250,
     const t = setTimeout(() => { last.current = draft; onChange(draft); }, delay);
     return () => clearTimeout(t);
   }, [draft, delay, onChange]);
-  return <SearchInput icon label={label ?? m.search} value={draft} onChange={setDraft} placeholder={placeholder ?? m.search} shortcut={shortcut} className={cx('fsearch', className)} />;
+  return <SearchInput icon label={label ?? m.search} value={draft} onChange={setDraft} placeholder={placeholder ?? m.search} shortcut={shortcut} className={className} />;
 }
 
 export interface FilterOption<T extends string = string> { value: T; label: ReactNode; count?: number; disabled?: boolean }
@@ -124,6 +125,8 @@ function sameAs(picked: readonly string[], initial: string | null | readonly str
 }
 
 const textOf = (n: ReactNode) => (typeof n === 'string' || typeof n === 'number' ? String(n) : '');
+/** What a search over options looks in: the label, or the value when the label isn't text. */
+const optionText = (o: FilterOption) => textOf(o.label) || o.value;
 
 /** A dropdown filter: pick one value (or any), or several with `multiple`. The trigger shows what is picked. */
 export function FilterSelect<T extends string>(props: SelectProps<T>) {
@@ -134,10 +137,7 @@ export function FilterSelect<T extends string>(props: SelectProps<T>) {
   const searchable = props.searchable ?? options.length > 8;
   const picked: T[] = props.multiple ? props.value : props.value === null ? [] : [props.value];
   const names = picked.map((v) => options.find((o) => o.value === v)?.label ?? v);
-  const shown = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    return t ? options.filter((o) => (textOf(o.label) || o.value).toLowerCase().includes(t)) : options;
-  }, [options, q]);
+  const shown = useMemo(() => matching(options, q, optionText), [options, q]);
 
   const pick = (v: T) => {
     if (props.multiple) props.onChange(picked.includes(v) ? picked.filter((x) => x !== v) : [...picked, v]);
@@ -146,7 +146,7 @@ export function FilterSelect<T extends string>(props: SelectProps<T>) {
   const clear = () => { if (props.multiple) props.onChange([]); else props.onChange(null); pop.setOpen(false); };
 
   return (
-    <PopoverAnchor anchor={pop.anchor} className={cx('fsel', className)}>
+    <PopoverAnchor anchor={pop.anchor} className={className}>
       <button type="button" className={cx('pv-ftrig', picked.length > 0 && !sameAs(picked, initial) && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => { setQ(''); pop.setOpen(!pop.open); }}>
         <span className="pv-ftrig-label">{label}</span>
         {picked.length > 0
@@ -189,7 +189,7 @@ export function FilterSegment<T extends string | number>({ label, value, onChang
 /** An on/off filter as a pressable chip ("Removed too", "Only errors"). */
 export function FilterToggle({ label, value, onChange, className }: { label: ReactNode; value: boolean; onChange: (value: boolean) => void; className?: string }) {
   return (
-    <button type="button" className={cx('pv-ftrig', 'ftoggle', value && 'pv-set', className)} aria-pressed={value} onClick={() => onChange(!value)}>
+    <button type="button" className={cx('pv-ftrig', value && 'pv-set', className)} aria-pressed={value} onClick={() => onChange(!value)}>
       <span className="pv-ftoggle-box" aria-hidden="true">{value && <ICheck size={11} />}</span>{label}
     </button>
   );
@@ -223,7 +223,7 @@ export function FilterDateRange({ label: ownLabel, value, onChange, presets = fi
   const preset = presets.find((p) => p.id === value);
   const text = preset ? presetLabel(preset.label, m) : range ? formatRange(range, { locale }) : allTime || m.pickDates;
   return (
-    <PopoverAnchor anchor={pop.anchor} className={cx('fdate', className)}>
+    <PopoverAnchor anchor={pop.anchor} className={className}>
       <button type="button" className={cx('pv-ftrig', value !== initial && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
         <span className="pv-ftrig-label">{label}</span>
         <span className="pv-ftrig-value">{text}</span>
@@ -252,10 +252,9 @@ export function FilterTokens({ label, value, onChange, suggestions = [], placeho
     setDraft('');
   };
   const submit = (e: FormEvent) => { e.preventDefault(); add(draft); };
-  const t = draft.trim().toLowerCase();
-  const offered = suggestions.filter((s) => !value.includes(s) && (!t || s.toLowerCase().includes(t))).slice(0, 8);
+  const offered = matching(suggestions.filter((s) => !value.includes(s)), draft, (s) => s).slice(0, 8);
   return (
-    <PopoverAnchor anchor={pop.anchor} className={cx('ftokens', className)}>
+    <PopoverAnchor anchor={pop.anchor} className={className}>
       <button type="button" className={cx('pv-ftrig', value.length > 0 && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => pop.setOpen(!pop.open)}>
         <span className="pv-ftrig-label">{label}</span>
         {value.length > 0 && <span className="pv-ftrig-value">{value.length === 1 ? value[0] : `${value[0]} +${value.length - 1}`}</span>}
@@ -299,10 +298,9 @@ export function AddFilter({ fields, onAdd, label: ownLabel, align, className }: 
   const [q, setQ] = useState('');
   const open = (o: boolean) => { pop.setOpen(o); setField(null); setQ(''); };
   const done = (v: string) => { if (field && v.trim()) onAdd(field.key, v.trim()); open(false); };
-  const t = q.trim().toLowerCase();
-  const opts = field?.options?.filter((o) => !t || (textOf(o.label) || o.value).toLowerCase().includes(t));
+  const opts = field?.options && matching(field.options, q, optionText);
   return (
-    <PopoverAnchor anchor={pop.anchor} className={cx('fadd', className)}>
+    <PopoverAnchor anchor={pop.anchor} className={className}>
       <button type="button" className="pv-ftrig pv-fadd-trig" aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
         <IPlus size={14} />{label}
       </button>
@@ -393,8 +391,8 @@ export function filterChips<K extends string>(
   return chips;
 }
 
-/** The empty state for a filtered list with no results, with a Clear filters button. */
 type FilterEmptyOwn = { title?: ReactNode; onClear: () => void; children?: ReactNode; clearLabel?: string };
+/** The empty state for a filtered list with no results, with a Clear filters button. */
 export function FilterEmpty({ title, onClear, children, clearLabel, ...rest }: FilterEmptyOwn & RootProps<'div', FilterEmptyOwn>) {
   const m = useMessages();
   return (
@@ -417,7 +415,7 @@ export function SavedViews({ views, label: ownLabel, align = 'end', className }:
   const open = (o: boolean) => { pop.setOpen(o); setNaming(false); setName(''); };
   const cur = views.current;
   return (
-    <PopoverAnchor anchor={pop.anchor} className={cx('fviews', className)}>
+    <PopoverAnchor anchor={pop.anchor} className={className}>
       <button type="button" className={cx('pv-ftrig', cur && 'pv-set')} aria-haspopup="dialog" aria-expanded={pop.open} onClick={() => open(!pop.open)}>
         <span className="pv-ftrig-label">{label}</span>
         {cur && <span className="pv-ftrig-value">{cur.name}</span>}

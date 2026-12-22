@@ -5,7 +5,8 @@ import { Menu } from '../components/Menu.js';
 import { IChevronDown, IChevronUpDown, IMenu, ISearch, IX } from '../icons.js';
 import { isMac } from '../internal/platform.js';
 import { useStoredFlag } from '../internal/storage.js';
-import { cx, UILink, useMessages } from '../provider.js';
+import { SkipLink } from '../internal/SkipLink.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import { ThemeScope } from '../theming.js';
 import type { RootProps } from '../internal/props.js';
 
@@ -58,10 +59,6 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel: 
   const top = layout === 'top-side';
   const menuButton = <IconButton label={m.openNavigation} aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>;
   const searchButton = onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span className="pv-icon-slot" />;
-  // Moves focus itself rather than following #main, so an app with a hash router keeps its route.
-  const skip = (
-    <a className="pv-skip-link" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>{m.skipToContent}</a>
-  );
   const framed = (node: ReactNode) => (chrome === 'dark' ? <ThemeScope scheme="dark" className="pv-chrome">{node}</ThemeScope> : node);
   const side = framed(
     <>
@@ -94,7 +91,7 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel: 
   if (top) {
     return (
       <div className={cx('pv-admin pv-admin-top', wide && 'pv-admin-wide', className)}>
-        {skip}
+        <SkipLink main={main} />
         {framed(
           <header className="pv-admin-topbar">
             <span className="pv-admin-topbar-menu">{menuButton}</span>
@@ -112,7 +109,7 @@ export function SidebarShell({ brand, nav, apps, footer, onSearch, searchLabel: 
   }
   return (
     <div className={cx('pv-admin', wide && 'pv-admin-wide', className)}>
-      {skip}
+      <SkipLink main={main} />
       {framed(
         <div className="pv-mobile-bar">
           {menuButton}
@@ -144,6 +141,7 @@ export function NavItem({ href, icon, count, active, disabled, onClick, classNam
 }
 
 type NavLabelOwn = { children: ReactNode };
+/** A small heading over some NavItems. NavGroup adds a label that can fold its items. */
 export const NavLabel = ({ children, className, ...rest }: NavLabelOwn & RootProps<'div', NavLabelOwn>) => <div {...rest} className={cx('pv-nav-label', className)}>{children}</div>;
 
 /**

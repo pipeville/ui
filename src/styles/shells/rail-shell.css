@@ -143,6 +143,10 @@
     --page-bar-bleed-x: 32px;
     --page-bar-gap: var(--rail-main-gap, var(--main-gap));
   }
+  /* Focused by the skip link, not by hand. */
+  .pv-rail-main:focus {
+    outline: none;
+  }
 
   .pv-rail-item.pv-rail-item-current {
     color: var(--rail-item-active-fg, var(--text));

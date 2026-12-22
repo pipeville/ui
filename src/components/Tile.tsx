@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentType, type HTMLAttributes, type MouseEvent, type ReactNode, type RefCallback } from 'react';
-import { cx, UILink, useMessages } from '../provider.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { readStored, writeStored } from '../internal/storage.js';
 import { ICheck } from '../icons.js';

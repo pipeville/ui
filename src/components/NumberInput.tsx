@@ -3,7 +3,7 @@ import { numberFormat } from '../internal/format.js';
 import { useDraft, type InputProblem, type Parsed } from '../internal/draft.js';
 import { useMergedRefs } from '../internal/props.js';
 import { parseNumber } from '../numbers.js';
-import { cx, useLocale, useMessages } from '../provider.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
 import { Field, inputClasses, splitField, type FieldShellProps, type InputVariant } from './form.js';
 
 type NumberInputOwn = {

@@ -1,11 +1,12 @@
-import { Children, Fragment, isValidElement, useState, type MouseEvent, type ReactElement, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, useRef, useState, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import { Avatar } from '../components/display.js';
 import { Menu } from '../components/Menu.js';
 import { Tooltip } from '../components/Tooltip.js';
 import { IMore } from '../icons.js';
 import { Modal } from '../internal/Modal.js';
 import { useMediaQuery } from '../internal/media.js';
-import { cx, UILink, useMessages } from '../provider.js';
+import { SkipLink } from '../internal/SkipLink.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import { accountName } from './TopBarShell.js';
 import type { RootProps } from '../internal/props.js';
 
@@ -46,9 +47,11 @@ export function RailShell({ brand, nav, top, extras, footer, label: ownLabel, ba
   const m = useMessages();
   const label = ownLabel ?? m.mainNavigation;
   const moreLabel = ownMore ?? m.more;
+  const main = useRef<HTMLElement>(null);
   const phone = useMediaQuery('(max-width: 767px)');
   return (
     <div {...rest} className={cx('pv-rail-shell', className)} data-pv="rail-shell">
+      <SkipLink main={main} />
       {phone ? (
         <PhoneBar nav={nav} top={top} extras={extras} footer={footer} label={label} barItems={barItems} moreLabel={moreLabel} />
       ) : (
@@ -64,7 +67,7 @@ export function RailShell({ brand, nav, top, extras, footer, label: ownLabel, ba
           )}
         </nav>
       )}
-      <main className="pv-rail-main" id="main">{children}</main>
+      <main className="pv-rail-main" id="main" ref={main} tabIndex={-1}>{children}</main>
     </div>
   );
 }

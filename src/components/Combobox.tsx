@@ -3,10 +3,11 @@ import { useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, 
 import { ICheck, IChevronDown, IX } from '../icons.js';
 import { numberFormat } from '../internal/format.js';
 import { useLayer } from '../internal/layer.js';
+import { underTrigger } from '../internal/PopupLayer.js';
 import { useMergedRefs } from '../internal/props.js';
 import { foldText, matchesWords } from '../internal/search.js';
-import { cx, useUI } from '../provider.js';
-import { Spinner } from './feedback.js';
+import { cx, useUI } from '../ui-context.js';
+import { Spinner } from './Spinner.js';
 import { Field, inputClasses, splitField, type FieldShellProps, type InputVariant } from './form.js';
 
 export interface ComboboxOption<T extends string = string> {
@@ -192,7 +193,7 @@ export function Combobox<T extends string = string>({
       </Base.InputGroup>
       {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
       <Base.Portal container={layer ?? undefined}>
-        <Base.Positioner ref={nameDismiss} className="pv-popover-positioner" side="bottom" align="start" sideOffset={4} collisionPadding={8} positionMethod="fixed">
+        <Base.Positioner {...underTrigger} ref={nameDismiss} align="start" sideOffset={4}>
           <Base.Popup className="pv-popover pv-combobox-pop" data-pv="combobox-list">
             <Base.List className="pv-combobox-list">
               {recents.length > 0 && <Base.Group>{heading(m.recent)}{recents.map((o) => item(o, 'recent'))}</Base.Group>}

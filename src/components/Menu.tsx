@@ -2,7 +2,7 @@ import { Menu as Base } from '@base-ui/react/menu';
 import { isValidElement, useState, type ReactElement, type ReactNode } from 'react';
 import { ICheck, IMonitor, IMore, IMoon, ISun } from '../icons.js';
 import { IconButton } from './Button.js';
-import { cx, UILink, useMessages } from '../provider.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 import { useLayer } from '../internal/layer.js';
 
@@ -140,6 +140,7 @@ export function ActionMenu({ label, children }: { label: string; children: React
   );
 }
 
+/** A line between groups of menu items. */
 export const MenuSeparator = ({ className }: { className?: string }) => <Base.Separator className={cx('pv-sep', className)} />;
 
 /** A small uppercase heading over a group of MenuItems ("Service", "Source"), or a quiet note in a Menu ("No saved views yet"). */

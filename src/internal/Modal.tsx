@@ -1,6 +1,6 @@
 import { Dialog as Base } from '@base-ui/react/dialog';
 import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 import { LayerContext } from './layer.js';
 import { useThemeScope } from '../theming.js';
 

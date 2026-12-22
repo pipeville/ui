@@ -1,5 +1,5 @@
 import { menuApps, type PipevilleApp } from '../apps.js';
-import { cx, useUI } from '../provider.js';
+import { cx, useUI } from '../ui-context.js';
 import { IDots, IExternal } from '../icons.js';
 import { AppTile, shortAppName } from './Brand.js';
 import { Menu, MenuLinkItem } from './Menu.js';
@@ -32,7 +32,7 @@ export function AppSwitcher({ current, apps: list, external: ext, label, classNa
       placement="top-start"
       label={m.appsMenu}
       trigger={(open) => (
-        <button type="button" className="pv-side-user-btn app-switcher-btn" aria-haspopup="menu" aria-expanded={open}>
+        <button type="button" className="pv-side-user-btn" aria-haspopup="menu" aria-expanded={open}>
           <span className="pv-app-switcher-icon"><IDots size={14} /></span>
           <span className="pv-app-switcher-label">{label ?? m.apps}</span>
         </button>

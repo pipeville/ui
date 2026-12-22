@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { IChevronRight } from '../icons.js';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 import { TableRow } from './Table.js';
 
 export interface TreeRowContext {

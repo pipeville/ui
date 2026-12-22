@@ -1,8 +1,8 @@
 import type { ComponentPropsWithRef, CSSProperties, ElementType, FormHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
-/** Spacing steps, in pixels. They match the `gap-*` utility classes. */
+/** Spacing steps, in pixels. They match the `pv-gap-*` utility classes. */
 export type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32;
 export type FlexAlign = 'start' | 'center' | 'end' | 'baseline' | 'stretch';
 export type FlexJustify = 'start' | 'center' | 'end' | 'between';

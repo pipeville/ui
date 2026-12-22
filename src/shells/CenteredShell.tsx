@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Card } from '../components/display.js';
-import { Spinner } from '../components/feedback.js';
-import { cx, useMessages } from '../provider.js';
+import { Spinner } from '../components/Spinner.js';
+import { cx, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 type CenteredShellOwn = {

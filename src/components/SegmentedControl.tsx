@@ -2,7 +2,7 @@ import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { Tabs } from '@base-ui/react/tabs';
 import type { ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 
 export interface SegmentOption<T extends string | number> {
   value: T;

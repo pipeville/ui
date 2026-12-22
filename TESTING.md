@@ -13,7 +13,7 @@ minutes on GitHub's runners, 10 at most (the job times out after that).
 | `npm run typecheck` | Types in the kit, tests and docs site |
 | `npm run lint` | ESLint (typed rules, React hooks, **jsx-a11y strict** on `src/`, no static inline styles), then stylelint and Prettier on the CSS (`npm run format` fixes both) |
 | `npm run test:coverage` | Vitest: unit tests (Node), component tests (jsdom + Testing Library), **axe on every docs example** (`test/a11y.test.tsx`), and the **coverage floor** in `vitest.config.ts` |
-| `npm run check:docs` | Every export has a docs page; token reference in sync |
+| `npm run check:docs` | Every export has a docs page, every props table matches its component's types, and the token reference and CSS entries are in sync |
 | `npm run build`, `check:package`, `site:build` | The package builds, publint/attw pass, size budgets hold, the docs site builds |
 
 Run all of it locally with:
@@ -45,7 +45,8 @@ It runs only:
 - on a PR labelled **`heavy-checks`**. Add the label when a PR changes colours, tokens, themes, CSS or
   focus behaviour;
 - **before a release**: run it by hand (Actions > Heavy checks > Run workflow, branch
-  `changeset-release/main`) before merging the Release PR. The bot opens that PR, so nothing runs on it by itself;
+  `changeset-release/main`) before merging the Release PR. The bot opens that PR, so the
+  checks don't run on it by themselves; its code is what already passed on `main`;
 - when a release lands on `main` (the merge changes `CHANGELOG.md`);
 - weekly (Monday 06:00 UTC), to catch drift from dependency updates.
 

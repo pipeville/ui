@@ -1,7 +1,7 @@
 import { type ComponentPropsWithRef, type ReactNode, useEffect, useRef, useState } from 'react';
 import { ICheck, ICopy } from '../icons.js';
-import { cx, UILink, useMessages } from '../provider.js';
-import { Spinner } from './feedback.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
+import { Spinner } from './Spinner.js';
 import { Kbd } from './primitives.js';
 import { useToast } from './Toast.js';
 import type { RootProps } from '../internal/props.js';
@@ -35,6 +35,7 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
   kbd?: string;
 };
 
+/** A button. `busy` shows a spinner and blocks it while an action runs; the props and `ref` of a <button> go on it. */
 export function Button({ busy, inline, variant = inline ? 'link' : 'primary', size, block, destructive, kbd, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
   return (
     <button type={type} className={buttonClass({ variant, size, block, destructive, inline, className })} data-pv="button" data-variant={variant} data-size={size} disabled={disabled || busy} aria-busy={busy || undefined}
@@ -61,18 +62,21 @@ export function ButtonLink({ inline, variant = inline ? 'link' : 'primary', size
 
 /**
  * Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip.
- * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row.
+ * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row; the
+ * other props and `ref` then go on the <a>. A link can't be disabled, so with `disabled` it is drawn as a button.
  */
 export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ComponentPropsWithRef<'button'> & { label: string; href?: string; children: ReactNode }) {
-  if (href) return <UILink href={href} className={cx('pv-icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label}>{children}</UILink>;
+  const own = { className: cx('pv-icon-btn', className), 'data-pv': 'icon-button', 'aria-label': label, title: title ?? label };
+  if (href && !rest.disabled) return <UILink href={href} {...own} {...(rest as ComponentPropsWithRef<'a'>)}>{children}</UILink>;
   return (
-    <button type={type} className={cx('pv-icon-btn', className)} data-pv="icon-button" aria-label={label} title={title ?? label} {...rest}>
+    <button type={type} {...own} {...rest}>
       {children}
     </button>
   );
 }
 
 type CopyButtonOwn = { value: string; label?: string; variant?: 'primary' | 'secondary'; size?: ButtonSize; iconOnly?: boolean; ariaLabel?: string };
+/** Copies `value` to the clipboard and says so for a moment. With `iconOnly` it is an IconButton. */
 export function CopyButton({ value, label: ownLabel, variant = 'secondary', size, iconOnly, ariaLabel, ...rest }: CopyButtonOwn & Omit<RootProps<'button', CopyButtonOwn>, 'onClick' | 'children'>) {
   const m = useMessages();
   const label = ownLabel ?? m.copy;

@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Modal, type BeforeClose } from '../internal/Modal.js';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 import { Button } from './Button.js';
 import { ErrorAlert } from './feedback.js';
 import { Field } from './form.js';

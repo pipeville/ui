@@ -1,4 +1,4 @@
-// Applies the stored theme before first paint (same key as @pipeville/ui's applyTheme).
+// Applies the stored theme before first paint (same key as @pipeville/ui's applyColorScheme).
 // A file, not an inline script, so the Content-Security-Policy can stay at script-src 'self'.
 /* global document */
 try {

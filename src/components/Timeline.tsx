@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 export type TimelineTone = 'default' | 'accent' | 'ok' | 'warn' | 'bad';

@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
 import { IExternal } from '../icons.js';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 
 export type TextSize = '2xs' | 'xs' | 'sm' | 'base' | 'md';

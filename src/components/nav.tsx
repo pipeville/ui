@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { numberFormat } from '../internal/format.js';
-import { cx, UILink, useUI } from '../provider.js';
+import { cx, UILink, useUI } from '../ui-context.js';
 import { IChevronLeft, IChevronRight } from '../icons.js';
 import type { RootProps } from '../internal/props.js';
 

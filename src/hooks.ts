@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from './components/Toast.js';
 import { registerAnchor } from './internal/popover-registry.js';
-import { useUI } from './provider.js';
+import { matching } from './internal/search.js';
+import { useUI } from './ui-context.js';
 
 /**
  * A keyboard shortcut on the whole page. Plain keys ("n") are ignored while typing in a field and when a
@@ -109,10 +110,11 @@ export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R>
   const { errorMessage } = useUI();
   const msgRef = useRef(errorMessage);
   useEffect(() => { msgRef.current = errorMessage; });
-  const [busy, setBusy] = useState(false);
+  // How many runs are in flight: a second one started before the first ends keeps `busy` on until both are done.
+  const [running, setRunning] = useState(0);
   const [error, setError] = useState<unknown>(null);
   const run = useCallback(async (...args: A) => {
-    setBusy(true);
+    setRunning((n) => n + 1);
     setError(null);
     try {
       const result = await fnRef.current(...args);
@@ -126,16 +128,16 @@ export function useAction<A extends unknown[], R>(fn: (...args: A) => Promise<R>
       if (err) toast(typeof err === 'string' ? err : msgRef.current(e), 'err');
       return undefined;
     } finally {
-      setBusy(false);
+      setRunning((n) => n - 1);
     }
   }, [toast]);
   const reset = useCallback(() => setError(null), []);
-  return { run, busy, error, reset };
+  return { run, busy: running > 0, error, reset };
 }
 
 /**
- * Client-side text filter for a list: keeps the items where any of `fields(item)` contains the query
- * (case-insensitive). `active` is true while there is a query, for "No matches" empty states.
+ * Client-side text filter for a list: keeps the items whose `fields(item)` contain every word of the query, in any
+ * order and without regard to case or accents ("lodz" finds "Łódź"). `active` is true while there is a query, for "No matches" empty states.
  */
 export function useSearch<T>(items: readonly T[], fields: (item: T) => (string | null | undefined)[], initial = '') {
   const [query, setQuery] = useState(initial);
@@ -143,7 +145,7 @@ export function useSearch<T>(items: readonly T[], fields: (item: T) => (string |
   // The same array back while items and query are unchanged, so memoized children don't re-render.
   // `fields` is usually an inline arrow, so it is left out of the dependencies on purpose.
   const results = useMemo(
-    () => (term ? items.filter((it) => fields(it).some((f) => f?.toLowerCase().includes(term))) : items.slice()),
+    () => matching(items, term, (it) => fields(it).filter(Boolean).join(' ')),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [items, term],
   );
