@@ -65,8 +65,14 @@
   .pv-text-md {
     font-size: var(--text-md);
   }
+  .pv-regular {
+    font-weight: 400;
+  }
   .pv-medium {
     font-weight: var(--weight-medium);
+  }
+  .pv-semibold {
+    font-weight: var(--weight-semibold);
   }
   .pv-text {
     color: var(--text);

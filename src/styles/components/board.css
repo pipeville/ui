@@ -6,6 +6,8 @@
     grid-auto-columns: var(--board-col-width, minmax(232px, 1fr));
     gap: 12px;
     overflow-x: auto;
+    /* Keeps visually hidden text in a card inside the scrolling frame. */
+    position: relative;
     padding-bottom: 4px;
     align-items: stretch;
   }

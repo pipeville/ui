@@ -58,7 +58,8 @@ export const data: DocPage[] = [
         ['yWidth', 'number', '40', 'Room for y tick labels.'],
         ['tipTitle / tipNote', '(row) => ReactNode', 'formatted x / —', 'Tooltip title and last line.'],
         ['legend', 'boolean', 'series.length > 1', ''],
-        ['table', 'boolean', 'false', 'A "Show as table" disclosure under the chart.'],
+        ['table', 'boolean', 'false', 'A "Show as table" disclosure under the chart. Past 360px it scrolls under its head (--chart-table-max-height).'],
+        ['tableReverse', 'boolean', 'false', 'With table: the last row of data on top, for the newest reading first.'],
         ['tableHref', '(row: T) => string | undefined', '—', 'With table: the page a row links to; undefined for a row without one.'],
         ['onSelect', '(row, index) => void', '—', 'Clicking a bar or point in time picks its row.'],
         ['empty', 'ReactNode', "'No data in this range.'", 'Shown when data is empty.'],
@@ -146,7 +147,7 @@ export const data: DocPage[] = [
       { id: 'insight/StatusBarsTime', title: 'On a time axis, with gaps', description: '`time` puts each item where its `at` is. `gap` hatches the stretches longer than that without one, so a collector that was off shows as off. Tab reaches the last run and the arrow keys the others.' }],
     props: [
       { name: 'StatusBars', rows: [
-        ['items', '{ key, tone, label, value?, note?, at? }[]', '—', "Required, oldest first. at is the time in ms, for `time`. tone as on StatusDot: 'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info'."], ['label', 'string', '—', 'Required. What they show as a whole. Without onSelect it is all a screen reader gets, so put the sum in it.'],
+        ['items', '{ key, tone, label, value?, note?, at?, mark? }[]', '—', "Required, oldest first. at is the time in ms, for `time`. mark: 'split' | 'dashed' cuts the bar, to tell two results of one tone apart without colour; with time a marked bar is full height, like bad and warn. tone as on StatusDot: 'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info'."], ['label', 'string', '—', 'Required. What they show as a whole. Without onSelect it is all a screen reader gets, so put the sum in it.'],
         ['size', "'md' | 'lg'", "'md'", '24px or 48px high.'], ['ends', '[ReactNode, ReactNode]', '—', 'Under the two ends. With time, the default is the start, middle and end of the window.'],
         ['time', 'boolean', 'false', 'Each item stands at its own time instead of side by side.'], ['domain', '[number, number]', 'first to last item', 'With time: the window, in ms. End it now, so that a silence up to now shows.'],
         ['gap', 'number', '—', 'With time: hatches a stretch without items longer than this many ms. About three times the usual interval.'], ['since', 'number', '—', 'With gap: nothing was expected before this time, so it isn’t a gap.'], ['gapLabel', 'string', "'Nothing recorded'", 'What a gap means, in its tooltip.'],
@@ -198,7 +199,7 @@ export const data: DocPage[] = [
         ['title', 'ReactNode', '—', ''], ['rows', '{ label, value, color }[]', '[]', 'One line per series, with a swatch.'], ['note', 'ReactNode', '—', 'Muted last line.'], ['error', 'ReactNode', '—', 'Red last line.'],
         ['at', '{ x: number; above?: boolean }', '—', 'Positions it over a custom chart: x is a fraction of the width. Leave it out as recharts `content`.'],
       ] },
-      { name: 'ChartLegend', rows: [['items', '{ label, color?, hatched? }[]', '—', 'Required. hatched draws the gap of StatusBars instead of a colour.'], ['className', 'string', '—', '']] },
+      { name: 'ChartLegend', rows: [['items', '{ label, color?, hatched?, mark? }[]', '—', 'Required. hatched draws the gap of StatusBars instead of a colour, mark a cut bar.'], ['className', 'string', '—', '']] },
       { name: 'ChartEmpty', rows: [['children', 'ReactNode', "'No data in this range.'", '']] },
       { name: 'Sparkline', rows: [['values', 'number[]', '—', 'Required.'], ['label', 'string', '—', 'Accessible name.'], ['width', 'number', '120', ''], ['height', 'number', '28', ''], ['color', 'string', "'var(--chart-1)'", ''], ['fill', 'string', "'var(--chart-1-fill)'", '']] },
       { name: 'chartStyle', rows: [['tick, grid, axis, cursor, dotRing', 'object', '', 'Spread into recharts props: <XAxis tick={chartStyle.tick} />.']] },

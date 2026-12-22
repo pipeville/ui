@@ -59,7 +59,7 @@ export { Table, TableHead, TableRow, TableLinkRow, TableExpandRow, TableGroup, T
 export { Popover, PopoverAnchor, PopoverItem, PopoverSeparator } from './components/Popover.js';
 export {
   Stat, StatGrid, Delta, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,
-  type DotTone, type ChartTooltipRow,
+  type DotTone, type BarMark, type ChartTooltipRow,
 } from './components/data.js';
 export { Calendar, DatePicker, DateRangePicker, type CalendarProps, type DatePickerVariant } from './components/Calendar.js';
 export {

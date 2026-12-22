@@ -23,6 +23,8 @@ export default function Example() {
       series={[{ key: 'cpu', label: 'CPU' }]}
       band={{ lo: 'lo', hi: 'hi' }}
       height={180}
+      table
+      tableReverse
     />
   );
 }

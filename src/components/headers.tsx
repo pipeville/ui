@@ -108,7 +108,7 @@ export function CardHeader({ title, subtitle, above, className, ...rest }: CardH
 }
 
 type SectionHeaderOwn = {
-  title: ReactNode; count?: ReactNode; actions?: ReactNode; id?: string; as?: 'h2' | 'h3'; lg?: boolean; bare?: boolean;
+  title: ReactNode; count?: ReactNode; actions?: ReactNode; id?: string; as?: 'h2' | 'h3' | 'h4'; lg?: boolean; bare?: boolean;
   /** An explanation behind an ⓘ button after the title (InfoHint). */
   info?: ReactNode;
 };

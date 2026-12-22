@@ -164,11 +164,11 @@ type ChartTooltipOwn = {
 /**
  * The tooltip every chart uses: a title, rows with a swatch, label and value, and an optional note.
  * As recharts `content` it sits where recharts puts it; `at` positions it over a custom chart instead
- * (x as a fraction of the width; it flips to the left past the middle).
+ * (x as a fraction of the width; it flips to the left past the middle). With `above` it stands over the chart, inside its width.
  */
 export function ChartTooltip({ title, rows = [], note, error, at, className, style: own, ...rest }: ChartTooltipOwn & RootProps<'div', ChartTooltipOwn>) {
   const style: CSSProperties | undefined = at
-    ? { left: `${at.x * 100}%`, transform: at.above ? 'translate(-50%, -100%)' : `translateX(${at.x > 0.5 ? '-106%' : '6%'})` }
+    ? { left: `${at.x * 100}%`, transform: at.above ? `translate(${-at.x * 100}%, -100%)` : `translateX(${at.x > 0.5 ? '-106%' : '6%'})` }
     : undefined;
   return (
     <div {...rest} className={cx(cx('pv-chart-tip', at && 'pv-chart-tip-at', at?.above && 'pv-chart-tip-above'), className)} style={{ ...style, ...own }}>
@@ -186,12 +186,17 @@ export function ChartTooltip({ title, rows = [], note, error, at, className, sty
   );
 }
 
+/** How a bar is cut, to tell two results of the same colour apart: `split` in two halves, `dashed` in short pieces. */
+export type BarMark = 'split' | 'dashed';
+
 type ChartLegendOwn = {
   items: {
     label: ReactNode;
     color?: string;
     /** Hatched instead of a colour, as StatusBars draws a time without anything. */
     hatched?: boolean;
+    /** With `color`: the bar's `mark` on StatusBars. */
+    mark?: BarMark;
   }[];
   className?: string;
 };
@@ -199,7 +204,7 @@ type ChartLegendOwn = {
 export function ChartLegend({ items, className, ...rest }: ChartLegendOwn & RootProps<'div', ChartLegendOwn>) {
   return (
     <div {...rest} className={cx('pv-chart-legend', className)}>
-      {items.map((it, i) => <span key={i}><i className={it.hatched ? 'pv-hatched' : undefined} style={{ background: it.color }} />{it.label}</span>)}
+      {items.map((it, i) => <span key={i}><i className={it.hatched ? 'pv-hatched' : it.mark && `pv-mark-${it.mark}`} style={it.mark ? { color: it.color } : { background: it.color }} />{it.label}</span>)}
     </div>
   );
 }

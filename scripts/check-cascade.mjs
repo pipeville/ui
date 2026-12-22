@@ -10,10 +10,8 @@
 // Two layers are left out: utilities is last so that a utility class always wins, and base (the defaults of plain
 // elements) is first so that any class beats it.
 // Run `npm run site:build` first. `--example=<group>/<Name>` checks one example.
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { exampleIds } from './examples.mjs';
 import { serveSite } from './site-server.mjs';
 
 // Pairs that are meant to be this way: "losing selector < winning selector".
@@ -22,11 +20,7 @@ const INTENDED = new Set([
   '.pv-kv > :last-child < .pv-datepicker-inline', // a calendar in a KeyValue row isn't aligned to the end
 ]);
 
-const dir = fileURLToPath(new URL('../site/src/examples', import.meta.url));
-const only = process.argv.find((a) => a.startsWith('--example='))?.slice(10);
-const examples = only ? [only] : readdirSync(dir, { recursive: true, withFileTypes: true })
-  .filter((e) => e.isFile() && e.name.endsWith('.tsx'))
-  .map((e) => join(e.parentPath, e.name).slice(dir.length + 1, -4).replaceAll('\\', '/')).sort();
+const examples = exampleIds();
 
 /** Runs in the page: "losing selector < winning selector { property }" for every clash. */
 function findClashes() {

@@ -43,6 +43,8 @@ contrast, links told apart from text, scrollable regions, anything that needs re
 It starts with `npm run test:cascade`, which opens every example at a desktop and a phone width and fails
 when a style loses to a less specific one in a later file. Each stylesheet is its own cascade layer, so
 that can happen without either file looking wrong. Move the two rules into one file to fix it.
+`npm run test:layout` follows: at 390px no example may make the page scroll sideways, and the StatusBars tooltips
+must stay on the screen with their text inside.
 
 It runs only:
 

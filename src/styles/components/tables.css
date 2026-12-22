@@ -18,6 +18,8 @@
     border: 1px solid var(--table-border, var(--border));
     border-radius: var(--table-radius, var(--r-xl));
     overflow-x: auto;
+    /* Visually hidden text in a cell is absolutely positioned: without this it escapes the frame and widens the page. */
+    position: relative;
     background: var(--table-bg, var(--surface));
   }
   .pv-table {

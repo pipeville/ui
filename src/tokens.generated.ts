@@ -547,6 +547,7 @@ export type ComponentTokenName =
   | '--status-bars-hatch'
   | '--chart-empty'
   | '--chart-gap-color'
+  | '--chart-table-max-height'
   | '--meter-radius'
   | '--meter-track'
   | '--meter-fill'
@@ -846,7 +847,7 @@ export interface ComponentTokenGroups {
   dialog: 'backdrop' | 'offset' | 'edge' | 'width' | 'width-wide' | 'max-height' | 'pad-x' | 'head-pad-top' | 'head-gap' | 'body-pad-y' | 'body-gap' | 'foot-pad-top' | 'foot-pad-bottom' | 'foot-gap' | 'title-size' | 'enter' | 'backdrop-enter' | 'desc-color' | 'bg' | 'border' | 'radius' | 'shadow' | 'title-weight';
   drawer: 'width' | 'head-height' | 'pad-x' | 'enter' | 'title-size';
   toast: 'offset' | 'gap' | 'err-fg' | 'pad' | 'enter' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow' | 'swipe-movement-y' | 'err-bg';
-  chart: 'bar-radius' | 'bar-gap' | 'line-width' | 'fill-top' | 'fill-bottom' | 'fill-stack' | 'stack-gap' | 'legend-gap' | 'tick' | 'tip-border' | 'tip-radius' | 'tip-bg' | 'tip-shadow' | 'empty' | 'gap-color' | 'crosshair' | 'band' | 'grid' | 'axis' | 'dot-ring';
+  chart: 'bar-radius' | 'bar-gap' | 'line-width' | 'fill-top' | 'fill-bottom' | 'fill-stack' | 'stack-gap' | 'legend-gap' | 'tick' | 'tip-border' | 'tip-radius' | 'tip-bg' | 'tip-shadow' | 'empty' | 'gap-color' | 'table-max-height' | 'crosshair' | 'band' | 'grid' | 'axis' | 'dot-ring';
   pie: 'legend-width';
   swatch: 'size' | 'radius' | 'picker-size' | 'picker-gap' | 'picker-border' | 'picker-on-ring';
   meter: 'height' | 'sm-height' | 'radius' | 'track' | 'fill' | 'ok' | 'warn' | 'bad' | 'off' | 'stat-value-size';
@@ -1435,6 +1436,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--status-bars-hatch", "tier": "component", "group": "status", "fallback": "var(--ghost)" },
   { "name": "--chart-empty", "tier": "component", "group": "chart", "fallback": "var(--border-hover)" },
   { "name": "--chart-gap-color", "tier": "component", "group": "chart", "fallback": "var(--card-bg, var(--surface))" },
+  { "name": "--chart-table-max-height", "tier": "component", "group": "chart", "fallback": "360px" },
   { "name": "--meter-radius", "tier": "component", "group": "meter", "fallback": "999px" },
   { "name": "--meter-track", "tier": "component", "group": "meter", "fallback": "var(--surface-3)" },
   { "name": "--meter-fill", "tier": "component", "group": "meter", "fallback": "var(--accent)" },

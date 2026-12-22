@@ -62,7 +62,7 @@ export const feedback: DocPage[] = [
     props: [{ name: 'QueryCard<T>', rows: [
       ['title', 'ReactNode', '—', 'Required. Names the section too.'], ['query', '{ data, error, isPending, refetch? }', '—', 'Required. A TanStack Query result fits.'],
       ['children', '(data: T) => ReactNode', '—', 'Required. CardRows, a bare Table, or a CardBody.'],
-      ['count', 'ReactNode | (data: T) => ReactNode', '—', 'After the title.'], ['actions / info', 'ReactNode', '—', 'As on SectionHeader.'],
+      ['level', '2 | 3 | 4', '2', 'The heading’s level: 3 for a card under a section heading. It looks the same.'], ['count', 'ReactNode | (data: T) => ReactNode', '—', 'After the title.'], ['actions / info', 'ReactNode', '—', 'As on SectionHeader.'],
       ['loading', 'ReactNode', '<SkeletonRows rows={3} />', 'For a chart, a CardBody with a Skeleton as high as the plot.'],
       ['empty', 'ReactNode', '—', 'Shown when the data is empty; a string becomes an Empty. Leave out to render children anyway.'], ['isEmpty', '(data: T) => boolean', 'empty array or null', ''],
       ['errorTitle', 'ReactNode', "\"Couldn't load this\"", ''], ['foot', 'ReactNode | (data: T) => ReactNode', '—', 'Under the content, only with data.'], ['…rest', 'Card props', '—', 'lg, danger, width and so on; a section by default.'],

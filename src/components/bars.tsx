@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties, type KeyboardEvent, type MouseEv
 import { dateTimeFormat, numberFormat } from '../internal/format.js';
 import { cx, useMessages, useUI } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
-import { ChartTooltip, type DotTone } from './data.js';
+import { ChartTooltip, type BarMark, type DotTone } from './data.js';
 
 const clamp01 = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
 
@@ -245,6 +245,11 @@ export interface StatusBarsItem {
   key: string;
   /** The bar's colour, as on a StatusDot. `off` is a time without a reading. */
   tone: DotTone;
+  /**
+   * Cuts the bar, so that it differs from its neighbours without colour: `split` in two halves, `dashed` in short
+   * pieces. With `time` a marked bar is full height whatever its tone. Name it in the legend (ChartLegend `mark`).
+   */
+  mark?: BarMark;
   /** What the bar stands for: "Tue 16 Dec", "Run 412". The title of its tooltip. */
   label: string;
   /** The reading: "99.98%", "Failed". */
@@ -283,6 +288,7 @@ const barTip = (item: StatusBarsItem, x: number) => (
   <ChartTooltip aria-hidden="true" at={{ x, above: true }} title={item.label}
     rows={item.value || item.note ? [{ color: `var(--status-bar-${item.tone})`, label: item.note ?? item.value, value: item.note ? item.value : undefined }] : []} />
 );
+const barClass = (it: StatusBarsItem) => cx('pv-status-bar', it.mark && `pv-mark-${it.mark}`);
 const barName = (it: StatusBarsItem) => [it.label, it.value, it.note].filter(Boolean).join(', ');
 
 /**
@@ -298,7 +304,7 @@ export function StatusBars({ items, label, size = 'md', ends, time, domain, gap,
   if (time) return <div {...root} data-time=""><TimeBars {...{ items, label, ends, domain, gap, since, gapLabel, onSelect }} /></div>;
   const shown = at === null ? undefined : items[at];
   const bars = items.map((it, i) => {
-    const bar = { className: 'pv-status-bar', 'data-tone': it.tone, 'data-part': 'bar', onMouseEnter: () => setAt(i) };
+    const bar = { className: barClass(it), 'data-tone': it.tone, 'data-part': 'bar', onMouseEnter: () => setAt(i) };
     return onSelect
       ? <button key={it.key} type="button" {...bar} aria-label={barName(it)} onClick={() => onSelect(it.key)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} />
       : <span key={it.key} {...bar} />;
@@ -384,7 +390,7 @@ function TimeBars({ items, label, ends, domain, gap, since, gapLabel, onSelect }
         onClick={onSelect && ((e) => { const hit = find(e); if (hit && 'item' in hit) onSelect(bars[hit.item]!.key); })}>
         {gaps.map((g) => <span key={g.from} className="pv-status-gap pv-hatched" data-part="gap" style={{ left: `${x(g.from) * 100}%`, width: `${(x(g.to) - x(g.from)) * 100}%` }} />)}
         {bars.map((it, i) => {
-          const bar = { className: 'pv-status-bar', 'data-tone': it.tone, 'data-part': 'bar', 'data-state': item === it ? 'active' : undefined, style: { left: `${x(it.at) * 100}%` } };
+          const bar = { className: barClass(it), 'data-tone': it.tone, 'data-part': 'bar', 'data-state': item === it ? 'active' : undefined, style: { left: `${x(it.at) * 100}%` } };
           return onSelect
             ? <button key={it.key} type="button" {...bar} tabIndex={it.key === reachable ? 0 : -1} aria-label={barName(it)} onClick={(e) => { e.stopPropagation(); onSelect(it.key); }}
                 onFocus={() => { setStop(it.key); setOver({ item: i }); }} onBlur={() => setOver(null)} />
