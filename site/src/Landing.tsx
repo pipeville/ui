@@ -135,7 +135,7 @@ export function Landing() {
 function Feature({ href, icon, title, text }: { href: string; icon: React.ReactNode; title: string; text: string }) {
   return (
     <Link href={href} className="lp-feature">
-      <span className="pv-row-icon">{icon}</span>
+      <span className="pv-tile pv-tile-row pv-tile-neutral">{icon}</span>
       <b>{title}</b>
       <span className="pv-mut">{text}</span>
       <span className="lp-more">Docs <IChevronRight size={12} /></span>
@@ -151,14 +151,14 @@ function HeroCollage() {
   return (
     <div className="lp-collage" aria-label="Live component preview">
       <section className="pv-card lp-c1">
-        <SectionHeader title="Two-step verification" lg actions={<span className="pv-status-on"><span className="pv-dot pv-dot-ok" />On</span>} />
+        <SectionHeader title="Two-step verification" lg actions={<Pill tone="ok">On</Pill>} />
         <div className="pv-row pv-lg">
-          <span className="pv-row-icon"><IPhone size={16} /></span>
+          <span className="pv-tile pv-tile-row pv-tile-neutral"><IPhone size={16} /></span>
           <div className="pv-grow"><div style={{ fontWeight: 500 }}>Authenticator app</div><div className="pv-mut">Recommended. Works offline.</div></div>
           <Button variant="secondary" size="sm" onClick={() => toast('Authenticator removed')}>Remove</Button>
         </div>
         <div className="pv-row pv-lg">
-          <span className="pv-row-icon"><IMail size={16} /></span>
+          <span className="pv-tile pv-tile-row pv-tile-neutral"><IMail size={16} /></span>
           <div className="pv-grow"><div style={{ fontWeight: 500 }}>Email codes</div><div className="pv-mut">{email ? 'Fallback when your phone isn’t handy' : 'Off'}</div></div>
           <Switch label="Email codes" checked={email} onChange={setEmail} />
         </div>

@@ -250,7 +250,8 @@ export type ComponentTokenName =
   | '--control-row-pad-y'
   | '--choice-pad'
   | '--choice-gap'
-  | '--swatch-gap'
+  | '--swatch-picker-size'
+  | '--swatch-picker-gap'
   | '--side-panel-width'
   | '--side-panel-head-height'
   | '--side-panel-pad'
@@ -543,6 +544,7 @@ export type ComponentTokenName =
   | '--chart-tip-bg'
   | '--popover-bg'
   | '--chart-tip-shadow'
+  | '--status-bars-hatch'
   | '--chart-empty'
   | '--chart-gap-color'
   | '--meter-radius'
@@ -682,8 +684,8 @@ export type ComponentTokenName =
   | '--choice-on-border'
   | '--choice-on-bg'
   | '--choice-on-color'
-  | '--swatch-border'
-  | '--swatch-on-ring'
+  | '--swatch-picker-border'
+  | '--swatch-picker-on-ring'
   | '--side-panel-border'
   | '--side-panel-bg'
   | '--side-panel-shadow'
@@ -846,7 +848,7 @@ export interface ComponentTokenGroups {
   toast: 'offset' | 'gap' | 'err-fg' | 'pad' | 'enter' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow' | 'swipe-movement-y' | 'err-bg';
   chart: 'bar-radius' | 'bar-gap' | 'line-width' | 'fill-top' | 'fill-bottom' | 'fill-stack' | 'stack-gap' | 'legend-gap' | 'tick' | 'tip-border' | 'tip-radius' | 'tip-bg' | 'tip-shadow' | 'empty' | 'gap-color' | 'crosshair' | 'band' | 'grid' | 'axis' | 'dot-ring';
   pie: 'legend-width';
-  swatch: 'size' | 'radius' | 'gap' | 'border' | 'on-ring';
+  swatch: 'size' | 'radius' | 'picker-size' | 'picker-gap' | 'picker-border' | 'picker-on-ring';
   meter: 'height' | 'sm-height' | 'radius' | 'track' | 'fill' | 'ok' | 'warn' | 'bad' | 'off' | 'stat-value-size';
   barlist: 'row-height' | 'pad-x' | 'bar-inset' | 'gap' | 'value-width' | 'bar-radius' | 'bar' | 'bar-neutral' | 'bar-hover' | 'bar-neutral-hover';
   stacked: 'height' | 'gap' | 'radius';
@@ -891,7 +893,7 @@ export interface ComponentTokenGroups {
   stats: 'bg' | 'border-width' | 'border' | 'radius' | 'shadow';
   font: 'display';
   delta: 'ok' | 'bad' | 'note';
-  status: 'bars-ok' | 'bars-bad' | 'bars-warn' | 'bars-off' | 'bars-accent' | 'bars-info' | 'bars-gap' | 'bars-height' | 'bars-lg-height' | 'bars-radius';
+  status: 'bars-hatch' | 'bars-ok' | 'bars-bad' | 'bars-warn' | 'bars-off' | 'bars-accent' | 'bars-info' | 'bars-gap' | 'bars-height' | 'bars-lg-height' | 'bars-radius';
   load: 'more-pad';
   heading: 'font' | 'weight' | 'style' | 'tracking' | 'transform' | 'leading' | 'color' | 'xl-size' | 'lg-size' | 'md-size' | 'sm-size' | 'xs-size';
   cal: 'preset-width' | 'month-gap' | 'gap' | 'cell' | 'weekday-color' | 'range-bg' | 'radius' | 'day-color' | 'outside-color' | 'outside-visibility' | 'day-hover-bg' | 'range-fg' | 'today-color' | 'selected-bg' | 'selected-fg';
@@ -1136,7 +1138,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--control-row-pad-y", "tier": "component", "group": "control", "value": "4px" },
   { "name": "--choice-pad", "tier": "component", "group": "choice", "value": "4px 11px" },
   { "name": "--choice-gap", "tier": "component", "group": "choice", "value": "6px" },
-  { "name": "--swatch-gap", "tier": "component", "group": "swatch", "value": "6px" },
+  { "name": "--swatch-picker-size", "tier": "component", "group": "swatch", "value": "24px" },
+  { "name": "--swatch-picker-gap", "tier": "component", "group": "swatch", "value": "6px" },
   { "name": "--side-panel-width", "tier": "component", "group": "side", "value": "min(46vw, 720px)" },
   { "name": "--side-panel-head-height", "tier": "component", "group": "side", "value": "52px" },
   { "name": "--side-panel-pad", "tier": "component", "group": "side", "value": "16px" },
@@ -1429,6 +1432,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--chart-tip-bg", "tier": "component", "group": "chart", "fallback": "var(--popover-bg, var(--surface))" },
   { "name": "--popover-bg", "tier": "component", "group": "popover", "fallback": "var(--surface)" },
   { "name": "--chart-tip-shadow", "tier": "component", "group": "chart", "fallback": "var(--shadow-pop)" },
+  { "name": "--status-bars-hatch", "tier": "component", "group": "status", "fallback": "var(--ghost)" },
   { "name": "--chart-empty", "tier": "component", "group": "chart", "fallback": "var(--border-hover)" },
   { "name": "--chart-gap-color", "tier": "component", "group": "chart", "fallback": "var(--card-bg, var(--surface))" },
   { "name": "--meter-radius", "tier": "component", "group": "meter", "fallback": "999px" },
@@ -1568,8 +1572,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--choice-on-border", "tier": "component", "group": "choice", "fallback": "var(--accent-border)" },
   { "name": "--choice-on-bg", "tier": "component", "group": "choice", "fallback": "var(--accent-tint)" },
   { "name": "--choice-on-color", "tier": "component", "group": "choice", "fallback": "var(--text)" },
-  { "name": "--swatch-border", "tier": "component", "group": "swatch", "fallback": "var(--border-strong)" },
-  { "name": "--swatch-on-ring", "tier": "component", "group": "swatch", "fallback": "var(--accent)" },
+  { "name": "--swatch-picker-border", "tier": "component", "group": "swatch", "fallback": "var(--border-strong)" },
+  { "name": "--swatch-picker-on-ring", "tier": "component", "group": "swatch", "fallback": "var(--accent)" },
   { "name": "--side-panel-border", "tier": "component", "group": "side", "fallback": "var(--border)" },
   { "name": "--side-panel-bg", "tier": "component", "group": "side", "fallback": "var(--surface)" },
   { "name": "--side-panel-shadow", "tier": "component", "group": "side", "fallback": "var(--shadow-pop)" },

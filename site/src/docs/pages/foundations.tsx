@@ -29,5 +29,5 @@ export const foundations: DocPage[] = [
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,
     summary: 'Inline stroke icons drawn on a 24px grid with a 1.8px stroke and round caps. They follow currentColor.' },
   { slug: 'css-classes', title: 'CSS classes', group: 'Foundations', render: CssClassesPage,
-    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover. Every class starts with `pv-`, so an app’s own `.card` or `.row` never meets the kit’s. Markup still on the names from before 0.15 (`.card`, `.row`) keeps working when the app imports `@pipeville/ui/legacy-classes.css` after styles.css; that file is deprecated and goes away in a later minor.' },
+    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover. Every class starts with `pv-`, so an app’s own `.card` or `.row` never meets the kit’s.' },
 ];

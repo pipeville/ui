@@ -32,12 +32,3 @@ export function useColorScheme(): [SchemePreference, (t: SchemePreference) => vo
   }, []);
   return [t, applyColorScheme];
 }
-
-/** @deprecated Renamed to SchemePreference (a theme is a defineTheme object). */
-export type Theme = SchemePreference;
-/** @deprecated Renamed to getColorScheme. */
-export const getTheme = getColorScheme;
-/** @deprecated Renamed to applyColorScheme. */
-export const applyTheme = applyColorScheme;
-/** @deprecated Renamed to useColorScheme. */
-export const useTheme = useColorScheme;

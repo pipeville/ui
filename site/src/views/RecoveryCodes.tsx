@@ -25,7 +25,7 @@ export default function RecoveryCodes() {
           <Button variant="secondary" size="sm" onClick={() => window.print()}><IPrinter size={14} />Print</Button>
         </Grid>
         <Meta>generated {fmtDate(now)} {fmtTime(now)} · 10 of 10 unused</Meta>
-        <div className="pv-border-t pv-pt-16">
+        <div className="stored">
           <Checkbox checked={stored} onChange={(e) => setStored(e.target.checked)}>I've stored these somewhere safe</Checkbox>
         </div>
         <Button block disabled={!stored}>Done</Button>

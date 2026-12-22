@@ -211,13 +211,11 @@ const TYPE_TOKENS: [string, string, string][] = [
 ];
 
 const UTILITIES: [string, string][] = [
-  ['.pv-medium / .pv-semibold / .pv-regular', 'Font weight 500 / 600 / 400 (--weight-medium, --weight-semibold).'],
+  ['.pv-medium', 'Font weight 500 (--weight-medium).'],
   ['.pv-muted / .pv-faint / .pv-text / .pv-warn-text', 'Text colour only. (.pv-mut is muted and 13px.)'],
   ['.pv-mono', 'IBM Plex Mono.'],
   ['.pv-block / .pv-min-0 / .pv-grow / .pv-trunc', 'display: block; min-width: 0; flex: 1; one-line ellipsis.'],
-  ['.pv-hstack', 'A row of inline items, centered, 4px apart (a value and its copy button).'],
-  ['.pv-stack', 'A flex column.'],
-  ['.pv-self-start / .pv-self-auto', 'align-self, e.g. to stop a control stretching in a column.'],
+  ['.pv-self-start', 'align-self, e.g. to stop a control stretching in a column.'],
   ['.pv-sr-only / .pv-nowrap', 'Visually hidden but announced; no wrapping.'],
 ];
 
@@ -287,7 +285,7 @@ const CLASS_EXAMPLES = [
   { id: 'classes/Table', title: 'Grid tables: .pv-table-wrap, .pv-tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .pv-tr, or --cols once on the table. Component: Table.' },
   { id: 'classes/Panels', title: 'Panels and dividers: .pv-panel, .pv-or, .pv-alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
   { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.pv-dot, .pv-tile (with .pv-tile-round, .pv-tile-square or .pv-tile-row and a tone), .pv-context-pill, .pv-eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
-  { id: 'classes/Layout', title: 'Layout: .pv-toolbar, .pv-cols, .pv-grid-2', description: '.pv-cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
+  { id: 'classes/Layout', title: 'Layout: .pv-toolbar, .pv-cols', description: '.pv-cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
 ];
 
 export function CssClassesPage() {

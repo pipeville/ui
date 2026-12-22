@@ -57,4 +57,10 @@
       flex: none;
     }
   }
+  @media (max-width: 640px) {
+    .pv-settings-nav-items {
+      margin: 0 -16px;
+      padding: 0 16px 2px;
+    }
+  }
 }

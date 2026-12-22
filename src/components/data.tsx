@@ -186,12 +186,20 @@ export function ChartTooltip({ title, rows = [], note, error, at, className, sty
   );
 }
 
-type ChartLegendOwn = { items: { label: ReactNode; color: string }[]; className?: string };
+type ChartLegendOwn = {
+  items: {
+    label: ReactNode;
+    color?: string;
+    /** Hatched instead of a colour, as StatusBars draws a time without anything. */
+    hatched?: boolean;
+  }[];
+  className?: string;
+};
 /** Series names with their swatches, above or below a chart. */
 export function ChartLegend({ items, className, ...rest }: ChartLegendOwn & RootProps<'div', ChartLegendOwn>) {
   return (
     <div {...rest} className={cx('pv-chart-legend', className)}>
-      {items.map((it, i) => <span key={i}><i style={{ background: it.color }} />{it.label}</span>)}
+      {items.map((it, i) => <span key={i}><i className={it.hatched ? 'pv-hatched' : undefined} style={{ background: it.color }} />{it.label}</span>)}
     </div>
   );
 }

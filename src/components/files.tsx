@@ -50,15 +50,16 @@ function takeFiles(e: ChangeEvent<HTMLInputElement>): File[] {
 
 const BYTE_UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte'];
 /**
- * "340 kB", "1.2 MB", "3 TB", in the locale's own digits and unit names: a file, a disk, traffic. `binary` counts in
+ * "120 bytes", "340 kB", "21.7 GB", in the locale's own digits and unit names: a file, a disk, traffic. One decimal below 100. `binary` counts in
  * steps of 1024 with the same names, as memory is sold (16 GB, not 17.2 GB).
  */
 export function formatFileSize(bytes: number, locale?: string, { binary }: { binary?: boolean } = {}): string {
   const step = binary ? 1024 : 1000;
   let n = bytes;
   let at = 0;
-  while (Math.abs(n) >= step && at < BYTE_UNITS.length - 1) { n /= step; at++; }
-  return numberFormat(locale, { style: 'unit', unit: BYTE_UNITS[at], unitDisplay: 'short', maximumFractionDigits: Math.abs(n) < 10 && at > 0 ? 1 : 0 }).format(n);
+  // From where it would round up to a full step: 999.6 kB is 1 MB, not 1,000 kB.
+  while (Math.abs(n) >= (at ? step - 0.5 : step) && at < BYTE_UNITS.length - 1) { n /= step; at++; }
+  return numberFormat(locale, { style: 'unit', unit: BYTE_UNITS[at], unitDisplay: at ? 'short' : 'long', maximumFractionDigits: at && Math.abs(n) < 100 ? 1 : 0 }).format(n);
 }
 
 /** A button that opens the file chooser and hands over what was picked: "Import CSV", "Replace". It keeps no list; FileDrop does. */

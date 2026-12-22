@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
-import { Modal, type BeforeClose } from '../internal/Modal.js';
+import { Modal, type BeforeClose, type InitialFocus } from '../internal/Modal.js';
 import { cx, useMessages } from '../ui-context.js';
 import { Button } from './Button.js';
 import { ErrorAlert } from './feedback.js';
@@ -9,17 +9,19 @@ import { Field } from './form.js';
  * Modal dialog on Base UI: portal, focus trap (focus returns where it was), Escape and backdrop click close,
  * page scroll lock, inert background. Mounted means open; render it conditionally and unmount it in `onClose`.
  */
-export function Dialog({ title, description, children, footer, onClose, beforeClose, wide, labelledBy, className }: {
+export function Dialog({ title, description, children, footer, onClose, beforeClose, initialFocus, wide, labelledBy, className }: {
   title: ReactNode; description?: ReactNode; children?: ReactNode; footer?: ReactNode; onClose: () => void; wide?: boolean; labelledBy?: string;
   /** Asked before Escape or a click outside closes it; return false (or a promise of it) to stay open. */
   beforeClose?: BeforeClose;
+  /** What gets the focus when it opens: a field's `name` or `id`, or a ref. Default: the first control. */
+  initialFocus?: InitialFocus;
   /** Extra classes on the dialog panel (the popup, not the backdrop). */
   className?: string;
 }) {
   const tid = useId();
   const did = useId();
   return (
-    <Modal part="dialog" onClose={onClose} beforeClose={beforeClose} className={cx(wide && 'pv-wide', className)} labelledBy={labelledBy ?? tid} describedBy={description ? did : undefined}>
+    <Modal part="dialog" onClose={onClose} beforeClose={beforeClose} initialFocus={initialFocus} className={cx(wide && 'pv-wide', className)} labelledBy={labelledBy ?? tid} describedBy={description ? did : undefined}>
       <div className="pv-dialog-head" data-part="head">
         <h2 id={tid}>{title}</h2>
         {description && <p className="pv-dialog-desc" id={did}>{description}</p>}

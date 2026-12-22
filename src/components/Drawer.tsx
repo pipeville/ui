@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { IX } from '../icons.js';
-import { Modal, type BeforeClose } from '../internal/Modal.js';
+import { Modal, type BeforeClose, type InitialFocus } from '../internal/Modal.js';
 import { cx, useMessages } from '../ui-context.js';
 import { IconButton } from './Button.js';
 
@@ -10,7 +10,7 @@ import { IconButton } from './Button.js';
  * backdrop close it, the page behind doesn't scroll, and a Dialog can open over it. For a panel the page stays usable
  * beside, use SidePanel. Mounted means open; render it conditionally and unmount it in `onClose`.
  */
-export function Drawer({ title, subtitle, actions, footer, onClose, beforeClose, width, className, children }: {
+export function Drawer({ title, subtitle, actions, footer, onClose, beforeClose, initialFocus, width, className, children }: {
   title: ReactNode;
   /** A quieter line under the title. */
   subtitle?: ReactNode;
@@ -21,6 +21,8 @@ export function Drawer({ title, subtitle, actions, footer, onClose, beforeClose,
   onClose: () => void;
   /** Asked before Close, Escape or a click outside closes it; return false (or a promise of it) to stay open. */
   beforeClose?: BeforeClose;
+  /** What gets the focus when it opens: a field's `name` or `id`, or a ref. Default: the first control. */
+  initialFocus?: InitialFocus;
   /** In px (default 520, `--drawer-width`). Never wider than the screen. */
   width?: number;
   className?: string;
@@ -29,7 +31,7 @@ export function Drawer({ title, subtitle, actions, footer, onClose, beforeClose,
   const m = useMessages();
   const id = useId();
   return (
-    <Modal part="drawer" onClose={onClose} beforeClose={beforeClose} className={cx('pv-drawer', className)} viewportClassName="pv-drawer-viewport"
+    <Modal part="drawer" onClose={onClose} beforeClose={beforeClose} initialFocus={initialFocus} className={cx('pv-drawer', className)} viewportClassName="pv-drawer-viewport"
       style={width === undefined ? undefined : { '--drawer-width': `${width}px` } as CSSProperties}
       labelledBy={`${id}-t`} describedBy={subtitle != null ? `${id}-s` : undefined}>
       {(close) => (

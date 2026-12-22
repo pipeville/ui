@@ -6,7 +6,7 @@ import {
   AppLogo, CodeBlock, CopyField, DateRangePicker, Delta, downloadFile, Field, FilterDateRange, FormDialog, Input, LoadMore, MultiCombobox, MultiComboboxField, PrevNext,
   QueryView, RelativeTime, Stat, StatusBars, SwitchField, TabNav, Table, TableCell, TableExpandRow, TableGroup, TableHead, TableRow, UIProvider, type FormDialogState,
 } from '../src/index.js';
-import { countColumns } from '../src/components/Table.js';
+import { splitColumns } from '../src/components/Table.js';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 const none = () => {};
@@ -165,7 +165,7 @@ describe('MultiCombobox', () => {
 
 describe('Table rows', () => {
   it('counts columns', () => {
-    expect(['1fr', '20px minmax(0, 1fr) auto', 'repeat(3, 1fr) 40px', '[a] 1fr [b] minmax(calc(10px + (2px * 3)), 1fr)', 'repeat(2, 1fr minmax(0, 2fr))'].map(countColumns)).toEqual([1, 3, 4, 2, 4]);
+    expect(['1fr', '20px minmax(0, 1fr) auto', 'repeat(3, 1fr) 40px', '[a] 1fr [b] minmax(calc(10px + (2px * 3)), 1fr)', 'repeat(2, 1fr minmax(0, 2fr))'].map((t) => splitColumns(t).length)).toEqual([1, 3, 4, 2, 4]);
   });
   it('QueryView draws loading, error and empty as rows', async () => {
     const refetch = vi.fn();

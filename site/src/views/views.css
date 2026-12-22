@@ -68,7 +68,11 @@
   gap: 4px;
   font-size: 13px;
 }
-.checks .pv-ok {
+.stored {
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+.checks .ok {
   color: var(--ok);
   display: flex;
   align-items: center;

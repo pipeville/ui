@@ -79,6 +79,21 @@
     gap: var(--dialog-foot-gap);
     flex-wrap: wrap;
   }
+  /* Beside the buttons; above them where it would get less than 140px. */
+  .pv-dialog-note {
+    flex: 1 1 140px;
+    align-self: center;
+    min-width: 0;
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .pv-dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--dialog-foot-gap);
+    margin-left: auto;
+  }
 
   /* ---------- Drawer: a dialog along the right edge ---------- */
   :where(:root) {

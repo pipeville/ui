@@ -1,11 +1,21 @@
 import { Dialog as Base } from '@base-ui/react/dialog';
-import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { cx } from '../ui-context.js';
 import { LayerContext } from './layer.js';
 import { useThemeScope } from '../theming.js';
 
 /** What a dialog focuses when it opens: its first control, not a button inside a field's box. */
 const FOCUSABLE = ['input:not(:disabled)', 'select:not(:disabled)', 'textarea:not(:disabled)', 'button:not(:disabled, [data-close])'].map((s) => `${s}:not(.pv-in-addon *)`).join(', ');
+
+/** What to focus instead of the first control: a field's `name` or `id`, or a ref to any element. */
+export type InitialFocus = string | RefObject<HTMLElement | null>;
+
+function findFocus(popup: HTMLElement | null, wanted: InitialFocus | undefined): HTMLElement | null | undefined {
+  const own = typeof wanted === 'string'
+    ? [...(popup?.querySelectorAll<HTMLElement>('[name], [id]') ?? [])].find((el) => el.getAttribute('name') === wanted || el.id === wanted)
+    : wanted?.current;
+  return own ?? popup?.querySelector<HTMLElement>(FOCUSABLE);
+}
 
 /**
  * Asked before a dialog closes by itself (Escape, the backdrop, its Close button). Return false, or a promise of
@@ -31,9 +41,10 @@ function useGuardedClose(onClose: () => void, beforeClose: BeforeClose | undefin
  * returned on close, Escape and outside-press dismissal, page scroll lock and inert background.
  * Mounted means open; any dismissal calls `onClose`, and the owner unmounts it.
  */
-export function Modal({ onClose, beforeClose, label, labelledBy, describedBy, className, style, viewportClassName, part, children }: {
+export function Modal({ onClose, beforeClose, initialFocus, label, labelledBy, describedBy, className, style, viewportClassName, part, children }: {
   onClose: () => void;
   beforeClose?: BeforeClose;
+  initialFocus?: InitialFocus;
   /** Accessible name when there is no visible title. */
   label?: string;
   labelledBy?: string;
@@ -59,7 +70,7 @@ export function Modal({ onClose, beforeClose, label, labelledBy, describedBy, cl
         <Base.Viewport className={cx('pv-dialog-viewport', viewportClassName)} data-pv="dialog-viewport">
           <Base.Popup ref={ref} className={cx('pv-dialog', className)} style={style} data-pv={part} aria-label={label}
             aria-labelledby={label ? undefined : labelledBy} aria-describedby={describedBy}
-            initialFocus={() => el.current?.querySelector<HTMLElement>(FOCUSABLE) ?? true}>
+            initialFocus={() => findFocus(el.current, initialFocus) ?? true}>
             <LayerContext.Provider value={popup}>{typeof children === 'function' ? children(close) : children}</LayerContext.Provider>
           </Base.Popup>
         </Base.Viewport>

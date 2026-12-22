@@ -9,39 +9,6 @@
   .pv-card-body.pv-compact {
     padding: 16px;
   }
-  .pv-status-on {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    color: var(--ok);
-    background: var(--ok-soft);
-    border-radius: var(--r-pill);
-    padding: 2px 9px;
-  }
-  .pv-status-off {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    color: var(--muted);
-    background: var(--surface-3);
-    border-radius: var(--r-pill);
-    padding: 2px 9px;
-  }
-  .pv-row-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--r-md);
-    background: var(--surface-3);
-    color: var(--text-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
   .pv-danger-card {
     border-color: var(--danger-border);
   }
@@ -60,10 +27,9 @@
   .pv-danger-row + .pv-danger-row {
     border-top: 1px solid var(--danger-divider);
   }
-  .pv-form-panel {
-    border: 1px solid var(--border);
-    border-radius: var(--r-xl);
-    padding: 18px;
-    background: var(--surface-2);
+  @media (max-width: 640px) {
+    .pv-card-body {
+      padding: 16px;
+    }
   }
 }

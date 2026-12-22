@@ -16,7 +16,12 @@
   .pv-sh + .pv-setting-row {
     border-top: 0;
   }
-  .pv-setting-row > .pv-grow {
+  /* The text of a row (RowTitle) takes its free space; in a setting it wraps under 220px. */
+  .pv-row-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .pv-setting-row > .pv-row-title {
     flex-basis: 220px;
   }
 }

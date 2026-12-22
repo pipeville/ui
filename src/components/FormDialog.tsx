@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import type { BeforeClose } from '../internal/Modal.js';
+import type { BeforeClose, InitialFocus } from '../internal/Modal.js';
 import { useMessages, useUI } from '../ui-context.js';
 import { Button } from './Button.js';
 import { Dialog } from './Dialog.js';
@@ -20,7 +20,7 @@ export interface FormDialogState {
  * the button is busy and the dialog stays open, then it closes. What it throws shows above the buttons, or under the
  * fields it is about when UIProvider has `fieldErrors`. Mounted means open, as with Dialog.
  */
-export function FormDialog({ title, description, submitLabel, cancelLabel, onSubmit, onClose, beforeClose, canSubmit = true, danger, wide, gap = 16, noValidate, className, children }: {
+export function FormDialog({ title, description, submitLabel, cancelLabel, onSubmit, onClose, beforeClose, canSubmit = true, note, initialFocus, danger, wide, gap = 16, noValidate, className, children }: {
   title: ReactNode;
   description?: ReactNode;
   submitLabel: ReactNode;
@@ -32,6 +32,10 @@ export function FormDialog({ title, description, submitLabel, cancelLabel, onSub
   beforeClose?: BeforeClose;
   /** False turns the submit button off. */
   canSubmit?: boolean;
+  /** Beside the buttons: what submitting does ("Sends 3 emails"), a link to help, a second action. */
+  note?: ReactNode;
+  /** The field that gets the focus when it opens: its `name` or `id`, or a ref. Default: the first control. */
+  initialFocus?: InitialFocus;
   /** A red submit button. */
   danger?: boolean;
   wide?: boolean;
@@ -75,11 +79,17 @@ export function FormDialog({ title, description, submitLabel, cancelLabel, onSub
   // A refused field that this form doesn't show must not vanish: it goes in the alert.
   const names = Object.keys(byField);
   const rest = names.filter((name) => !shown.has(name));
+  const buttons = (
+    <>
+      <Button variant="secondary" onClick={onClose} disabled={busy} data-close>{cancelLabel ?? m.cancel}</Button>
+      <Button type="submit" form={id} variant={danger ? 'danger' : 'primary'} busy={busy} disabled={!canSubmit}>{submitLabel}</Button>
+    </>
+  );
   return (
-    <Dialog title={title} description={description} wide={wide} className={className} onClose={onClose} beforeClose={() => (busy ? false : beforeClose?.())}
-      footer={<>
-        <Button variant="secondary" onClick={onClose} disabled={busy} data-close>{cancelLabel ?? m.cancel}</Button>
-        <Button type="submit" form={id} variant={danger ? 'danger' : 'primary'} busy={busy} disabled={!canSubmit}>{submitLabel}</Button>
+    <Dialog title={title} description={description} wide={wide} className={className} onClose={onClose} beforeClose={() => (busy ? false : beforeClose?.())} initialFocus={initialFocus}
+      footer={note == null ? buttons : <>
+        <div className="pv-dialog-note" data-part="note">{note}</div>
+        <div className="pv-dialog-buttons">{buttons}</div>
       </>}>
       <Stack as="form" ref={form} id={id} gap={gap} noValidate={noValidate} onSubmit={submit} data-pv="form-dialog">{fields}</Stack>
       {names.length === 0 ? <ErrorAlert error={error} /> : rest.length > 0 && <Alert>{rest.length === 1 ? byField[rest[0]!] : <ul className="pv-alert-list">{rest.map((name) => <li key={name}>{byField[name]}</li>)}</ul>}</Alert>}

@@ -64,9 +64,7 @@ The [docs site](https://pipeville.github.io/ui/) has a page for every export, wi
 
 The CSS classes behind the components (`.pv-card`, `.pv-row`, `.pv-kv`, `.pv-tr`, `.pv-chip`, `.pv-seg`, `.pv-panel`, …)
 are public too, for markup no component covers. Prefer the components: a view should need neither
-inline styles nor raw class names for layout and text. Every class starts with `pv-`. Markup still on the
-unprefixed names from before 0.15 can import `@pipeville/ui/legacy-classes.css` after `styles.css` while it
-migrates (deprecated; the renamed classes are listed in `scripts/legacy-classes.json`).
+inline styles nor raw class names for layout and text. Every class starts with `pv-`.
 
 Apps outside the Pipeville suite set their own name and logo with UIProvider `brand`, their app list with
 `apps`, and their sign-in service with `identity` (default: Pipeville ID).
