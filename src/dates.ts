@@ -4,6 +4,8 @@
  * for apps that build their own shortcuts.
  */
 
+import { dateTimeFormat } from './internal/format.js';
+
 export type ISODate = string;
 /** Both ends inclusive; `start` is never after `end`. */
 export interface DateRange { start: ISODate; end: ISODate }
@@ -69,7 +71,7 @@ export function monthGrid(month: ISODate, weekStartsOn: 0 | 1 = 1): ISODate[] {
 
 // ---- formatting (Intl, in the given locale; dates are formatted in UTC so they never shift) ----
 
-const fmt = (locale: string | undefined, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: 'UTC' });
+const fmt = (locale: string | undefined, o: Intl.DateTimeFormatOptions) => dateTimeFormat(locale, { ...o, timeZone: 'UTC' });
 
 /** "16 Dec 2026"; the year is left out when it's this year and `short`. */
 export function formatDate(v: ISODate, { locale, short, today = todayISO() }: { locale?: string; short?: boolean; today?: ISODate } = {}): string {
@@ -166,18 +168,21 @@ export function parseDateInput(text: string, { locale, referenceDate = todayISO(
 // ---- shortcuts ----
 
 /** A shortcut in the list beside the calendar. `value` is computed when the list renders, from today. */
-export interface DatePreset<V> { label: string; value: (today: ISODate) => V }
+export interface DatePreset<V> {
+  label: string;
+  value: (today: ISODate) => V;
+}
 
-/** Common ranges ending today, then calendar periods. */
-export const rangePresets: DatePreset<DateRange>[] = [
-  { label: 'Today', value: (t) => ({ start: t, end: t }) },
-  { label: 'Yesterday', value: (t) => ({ start: addDays(t, -1), end: addDays(t, -1) }) },
-  { label: 'Last 7 days', value: (t) => ({ start: addDays(t, -6), end: t }) },
-  { label: 'Last 30 days', value: (t) => ({ start: addDays(t, -29), end: t }) },
-  { label: 'Last 90 days', value: (t) => ({ start: addDays(t, -89), end: t }) },
-  { label: 'This month', value: (t) => ({ start: startOfMonth(t), end: endOfMonth(t) }) },
-  { label: 'Last month', value: (t) => { const m = addMonths(startOfMonth(t), -1); return { start: m, end: endOfMonth(m) }; } },
-  { label: 'This year', value: (t) => ({ start: `${t.slice(0, 4)}-01-01`, end: `${t.slice(0, 4)}-12-31` }) },
+/** Common ranges ending today, then calendar periods. The ids are written into addresses and saved views (FilterDateRange): never change one. */
+export const rangePresets: (DatePreset<DateRange> & { id: string })[] = [
+  { id: 'today', label: 'Today', value: (t) => ({ start: t, end: t }) },
+  { id: 'yesterday', label: 'Yesterday', value: (t) => ({ start: addDays(t, -1), end: addDays(t, -1) }) },
+  { id: 'last-7-days', label: 'Last 7 days', value: (t) => ({ start: addDays(t, -6), end: t }) },
+  { id: 'last-30-days', label: 'Last 30 days', value: (t) => ({ start: addDays(t, -29), end: t }) },
+  { id: 'last-90-days', label: 'Last 90 days', value: (t) => ({ start: addDays(t, -89), end: t }) },
+  { id: 'this-month', label: 'This month', value: (t) => ({ start: startOfMonth(t), end: endOfMonth(t) }) },
+  { id: 'last-month', label: 'Last month', value: (t) => { const m = addMonths(startOfMonth(t), -1); return { start: m, end: endOfMonth(m) }; } },
+  { id: 'this-year', label: 'This year', value: (t) => ({ start: `${t.slice(0, 4)}-01-01`, end: `${t.slice(0, 4)}-12-31` }) },
 ];
 
 /** Single-date shortcuts that look ahead: deadlines, start dates. */

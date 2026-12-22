@@ -74,7 +74,7 @@ export function GettingStarted() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Extend a component</h2>
-        <p className="sb-p">Every component takes the props of its root element: <code>className</code> (added to the kit’s own), <code>style</code>, <code>id</code>, <code>data-*</code>, <code>aria-*</code>, event handlers and <code>ref</code>. Form controls wrapped in a label put <code>className</code> on the label and the rest on the input; the props table says so where the root is not the obvious element. The kit’s own classes all start with <code>pv-</code> and live in <code>@layer pipeville</code>, so a rule in your stylesheet always wins over them. To restyle a part, prefer its tokens (see each page’s Tokens table).</p>
+        <p className="sb-p">Building blocks (buttons, cards, text, layout, tables, form controls) take the props of their root element: <code>className</code> (added to the kit’s own), <code>style</code>, <code>id</code>, <code>data-*</code>, <code>aria-*</code>, event handlers and <code>ref</code>. Components made of several parts, such as menus, filters and the app shell, take the props in their table and usually a <code>className</code>. Form controls wrapped in a label put <code>className</code> on the label and the rest on the input; the props table says so where the root is not the obvious element. The kit’s own classes all start with <code>pv-</code> and live in <code>@layer pipeville</code>, so a rule in your stylesheet always wins over them. To restyle a part, prefer its tokens (see each page’s Tokens table).</p>
       </section>
     </>
   );

@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { useScrollTabStop } from '../internal/scroll.js';
-import { cx, UILink } from '../provider.js';
+import { cx, UILink } from '../ui-context.js';
 
 export type CardProps = HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> } & {
   as?: 'div' | 'section' | 'article' | 'form';
@@ -76,6 +76,7 @@ export function CardFoot({ as = 'div', className, ...rest }: HTMLAttributes<HTML
 export type PillTone = 'ok' | 'admin' | 'off' | 'warn' | 'bad' | 'info';
 
 type PillOwn = { tone?: PillTone; dot?: boolean; className?: string; children: ReactNode };
+/** A small rounded status label ("Active", "Draft"), coloured by `tone`; `dot` puts a dot before the text. */
 export function Pill({ tone = 'off', dot, className, children, ...rest }: PillOwn & RootProps<'span', PillOwn>) {
   return <span {...rest} className={cx('pv-pill', `pv-pill-${tone}`, className)}>{dot && <span className="pv-dot" />}{children}</span>;
 }

@@ -1,7 +1,7 @@
 import { Toast as Base } from '@base-ui/react/toast';
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { IAlert, ICheck } from '../icons.js';
-import { useMessages } from '../provider.js';
+import { useMessages } from '../ui-context.js';
 
 export type ToastKind = 'ok' | 'err';
 export type ToastFn = (msg: string, kind?: ToastKind) => void;

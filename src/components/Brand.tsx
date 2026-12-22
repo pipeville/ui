@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PipevilleApp } from '../apps.js';
 import { IMonitor, IMoon, ISun, Logo } from '../icons.js';
-import { cx, UILink, useMessages } from '../provider.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import { useColorScheme, type SchemePreference } from '../color-scheme.js';
 import type { RootProps } from '../internal/props.js';
 

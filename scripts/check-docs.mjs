@@ -2,7 +2,7 @@
 // Keeps the docs site in step with the kit (run: `npm run check:docs`; CI runs it on every PR).
 //
 // Fails when:
-//  - a value exported from src/index.ts is in no doc page's `imports` (undocumented component),
+//  - a value exported from an entry point (ENTRIES below) is in no doc page's `imports` (undocumented component),
 //  - a doc page lists an import the kit doesn't export (stale docs),
 //  - a page points at an example file that doesn't exist, or an example file is on no page,
 //  - a full view in views/registry.ts names a file that doesn't exist.
@@ -22,7 +22,11 @@ const ts = require('typescript');
 // ---- What the kit exports (values only), per entry point ----
 // Subpath entries that are not plain re-exports of the main entry: their exports need a page with `from`.
 const ENTRIES = { '@pipeville/ui': 'src/index.ts', '@pipeville/ui/board': 'src/board.ts', '@pipeville/ui/dnd': 'src/dnd.ts', '@pipeville/ui/charts': 'src/charts.ts', '@pipeville/ui/locales': 'src/locales.ts', '@pipeville/ui/vite': 'src/vite.ts' };
-const program = ts.createProgram(Object.values(ENTRIES).map((f) => join(root, f)), { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ES2022, skipLibCheck: true, noEmit: true });
+// @pipeville/ui/theme is the theming core without React: the main entry exports all of it, so its pages cover it.
+const THEME = 'src/theme-entry.ts';
+/** Internals the theme entry has always let through (it re-exports all of theme-core.ts). Not documented; don't add to them. */
+const THEME_INTERNAL = new Set(['makeTheme', 'firstFontFamily']);
+const program = ts.createProgram([...Object.values(ENTRIES), THEME].map((f) => join(root, f)), { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ES2022, skipLibCheck: true, noEmit: true });
 const checker = program.getTypeChecker();
 const exported = new Map(); // "entry name" -> source file
 for (const [entry, file] of Object.entries(ENTRIES)) {
@@ -38,7 +42,8 @@ if (exported.size < 50) fail([`Read only ${exported.size} exports; the script is
 const isIcon = (key) => exported.get(key) === 'icons.tsx';
 
 // ---- What the docs cover ----
-const pagesSrc = readFileSync(join(site, 'docs/pages.tsx'), 'utf8');
+const pagesDir = join(site, 'docs/pages');
+const pagesSrc = readdirSync(pagesDir).filter((f) => f.endsWith('.tsx')).map((f) => readFileSync(join(pagesDir, f), 'utf8')).join('\n');
 const documented = new Map(); // name -> page slugs
 const pageRe = /\{\s*slug:\s*'([^']+)'([\s\S]*?)(?=\n\s*\{\s*slug:|\n\];)/g;
 const exampleIds = new Map(); // id -> slug
@@ -50,15 +55,19 @@ for (const [, slug, body] of pagesSrc.matchAll(pageRe)) {
 }
 // Pages with their own render function (Foundations…) list examples in their own files.
 for (const f of readdirSync(join(site, 'docs'))) {
-  if (f === 'pages.tsx' || !f.endsWith('.tsx')) continue;
+  if (!f.endsWith('.tsx')) continue;
   for (const [, id] of readFileSync(join(site, 'docs', f), 'utf8').matchAll(/\{\s*id:\s*'([\w-]+\/[\w-]+)'/g)) exampleIds.set(id, f);
 }
-if (documented.size < 50) fail([`Read only ${documented.size} documented names from docs/pages.tsx; the script is probably broken.`]);
+if (documented.size < 50) fail([`Read only ${documented.size} documented names from docs/pages; the script is probably broken.`]);
 
 const problems = [];
+for (const sym of checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(join(root, THEME))))) {
+  const target = sym.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(sym) : sym;
+  if (target.flags & ts.SymbolFlags.Value && !THEME_INTERNAL.has(sym.getName()) && !exported.has(`@pipeville/ui ${sym.getName()}`)) problems.push(`@pipeville/ui/theme exports ${sym.getName()}, which the main entry doesn't. Export it there too, or give the theme entry its own pages.`);
+}
 for (const [key, file] of exported) {
   if (isIcon(key)) continue;
-  if (!documented.has(key)) problems.push(`Undocumented export: ${key.replace(' ', ' → ')} (src/${file}). Add it to a page's \`imports\` (with \`from\` for a subpath) in site/src/docs/pages.tsx.`);
+  if (!documented.has(key)) problems.push(`Undocumented export: ${key.replace(' ', ' → ')} (src/${file}). Add it to a page's \`imports\` (with \`from\` for a subpath) in site/src/docs/pages/.`);
 }
 for (const [key, slugs] of documented) {
   if (!exported.has(key)) problems.push(`Page "${slugs.join('", "')}" lists ${key.replace(' ', ' → ')}, which isn't exported there (renamed or removed?).`);
@@ -76,7 +85,7 @@ const walk = (dir) => {
 };
 walk(exDir);
 for (const [id, slug] of exampleIds) if (!exampleFiles.has(id)) problems.push(`Page "${slug}" shows example ${id}, but examples/${id}.tsx doesn't exist.`);
-for (const id of exampleFiles) if (!exampleIds.has(id)) problems.push(`examples/${id}.tsx is on no page. Reference it from docs/pages.tsx or delete it.`);
+for (const id of exampleFiles) if (!exampleIds.has(id)) problems.push(`examples/${id}.tsx is on no page. Reference it from docs/pages/ or delete it.`);
 
 // ---- Full views ----
 const registry = readFileSync(join(site, 'views/registry.ts'), 'utf8');

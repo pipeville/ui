@@ -5,7 +5,7 @@ import {
 import { SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
 import { useState, type ReactNode } from 'react';
 import { IGrip } from '../icons.js';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 
 /** What a SortableList row gets to draw itself with. */
 export interface SortableRow {

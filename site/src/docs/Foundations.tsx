@@ -280,13 +280,13 @@ export function IconsPage() {
 }
 
 const CLASS_EXAMPLES = [
-  { id: 'classes/Rows', title: 'Rows: .pv-row, .pv-row.lg, .pv-row.foot', description: 'List rows inside a card. The first row after a header drops its border.' },
+  { id: 'classes/Rows', title: 'Rows: .pv-row, .pv-row.pv-lg, .pv-row.pv-foot', description: 'List rows inside a card. The first row after a header drops its border.' },
   { id: 'classes/KeyValue', title: 'Key-value: .pv-kv and .pv-kv-grid', description: '.pv-kv for short label/value pairs, .pv-kv-grid for long mono values (collapses on phones). Component: KeyValue.' },
   { id: 'classes/Chips', title: 'Chips: .pv-chip, .pv-chips', description: 'Mono tags for group names, scopes and IDs. Component: Chip, ChipList.' },
   { id: 'classes/Segmented', title: 'Segmented control: .pv-seg', description: 'Use role="tablist" and aria-selected on the buttons. Component: SegmentedControl.' },
   { id: 'classes/Table', title: 'Grid tables: .pv-table-wrap, .pv-tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .pv-tr, or --cols once on the table. Component: Table.' },
   { id: 'classes/Panels', title: 'Panels and dividers: .pv-panel, .pv-or, .pv-alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
-  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.pv-dot, .pv-tile (with .pv-tile-round/.tile-square/.tile-row and a tone), .pv-context-pill, .pv-eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
+  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.pv-dot, .pv-tile (with .pv-tile-round, .pv-tile-square or .pv-tile-row and a tone), .pv-context-pill, .pv-eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
   { id: 'classes/Layout', title: 'Layout: .pv-toolbar, .pv-cols, .pv-grid-2', description: '.pv-cols holds a main and a side column that stack when narrow. Components: Toolbar, Columns, Grid, Stack, Row.' },
 ];
 

@@ -3,9 +3,9 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { todayISO, type ISODate } from '../dates.js';
 import { ICalendar, IChevronDown, IChevronLeft, IChevronRight } from '../icons.js';
 import { dateTimeFormat } from '../internal/format.js';
-import { useLayer } from '../internal/layer.js';
+import { PopupLayer } from '../internal/PopupLayer.js';
 import { formatPeriod, periodOf, periodUnit, shiftPeriod, type Period, type PeriodUnit } from '../periods.js';
-import { cx, useLocale, useMessages } from '../provider.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
 import { StatusDot, type DotTone } from './data.js';
 
 export interface PeriodPickerProps {
@@ -49,8 +49,6 @@ const COLUMNS: Record<PeriodUnit, number> = { month: 3, quarter: 2, year: 3 };
 export function PeriodPicker({ unit = 'month', value, onChange, min, max, steppers, marks, size, label, placeholder, disabled, align = 'start', locale: ownLocale, today = todayISO(), className, id, ...aria }: PeriodPickerProps) {
   const m = useMessages();
   const locale = useLocale(ownLocale);
-  const layer = useLayer();
-  const popup = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const picked = periodUnit(value) === unit ? value : null;
   const name = (p: Period) => formatPeriod(p, { locale, quarter: m.quarterOfYear });
@@ -69,15 +67,10 @@ export function PeriodPicker({ unit = 'month', value, onChange, min, max, steppe
           <span className="pv-period-text">{text}</span>
           <IChevronDown size={13} className="pv-period-chevron" />
         </Base.Trigger>
-        <Base.Portal container={layer ?? undefined}>
-          <Base.Positioner className="pv-popover-positioner" side="bottom" align={align} sideOffset={6} collisionPadding={8} positionMethod="fixed">
-            <Base.Popup ref={popup} className="pv-popover pv-period-pop" data-pv="period-popover" aria-label={label ?? m.pickPeriod}
-              initialFocus={() => popup.current?.querySelector<HTMLElement>('.pv-period-cell[tabindex="0"]') ?? true}>
-              <PeriodGrid unit={unit} picked={picked} start={clamp(picked ?? periodOf(today, unit))} current={periodOf(today, unit)} off={off} clamp={clamp} marks={marks} name={name} locale={locale}
-                onPick={(p) => { setOpen(false); if (p !== value) onChange(p); }} />
-            </Base.Popup>
-          </Base.Positioner>
-        </Base.Portal>
+        <PopupLayer align={align} className="pv-period-pop" data-pv="period-popover" aria-label={label ?? m.pickPeriod} focusOn='.pv-period-cell[tabindex="0"]'>
+          <PeriodGrid unit={unit} picked={picked} start={clamp(picked ?? periodOf(today, unit))} current={periodOf(today, unit)} off={off} clamp={clamp} marks={marks} name={name} locale={locale}
+            onPick={(p) => { setOpen(false); if (p !== value) onChange(p); }} />
+        </PopupLayer>
       </Base.Root>
       {steppers && <button type="button" className="pv-period-step" data-part="next" aria-label={m.nextPeriod} disabled={cannot(1)} onClick={() => step(1)}><IChevronRight size={15} /></button>}
     </span>

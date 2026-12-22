@@ -3,7 +3,7 @@ import {
   type Announcements, type CollisionDetection, type DragEndEvent, type DragStartEvent, type DropAnimation,
 } from '@dnd-kit/core';
 import { useMemo, useState, type ReactNode } from 'react';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 
 export interface BoardColumn<C extends string = string> {
   id: C;

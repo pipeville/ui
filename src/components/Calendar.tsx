@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Popover as Base } from '@base-ui/react/popover';
-import { useLayer } from '../internal/layer.js';
+import { PopupLayer } from '../internal/PopupLayer.js';
 import {
   addDays, addMonths, clampDate, datePresets as defaultDatePresets, formatDate, formatRange, inRange, longDate, monthGrid, monthTitle, orderedRange, parseISODate,
   rangePresets as defaultRangePresets, sameMonth, startOfMonth, startOfWeek, todayISO, weekdayNames, type DatePreset, type DateRange, type ISODate,
 } from '../dates.js';
 import { ICalendar, IChevronLeft, IChevronRight, IX } from '../icons.js';
 import { presetLabel } from '../messages.js';
-import { cx, useLocale, useMessages } from '../provider.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
 
 /** What the calendar shows and how it reads dates. Shared by Calendar, DatePicker and DateRangePicker. */
 interface CalendarBase {
@@ -147,7 +147,7 @@ export function Calendar(props: CalendarProps) {
   const names = weekdayNames(locale, weekStartsOn);
 
   return (
-    <div className={cx('pv-cal', !!presets?.length && 'cal-with-presets', className)} data-pv="calendar" data-mode={range ? 'range' : 'single'} role="group" aria-label={label ?? (range ? m.chooseDates : m.chooseDate)}>
+    <div className={cx('pv-cal', className)} data-pv="calendar" data-mode={range ? 'range' : 'single'} role="group" aria-label={label ?? (range ? m.chooseDates : m.chooseDate)}>
       {!!presets?.length && (
         <div className="pv-cal-presets" data-part="presets" role="listbox" aria-label={m.shortcuts}>
           {presets.map((p) => (
@@ -213,6 +213,9 @@ export function Calendar(props: CalendarProps) {
   );
 }
 
+/** The day the keyboard is on: a panel with a Calendar in it focuses this one when it opens. */
+export const CURRENT_DAY = '.pv-cal-day[tabindex="0"]';
+
 /** The trigger look: `field` is an input-like box for forms, `inline` a quiet text button for detail rows (click to edit). */
 export type DatePickerVariant = 'field' | 'inline';
 
@@ -246,9 +249,7 @@ function PickerShell({ text, empty, base, children }: {
 }) {
   const m = useMessages();
   const [open, setOpen] = useState(false);
-  const layer = useLayer();
   const variant = base.variant ?? 'field';
-  const popup = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
   return (
     <span className={cx('pv-datepicker', `pv-datepicker-${variant}`, base.className)}>
@@ -259,19 +260,15 @@ function PickerShell({ text, empty, base, children }: {
           {variant === 'field' && <ICalendar size={15} className="pv-datepicker-icon" />}
           <span className="pv-datepicker-text">{text}</span>
         </Base.Trigger>
-        <Base.Portal container={layer ?? undefined}>
-          <Base.Positioner className="pv-popover-positioner" side="bottom" align={base.align ?? 'start'} sideOffset={6} collisionPadding={8} positionMethod="fixed">
-            <Base.Popup ref={popup} className="pv-popover pv-popover-calendar" data-pv="date-popover" aria-label={base.label ?? m.calendar}
-              initialFocus={() => popup.current?.querySelector<HTMLElement>('.pv-cal-day[tabindex="0"]') ?? true}>
-              {children(close)}
-            </Base.Popup>
-          </Base.Positioner>
-        </Base.Portal>
+        <PopupLayer align={base.align} className="pv-popover-calendar" data-pv="date-popover" aria-label={base.label ?? m.calendar} focusOn={CURRENT_DAY}>
+          {children(close)}
+        </PopupLayer>
       </Base.Root>
     </span>
   );
 }
 
+/** The Clear button under a picker's calendar. */
 export function CalendarClear({ onClear }: { onClear: () => void }) {
   const m = useMessages();
   return <button type="button" className="pv-cal-clear" data-part="clear" onClick={onClear}><IX size={13} />{m.clear}</button>;

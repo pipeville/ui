@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { useScrollTabStop } from '../internal/scroll.js';
-import { cx, UILink, useMessages } from '../provider.js';
+import { cx, UILink, useMessages } from '../ui-context.js';
 import { Checkbox } from './form.js';
 import type { GridSelection } from './selection.js';
 import { textClass, type TextSize, type TextStyle } from './text.js';
@@ -43,12 +43,12 @@ const columnsAt = (align: ColumnAligns | undefined, side: ColumnAlign) =>
   (align && Object.entries(align).filter(([, a]) => a === side).map(([i]) => Number(i) + 1).join(' ')) || undefined;
 const alignClass = (a?: ColumnAlign) => (a === 'end' ? 'pv-text-right' : a === 'center' ? 'pv-text-center' : undefined);
 
+type TableHeadOwn = { columns: ReactNode[]; align?: ColumnAligns };
 /**
  * Header row: one column header per entry (an empty string for icon columns). `align` lines up
  * headers with their cells, by column index: `{ 3: 'end' }` right-aligns the fourth header
  * (an array of alignments works too). To align the cells as well, set `align` on the Table instead.
  */
-type TableHeadOwn = { columns: ReactNode[]; align?: ColumnAligns };
 export function TableHead({ columns, align, className, ...rest }: TableHeadOwn & RootProps<'div', TableHeadOwn>) {
   return (
     <div role="row" {...rest} className={cx('pv-tr pv-head', className)}>
@@ -85,8 +85,8 @@ export function TableRow({ dim, size, total, selected, className, onClick, onKey
   return <div role="row" className={cls} tabIndex={0} onKeyDown={key} onClick={(e) => { if (!fromControl(e)) onClick(e); }} {...rest} />;
 }
 
-/** Body row that is a link to a detail page: the whole row navigates, and keeps the text colour. */
 type TableLinkRowOwn = { href: string; dim?: boolean; children: ReactNode };
+/** Body row that is a link to a detail page: the whole row navigates, and keeps the text colour. */
 export function TableLinkRow({ href, dim, className, children, ...rest }: TableLinkRowOwn & RootProps<'a', TableLinkRowOwn>) {
   return <UILink role="row" {...rest} href={href} className={cx('pv-tr pv-click pv-link', dim && 'pv-dim', className)}>{children}</UILink>;
 }

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { dateTimeFormat, numberFormat } from '../internal/format.js';
-import { cx, useUI } from '../provider.js';
+import { cx, useUI } from '../ui-context.js';
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isEmpty = (v: unknown[] | Record<string, unknown>) => (Array.isArray(v) ? !v.length : !Object.keys(v).length);

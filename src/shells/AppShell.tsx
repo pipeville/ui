@@ -11,7 +11,7 @@ import { useToast } from '../components/Toast.js';
 import { IAlert, IBan, ILock, ILogout, IUser } from '../icons.js';
 import { useHotkey } from '../hooks.js';
 import type { UIMessages } from '../messages.js';
-import { useMessages, useUI } from '../provider.js';
+import { useMessages, useUI } from '../ui-context.js';
 import { AuthCard, CenteredShell } from './CenteredShell.js';
 import { SidebarShell, SidebarUserMenu } from './SidebarShell.js';
 

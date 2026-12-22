@@ -1,16 +1,12 @@
 import type { ReactNode } from 'react';
 import type { RootProps } from '../internal/props.js';
 import { IAlert, ICheck, IRefresh } from '../icons.js';
-import { cx, useMessages, useUI } from '../provider.js';
+import { cx, useMessages, useUI } from '../ui-context.js';
 import { Button } from './Button.js';
+import { Spinner } from './Spinner.js';
 
-type SpinnerOwn = { label?: string };
-export function Spinner({ label, className, ...rest }: SpinnerOwn & RootProps<'span', SpinnerOwn>) {
-  return <span role={label ? 'status' : undefined} aria-label={label} {...rest} className={cx('pv-spinner', className)} />;
-}
-
-/** A loading line in place of a page's or a card's content, padded to sit inside the shell or a card. */
 type LoadingOwn = { label?: string };
+/** A loading line in place of a page's or a card's content, padded to sit inside the shell or a card. */
 export function Loading({ label, className, ...rest }: LoadingOwn & RootProps<'div', LoadingOwn>) {
   const m = useMessages();
   return (
@@ -22,8 +18,8 @@ export function Loading({ label, className, ...rest }: LoadingOwn & RootProps<'d
 
 export type AlertKind = 'error' | 'ok' | 'info' | 'warn';
 
-/** Inline message. `action` puts a small button at the end of the line (e.g. "Unlock now"). */
 type AlertOwn = { kind?: AlertKind; title?: ReactNode; action?: ReactNode; children?: ReactNode };
+/** Inline message. `action` puts a small button at the end of the line (e.g. "Unlock now"). */
 export function Alert({ kind = 'error', title, action, children, className, ...rest }: AlertOwn & RootProps<'div', AlertOwn>) {
   return (
     <div role={kind === 'error' ? 'alert' : 'status'} {...rest} className={cx(`pv-alert pv-alert-${kind}`, !!action && 'pv-items-center', className)}>
@@ -34,11 +30,11 @@ export function Alert({ kind = 'error', title, action, children, className, ...r
   );
 }
 
+type ErrorAlertOwn = { error: unknown };
 /**
  * Error alert for a thrown value; renders nothing when `error` is falsy. With UIProvider `errorDetails`, the separate
  * problems it returns are listed under the message.
  */
-type ErrorAlertOwn = { error: unknown };
 export function ErrorAlert({ error, ...rest }: ErrorAlertOwn & RootProps<'div', ErrorAlertOwn & { kind?: never; action?: never }>) {
   const { errorMessage, errorDetails } = useUI();
   if (!error) return null;
@@ -52,6 +48,7 @@ export function ErrorAlert({ error, ...rest }: ErrorAlertOwn & RootProps<'div', 
 }
 
 type InlineErrorOwn = { children: ReactNode };
+/** A short error line without a box, for the end of a form or a card. ErrorAlert is the boxed one. */
 export function InlineError({ children, className, ...rest }: InlineErrorOwn & RootProps<'p', InlineErrorOwn>) {
   return <p role="alert" {...rest} className={cx('pv-inline-error', className)}><IAlert size={16} /><span>{children}</span></p>;
 }
@@ -61,12 +58,13 @@ type SkeletonOwn = {
   /** A card's corner radius, for a placeholder in place of a whole card. */
   card?: boolean;
 };
+/** A grey placeholder in the shape of what is loading: a line, a circle (`round`) or a card. `w` and `h` set its size. */
 export function Skeleton({ w = '100%', h = 14, round, card, className, style, ...rest }: SkeletonOwn & RootProps<'span', SkeletonOwn>) {
   return <span aria-hidden="true" {...rest} className={cx('pv-skel', round && 'pv-skeleton-avatar', card && 'pv-skel-card', className)} style={{ width: w, height: h, ...style }} />;
 }
 
-/** Placeholder list rows (avatar + two lines) while a list loads. */
 type SkeletonRowsOwn = { rows?: number; pad?: string };
+/** Placeholder list rows (avatar + two lines) while a list loads. */
 export function SkeletonRows({ rows = 4, pad = '12px 18px', ...rest }: SkeletonRowsOwn & RootProps<'div', SkeletonRowsOwn>) {
   const m = useMessages();
   return (
@@ -84,15 +82,15 @@ export function SkeletonRows({ rows = 4, pad = '12px 18px', ...rest }: SkeletonR
   );
 }
 
-/**
- * Placeholder for a list or card with nothing in it: a bold `title` and a muted line under it, or only the
- * muted line (`<Empty>Nothing collected yet.</Empty>`). `icon` and `action` dress it up for a whole page.
- */
 type EmptyOwn = {
   icon?: ReactNode; title?: ReactNode; children?: ReactNode; action?: ReactNode;
   /** `sm`: inline, inside a card or table (less padding, no icon tile); `lg`: a whole page. Default sits in a card. */
   size?: 'sm' | 'lg';
 };
+/**
+ * Placeholder for a list or card with nothing in it: a bold `title` and a muted line under it, or only the
+ * muted line (`<Empty>Nothing collected yet.</Empty>`). `icon` and `action` dress it up for a whole page.
+ */
 export function Empty({ icon, title, children, action, size, className, ...rest }: EmptyOwn & RootProps<'div', EmptyOwn>) {
   return (
     <div {...rest} className={cx('pv-empty', size && `pv-empty-${size}`, className)}>
@@ -104,8 +102,8 @@ export function Empty({ icon, title, children, action, size, className, ...rest 
   );
 }
 
-/** Empty-state shaped error for a failed load, with an optional retry. */
 type LoadErrorOwn = { error: unknown; onRetry?: () => void; title?: ReactNode };
+/** Empty-state shaped error for a failed load, with an optional retry. */
 export function LoadError({ error, onRetry, title, className, ...rest }: LoadErrorOwn & RootProps<'div', LoadErrorOwn>) {
   const { errorMessage, messages: m } = useUI();
   return (

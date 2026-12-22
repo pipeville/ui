@@ -37,6 +37,10 @@ const cases: [string, ComponentType<Record<string, unknown>>, Record<string, unk
   ['TableLinkRow', { href: '/x', children: 'x' }], ['TableCell', {}],
   ['TopBar', { brand: 'b' }], ['TopBarShell', { children: 'x' }], ['CenteredShell', { children: 'x' }],
   ['FullPageLoader', {}], ['CardLoader', {}], ['ThemeToggle', {}], ['NavLabel', { children: 'x' }], ['FilterEmpty', { onClear: () => {} }],
+  ['ToolbarSeparator', {}], ['PageBar', { title: 't' }], ['SidePanel', { title: 't', onClose: () => {} }], ['SidePanelLayout', { panel: null, children: 'x' }],
+  ['PanelSection', { title: 't' }], ['FormGrid', { children: 'x' }], ['ControlRow', { label: 'l', children: 'x' }], ['TileGrid', { label: 'x', children: null }],
+  ['Tile', { id: 'a', title: 't' }], ['TileMosaic', { images: [] }], ['RailShell', { nav: null, children: 'x' }],
+  ['RailItem', { icon: 'i', children: 'x' }], ['Fieldset', { legend: 'l', children: 'x' }],
 ] as [string, Record<string, unknown>][]).map(([name, props]) => [name, (kit as unknown as Record<string, ComponentType<Record<string, unknown>>>)[name]!, props]);
 
 describe('root props', () => {

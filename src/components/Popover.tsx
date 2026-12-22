@@ -1,9 +1,9 @@
 import { Popover as Base } from '@base-ui/react/popover';
 import { createContext, useContext, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { closerFor } from '../internal/popover-registry.js';
-import { cx } from '../provider.js';
+import { cx } from '../ui-context.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
-import { useLayer } from '../internal/layer.js';
+import { PopupLayer } from '../internal/PopupLayer.js';
 
 /** The element a Popover positions against and treats as "inside" (set by PopoverAnchor). */
 const AnchorContext = createContext<HTMLElement | null>(null);
@@ -39,11 +39,9 @@ export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded,
   const fromContext = useContext(AnchorContext);
   const [parent, setParent] = useState<HTMLElement | null>(null);
   const host = fromContext ?? parent;
-  const layer = useLayer();
   // Focus goes back to whatever had it when the panel opened (normally the trigger that was just clicked).
   const opener = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => { if (open) opener.current = document.activeElement as HTMLElement | null; }, [open]);
-  const cls = cx('pv-popover', (onSubmit || padded) && 'pv-popover-form', className);
   return (
     <>
       {!fromContext && <span hidden data-pv="popover-marker" ref={(n) => setParent(n?.parentElement ?? null)} />}
@@ -56,14 +54,10 @@ export function Popover({ open, onOpenChange, align = 'start', onSubmit, padded,
             if ((details.reason === 'outside-press' || details.reason === 'focus-out') && insideAnchor(host, details.event)) return;
             (onOpenChange ? () => onOpenChange(false) : closerFor(host))?.();
           }}>
-          <Base.Portal container={layer ?? undefined}>
-            <Base.Positioner className="pv-popover-positioner" anchor={host} side="bottom" align={align} sideOffset={6} positionMethod="fixed">
-              <Base.Popup className={cls} data-pv="popover" data-align={align} aria-label={label} finalFocus={opener}
-                render={onSubmit ? <form onSubmit={onSubmit} /> : undefined}>
-                {children}
-              </Base.Popup>
-            </Base.Positioner>
-          </Base.Portal>
+          <PopupLayer anchor={host} align={align} className={cx((onSubmit || padded) && 'pv-popover-form', className)} data-pv="popover" data-align={align} aria-label={label}
+            finalFocus={opener} render={onSubmit ? <form onSubmit={onSubmit} /> : undefined}>
+            {children}
+          </PopupLayer>
         </Base.Root>
       )}
     </>
@@ -76,11 +70,11 @@ function insideAnchor(host: HTMLElement, event: Event): boolean {
   return to instanceof Node && host.contains(to);
 }
 
+type PopoverAnchorOwn = { anchor: (el: HTMLElement | null) => void; children: ReactNode };
 /**
  * The wrapper a Popover positions against: holds its trigger and the Popover, and takes `anchor` from
  * `usePopover()` so the Popover can close itself and clicks inside don't count as outside.
  */
-type PopoverAnchorOwn = { anchor: (el: HTMLElement | null) => void; children: ReactNode };
 export function PopoverAnchor({ anchor, className, children, ref, ...rest }: PopoverAnchorOwn & RootProps<'div', PopoverAnchorOwn>) {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const refs = useMergedRefs<HTMLDivElement>(setEl, anchor, ref);
@@ -98,4 +92,5 @@ export function PopoverItem({ active, onClick, className, children, ...rest }: P
 }
 
 type PopoverSeparatorOwn = object;
+/** A line between groups of PopoverItems. */
 export const PopoverSeparator = ({ className, ...rest }: PopoverSeparatorOwn & RootProps<'div', PopoverSeparatorOwn>) => <div {...rest} className={cx('pv-popover-sep', className)} role="separator" />;

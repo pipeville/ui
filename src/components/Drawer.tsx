@@ -1,7 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { IX } from '../icons.js';
 import { Modal, type BeforeClose } from '../internal/Modal.js';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 import { IconButton } from './Button.js';
 
 /**

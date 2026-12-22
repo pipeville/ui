@@ -109,7 +109,7 @@
     --ramp-5: light-dark(#1c3bb8, #b0beff);
   }
 
-  /* Light or dark per subtree: data-theme on <html> (ThemeSwitch) or on any element. */
+  /* Light or dark per subtree: data-theme on <html> (applyColorScheme) or on any element. */
   [data-theme='light'] {
     color-scheme: light;
   }

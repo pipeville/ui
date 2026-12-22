@@ -1,6 +1,6 @@
 import { isValidElement, useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { cx, useMessages } from '../provider.js';
+import { cx, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 import { useThemeScope } from '../theming.js';
 import { IconButton } from './Button.js';

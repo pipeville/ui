@@ -1,9 +1,10 @@
 import { useId, useRef, useState, type ChangeEvent, type ReactNode, type RefObject } from 'react';
 import { IUpload, IX } from '../icons.js';
 import { numberFormat } from '../internal/format.js';
-import { cx, useLocale, useMessages } from '../provider.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
 import { Button, IconButton, type ButtonProps } from './Button.js';
-import { InlineError, Spinner } from './feedback.js';
+import { InlineError } from './feedback.js';
+import { Spinner } from './Spinner.js';
 
 /** Why files were refused: not an accepted type, over `maxSize`, or more than one where only one fits. */
 export type FileRejection = 'type' | 'size' | 'count';

@@ -4,7 +4,7 @@ import {
   Pie, PieChart as RPieChart, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { dateTimeFormat, numberFormat } from '../internal/format.js';
-import { cx, useLocale, useMessages } from '../provider.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
 import { ChartEmpty, ChartLegend, ChartTooltip, chartStyle, type ChartTooltipRow } from './data.js';
 import { Disclosure } from './form.js';
 import { Table, TableCell, TableHead, TableRow } from './Table.js';

@@ -3,10 +3,10 @@ import { useRef, useState, type ComponentPropsWithRef } from 'react';
 import { addDays, clampDate, dateInputPattern, datePresets, formatDateInput, parseDateInput, parseISODate, todayISO, type DatePreset, type ISODate } from '../dates.js';
 import { ICalendar } from '../icons.js';
 import { useDraft, type InputProblem, type Parsed } from '../internal/draft.js';
-import { useLayer } from '../internal/layer.js';
+import { PopupLayer } from '../internal/PopupLayer.js';
 import { useMergedRefs } from '../internal/props.js';
-import { cx, useLocale, useMessages } from '../provider.js';
-import { Calendar, CalendarClear } from './Calendar.js';
+import { cx, useLocale, useMessages } from '../ui-context.js';
+import { Calendar, CalendarClear, CURRENT_DAY } from './Calendar.js';
 import { Field, inputClasses, type FieldShellProps, type InputVariant } from './form.js';
 import { useProblemField } from './NumberInput.js';
 
@@ -47,10 +47,8 @@ export function DateInput({ value, onChange, today = todayISO(), referenceDate =
   className, style, ref, onFocus, onBlur, onKeyDown, ...rest }: DateInputProps) {
   const m = useMessages();
   const locale = useLocale(ownLocale);
-  const layer = useLayer();
   const input = useRef<HTMLInputElement>(null);
   const refs = useMergedRefs<HTMLInputElement>(input, ref);
-  const popup = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
   const valid = parseISODate(value) ? value : null;
@@ -84,16 +82,11 @@ export function DateInput({ value, onChange, today = todayISO(), referenceDate =
         }} />
       <Base.Root open={open} onOpenChange={setOpen} modal={false}>
         <Base.Trigger type="button" className="pv-date-input-btn" data-part="trigger" disabled={locked} aria-label={m.openCalendar}><ICalendar size={15} /></Base.Trigger>
-        <Base.Portal container={layer ?? undefined}>
-          <Base.Positioner className="pv-popover-positioner" anchor={box} side="bottom" align="start" sideOffset={6} collisionPadding={8} positionMethod="fixed">
-            <Base.Popup ref={popup} className="pv-popover pv-popover-calendar" data-pv="date-popover" aria-label={label ?? m.calendar} finalFocus={input}
-              initialFocus={() => popup.current?.querySelector<HTMLElement>('.pv-cal-day[tabindex="0"]') ?? true}>
-              <Calendar value={valid} min={min} max={max} weekStartsOn={weekStartsOn} locale={locale} today={today} label={label} presets={presets === true ? datePresets : presets}
-                onChange={(d) => { draft.set(d); setOpen(false); }}
-                footer={clearable && valid ? <CalendarClear onClear={() => { draft.set(null); setOpen(false); }} /> : undefined} />
-            </Base.Popup>
-          </Base.Positioner>
-        </Base.Portal>
+        <PopupLayer anchor={box} className="pv-popover-calendar" data-pv="date-popover" aria-label={label ?? m.calendar} finalFocus={input} focusOn={CURRENT_DAY}>
+          <Calendar value={valid} min={min} max={max} weekStartsOn={weekStartsOn} locale={locale} today={today} label={label} presets={presets === true ? datePresets : presets}
+            onChange={(d) => { draft.set(d); setOpen(false); }}
+            footer={clearable && valid ? <CalendarClear onClear={() => { draft.set(null); setOpen(false); }} /> : undefined} />
+        </PopupLayer>
       </Base.Root>
     </span>
   );
