@@ -4,10 +4,10 @@ import type { DocPage } from './types';
 /** The "Forms" pages, in sidebar order. */
 export const forms: DocPage[] = [
   { slug: 'field', title: 'Field', group: 'Forms', imports: ['Field', 'SelectField', 'TextareaField', 'CopyField', 'FormGrid'],
-    summary: 'A labelled text input with optional hint, error and an aside on the label row. It wires up the id, aria-describedby and aria-invalid for you. SelectField and TextareaField are the same around a Select and a Textarea (ComboboxField, DateField and NumberField have their own pages). FormGrid sets fields side by side.',
+    summary: 'A labelled text input with hint and error, its id and aria props wired for you. SelectField and TextareaField do the same for a Select and a Textarea; ComboboxField, DateField and NumberField are on their own pages. FormGrid sets fields side by side.',
     examples: [
       { id: 'form/FieldBasic', title: 'Basic' },
-      { id: 'form/FieldHintError', title: 'Hint and error', description: 'The error replaces nothing: it sits above the hint and marks the input invalid.' },
+      { id: 'form/FieldHintError', title: 'Hint and error', description: 'The error sits above the hint and marks the input invalid.' },
       { id: 'form/FieldAside', title: 'Aside', description: 'Right-aligned on the label row, e.g. a "Forgot password?" link.' },
       { id: 'form/FieldSizes', title: 'Sizes, mono and an explanation', description: '`info` puts an InfoHint after the label.' },
       { id: 'form/FieldAddons', title: 'Inside the box', description: '`start` and `end` put text, an icon, a Button or a Select in the input’s own box, also on Input. The box takes the focus ring and the error look.' },
@@ -36,7 +36,7 @@ export const forms: DocPage[] = [
     { name: 'FormGrid', rows: [['minWidth', 'number', '180', 'The narrowest a column may get, in px, before fields wrap.'], children] },
     { name: 'FormGrid.Full', rows: [children] }] },
   { slug: 'select', title: 'Select, Textarea & Input', group: 'Forms', imports: ['Select', 'Textarea', 'Input'],
-    summary: 'The native select, textarea and input in the input style. Select takes `options` and calls `onChange` with the value; with `label` it carries a short label on the same line, for toolbars. In a form, put any of them in a Field’s `control`; Input is for a control that adds something under the input.',
+    summary: 'The native controls in the kit’s style, without a label. In a form use Field, SelectField or TextareaField; Input is for a Field `control` that adds something under the input.',
     examples: [{ id: 'form/Selects', title: 'Inline, and inside Field' }, { id: 'form/InputControl', title: 'Input with something under it', description: 'A Field `control` can return more than the input: here a hint line that tracks the value.' }],
     props: [
       { name: 'Select<T extends string>', rows: [
@@ -65,7 +65,7 @@ export const forms: DocPage[] = [
   { slug: 'disclosure', title: 'Disclosure', group: 'Forms', imports: ['Disclosure'],
     summary: 'Extra content folded behind a muted summary line: advanced form options, raw JSON, a data table under a chart.',
     examples: [{ id: 'form/DisclosureExample', title: 'Advanced options' }, { id: 'insight/DisclosureRemember', title: 'Remembered', description: '`remember` keeps it open (or closed) after a reload.' }],
-    props: [{ name: 'Disclosure', rows: [['summary', 'ReactNode', '—', 'Required. The always-visible line.'], ['badge', 'ReactNode', '—', 'After the summary: a count, a Pill.'], ['open', 'boolean', 'false', 'Start expanded, or with onOpenChange the current state.'], ['onOpenChange', '(open: boolean) => void', '—', 'Makes it controlled: it opens only when `open` changes.'], ['remember', 'string', '—', 'Keeps the open state in localStorage under this key, across visits.'], ['onToggle', '(open: boolean) => void', '—', ''], ['className', 'string', '—', ''], children] }] },
+    props: [{ name: 'Disclosure', rows: [['summary', 'ReactNode', '—', 'Required. The always-visible line.'], ['badge', 'ReactNode', '—', 'After the summary while it is folded: a count, a Pill.'], ['open', 'boolean', 'false', 'Start expanded, or with onOpenChange the current state.'], ['onOpenChange', '(open: boolean) => void', '—', 'Makes it controlled: it opens only when `open` changes.'], ['remember', 'string', '—', 'Keeps the open state in localStorage under this key, across visits.'], ['onToggle', '(open: boolean) => void', '—', ''], ['className', 'string', '—', ''], children] }] },
   { slug: 'switch', title: 'Switch & SwitchField', group: 'Forms', imports: ['Switch', 'SwitchField'],
     summary: 'An on/off toggle for settings that apply right away. It is a checkbox with role="switch" underneath. SwitchField gives it a visible label and a line on what it does.',
     examples: [{ id: 'form/SwitchFields', title: 'SwitchField', description: 'A click on the label turns it too. `side="end"` puts the switch at the far end of the row, for a list of settings.' }, { id: 'form/Switches', title: 'Switch in a row' }],
@@ -74,6 +74,7 @@ export const forms: DocPage[] = [
       ['onChange', '(value: boolean) => void', '—', 'Required.'],
       ['label', 'string', '—', 'Accessible name, not shown. Leave it out only when a <label> points at the switch.'],
       ['disabled', 'boolean', 'false', ''],
+      ['className', 'string', '—', 'On the label around it.'], ['…rest', 'InputHTMLAttributes', '—', 'Passed to the <input>, with `ref`.'],
     ] }, { name: 'SwitchField', rows: [
       ['label', 'ReactNode', '—', 'Required. Shown beside the switch.'], ['checked / onChange', 'boolean / (checked: boolean) => void', '—', 'Required.'],
       ['hint, error, info, id, className', '', '', 'As on Field.'], ['side', "'start' | 'end'", "'start'", 'Where the switch sits.'], ['disabled', 'boolean', 'false', ''],
@@ -83,7 +84,7 @@ export const forms: DocPage[] = [
     summary: 'A checkbox with its label. Use it for confirmations and choices submitted with a form.',
     examples: [{ id: 'form/Checkboxes', title: 'Checkboxes' }],
     props: [{ name: 'Checkbox', rows: [
-      ['children', 'ReactNode', '—', 'The label.'],
+      ['children', 'ReactNode', '—', 'Required. The label.'],
       ['description', 'ReactNode', '—', 'Muted line under the label that explains the option.'],
       ['hideLabel', 'boolean', 'false', 'Keeps the label for screen readers only, e.g. in a table.'],
       ['indeterminate', 'boolean', 'false', 'Some but not all of what it stands for.'],
@@ -102,7 +103,7 @@ export const forms: DocPage[] = [
         ['options', '{ value, label, hint?, group?, keywords?, disabled? }[]', '—', 'Required. Options of a group sit together. A long list is drawn 100 at a time.'],
         ['recent', '(T | ComboboxOption<T>)[]', '—', 'Shown first while nothing is typed. The kit doesn’t store them.'],
         ['actions', '{ label, icon?, onSelect(query) }[]', '—', 'At the bottom of the list, e.g. “Add …”. `label` may be a function of what was typed.'],
-        ['onQuery', '(query: string) => void', '—', 'Called as the person types; you filter `options`. Debounce it yourself.'],
+        ['onQuery', '(query: string) => void', '—', 'Called as the person types, and with an empty string when the list opens; you filter `options`. Debounce it yourself.'],
         ['loading', 'boolean', 'false', 'Options are on their way.'], ['onLoadMore / total', '() => void / number', '—', '“Show more” under the options, with how many there are.'],
         ['selectedOption', 'ComboboxOption<T> | null', '—', 'The picked option, when it may not be in `options`.'],
         ['renderValue', '(option) => string', 'the label', 'What the closed field says.'],
@@ -114,12 +115,12 @@ export const forms: DocPage[] = [
     ],
     notes: 'Arrows move, Enter picks, Escape closes only the list. Home and End move the text cursor, as in any text field.' },
   { slug: 'multi-combobox', title: 'MultiCombobox', group: 'Forms', imports: ['MultiCombobox', 'MultiComboboxField'],
-    summary: 'Pick several of many by typing: the groups of an invitation, the people on a project. Each pick is a chip in the field, and the list stays open for the next one. For one value use Combobox; for a filter over a list, FilterSelect.',
+    summary: 'Pick several of many by typing. Each pick is a chip in the field, and the list stays open for the next one. For a filter over a list, use FilterSelect.',
     examples: [{ id: 'form/MultiComboboxExample', title: 'Groups of an invitation', description: 'Picking an option again takes it out. The search works as in Combobox, with groups, hints, `actions` and server search.' }],
     props: [
       { name: 'MultiCombobox<T extends string>', rows: [
         ['value', 'readonly T[]', '—', 'Required. In the order the chips show.'], ['onChange', '(value: T[]) => void', '—', 'Required.'],
-        ['options, actions, onQuery, loading, onLoadMore, total, empty', '', '', 'As on Combobox.'],
+        ['options, actions, onQuery, loading, onLoadMore, total, empty', '', '', 'As on Combobox; options is required.'],
         ['selectedOptions', 'ComboboxOption<T>[]', '—', 'The picked options, when they may not be in `options`, so their chips have a label.'],
         ['placeholder', 'string', '—', 'Shown while nothing is picked.'], ['size', "'sm' | 'md'", '—', '34px / 38px (default 40px); it grows with the chips.'],
         ['label', 'string', '—', 'Accessible name when no field labels it.'], ['name', 'string', '—', 'Submits every value under this name.'], ['disabled, onBlur, className', '', '', ''],
@@ -128,12 +129,12 @@ export const forms: DocPage[] = [
     ],
     notes: 'Backspace in the empty field takes out the last chip. The left arrow moves onto the chips, where Delete takes one out.' },
   { slug: 'date-input', title: 'DateInput & DateField', group: 'Forms', imports: ['DateInput', 'DateField', 'parseDateInput', 'formatDateInput'],
-    summary: 'A date you can type, with the calendar one click away. It reads what people write ("5", "5.3", "050326", "5 March") in the day and month order of the locale, so 3/4 is never guessed. For picking only, use DatePicker.',
-    examples: [{ id: 'form/DateFields', title: 'Typed dates in two locales', description: 'Leave the field or press Enter to take the date; the arrow down opens the calendar. A date that doesn’t exist stays in the field with a message.' }],
+    summary: 'A date you can type, with the calendar one click away. It reads "5.3", "0503", "050326" and "5.3.2026" in the locale’s order of day and month, and 2026-03-05 in any. For picking only, use DatePicker.',
+    examples: [{ id: 'form/DateFields', title: 'Typed dates in two locales', description: 'Leave the field or press Enter to take the date. Up and Down move it by a day; Alt+Down opens the calendar. A date that doesn’t exist stays in the field with a message.' }],
     props: [
       { name: 'DateInput', rows: [
         ['value / onChange', 'ISODate | null', '—', 'Required. onChange fires on leaving the field, Enter or a pick; null for an empty field.'],
-        ['referenceDate', 'ISODate', 'today', 'Fills in what wasn’t typed: "5" is the 5th of its month.'],
+        ['referenceDate', 'ISODate', 'today', 'Gives a date typed without a year its year.'],
         ['min / max', 'ISODate', '—', 'A date outside is refused with a message.'],
         ['onInvalid', '({ text, reason, message } | null) => void', '—', 'The text can’t be taken; null once fixed. The value doesn’t change meanwhile.'],
         ['clearable, presets, weekStartsOn, today', '', '', 'As on DatePicker.'], ['size, variant, label', '', '', 'As on Combobox.'],
@@ -143,7 +144,7 @@ export const forms: DocPage[] = [
       { name: 'parseDateInput(text, { locale, referenceDate }) / formatDateInput(date, locale)', rows: [['returns', 'ISODate | null / string', '—', 'What DateInput uses, e.g. for pasted rows. null when it isn’t a date.']] },
     ] },
   { slug: 'number-input', title: 'NumberInput & NumberField', group: 'Forms', imports: ['NumberInput', 'NumberField', 'parseNumber'],
-    summary: 'A number or an amount, written the way the locale writes it: grouped at rest, plain while editing. Pasted amounts may carry spaces and the currency. Text that could mean two numbers ("1,234" where the comma is the decimal mark) stays in the field with a message instead of being guessed.',
+    summary: 'A number or an amount, written as the locale writes it: grouped at rest, plain while editing. Pasted amounts may carry spaces and a currency. Text that could mean two numbers stays in the field with a message.',
     examples: [{ id: 'form/NumberFields', title: 'Amounts', description: '`scale={100}` keeps the value in cents. The wheel never changes a number.' }],
     props: [
       { name: 'NumberInput', rows: [
@@ -166,7 +167,7 @@ export const forms: DocPage[] = [
         ['unit', "'month' | 'quarter' | 'year'", "'month'", ''], ['value', 'Period | null', '—', 'Required.'], ['onChange', '(value: Period) => void', '—', 'Required.'],
         ['min / max', 'Period', '—', 'Periods outside can’t be picked or stepped to.'], ['steppers', 'boolean', 'false', 'Previous and next buttons.'],
         ['marks', 'Record<Period, tone | { tone, label }>', '—', 'A dot in the grid: closed, overdue…'],
-        ['size, label, placeholder, disabled, align, locale, id, className', '', '', 'As on DatePicker.'], ['today', 'ISODate', 'the browser’s date', 'The marked period, for tests.'],
+        ['size', "'sm' | 'md'", '—', '34px / 38px (default 40px).'], ['label, placeholder, disabled, align, locale, id, className', '', '', 'As on DatePicker.'], ['today', 'ISODate', 'the browser’s date', 'The marked period, for tests.'],
       ] },
       { name: 'Helpers', rows: [
         ['periodOf(date, unit)', 'Period', '—', 'The period a date falls in.'], ['periodRange(period)', 'DateRange', '—', 'Its first and last day.'],
@@ -184,7 +185,7 @@ export const forms: DocPage[] = [
     ] },
   { slug: 'calendar', title: 'Calendar & date pickers', group: 'Forms',
     imports: ['Calendar', 'DatePicker', 'DateRangePicker', 'parseISODate', 'toISODate', 'todayISO', 'addDays', 'addMonths', 'startOfMonth', 'endOfMonth', 'startOfWeek', 'daysBetween', 'shiftRange', 'formatDate', 'formatRange', 'rangePresets', 'datePresets'],
-    summary: 'One calendar for every date choice: a single date or a range, one or two months, and shortcuts on the left. Dates are YYYY-MM-DD strings with no time zone, so they never shift by a day. DatePicker and DateRangePicker open it from a field or an inline value; the panel floats above dialogs and scrolling containers, and Escape closes only the calendar.',
+    summary: 'A calendar for a single date or a range, with optional shortcuts. DatePicker and DateRangePicker open it from a field or an inline value. Dates are YYYY-MM-DD strings with no time zone, so they never shift by a day.',
     examples: [
       { id: 'form/DatePickerField', title: 'Date field', description: 'In a Field via `control`. `presets` (true) shows the default shortcuts (Today, Tomorrow, Next Monday…); `clearable` adds Clear.' },
       { id: 'form/DatePickerInline', title: 'Click to edit', description: '`variant="inline"`: the value is quiet text in a detail row; clicking opens the calendar and the pick saves at once. `min`/`max` keep a start before its deadline.' },
@@ -210,7 +211,7 @@ export const forms: DocPage[] = [
         ['variant', "'field' | 'inline'", "'field'", 'An input-like box, or quiet text for detail rows.'],
         ['presets', 'DatePreset[] | boolean', 'DatePicker: none; range: true', 'true uses the defaults.'],
         ['clearable', 'boolean', 'false', 'A Clear button in the calendar.'],
-        ['placeholder', 'string', "'Pick a date'", ''],
+        ['placeholder', 'string', "'Pick a date', 'Pick dates'", ''],
         ['align', "'start' | 'end'", "'start'", 'Which edge of the trigger the panel lines up with.'],
         ['months, min, max, weekStartsOn, locale, today', '', '', 'As on Calendar. DateRangePicker shows 2 months by default.'],
         ['label', 'string', '—', 'Accessible name when no field labels it.'], ['disabled', 'boolean', 'false', ''],
@@ -220,11 +221,11 @@ export const forms: DocPage[] = [
       { name: 'Tokens', rows: [['--cal-cell, --cal-gap, --cal-radius, --cal-month-gap', 'CSS', '34px, 2px, --r-sm, 24px', 'Size and spacing.'], ['--cal-selected-bg/fg, --cal-range-bg/fg, --cal-today-color, --cal-day-hover-bg, --cal-outside-color, --cal-weekday-color, --cal-preset-width', 'CSS', 'accent roles', 'Set on .pv-cal or any parent. Parts carry data-part (day, preset, head…) and states (data-selected, data-in-range, data-today).']] },
     ] },
   { slug: 'sliders', title: 'Slider & SliderRow', group: 'Forms', imports: ['Slider', 'SliderRow', 'ControlRow', 'ChoiceChips', 'SwatchPicker', 'ColorWell'],
-    summary: 'Dense controls for an editor’s settings panel. Slider is a range with a number box beside it (drag for a feel, type for an exact value). SliderRow labels it and offers a reset once the value leaves its default; ControlRow lines any other control up with it. ChoiceChips picks one of a few, and SwatchPicker a colour from swatches or the system picker (ColorWell).',
+    summary: 'Dense controls for an editor’s settings panel. Slider has a number box for exact values; SliderRow adds a label and a reset, and ControlRow lines up any other control with it. ChoiceChips picks one of a few, SwatchPicker a colour.',
     examples: [
       { id: 'controls/AdjustExample', title: 'A cover’s settings', description: 'Move Scale or Rotate away from the default: the label brightens and a reset appears. A dotted label has a hint on hover. Click the chosen Fit again to clear it.' },
     ],
-    notes: 'The number box keeps the same width whatever the unit, so the tracks line up row under row. A typed value is clamped to min–max. ColorWell reports the final colour once the system picker closes (onPick), and every step meanwhile with onInput, for a live preview.',
+    notes: 'A typed value is clamped to min–max.',
     props: [
       { name: 'Slider', rows: [
         ['value / onChange', 'number', '—', 'Required.'], ['min / max', 'number', '—', 'Required.'],
@@ -240,7 +241,7 @@ export const forms: DocPage[] = [
       { name: 'Tokens', rows: [['--slider-track, --slider-fill, --slider-thumb, --slider-box-width, --control-row-label-width, --control-row-modified-color, --choice-on-bg, --choice-on-border, --swatch-picker-size, --swatch-picker-on-ring …', 'CSS', 'sizes and roles', 'Parts: data-part range, number on Slider; label, reset on SliderRow. data-state modified.']] },
     ] },
   { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
-    summary: 'A row of pill buttons with one selected. As tabs (Base UI Tabs) it filters a view; as a radio group (Base UI RadioGroup) it picks a form value. Arrow keys and Home/End move between options.',
+    summary: 'A row of buttons with one selected: as tabs it filters a view, as a radio group it picks a form value.',
     examples: [
       { id: 'form/SegmentedTabs', title: 'Filter tabs with counts', description: '`countColor` flags a count that needs attention.' },
       { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `pv-self-start` stops it stretching in a column.' },
@@ -257,7 +258,7 @@ export const forms: DocPage[] = [
         ['className', 'string', '—', ''],
       ] },
       { name: 'SegmentOption<T>', rows: [
-        ['value', 'T', '—', 'Required.'], ['label', 'ReactNode', '—', 'Required.'],
+        ['value', 'string | number', '—', 'Required.'], ['label', 'ReactNode', '—', 'Required.'],
         ['count', 'ReactNode', '—', 'Small mono count after the label.'], ['countColor', 'string', '—', 'CSS color for the count.'],
       ] },
       { name: 'Tokens', rows: [
@@ -277,7 +278,7 @@ export const forms: DocPage[] = [
         ['value', 'string', '—', 'Required. Digits only.'],
         ['onChange', '(value: string) => void', '—', 'Required.'],
         ['onComplete', '(value: string) => void', '—', 'Called when every box is filled.'],
-        ['length', 'number', '6', 'Boxes, split in two halves with a dash.'],
+        ['length', 'number', '6', 'Boxes; more than four are split in two halves with a dash.'],
         ['invalid', 'boolean', 'false', 'Red borders, aria-invalid.'],
         ['autoFocus', 'boolean', 'false', 'Focuses the first empty box.'],
         ['disabled', 'boolean', 'false', ''],

@@ -4,12 +4,12 @@ import type { DocPage } from './types';
 /** The "Display" pages, in sidebar order. */
 export const display: DocPage[] = [
   { slug: 'tile-grid', title: 'TileGrid', group: 'Display', imports: ['TileGrid', 'Tile', 'TileGroup', 'TileGridSpacer', 'useTileColumns', 'TileMosaic', 'TileSizeSwitch', 'useTileSize'],
-    summary: 'A responsive grid of pictures with names: sets, images, products, folders. As many columns as fit at the chosen size (S, M or L) on any screen. Each Tile has a picture, a name, a meta line and corner slots for a select check, a menu and a status; the whole tile opens it. Add useGridSelection to select tiles like files, and useTileDrag (@pipeville/ui/dnd) to move them.',
+    summary: 'A responsive grid of pictures with names, in as many columns as fit at size S, M or L. The whole tile opens it; corner slots hold a check, a menu and a status. Add useGridSelection to select tiles, and useTileDrag (@pipeville/ui/dnd) to move them.',
     examples: [
-      { id: 'tiles/TileGridExample', title: 'Tiles', description: 'The size is remembered per browser (useTileSize). A tile without one picture shows a TileMosaic of four. The menu shows on hover, on a dark disc that reads over any picture, and stays visible on touch screens.' },
+      { id: 'tiles/TileGridExample', title: 'Tiles', description: 'useTileSize remembers the size per browser. TileMosaic shows four pictures in one tile. The menu shows on hover, and always on touch screens.' },
       { id: 'tiles/GroupsExample', title: 'Groups in one grid', description: 'TileGroup puts a full-width heading row before its tiles. The groups share the grid, so one selection spans them: pass useGridSelection every id, in order.' },
     ],
-    notes: 'Virtualised grids: useTileColumns gives the grid’s current column count (pass its `ref` to the TileGrid), so you can work out which rows are on screen. Render those tiles and put a TileGridSpacer of the skipped rows’ height before and after them; a spacer spans every column.',
+    notes: 'Virtualised grids: useTileColumns gives the current column count, to work out which rows are on screen. Render those tiles, with a TileGridSpacer of the skipped rows’ height before and after them.',
     props: [
       { name: 'TileGrid', rows: [
         ['size', "'s' | 'm' | 'l'", "'m'", 'How wide a tile may get before another column is added (--tile-min-s/m/l).'],
@@ -42,10 +42,11 @@ export const display: DocPage[] = [
       { name: 'Tokens', rows: [['--tile-min-s/m/l, --tile-gap-s/m/l, --tile-pad, --tile-radius, --tile-media-radius, --tile-media-bg, --tile-hover-bg, --tile-selected-bg, --tile-selected-border, --tile-title-size, --tile-meta-fg, --tile-menu-bg, --tile-menu-fg, --tile-menu-hover-bg, --tile-group-gap, --tile-group-title-size …', 'CSS', 'sizes and surface roles', 'Parts: data-part check, menu, media, status, body, title, meta. data-state selected, placeholder, overlay.']] },
     ] },
   { slug: 'grid-selection', title: 'Selecting tiles', group: 'Display', imports: ['useGridSelection', 'SelectionBar'],
-    summary: 'Select tiles the way file managers do: Ctrl/⌘-click or the check toggles a tile, Shift-click selects a range, once something is selected any click toggles, a box dragged over the grid selects every tile it touches (Shift adds, Ctrl/⌘ flips), a click on empty space clears, a long press toggles on touch screens, Ctrl/⌘ A selects all and Escape clears. SelectionBar holds the actions for the selection.',
+    summary: 'Select tiles as in a file manager. SelectionBar holds the actions for the selection.',
     examples: [
-      { id: 'tiles/SelectionExample', title: 'Select and act', description: 'A tile that leaves the view (here: trashed) leaves the selection. While the box is dragged only the tiles it crosses re-render, so a grid of a thousand stays smooth.' },
+      { id: 'tiles/SelectionExample', title: 'Select and act', description: 'A tile that leaves the view (here: trashed) leaves the selection.' },
     ],
+    notes: 'Ctrl/⌘-click or the check toggles a tile, and Shift-click selects a range. Once something is selected any click toggles. A dragged box selects what it touches (Shift adds, Ctrl/⌘ flips), a click on empty space clears, and a long press toggles on touch screens. Ctrl/⌘ A selects all, Escape clears.',
     props: [
       { name: 'useGridSelection(ids, options?)', rows: [
         ['ids', 'readonly string[]', '—', 'Required. The tiles shown, in order: for ranges and Select all.'],
@@ -58,11 +59,11 @@ export const display: DocPage[] = [
       { name: 'Tokens', rows: [['--marquee-border, --marquee-bg, --selection-bar-bg, --selection-bar-border, --selection-bar-shadow, --selection-bar-bottom …', 'CSS', 'accent roles', 'RailShell raises --selection-bar-bottom above its phone bar.']] },
     ] },
   { slug: 'tile-dnd', title: 'Dragging tiles', group: 'Display', imports: ['DragArea', 'useTileDrag', 'useDropTarget', 'DropZone', 'reorder'], from: '@pipeville/ui/dnd',
-    summary: 'Move tiles by drag and drop: reorder them within a grid, or drop them on other places (a rail item, a tab, a folder). Picking up a selected tile picks up the whole selection, shown as a stack with a count. Tiles lift after a few pixels with the mouse (clicks still open them), after a short press on touch screens, and with Space or Enter from the keyboard. A separate entry point that needs `@dnd-kit/core` and `@dnd-kit/sortable` (optional peer dependencies): `npm install @dnd-kit/core @dnd-kit/sortable`.',
+    summary: 'Reorder tiles in a grid, or drop them on other places (a rail item, a tab, a folder). A selected tile carries the whole selection. Tiles lift with the mouse, a short press on touch screens, or Space or Enter. Needs `npm install @dnd-kit/core @dnd-kit/sortable`.',
     examples: [
-      { id: 'tiles/DragExample', title: 'Reorder, and drop on a zone', description: 'Select a few tiles and drag one of them: they all move. onReorder waits 300 ms like a save; the grid shows the new order meanwhile.' },
+      { id: 'tiles/DragExample', title: 'Reorder, and drop on a zone', description: 'Select a few tiles and drag one of them: they all move. The new order shows while onReorder saves.' },
     ],
-    notes: 'With drag on, a press on a tile picks it up, so the selection box starts only from the grid’s empty space, and on touch screens tiles are selected with their check (a long press lifts the tile). Keyboard users reorder with the arrows; offer the drop targets’ actions on the SelectionBar too, since the keyboard moves between tiles only.',
+    notes: 'With drag on, the selection box starts only from empty space, and a long press lifts the tile instead of selecting it. The keyboard moves between tiles only, so offer the drop targets’ actions on the SelectionBar too.',
     props: [
       { name: 'DragArea', rows: [['children', 'ReactNode', '—', 'The part of the app that holds the grids and the places their tiles go: usually the whole shell. A grid with drag and no DragArea gets its own.']] },
       { name: 'useTileDrag(options)', rows: [
@@ -79,12 +80,12 @@ export const display: DocPage[] = [
         ['onDrop', '(payload) => void | Promise', '—', 'Required.'],
         ['returns', "{ ref, 'data-drop' }", '—', 'Spread on a RailItem (or any element): data-drop is ready, over or blocked while something is held.'],
       ] },
-      { name: 'DropZone', rows: [['id, label, accepts, onDrop', '', '—', 'As useDropTarget.'], children] },
+      { name: 'DropZone', rows: [['id, label, accepts, onDrop', '', '—', 'As on useDropTarget: all but accepts are required.'], children] },
       { name: 'reorder(ids, moved, over)', rows: [['returns', 'string[] | null', '—', 'The order after moving `moved` to where `over` is (what onReorder gets); null when nothing changes.']] },
       { name: 'Tokens', rows: [['--tile-placeholder-opacity, --tile-lift-bg, --tile-lift-shadow, --tile-stack-count-bg, --drop-border, --drop-bg, --drop-zone-border, --rail-item-drop-bg …', 'CSS', 'accent roles', 'data-drop ready / over / blocked on targets.']] },
     ] },
   { slug: 'sortable-list', title: 'SortableList', group: 'Display', imports: ['SortableList', 'arrayMove'], from: '@pipeville/ui/dnd',
-    summary: 'A vertical list reordered by dragging rows by their grip: layers, steps, a queue. Rows stay put while one is held and a line shows where it will land. From the keyboard: Tab to a grip, Space to lift, the arrow keys to move, Space to drop, Escape to cancel. Part of `@pipeville/ui/dnd` (needs `@dnd-kit/core` and `@dnd-kit/sortable`). For a grid of tiles, use useTileDrag.',
+    summary: 'A vertical list reordered by dragging rows by their grip; a line shows where the row will land. Keyboard: Space lifts and drops, the arrows move, Escape cancels. For a grid of tiles, use useTileDrag. Needs `npm install @dnd-kit/core @dnd-kit/sortable`.',
     examples: [{ id: 'tiles/SortableListExample', title: 'A cover’s layers', description: 'The row draws itself; `row.handle` is the grip, placed where the design wants it.' }],
     props: [
       { name: 'SortableList<T>', rows: [
@@ -97,9 +98,9 @@ export const display: DocPage[] = [
       { name: 'Tokens', rows: [['--sortable-gap, --sortable-row-pad, --sortable-row-bg, --sortable-row-hover-bg, --sortable-line-color, --sortable-line-width, --sortable-lift-bg, --sortable-lift-shadow, --sortable-handle-color …', 'CSS', 'sizes and roles', 'Parts: data-part handle, drag-overlay. Rows: data-state dragging, data-drop before / after.']] },
     ] },
   { slug: 'board', title: 'Board', group: 'Display', imports: ['Board'], from: '@pipeville/ui/board',
-    summary: 'Columns of cards moved by drag and drop: a pipeline or a status board. The card lifts after a few pixels, so links and menus inside still work; keyboard users lift it with Space and move it with the arrows. A dropped card moves at once while onMove saves, and goes back if it fails. It is a separate entry point that needs `@dnd-kit/core` (an optional peer dependency): `npm install @dnd-kit/core`.',
+    summary: 'Columns of cards moved by drag and drop: a pipeline or a status board. Links and menus in a card still work. Keyboard: Space lifts and drops, the arrows move. A dropped card moves at once while onMove saves, and goes back if it fails. Needs `npm install @dnd-kit/core`.',
     examples: [
-      { id: 'data/BoardExample', title: 'Task board', description: '`canMove` dims columns a card may not go to. onMove here waits 300 ms like a save would.' },
+      { id: 'data/BoardExample', title: 'Task board', description: '`canMove` dims columns a card may not go to.' },
     ],
     props: [
       { name: 'Board', rows: [
@@ -114,7 +115,7 @@ export const display: DocPage[] = [
       { name: 'Tokens', rows: [['--board-col-width, --board-col-bg, --board-col-over-bg, --board-card-bg, --board-card-radius, --board-card-lift-shadow, --board-card-lift-rotate …', 'CSS', 'surface roles', 'Set on .pv-board or a parent; the lifted card inherits them. Parts: data-part column, column-head, card; data-state over, blocked, placeholder, dragging.']] },
     ] },
   { slug: 'card', title: 'Card', group: 'Display', imports: ['Card', 'CardBody', 'CardRow', 'CardFoot', 'SectionHeader'],
-    summary: 'The bordered surface everything sits on, and the only card component. Bare, it holds a SectionHeader and CardRows; `padded`, `elevated`, `width` and `center` turn it into a standalone card (AuthCard is that preset for sign-in pages).',
+    summary: 'The bordered surface everything sits on. Bare, it holds a SectionHeader and CardRows; `padded`, `elevated`, `width` and `center` make a standalone card (AuthCard is that preset).',
     examples: [
       { id: 'display/Cards', title: 'Card with sections', description: 'SectionHeader, then CardRows. `foot` is the grey closing row.' },
       { id: 'display/CardPadded', title: 'Standalone card', description: '`padded="lg" elevated width="sm"`: what AuthCard is made of.' },
@@ -163,7 +164,7 @@ export const display: DocPage[] = [
       ['suffix', 'ReactNode', '—', 'Muted text after the name ("· you").'], ['href', 'string', '—', 'Links the block.'], ['grow', 'boolean', 'false', 'Takes the free space in a row.'], ['className', 'string', '—', ''],
     ] }] },
   { slug: 'text', title: 'Text, TextLink, Glyph, Heading & Meta', group: 'Display', imports: ['Text', 'TextLink', 'ExternalLink', 'Glyph', 'Heading', 'Meta'],
-    summary: 'Type without inline styles. Text is any run of UI text on the scale (size, tone, weight, mono, truncate); TextLink is a link that reads as text; Heading is an h1–h4 whose look is set apart from its level; Meta is the faint mono line under a list.',
+    summary: 'Type without inline styles. TextLink is a link that reads as text, Heading an h1–h4 whose look is separate from its level, Meta the faint mono line under a list.',
     examples: [
       { id: 'text/Texts', title: 'Text and Meta', description: '`tone="muted" size="sm"` is the secondary UI text you see under titles and in rows.' },
       { id: 'text/TextLinks', title: 'TextLink', description: 'A name in a row that opens its page: body colour, accent on hover.' },
@@ -187,7 +188,7 @@ export const display: DocPage[] = [
       { name: 'Meta', rows: [['align', "'start' | 'center' | 'end'", '—', ''], ['…rest', 'HTMLAttributes', '—', 'A <p>.']] },
     ] },
   { slug: 'relative-time', title: 'RelativeTime & durations', group: 'Display', imports: ['RelativeTime', 'formatRelativeTime', 'formatDuration'],
-    summary: 'How long ago something happened, how soon it will, and how long it took. RelativeTime keeps itself current and shows the exact date and time on hover. The words follow UIProvider’s `locale`.',
+    summary: 'How long ago, how soon, and how long it took. RelativeTime keeps itself current and shows the exact time on hover. The words follow UIProvider’s `locale`.',
     examples: [{ id: 'text/RelativeTimes', title: 'Past, future and durations', description: 'From a day on it counts calendar days, so "yesterday" is always the day before. `dateAfter={7}` writes the date once it is a week away.' }],
     props: [
       { name: 'RelativeTime', rows: [
@@ -201,7 +202,7 @@ export const display: DocPage[] = [
       ] },
     ] },
   { slug: 'pill', title: 'Pill', group: 'Display', imports: ['Pill'],
-    summary: 'A status label. Five tones, optionally with a dot.',
+    summary: 'A status label in six tones, optionally with a dot.',
     examples: [{ id: 'display/Pills', title: 'Tones' }],
     props: [{ name: 'Pill', rows: [['tone', "'ok' | 'admin' | 'off' | 'warn' | 'bad' | 'info'", "'off'", 'info: neutral news (beta, new), in the --info colours (the accent family by default).'], ['dot', 'boolean', 'false', 'Leading dot.'], children] }] },
   { slug: 'chip', title: 'Chip', group: 'Display', imports: ['Chip', 'ChipList'],
@@ -220,16 +221,16 @@ export const display: DocPage[] = [
     props: [{ name: 'IconTile', rows: [
       ['shape', "'round' | 'square' | 'row'", "'round'", '48px circle, 44px square, 32px square.'],
       ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'neutral' | 'info'", 'by shape', 'round → accent, square → warn, row → neutral.'],
-      ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'The icon (22, 20 or 16px).'],
+      ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'Required. The icon (22, 20 or 16px).'],
     ] }] },
   { slug: 'text-bits', title: 'Text pieces', group: 'Display', imports: ['ContextPill', 'Eyebrow', 'TextDivider', 'Kbd'],
     summary: 'Small text pieces: a grey tag that says where the user is headed, an uppercase label over a group of controls, and a rule with text in the middle.',
     examples: [{ id: 'display/TextBits', title: 'Text pieces' }, { id: 'display/Keys', title: 'Kbd', description: 'Keys in a shortcut hint. Use `modKey()` for ⌘ or Ctrl.' }],
     props: [
-      { name: 'ContextPill', rows: [['className', 'string', '—', 'It aligns to the start; add self-auto to stretch with its parent.'], children] },
+      { name: 'ContextPill', rows: [['className', 'string', '—', 'It aligns to the start of a column.'], children] },
       { name: 'Eyebrow', rows: [children] },
       { name: 'TextDivider', rows: [children] },
-      { name: 'Kbd', rows: [['children', 'ReactNode', '—', 'One key.']] },
+      { name: 'Kbd', rows: [['children', 'ReactNode', '—', 'Required. One key.']] },
     ] },
   { slug: 'avatar', title: 'Avatar', group: 'Display', imports: ['Avatar', 'initials'],
     summary: 'Round initials, or a photo with `src`. `initials()` derives two letters from a name, or from the email when there is no name.',
@@ -242,7 +243,7 @@ export const display: DocPage[] = [
       { name: 'initials(name, email?)', rows: [['name', 'string | null | undefined', '—', ''], ['email', 'string', '—', 'Fallback: the part before @.']] },
     ] },
   { slug: 'brand', title: 'Brand', group: 'Display', imports: ['Brand', 'AppBrand', 'AppTile', 'shortAppName', 'appFullName'],
-    summary: 'The Pipeville wordmark: a circle in the accent colour (with an optional icon on it; theme it with --brand-mark-bg and --brand-mark-fg), the name, an optional product tag, and an opt-in blinking caret. As a link it fades softly on hover. Inside an app’s sidebar, AppBrand shows the app instead: its coloured tile, its name, and Pipeville under it.',
+    summary: 'The Pipeville wordmark: an accent circle (--brand-mark-bg, --brand-mark-fg), the name and an optional product tag. In an app’s sidebar, AppBrand shows the app instead: its coloured tile, its name, and Pipeville under it.',
     examples: [{ id: 'display/Brands', title: 'Variants' }, { id: 'display/AppBrands', title: 'AppBrand and AppTile', description: 'Every app in your list has a colour (`color`). AppTile draws its icon on it; tools outside the suite get a plain tile.' },
       { id: 'display/CustomBrand', title: 'Apps outside the suite', description: '`mark` replaces the icon on the tile and `suite` replaces “Pipeville” under the name (null for none). UIProvider `brand` does the same for a whole app.' }],
     props: [{ name: 'Brand', rows: [
@@ -261,7 +262,7 @@ export const display: DocPage[] = [
     { name: 'AppTile', rows: [['app', 'PipevilleApp', '—', 'Required: its Icon and color.'], ['size', 'number', '16', 'Icon size in px; size the tile with a class.'], ['box', "'md'", '—', 'A 36px tile, as big as an AppLogo, for lists that mix both.'], ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'Drawn over the tile, e.g. a badge.']] },
   ] },
   { slug: 'theme', title: 'Light & dark', group: 'Display', imports: ['useColorScheme', 'ThemeToggle', 'MenuThemeSwitch', 'getColorScheme', 'applyColorScheme'],
-    summary: 'System, light or dark: the person\'s colour scheme, not the theme (themes are defineTheme objects, see Theming). The choice is stored under the pv-theme key in localStorage and applied as data-theme on <html>.',
+    summary: 'System, light or dark: the person\'s colour scheme, not the theme (see Theming). Stored in localStorage as pv-theme and applied as data-theme on <html>.',
     examples: [{ id: 'display/Theme', title: 'useColorScheme and ThemeToggle', description: 'Every control reading useColorScheme stays in sync: change it here and the toggles follow.' }],
     props: [
       { name: 'useColorScheme()', rows: [['returns', "[SchemePreference, (t: SchemePreference) => void]", '—', "The stored choice ('system' | 'light' | 'dark') and a setter that applies and stores it."]] },

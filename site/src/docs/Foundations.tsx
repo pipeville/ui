@@ -46,7 +46,7 @@ export function ColorsPage() {
   useThemeTick();
   return (
     <>
-      <p className="sb-p">Switch the theme from the menu at the bottom of the sidebar: every value below is read live from the page. Dark values apply with <code>prefers-color-scheme: dark</code>, or when <code>data-theme="dark"</code> is set on the root.</p>
+      <p className="sb-p">Values are read live from the page: switch the theme at the top of the sidebar, or light and dark at the bottom. Dark values apply when the system prefers dark, or under <code>data-theme="dark"</code>.</p>
       {COLOR_GROUPS.map((g) => (
         <section key={g.title} className="sb-section">
           <h2 className="sb-h2">{g.title}</h2>
@@ -100,7 +100,7 @@ const SCALE: [string, string, React.CSSProperties][] = [
   ['.pv-h2', '14 / 600', { fontSize: 14, fontWeight: 600 }],
   ['body', '14 / 400 / 1.45', { fontSize: 14 }],
   ['.pv-mut', '13 / muted', { fontSize: 13, color: 'var(--muted)' }],
-  ['.pv-mono', '12 / IBM Plex Mono', { fontSize: 12, fontFamily: 'var(--font-mono)' }],
+  ['.pv-mono', 'inherited / mono', { fontFamily: 'var(--font-mono)' }],
   ['.pv-eyebrow', '12 / 500 / uppercase', { fontSize: 12, color: 'var(--faint)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 500 }],
 ];
 
@@ -164,7 +164,7 @@ export function TypographyPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Type in a theme</h2>
-        <p className="sb-p">The two built-in themes use different fonts: Porcelain sets interface text in Inter and Dusk in Manrope. Both use IBM Plex Mono for code. Type is themed with tokens like everything else, so a theme can change the face, the weights and how headings are set, while the size scale stays put and layouts don’t move. Manrope reads lighter than Inter at the same weight, so Dusk also raises both weight tokens a step and sets headings a little tighter.</p>
+        <p className="sb-p">A theme can change the face, the weights and how headings are set. Manrope reads lighter than Inter, so Dusk also raises both weight tokens and sets headings tighter.</p>
         <UI.Table label="Type tokens in Porcelain and Dusk" columns="minmax(160px, 1fr) minmax(200px, 1.4fr) minmax(130px, 1fr) minmax(130px, 1fr)">
           <UI.TableHead columns={['Token', 'Sets', 'Porcelain', 'Dusk']} />
           {TYPE_KNOBS.map((k) => (
@@ -178,9 +178,9 @@ export function TypographyPage() {
         </UI.Table>
         <p className="sb-p">To set type in your own theme:</p>
         <ol className="sb-p">
-          <li><b>Load the font.</b> A theme only names fonts and never loads them. Import the files in the app (Fontsource, or your own <code>@font-face</code>). <code>@pipeville/ui/fonts.css</code> carries Inter, IBM Plex Mono and Manrope, so the built-in themes need nothing else; browsers only download the faces a page uses. In development the kit warns in the console when a theme names a family with no <code>@font-face</code>.</li>
-          <li><b>Name it.</b> <code>--font-sans</code> sets all interface text. Add <code>--font-display</code> for a separate heading face (page titles, headings, stat numbers), or <code>--font-mono</code> to change the code face. <code>--label-font</code> styles form labels, stat labels and eyebrows on their own.</li>
-          <li><b>Tune weight and spacing.</b> Fonts differ in how heavy a given weight looks, so check <code>--weight-medium</code> and <code>--weight-semibold</code> against the new face, then the component tokens for headings, eyebrows and stats (<code>heading.weight</code>, <code>heading.tracking</code>, <code>eyebrow.transform</code>, <code>stat.value-weight</code>).</li>
+          <li><b>Load the font.</b> Themes name fonts but never load them: import the files in the app (Fontsource, or your own <code>@font-face</code>). <code>@pipeville/ui/fonts.css</code> has Inter, IBM Plex Mono and Manrope for the built-in themes. In development the console warns when <code>--font-sans</code> or <code>--font-mono</code> names a family with no <code>@font-face</code>.</li>
+          <li><b>Name it.</b> <code>--font-sans</code> sets all interface text, <code>--font-display</code> headings and stat numbers, <code>--font-mono</code> code, and <code>--label-font</code> form labels, stat labels and eyebrows.</li>
+          <li><b>Tune weight and spacing.</b> Check <code>--weight-medium</code> and <code>--weight-semibold</code> against the new face, then the component tokens: <code>heading.weight</code>, <code>heading.tracking</code>, <code>eyebrow.transform</code>, <code>stat.value-weight</code>.</li>
         </ol>
         <Code code={TYPE_THEME} />
         <p className="sb-p pv-mut">Every token is in the <Link href="/docs/tokens">token reference</Link>; the <Link href="/docs/theming">theming guide</Link> covers the rest of defineTheme.</p>
@@ -211,12 +211,13 @@ const TYPE_TOKENS: [string, string, string][] = [
 ];
 
 const UTILITIES: [string, string][] = [
-  ['.pv-medium', 'Font weight 500 (--weight-medium).'],
+  ['.pv-medium / .pv-semibold', 'Font weight: --weight-medium, --weight-semibold.'],
   ['.pv-muted / .pv-faint / .pv-text / .pv-warn-text', 'Text colour only. (.pv-mut is muted and 13px.)'],
-  ['.pv-mono', 'IBM Plex Mono.'],
+  ['.pv-mono', 'The mono font (--font-mono).'],
   ['.pv-block / .pv-min-0 / .pv-grow / .pv-trunc', 'display: block; min-width: 0; flex: 1; one-line ellipsis.'],
   ['.pv-self-start', 'align-self, e.g. to stop a control stretching in a column.'],
   ['.pv-sr-only / .pv-nowrap', 'Visually hidden but announced; no wrapping.'],
+  ['.pv-flex / .pv-col / .pv-wrap / .pv-gap-*', 'Flex layout; gaps in px: 0 to 32. Components: Stack, Row.'],
 ];
 
 export function TypeTokensSection() {
@@ -225,7 +226,7 @@ export function TypeTokensSection() {
     <>
       <section className="sb-section">
         <h2 className="sb-h2">Size and weight tokens</h2>
-        <p className="sb-p">Every font size in the kit comes from these tokens. Each has a utility class of the same name, so markup doesn’t need inline styles.</p>
+        <p className="sb-p">Interface text uses these sizes; titles and figures have component tokens of their own. Each has a utility class of the same name.</p>
         <div className="pv-card">
           {TYPE_TOKENS.map(([t, cls, use]) => (
             <div key={t} className="pv-row" style={{ alignItems: 'baseline', gap: 20 }}>

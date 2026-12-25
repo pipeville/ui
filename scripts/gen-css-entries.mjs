@@ -26,7 +26,7 @@ export const GROUPS = {
     files: ['components/charts.css', 'components/bars.css', 'components/timeline.css', 'components/json-view.css', 'components/filters.css'],
   },
   workspace: {
-    about: 'Workspace parts: RailShell, TileGrid and grid selection, the drop zones and SortableList from\n   @pipeville/ui/dnd, Board, the editor controls (Slider, SliderRow, ControlRow, ChoiceChips, SwatchPicker, ColorWell),\n   SidePanel and FloatingPanel',
+    about: 'Workspace parts: RailShell, TileGrid and grid selection, the drop zones and SortableList from\n   @pipeville/ui/dnd, Board, the editor controls (Slider, SliderRow, ControlRow, ChoiceChips, SwatchPicker, ColorWell),\n   SidePanel, FloatingPanel and PanelSection',
     files: ['components/board.css', 'components/tiles.css', 'components/controls.css', 'components/side-panels.css', 'components/sortable-list.css', 'shells/rail-shell.css'],
   },
 };
