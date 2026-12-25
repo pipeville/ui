@@ -22,7 +22,7 @@ dependencies):
 
 ```tsx
 // main.tsx
-import '@pipeville/ui/fonts.css';   // Inter + IBM Plex Mono (optional if the app ships its own)
+import '@pipeville/ui/fonts.css';   // Inter, Manrope, IBM Plex Mono (optional if the app ships its own)
 import '@pipeville/ui/styles.css';  // tokens, base, components, shells
 import { applyColorScheme, getColorScheme } from '@pipeville/ui';
 applyColorScheme(getColorScheme());
