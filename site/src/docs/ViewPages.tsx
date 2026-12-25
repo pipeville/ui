@@ -15,8 +15,8 @@ export function ViewsIndex() {
         <span className="pv-eyebrow">Full views</span>
         <h1>Views from Pipeville ID</h1>
         <p className="sb-lead">
-          Whole pages from Pipeville ID, the identity provider the kit was extracted from, rebuilt with mock data.
-          Each one is live and clickable, and shows its full source: copy one as the starting point for a new screen.
+          Whole pages from Pipeville ID, the identity provider the kit came from, rebuilt with mock data.
+          Each is live and shows its full source to copy from.
         </p>
       </header>
       {(['CenteredShell', 'TopBarShell', 'SidebarShell'] as const).map((shell) => (

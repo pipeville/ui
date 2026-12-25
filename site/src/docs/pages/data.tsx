@@ -21,7 +21,7 @@ export const data: DocPage[] = [
       ] },
     ] },
   { slug: 'stepper', title: 'Stepper', group: 'Data & charts', imports: ['Stepper'],
-    summary: 'A process in order, each step with its state and its own content: closing a month, setting up an account. The current step is open; the others fold. The app says where the process is.',
+    summary: 'A process in order, such as closing a month. The current step is open, the others fold. The app sets each step’s state.',
     examples: [{ id: 'data/StepperExample', title: 'Closing a month', description: 'Press Done to move on. A locked step can’t be opened and says what it waits for. `compact` is the short form for a card or a header.' }],
     props: [{ name: 'Stepper', rows: [
       ['steps', '{ key, title, state, summary?, content? }[]', '—', "Required. state: 'done' | 'current' | 'todo' | 'locked' | 'error'. `summary` is the line under the title of a folded step."],
@@ -35,7 +35,7 @@ export const data: DocPage[] = [
       ['label', 'string', '—', 'Give it when the dot is the only sign of the status; otherwise it is hidden from assistive tech.'], ['className', 'string', '—', ''],
     ] }] },
   { slug: 'charts', title: 'Charts', group: 'Data & charts', imports: ['BarChart', 'LineChart', 'AreaChart', 'PieChart', 'seriesColor', 'timeTick', 'timeTicks', 'valueTicks'], from: '@pipeville/ui/charts',
-    summary: 'Bar, line, area and pie charts that follow the theme: colours, axes, grid, tooltips, bar shape and line width all come from tokens, so Porcelain, Dusk and app themes restyle every chart. Give data, the x key and the series; the chart adds the legend (two or more series), a tooltip on every bar or point, and with `table` a "Show as table" disclosure as its text alternative. A separate entry point on recharts, an optional peer dependency: `npm install recharts`.',
+    summary: 'Bar, line, area and pie charts styled by the theme’s tokens. Give data, the x key and the series; legend and tooltips come with them, and `table` adds a text alternative. Needs `npm install recharts`.',
     examples: [
       { id: 'charts/OverlapBars', title: 'Overlapping bars', description: '`layout="overlap"`: the first series in front of the second in the same bar (visitors in front of page views). `table` adds the table view.' },
       { id: 'charts/GroupedBars', title: 'Grouped bars', description: 'Series side by side, each in the next series colour. `format` sets tooltip values; `tipNote` adds a line under them.' },
@@ -101,7 +101,7 @@ export const data: DocPage[] = [
       ] },
     ] },
   { slug: 'bar-list', title: 'BarList', group: 'Data & charts', imports: ['BarList'],
-    summary: 'Ranked rows with a proportional bar behind each: top pages, sources, referrers. With onSelect every row is a button (to filter by it) and `active` marks the picked one.',
+    summary: 'Ranked rows with a proportional bar behind each: top pages, sources, referrers.',
     examples: [
       { id: 'insight/BarListExample', title: 'Clickable, with shares', description: '`share` is the bar length against the longest row; `pct` a second figure; `mono` for paths.' },
       { id: 'insight/BarListNeutral', title: 'Neutral bars with swatches', description: '`tone="neutral"` for lists that are not the main measure; `color` adds a swatch.' },
@@ -109,14 +109,14 @@ export const data: DocPage[] = [
     props: [
       { name: 'BarList', rows: [
         ['items', 'BarListItem[]', '—', 'Required. `{ key, label, value, share, pct?, sub?, color?, title? }`.'],
-        ['onSelect', '(key) => void', '—', 'Rows become buttons (aria-pressed).'], ['active', 'string | null', '—', ''],
+        ['onSelect', '(key) => void', '—', 'Rows become buttons (aria-pressed).'], ['active', 'string | null', '—', 'The picked row’s key.'],
         ['tone', "'accent' | 'neutral'", "'accent'", ''], ['mono', 'boolean', 'false', ''], ['max', 'number', '—', 'Max height in px, then it scrolls.'],
         ['label', 'string', '—', 'Accessible name of the list.'], ['empty', 'ReactNode', '—', 'Shown when items is empty.'],
       ] },
       { name: 'Tokens', rows: [['--barlist-row-height, --barlist-pad-x, --barlist-bar-inset, --barlist-gap, --barlist-value-width, --barlist-bar, --barlist-bar-hover, --barlist-bar-neutral, --barlist-bar-radius', 'CSS', '34px, 16px, 4px, 12px, 56px, --accent-soft, --accent-border, --surface-3, --r-xs', 'Parts: data-part bar; data-state active on the li.']] },
     ] },
   { slug: 'meter', title: 'Meter', group: 'Data & charts', imports: ['Meter', 'MeterStat', 'meterTone'],
-    summary: 'A usage or progress bar with a tone, and MeterStat: the bar with its name, figures and a note, for plan limits, quotas and disk use.',
+    summary: 'A usage or progress bar. MeterStat adds a name, figures and a note, for plan limits and quotas.',
     examples: [{ id: 'insight/Meters', title: 'Plan limits and inline meters', description: 'MeterStat picks its tone from the share (meterTone: warn from 80%, bad at 100%). A Meter without `label` is decorative.' }],
     props: [
       { name: 'Meter', rows: [
@@ -128,26 +128,26 @@ export const data: DocPage[] = [
         ['limit', 'ReactNode', '—', 'After the value, e.g. "/ 100k today".'], ['badge', 'ReactNode', '—', 'Top right, e.g. a Pill.'], ['tone', 'MeterTone', 'meterTone(value / max)', ''], ['note', 'ReactNode', '—', ''],
       ] },
       { name: 'meterTone(share, opts?)', rows: [['opts', '{ warnAt?: number; hardLimit?: boolean }', '0.8, true', "Over 1 is 'bad', or 'warn' when going over is allowed (billed)."]] },
-      { name: 'Tokens', rows: [['--meter-height, --meter-sm-height, --meter-radius, --meter-track, --meter-fill, --meter-ok, --meter-warn, --meter-bad, --meter-off, --meter-stat-value-size', 'CSS', '6px, 4px, 999px, --surface-3, --accent, …', 'data-tone on .meter.']] },
+      { name: 'Tokens', rows: [['--meter-height, --meter-sm-height, --meter-radius, --meter-track, --meter-fill, --meter-ok, --meter-warn, --meter-bad, --meter-off, --meter-stat-value-size', 'CSS', '6px, 4px, 999px, --surface-3, --accent, …', 'data-tone on .pv-meter.']] },
     ] },
   { slug: 'stacked-bar', title: 'StackedBar', group: 'Data & charts', imports: ['StackedBar', 'Swatch'],
-    summary: 'Shares of a whole in one bar, parted by a thin surface gap, with a legend of shares and values. Swatch is the colour square it (and any legend) uses.',
+    summary: 'Shares of a whole in one bar, with a legend. Swatch is the legend’s colour square.',
     examples: [{ id: 'insight/StackedBars', title: 'Device split and audit results', description: 'Colours default to the series colours; give status colours only for status meanings.' }],
     props: [
       { name: 'StackedBar', rows: [
         ['parts', '{ key, label, value, color? }[]', '—', 'Required, in order.'], ['label', 'string', '—', 'Required; each share is read out after it.'],
-        ['format', '(v) => string', 'toLocaleString', ''], ['legend', 'boolean', 'true', ''], ['size', "'sm' | 'lg'", '—', '6px or 16px; 10px by default.'],
+        ['format', '(v) => string', 'full number', ''], ['legend', 'boolean', 'true', ''], ['size', "'sm' | 'lg'", '—', '6px or 16px; 10px by default.'],
       ] },
       { name: 'Swatch', rows: [['color', 'string', '—', 'Required.'], ['shape', "'square' | 'dot'", "'square'", '']] },
       { name: 'Tokens', rows: [['--stacked-height, --stacked-gap, --stacked-radius, --swatch-size, --swatch-radius', 'CSS', '10px, 2px, 999px, 8px, 2px', 'Parts: data-part segment.']] },
     ] },
   { slug: 'status-bars', title: 'StatusBars', group: 'Data & charts', imports: ['StatusBars'],
-    summary: 'One bar per day, check or run, coloured by how it went: uptime by day, the last deploys. Each bar has a tooltip; with onSelect it is a button that opens the day or the run.',
-    examples: [{ id: 'insight/StatusBarsExample', title: 'Uptime by day and the last runs', description: 'The kit draws the tones you give it; what counts as down is up to the app. Give a day without a reading the tone `off`.' },
-      { id: 'insight/StatusBarsTime', title: 'On a time axis, with gaps', description: '`time` puts each item where its `at` is. `gap` hatches the stretches longer than that without one, so a collector that was off shows as off. Tab reaches the last run and the arrow keys the others.' }],
+    summary: 'One bar per day, check or run, coloured by how it went. Each bar has a tooltip.',
+    examples: [{ id: 'insight/StatusBarsExample', title: 'Uptime by day and the last runs', description: 'Give a day without a reading the tone `off`.' },
+      { id: 'insight/StatusBarsTime', title: 'On a time axis, with gaps', description: '`time` puts each item where its `at` is; `gap` hatches longer stretches without one. Tab reaches the last run, the arrow keys the others.' }],
     props: [
       { name: 'StatusBars', rows: [
-        ['items', '{ key, tone, label, value?, note?, at?, mark? }[]', '—', "Required, oldest first. at is the time in ms, for `time`. mark: 'split' | 'dashed' cuts the bar, to tell two results of one tone apart without colour; with time a marked bar is full height, like bad and warn. tone as on StatusDot: 'ok' | 'bad' | 'warn' | 'off' | 'accent' | 'info'."], ['label', 'string', '—', 'Required. What they show as a whole. Without onSelect it is all a screen reader gets, so put the sum in it.'],
+        ['items', '{ key, tone, label, value?, note?, at?, mark? }[]', '—', "Required, oldest first. tone: as on StatusDot. at: the time in ms, for `time`. mark: 'split' | 'dashed' cuts the bar, to tell two results of one tone apart."], ['label', 'string', '—', 'Required. Without onSelect it is all a screen reader gets, so put the overall figure in it.'],
         ['size', "'md' | 'lg'", "'md'", '24px or 48px high.'], ['ends', '[ReactNode, ReactNode]', '—', 'Under the two ends. With time, the default is the start, middle and end of the window.'],
         ['time', 'boolean', 'false', 'Each item stands at its own time instead of side by side.'], ['domain', '[number, number]', 'first to last item', 'With time: the window, in ms. End it now, so that a silence up to now shows.'],
         ['gap', 'number', '—', 'With time: hatches a stretch without items longer than this many ms. About three times the usual interval.'], ['since', 'number', '—', 'With gap: nothing was expected before this time, so it isn’t a gap.'], ['gapLabel', 'string', "'Nothing recorded'", 'What a gap means, in its tooltip.'],
@@ -167,21 +167,21 @@ export const data: DocPage[] = [
       { name: 'Tokens', rows: [['--heat-cell-height, --heat-gap, --heat-label-width, --heat-radius, --heat-empty', 'CSS', '20px, 3px, 34px, 3px, --surface-3', 'Cells carry data-level 0–5.']] },
     ] },
   { slug: 'timeline', title: 'Timeline', group: 'Data & charts', imports: ['Timeline', 'TimelineItem', 'TimelineDay'],
-    summary: 'A feed of what happened: notes, recorded changes, deploys, audit events, monitor history. Entries have a marker (an Avatar, an icon, or a toned dot), a title, a meta line with the time, a body and actions. `rail` joins the markers with a line.',
+    summary: 'A feed of what happened: notes, changes, deploys, audit events. Newest first by convention.',
     examples: [
       { id: 'insight/TimelineExample', title: 'Activity feed', description: 'Full entries with an avatar and actions; `compact` one-line entries for recorded changes; TimelineDay groups by date.' },
       { id: 'insight/TimelineRail', title: 'History with a rail', description: '`rail` and toned dots for a status history.' },
     ],
     props: [
-      { name: 'Timeline', rows: [['label', 'string', '—', 'Required.'], ['rail', 'boolean', 'false', '']] },
+      { name: 'Timeline', rows: [['label', 'string', '—', 'Required.'], ['rail', 'boolean', 'false', 'Joins the markers with a line.']] },
       { name: 'TimelineItem', rows: [
         ['marker', 'ReactNode', 'a dot', 'Avatar or icon.'], ['tone', "'default' | 'accent' | 'ok' | 'warn' | 'bad'", "'default'", 'Colours the dot.'],
         ['compact', 'boolean', 'false', 'One line.'], ['title / meta / time', 'ReactNode', '—', ''], ['actions', 'ReactNode', '—', 'Right side, e.g. an ActionMenu.'], ['children', 'ReactNode', '—', 'The body; line breaks kept.'],
       ] },
-      { name: 'Tokens', rows: [['--tl-pad, --tl-compact-pad, --tl-gap, --tl-marker-width, --tl-dot-size, --tl-dot, --tl-rail, --tl-divider', 'CSS', '12px 18px, 8px 18px, 10px, 28px, 6px, --border-strong, --border, --divider', 'data-tone on .tl-item.']] },
+      { name: 'Tokens', rows: [['--tl-pad, --tl-compact-pad, --tl-gap, --tl-marker-width, --tl-dot-size, --tl-dot, --tl-rail, --tl-divider', 'CSS', '12px 18px, 8px 18px, 10px, 28px, 6px, --border-strong, --border-strong, --divider', 'data-tone on .pv-tl-item.']] },
     ] },
   { slug: 'json-view', title: 'JsonView', group: 'Data & charts', imports: ['JsonView', 'humanKey'],
-    summary: 'A JSON payload as people read it: keys as words on the left, values on the right, nested objects indented and collapsible. Strings without quotes, lists of plain values as chips, yes/no for booleans, timestamps also in local time. `raw` adds a toggle to the JSON text.',
+    summary: 'A JSON payload as people read it: keys as words, nested objects collapsible, plain lists as chips, yes/no for booleans, timestamps also in local time.',
     examples: [{ id: 'insight/JsonViewExample', title: 'An audit event payload', description: '`collapseFrom={2}` starts deeper groups closed; `raw` adds Show JSON.' }],
     props: [
       { name: 'JsonView', rows: [
@@ -192,21 +192,21 @@ export const data: DocPage[] = [
       { name: 'Tokens', rows: [['--json-key-width, --json-row-pad, --json-indent, --json-raw-max-height, --json-divider, --json-key, --json-guide, --json-raw-bg', 'CSS', 'minmax(110px, 180px), 5px 0, 14px, 520px, --divider, --muted, --divider, --surface-sunk', '']] },
     ] },
   { slug: 'chart-pieces', title: 'Chart pieces', group: 'Data & charts', imports: ['ChartTooltip', 'ChartLegend', 'ChartEmpty', 'Sparkline', 'chartStyle', 'niceMax'],
-    summary: 'The parts every chart shares, so the Charts entry, your own recharts charts and hand-drawn SVG charts look the same. Series colours are tokens: --chart-1, --chart-2, --chart-bad and their -fill / -active variants, plus --ramp-0…5 for heatmaps.',
+    summary: 'The parts every chart shares, for your own recharts or SVG charts. Colours are tokens: --series-1…6, --chart-1, --chart-2, --chart-bad (with -fill or -active variants) and --ramp-0…5 for heatmaps.',
     examples: [{ id: 'data/ChartPieces', title: 'Legend, tooltips, sparkline, empty state' }],
     props: [
       { name: 'ChartTooltip', rows: [
-        ['title', 'ReactNode', '—', ''], ['rows', '{ label, value, color }[]', '[]', 'One line per series, with a swatch.'], ['note', 'ReactNode', '—', 'Muted last line.'], ['error', 'ReactNode', '—', 'Red last line.'],
+        ['title', 'ReactNode', '—', ''], ['rows', '{ label, value?, color? }[]', '[]', 'One line per series, with a swatch.'], ['note', 'ReactNode', '—', 'Muted last line.'], ['error', 'ReactNode', '—', 'Red last line.'],
         ['at', '{ x: number; above?: boolean }', '—', 'Positions it over a custom chart: x is a fraction of the width. Leave it out as recharts `content`.'],
       ] },
       { name: 'ChartLegend', rows: [['items', '{ label, color?, hatched?, mark? }[]', '—', 'Required. hatched draws the gap of StatusBars instead of a colour, mark a cut bar.'], ['className', 'string', '—', '']] },
       { name: 'ChartEmpty', rows: [['children', 'ReactNode', "'No data in this range.'", '']] },
-      { name: 'Sparkline', rows: [['values', 'number[]', '—', 'Required.'], ['label', 'string', '—', 'Accessible name.'], ['width', 'number', '120', ''], ['height', 'number', '28', ''], ['color', 'string', "'var(--chart-1)'", ''], ['fill', 'string', "'var(--chart-1-fill)'", '']] },
+      { name: 'Sparkline', rows: [['values', 'number[]', '—', 'Required.'], ['label', 'string', '—', 'Required. Accessible name.'], ['width', 'number', '120', ''], ['height', 'number', '28', ''], ['color', 'string', "'var(--chart-1)'", ''], ['fill', 'string', "'var(--chart-1-fill)'", '']] },
       { name: 'chartStyle', rows: [['tick, grid, axis, cursor, dotRing', 'object', '', 'Spread into recharts props: <XAxis tick={chartStyle.tick} />.']] },
       { name: 'niceMax(v)', rows: [['v', 'number', '', 'Returns a round axis maximum at or above v.']] },
     ] },
   { slug: 'hooks', title: 'Hooks & helpers', group: 'Data & charts', imports: ['useAction', 'useHotkey', 'useNow', 'usePopover', 'downloadFile', 'downloadCsv', 'csvCell', 'toCsv', 'modKey', 'isMac', 'cx'],
-    summary: 'Small helpers every app needed its own copy of. useAction keeps busy and error state for anything the user starts, so a view has no try/catch or busy flags of its own; useSearch is on the SearchInput page.',
+    summary: 'Small helpers for views. useAction keeps the busy and error state of anything the user starts. useSearch is on the SearchInput page.',
     examples: [{ id: 'hooks/UseAction', title: 'useAction', description: 'Pass `busy` to the Button and `error` to ErrorAlert. The second button fails.' }, { id: 'hooks/DownloadFile', title: 'downloadFile' }],
     props: [
       { name: 'useAction(fn, feedback?)', rows: [
@@ -219,8 +219,8 @@ export const data: DocPage[] = [
       { name: 'useNow(ms?)', rows: [['ms', 'number', '10000', 'Re-renders on this interval and returns Date.now(); for “3 min ago” labels.']] },
       { name: 'usePopover()', rows: [['returns', '{ open, setOpen, anchor }', '', 'See Popover.']] },
       { name: 'downloadFile(filename, content, type?)', rows: [['content', 'string | Blob', '', 'Saves it from the browser under this name. `type` is the MIME type of text, plain text by default.']] },
-      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null)[][]', '', 'First row is the header. Cells go through csvCell.']] },
-      { name: 'csvCell(value) / toCsv(rows)', rows: [['value', 'string | number | boolean | null', '', "One escaped cell: quoted when it holds a comma, quote or line break; text starting with = + - @ gets a leading ' so spreadsheets don't run it as a formula. toCsv joins rows into CSV text."]] },
+      { name: 'downloadCsv(filename, rows)', rows: [['rows', '(string | number | boolean | null | undefined)[][]', '', 'First row is the header. Cells go through csvCell.']] },
+      { name: 'csvCell(value) / toCsv(rows)', rows: [['value', 'string | number | boolean | null | undefined', '', "One escaped cell: quoted when it holds a comma, quote or line break; text starting with = + - @ gets a leading ' so spreadsheets don't run it as a formula. toCsv joins rows into CSV text."]] },
       { name: 'modKey() / isMac()', rows: [['', '', '', "'⌘' on Apple platforms, 'Ctrl' elsewhere; for shortcut hints."]] },
     ] },
 ];
