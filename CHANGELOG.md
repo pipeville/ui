@@ -1,5 +1,20 @@
 # @pipeville/ui
 
+## 0.23.1
+
+### Patch Changes
+
+- b7a7629: **Visual change:** none
+  **Action needed:** none
+
+  Corrected and shortened the documentation: the README, the docs site, and the doc comments of RailShell (what its slots
+  do on phones) and FilterBar `count`.
+
+- 2167005: **Visual change:** none
+  **Action needed:** none
+
+  Fixed "window is not defined" in app tests that end soon after dropping a tile (`@pipeville/ui/dnd`).
+
 ## 0.23.0
 
 ### Minor Changes
