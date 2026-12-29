@@ -79,8 +79,10 @@ export function DragArea({ children }: DragAreaOwn) {
   const swallowClick = () => {
     // The release that ends a drag must not also click the tile under it (and open it).
     const stop = (ev: MouseEvent) => { ev.stopPropagation(); ev.preventDefault(); };
-    window.addEventListener('click', stop, { capture: true, once: true });
-    setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 300);
+    // Dropped by signal, not through `window`, which may be gone when the timer fires (a test's page closing).
+    const expired = new AbortController();
+    window.addEventListener('click', stop, { capture: true, once: true, signal: expired.signal });
+    setTimeout(() => expired.abort(), 300);
   };
 
   const onDragEnd = (e: DragEndEvent) => {
