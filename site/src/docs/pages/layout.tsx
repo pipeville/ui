@@ -25,14 +25,14 @@ export const layout: DocPage[] = [
       { name: 'Columns / Column', rows: [['side', 'boolean', 'false', 'Column only: the narrow side column.'], ['…rest', 'HTMLAttributes', '—', '']] },
     ] },
   { slug: 'bento', title: 'Bento', group: 'Layout', imports: ['Bento', 'BentoCell'],
-    summary: 'Cards of different widths and heights in one grid, for overview pages and dashboards. Each card goes in a BentoCell and fills it, so a row lines up at the bottom. The column count drops by the grid’s own width (two under 720px, one under 480px), not the window’s.',
+    summary: 'Cards of different widths and heights in one grid, for dashboards. Each card fills its BentoCell, so rows line up. Columns drop to two when the grid itself is under 720px wide, and one under 480px.',
     examples: [{ id: 'layout/BentoExample', title: 'Wide, tall and plain tiles' }],
     props: [
       { name: 'Bento', rows: [['columns', '2 | 3 | 4', '3', 'When there is room.'], ['className', 'string', '—', ''], children] },
       { name: 'BentoCell', rows: [['span', '1 | 2 | 3 | 4', '1', 'Columns wide.'], ['rows', '1 | 2 | 3', '1', 'Rows tall.'], ['className', 'string', '—', ''], children] },
     ] },
   { slug: 'toolbar', title: 'Toolbar', group: 'Layout', imports: ['Toolbar', 'ToolbarSeparator'],
-    summary: 'The row of controls above a list: filters on the left, a SearchInput at the right end (on its own line on phones). Put a Spacer before anything else that belongs at the end. ToolbarSeparator is a thin upright line between groups of buttons.',
+    summary: 'The row of controls above a list: filters on the left, a SearchInput at the right end (its own line on phones). Put a Spacer before anything else that belongs at the end.',
     examples: [{ id: 'layout/ToolbarExample', title: 'Filter tabs and search' }, { id: 'layout/ToolbarSeparatorExample', title: 'Groups of buttons', description: 'ToolbarSeparator works in a Toolbar, a Row or a PageHeader’s actions.' }],
     props: [
       { name: 'Toolbar', rows: [['gap', 'Gap', '12', 'Tighter for a toolbar with many controls.'], ['className', 'string', '—', ''], children] },

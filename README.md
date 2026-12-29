@@ -1,10 +1,9 @@
 # Pipeville UI
 
-The design system for Pipeville apps: design tokens (light + dark), app shells, view
-headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (the default) and **Dusk**
-(`<UIProvider theme={dusk}>`, or `defineTheme({ extends: dusk })` to start your own). Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
+The React design system for Pipeville apps: design tokens in light and dark, app shells and components, with two
+built-in themes, **Porcelain** (the default) and **Dusk**. Used by the Pipeville suite (szydlovski/pipeville-suite) and PipeBricks.
 
-**Docs and examples:** <https://pipeville.github.io/ui/> · **Changelog:** [CHANGELOG.md](CHANGELOG.md) (also in the package and on the docs site). Every entry says whether it changes the look and whether apps must act.
+**Docs and examples:** <https://pipeville.github.io/ui/> · **Changelog:** [CHANGELOG.md](CHANGELOG.md), which says for every release whether the look changes and whether apps must act
 
 ## Install
 
@@ -12,8 +11,8 @@ headers, buttons and a React UI kit, with two built-in themes: **Porcelain** (th
 npm install @pipeville/ui
 ```
 
-Needs React 19. The package ships ESM. Three entry points need a library of their own, declared as optional peer
-dependencies, so apps that don't use them don't install it:
+Needs React 19 and a bundler (the package is ESM). Three entry points need a library of their own (optional peer
+dependencies):
 
 - `@pipeville/ui/charts`: `recharts`
 - `@pipeville/ui/board`: `@dnd-kit/core`
@@ -23,24 +22,21 @@ dependencies, so apps that don't use them don't install it:
 
 ```tsx
 // main.tsx
-import '@pipeville/ui/fonts.css';   // Inter + IBM Plex Mono (optional if the app ships its own)
+import '@pipeville/ui/fonts.css';   // Inter, Manrope, IBM Plex Mono (optional if the app ships its own)
 import '@pipeville/ui/styles.css';  // tokens, base, components, shells
 import { applyColorScheme, getColorScheme } from '@pipeville/ui';
 applyColorScheme(getColorScheme());
 
-// App.tsx: hand the kit your router's link and error formatter. Includes the toast host.
+// App.tsx: your router's link and error formatter. Without `link`, kit links are plain <a>.
 <UIProvider link={Link} errorMessage={errorMessage}>…</UIProvider>
 ```
 
 For an app in another language, add `locale` (dates and numbers) and `messages` (the kit's own words). Polish is in
 `@pipeville/ui/locales`: `<UIProvider locale="pl" messages={pl}>`.
 
-Without a `link`, kit links render plain `<a>` (full page loads).
-
-`styles.css` has every component's styles. To ship less, import `@pipeville/ui/core.css` instead, plus
-`@pipeville/ui/data.css` (charts, bars, meters, heatmap, timeline, JSON view, filter bar) and
-`@pipeville/ui/workspace.css` (rail shell, tiles and selection, sortable lists, board, sliders and swatches, side and floating panels)
-only when the app uses those. The cascade is the same with any of them, in any order. See Getting started for the full list.
+`styles.css` has every component's styles. To ship less, import `core.css` instead, plus `data.css` (charts, meters,
+timeline, filter bar…) and `workspace.css` (rail shell, tiles, board, side panels…) only when the app uses them.
+[Getting started](https://pipeville.github.io/ui/#/docs/getting-started) has the full lists.
 
 ## What's in it
 
@@ -60,11 +56,8 @@ The [docs site](https://pipeville.github.io/ui/) has a page for every export, wi
 | Hooks | `useAction`, `useSearch`, `useHotkey`, `useNow` |
 | Own entry points | `/charts` (bar, line, area, pie), `/board`, `/dnd` (tile drag and drop, `SortableList`), `/locales`, `/theme` (theming without React), `/vite` (static theme CSS) |
 
-`npm run check:docs` (run by CI) fails when an export has no page or a props table no longer matches its component.
-
-The CSS classes behind the components (`.pv-card`, `.pv-row`, `.pv-kv`, `.pv-tr`, `.pv-chip`, `.pv-seg`, `.pv-panel`, …)
-are public too, for markup no component covers. Prefer the components: a view should need neither
-inline styles nor raw class names for layout and text. Every class starts with `pv-`.
+The CSS classes behind the components are public too (all start with `pv-`), for markup no component covers. Prefer the
+components: a view should need neither inline styles nor raw class names for layout and text.
 
 Apps outside the Pipeville suite set their own name and logo with UIProvider `brand`, their app list with
 `apps`, and their sign-in service with `identity` (default: Pipeville ID).
@@ -111,7 +104,7 @@ Run `npm run dev` here so the app sees changes as you make them.
   token reference, and `check:docs` fails when it is stale.
 - **Logic in hooks:** generic ones in `src/hooks.ts` and `src/filters.ts`; localStorage through `src/internal/storage.ts`.
 - **Every export has a docs page** (`site/src/docs/pages/`, one file per sidebar group) and a real example module
-  (`site/src/examples/`), axe-checked in tests.
+  (`site/src/examples/`), axe-checked in tests. `check:docs` fails when a page is missing or a props table is out of date.
 - **Changesets** start with the Visual change / Action needed lines ([.changeset/README.md](.changeset/README.md)).
 
 ### Releasing
@@ -131,6 +124,6 @@ module in `site/src/examples/` and the docs show its exact source; the full view
 
 ### History
 
-The kit started as a standalone repo, lived in the suite monorepo (`packages/ui`) from December 2026, came
-back with that history intact (the last standalone release before that is 616fb51, "Release 0.2.0"), and moved to
-[github.com/pipeville/ui](https://github.com/pipeville/ui) in December 2026.
+In December 2026 the kit moved from a standalone repo into the suite monorepo (`packages/ui`), and then out again to
+[github.com/pipeville/ui](https://github.com/pipeville/ui) with its history intact. The last release before that is
+616fb51, "Release 0.2.0".

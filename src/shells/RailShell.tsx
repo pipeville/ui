@@ -11,15 +11,15 @@ import { accountName } from './TopBarShell.js';
 import type { RootProps } from '../internal/props.js';
 
 type RailShellOwn = {
-  /** The app's mark at the top of the rail (and at the start of the phone bar). Keep it about 40px square. */
+  /** The app's mark at the top of the rail, about 40px square. Not shown on phones. */
   brand?: ReactNode;
   /** RailItem elements. */
   nav: ReactNode;
-  /** Above the nav, under the brand: a workspace or brand picker. Hidden on phones. */
+  /** Above the nav, under the brand: a workspace or brand picker. In the More sheet on phones. */
   top?: ReactNode;
-  /** Bottom of the rail, above the footer: icon-only RailItems, a status dot. Hidden on phones. */
+  /** Bottom of the rail, above the footer: icon-only RailItems, a status dot. In the More sheet on phones. */
   extras?: ReactNode;
-  /** The very bottom: <RailUserMenu/>. Stays at the end of the phone bar. */
+  /** The very bottom: <RailUserMenu/>. At the top of the More sheet on phones. */
   footer?: ReactNode;
   /** Accessible name of the <nav>. */
   label?: string;

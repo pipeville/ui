@@ -28,7 +28,7 @@ root.render(
 );`;
 
 export function Landing() {
-  useEffect(() => { document.title = 'Pipeville UI · the Porcelain design system'; }, []);
+  useEffect(() => { document.title = 'Pipeville UI · the design system for Pipeville apps'; }, []);
   return (
     <div className="lp">
       <TopBar brand={<Brand tag="ui" href="/" />}>
@@ -46,11 +46,11 @@ export function Landing() {
       <main>
         <section className="lp-hero">
           <div className="lp-hero-copy">
-            <span className="pv-context-pill">Porcelain design system · v{VERSION}</span>
+            <span className="pv-context-pill">Pipeville design system · v{VERSION}</span>
             <h1>Quiet, sturdy interfaces for Pipeville apps.</h1>
             <p className="lp-lead">
-              Design tokens in light and dark, three app shells, view headers, buttons and a small React kit.
-              Extracted from Pipeville ID, so every piece has already shipped in a real product.
+              A React component kit with app shells, forms, tables and charts, on design tokens in light and dark.
+              Two built-in themes, or bring your own.
             </p>
             <div className="lp-install">
               <span className="pv-mono"><span className="pv-faint">$</span> npm install @pipeville/ui</span>
@@ -65,11 +65,11 @@ export function Landing() {
         </section>
 
         <section className="lp-stats" aria-label="What's in the box">
-          <div><b>{COMPONENT_PAGES}</b><span>documented components</span></div>
-          <div><b>3</b><span>app shells</span></div>
+          <div><b>{COMPONENT_PAGES}</b><span>component pages</span></div>
+          <div><b>4</b><span>app shells</span></div>
           <div><b>{VIEWS.length}</b><span>full-page views</span></div>
           <div><b>{ICON_COUNT}</b><span>icons</span></div>
-          <div><b>0</b><span>runtime dependencies besides fonts</span></div>
+          <div><b>2</b><span>themes, light and dark</span></div>
         </section>
 
         <section className="lp-section">
@@ -79,9 +79,9 @@ export function Landing() {
           </div>
           <div className="lp-features">
             <Feature href="/docs/colors" icon={<ISun size={18} />} title="Tokens, light and dark"
-              text="Surfaces, text, accent and status colours as CSS variables. The theme follows the system or a stored choice, with no re-render." />
-            <Feature href="/docs/sidebar-shell" icon={<IApps size={18} />} title="Three app shells"
-              text="Centered for sign-in flows, a top bar for account pages, a sidebar with a mobile drawer for admin tools." />
+              text="Surfaces, text, accent and status colours as CSS variables. The colour scheme follows the system or a stored choice, with no re-render." />
+            <Feature href="/docs/sidebar-shell" icon={<IApps size={18} />} title="Four app shells"
+              text="Centered for sign-in flows, a top bar for account pages, a sidebar for admin tools, an icon rail for studios." />
             <Feature href="/docs/page-header" icon={<IList size={18} />} title="View headers"
               text="PageHeader, PageTitle, CardHeader and SectionHeader give every screen the same rhythm of title, context and actions." />
             <Feature href="/docs/button" icon={<IKey size={18} />} title="A practical kit"
@@ -112,10 +112,10 @@ export function Landing() {
         <section className="lp-section lp-quick">
           <div className="lp-section-head" style={{ textAlign: 'left', margin: 0 }}>
             <span className="pv-eyebrow">Quick start</span>
-            <h2>Three lines of setup</h2>
+            <h2>Three steps of setup</h2>
             <ol className="lp-steps">
               <li><b>Import the styles</b> once at the root: tokens, base, components and shells. Fonts are optional.</li>
-              <li><b>Apply the theme</b> before the first render, so there is no flash.</li>
+              <li><b>Apply the colour scheme</b> before the first render, so there is no flash.</li>
               <li><b>Wrap the app</b> in UIProvider with your router’s link and error formatter. Toasts come with it.</li>
             </ol>
             <ButtonLink href="/docs/getting-started" variant="secondary" size="sm">Read the guide</ButtonLink>

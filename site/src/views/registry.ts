@@ -8,7 +8,7 @@ export interface ViewInfo {
 // Full-page views rebuilt from Pipeville ID (github: pipeville-id/web/src/pages) with mock data.
 export const VIEWS: ViewInfo[] = [
   { slug: 'sign-in', file: 'SignIn', title: 'Sign in', shell: 'CenteredShell', origin: 'pages/auth/Login.tsx', uses: ['_auth.tsx'],
-    description: 'Email and password in an AuthShell card. Submit any password but "porcelain" to see the error alert.' },
+    description: 'Email and password in an AuthCard. Submit any password but "porcelain" to see the error alert.' },
   { slug: 'app-sign-in', file: 'AppSignIn', title: 'Sign in to an app', shell: 'CenteredShell', origin: 'pages/auth/Interaction.tsx', uses: ['_auth.tsx', '_data.ts'],
     description: 'The OIDC sign-in an app redirects to: app banner, "continue as" for a known session, and the form.' },
   { slug: 'two-factor', file: 'TwoFactor', title: 'Two-step verification', shell: 'CenteredShell', origin: 'components/TwoFactorChallenge.tsx', uses: ['_auth.tsx'],

@@ -4,7 +4,7 @@ import type { DocPage } from './types';
 /** The "Feedback" pages, in sidebar order. */
 export const feedback: DocPage[] = [
   { slug: 'alert', title: 'Alert', group: 'Feedback', imports: ['Alert', 'ErrorAlert', 'InlineError'],
-    summary: 'Inline messages. Alert has four kinds; ErrorAlert formats a thrown value with the app’s errorMessage; InlineError is the quieter form for a single field or step.',
+    summary: 'Inline messages. ErrorAlert formats a thrown value with the app’s errorMessage; InlineError is the quieter form for one field or step.',
     examples: [
       { id: 'feedback/AlertKinds', title: 'Kinds', description: 'error, ok, info and warn. Error alerts use role="alert", the others role="status".' },
       { id: 'feedback/ErrorAlerts', title: 'ErrorAlert', description: 'Pass whatever was thrown. Renders nothing for a falsy error, so it can sit in the tree permanently.' },
@@ -13,11 +13,11 @@ export const feedback: DocPage[] = [
     ],
     props: [
       { name: 'Alert', rows: [['kind', "'error' | 'ok' | 'info' | 'warn'", "'error'", ''], ['title', 'ReactNode', '—', 'Bold lead-in.'], ['action', 'ReactNode', '—', 'A small button at the end of the line, e.g. "Unlock now".'], children] },
-      { name: 'ErrorAlert', rows: [['error', 'unknown', '—', 'Formatted with UIProvider’s errorMessage, with errorDetails as a list.']] },
+      { name: 'ErrorAlert', rows: [['error', 'unknown', '—', 'Required. Formatted with UIProvider’s errorMessage, with errorDetails as a list.']] },
       { name: 'InlineError', rows: [children] },
     ] },
   { slug: 'toast', title: 'Toast', group: 'Feedback', imports: ['useToast', 'ToastProvider'],
-    summary: 'Short confirmations at the bottom of the screen. Up to three at once; each disappears after a few seconds. UIProvider hosts them (it renders ToastProvider; use ToastProvider on its own only outside UIProvider).',
+    summary: 'Short confirmations at the bottom of the screen, up to three at once, gone after a few seconds. UIProvider hosts them; ToastProvider is for use without it.',
     examples: [{ id: 'feedback/Toasts', title: 'useToast' }],
     props: [{ name: 'toast(message, kind?)', rows: [
       ['message', 'string', '—', ''],
@@ -26,7 +26,7 @@ export const feedback: DocPage[] = [
       ['--toast-bg, --toast-fg, --toast-err-bg, --toast-err-fg', 'CSS', '--primary-bg/fg, --danger-strong, #fff', 'Colours.'],
       ['--toast-offset, --toast-gap, --toast-radius, --toast-pad, --toast-size, --toast-shadow, --toast-enter', 'CSS', '16px, 8px, --r-lg, 10px 14px, --text-sm, --shadow-pop, rise', 'Placement and shape. Set on :root, a parent or [data-pv="toasts"].'],
     ] }],
-    notes: <>On Base UI Toast: the timer pauses while the pointer is over a toast or the window is hidden, a toast can be swiped down to dismiss, and F6 moves focus to the toasts.</> },
+    notes: <>The timer pauses while the pointer is over a toast or the window is hidden. Swipe down to dismiss; F6 moves focus to the toasts.</> },
   { slug: 'spinner', title: 'Spinner & Loading', group: 'Feedback', imports: ['Spinner', 'Loading'],
     summary: 'A small spinner that inherits the text colour. Buttons show one when busy. Loading is a spinner with a label, padded to stand in for a page or a card’s content.',
     examples: [
@@ -48,7 +48,7 @@ export const feedback: DocPage[] = [
       { name: 'SkeletonRows', rows: [['rows', 'number', '4', ''], ['pad', 'string', "'12px 18px'", 'Row padding, to match the real rows.']] },
     ] },
   { slug: 'query-view', title: 'QueryView', group: 'Feedback', imports: ['QueryView'],
-    summary: 'Loading, failed (with Try again), empty and data states of a query in one component, instead of the same if/else in every view. Takes a TanStack Query result as is. A failed refetch keeps showing the data it has. Inside a Table the states become rows (see Table).',
+    summary: 'The loading, failed (with Try again), empty and data states of a query. A failed refetch keeps the data it has. Inside a Table the states become rows.',
     examples: [{ id: 'insight/QueryViewExample', title: 'Every state', description: 'Switch the state to see each one. In an app, pass `useQuery(…)` straight in.' }],
     props: [{ name: 'QueryView<T>', rows: [
       ['query', '{ data, error, isPending, refetch? }', '—', 'Required. A TanStack Query result fits.'],
@@ -77,6 +77,6 @@ export const feedback: DocPage[] = [
     props: [
       { name: 'Empty', rows: [['title', 'ReactNode', '—', 'Bold line. Leave it out for a single muted line (“Nothing collected yet.”).'], ['icon', 'ReactNode', '—', 'Shown in a soft tile.'], ['action', 'ReactNode', '—', 'A button under the text.'],
         ['size', "'sm' | 'lg'", '—', 'sm: one line inside a card or table; lg: a whole empty page. Tokens --empty-sm-pad, --empty-lg-pad, --empty-lg-icon-size.'], children] },
-      { name: 'LoadError', rows: [['error', 'unknown', '—', 'Formatted with errorMessage.'], ['onRetry', '() => void', '—', 'Shows a "Try again" button.'], ['title', 'ReactNode', "\"Couldn't load this\"", '']] },
+      { name: 'LoadError', rows: [['error', 'unknown', '—', 'Required. Formatted with errorMessage.'], ['onRetry', '() => void', '—', 'Shows a "Try again" button.'], ['title', 'ReactNode', "\"Couldn't load this\"", '']] },
     ] },
 ];

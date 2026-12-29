@@ -162,18 +162,18 @@ export function ThemingPage() {
     <>
       <section className="sb-section">
         <h2 className="sb-h2">One-line theme knobs</h2>
-        <p className="sb-p">A few tokens change a trait across every component at once. Each is read through the component tokens, so a component token still wins where set.</p>
+        <p className="sb-p">Tokens that change one trait in every component. A component token still wins where set.</p>
         <ul className="sb-p">
           <li><code>--font-display</code>: headings, page titles and stat numbers (body text keeps <code>--font-sans</code>).</li>
-          <li><code>--control-radius</code>: buttons, inputs, selects and filter triggers, apart from <code>--r-*</code> on cards; pill controls on square cards, or the reverse.</li>
+          <li><code>--control-radius</code>: buttons, inputs, selects and filter triggers. Cards keep <code>--r-*</code>.</li>
           <li><code>--label-font</code>, <code>--label-transform</code>, <code>--label-tracking</code>: form labels, stat labels and eyebrows (e.g. small caps labels with <code>uppercase</code> and <code>0.06em</code>).</li>
           <li><code>--focus-width</code>, <code>--focus-color</code>, <code>--focus-offset</code>: the keyboard focus ring everywhere.</li>
         </ul>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Built-in themes: Porcelain and Dusk</h2>
-        <p className="sb-p">The kit ships two complete themes, both in light and dark. <b>Porcelain</b> is the default: quiet neutrals, a blue accent, Inter, hairline borders. <b>Dusk</b> is indigo and lavender with coral for alerts, Manrope, pill-shaped controls and cards told apart by tone and shadow instead of borders. Dusk sets its own palette, radii, shadows, type weights and component tokens; it is not a colour swap.</p>
-        <p className="sb-p">Use <code>dusk</code> as the app theme, or start your own theme from either one with <code>extends</code>. <code>porcelain</code> as a theme object resets every token Dusk changes, so it can bring Porcelain back inside a Dusk subtree. <code>themes</code> lists both by name, for pickers. The switch at the top of the sidebar shows this whole site in either theme.</p>
+        <p className="sb-p">Both come in light and dark. <b>Porcelain</b>, the default, has quiet neutrals, a blue accent, Inter and hairline borders. <b>Dusk</b> has indigo and lavender with coral alerts, Manrope, pill-shaped controls, and shadows instead of borders.</p>
+        <p className="sb-p">Use one as it is, or start your own from it with <code>extends</code>. <code>porcelain</code> resets every token Dusk changes, so it works inside a Dusk app too. <code>themes</code> holds both by name, for pickers. The switch at the top of the sidebar changes this whole site.</p>
         <div className="sb-theme-pair">
           <ThemeScope theme={porcelain}><Sample /></ThemeScope>
           <ThemeScope theme={dusk}><Sample /></ThemeScope>
@@ -184,9 +184,9 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Three tiers, all overridable</h2>
-        <p className="sb-p"><b>Base</b> tokens are the scales and semantic colours (<code>--surface</code>, <code>--accent</code>, <code>--r-md</code>, <code>--text-sm</code>). <b>Component</b> tokens name one part, variant or state of one component (<code>--btn-primary-bg</code>, <code>--card-radius</code>, <code>--nav-active-fg</code>). A component token defaults to a base token, so changing <code>--accent</code> moves every accent in the kit, and changing <code>--btn-primary-bg</code> moves only that. Every token is listed in the <Link href="/docs/tokens">token reference</Link>.</p>
-        <p className="sb-p">Overrides cascade like any CSS variable: set a token on <code>:root</code>, on any parent, or on the element itself. Component tokens that point at a base token are not declared anywhere (their default sits in the <code>var()</code> fallback), so a base token changed on a subtree still reaches every component inside it.</p>
-        <p className="sb-p">Colours are <code>light-dark(light, dark)</code>: they follow <code>color-scheme</code>, which ThemeToggle and MenuThemeSwitch set through <code>data-theme</code> on the root. Put <code>data-theme="dark"</code> (or a ThemeScope with <code>scheme</code>) on any element and that subtree goes dark.</p>
+        <p className="sb-p"><b>Base</b> tokens are the scales and semantic colours (<code>--surface</code>, <code>--accent</code>, <code>--r-md</code>, <code>--text-sm</code>). <b>Component</b> tokens name one part, variant or state of one component (<code>--btn-primary-bg</code>, <code>--card-radius</code>, <code>--nav-active-fg</code>). Most component tokens default to a base token: <code>--accent</code> moves every accent in the kit, <code>--btn-primary-bg</code> only that one. See the <Link href="/docs/tokens">token reference</Link>.</p>
+        <p className="sb-p">Overrides cascade like any CSS variable: set a token on <code>:root</code>, a parent or the element itself. A base token changed on a subtree reaches every component inside it.</p>
+        <p className="sb-p">Colours are <code>light-dark(light, dark)</code>: they follow <code>color-scheme</code>, which ThemeToggle and MenuThemeSwitch set through <code>data-theme</code> on the root. <code>data-theme="dark"</code> on any element, or a ThemeScope with <code>scheme</code>, makes that subtree dark.</p>
         <div className="sb-theme-pair">
           <Sample />
           <ThemeScope theme={brand}><Sample /></ThemeScope>
@@ -196,12 +196,12 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">An app theme</h2>
-        <p className="sb-p"><code>defineTheme</code> takes base tokens by CSS name, component tokens nested by component, and the app's own variables. Names are type-checked against the kit, so a typo or a token that doesn't exist fails to compile. Pass the theme to UIProvider: it is written as an unlayered rule on <code>:root</code> and on every <code>[data-theme]</code> element, so dark subtrees get the theme's dark colours too.</p>
+        <p className="sb-p"><code>defineTheme</code> takes base tokens by CSS name, component tokens nested by component, and the app's own variables. Names are type-checked, so a typo fails to compile. Pass the theme to UIProvider, which writes it on <code>:root</code> and every <code>[data-theme]</code> element.</p>
         <Code code={APP_THEME} />
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">One subtree</h2>
-        <p className="sb-p">ThemeScope applies a theme or a scheme to its children only, with no extra box (it is <code>display: contents</code>). Dialogs, tooltips and date pickers opened inside portal into the scope, so they keep its tokens.</p>
+        <p className="sb-p">ThemeScope applies a theme or a scheme to its children, with no extra box (<code>display: contents</code>). Dialogs, tooltips and date pickers opened inside keep its tokens.</p>
         <Code code={SCOPE} />
       </section>
       <section className="sb-section">
@@ -210,19 +210,19 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">A forced scheme that follows the app</h2>
-        <p className="sb-p">A scope forced to dark resolves every <code>light-dark()</code> to its dark side, whatever the app around it is doing, and CSS has no way to read the outer scheme from inside. <code>outer</code> fills that gap: tokens in <code>outer.light</code> apply while the app is light, those in <code>outer.dark</code> while it is dark. ThemeScope writes them as rules keyed on the root's <code>data-theme</code> (and the system preference when the app follows the system).</p>
+        <p className="sb-p">A scope forced to dark can't see the scheme of the app around it. <code>outer</code> fills that gap: <code>outer.light</code> applies while the app is light, <code>outer.dark</code> while it is dark.</p>
         <Code code={OUTER} />
         <div className="sb-theme-pair"><OuterDemo /></div>
         <p className="sb-p pv-mut">Switch the site between light and dark: the panel stays dark, but its shade follows the site.</p>
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Fonts</h2>
-        <p className="sb-p">A theme only names fonts; it never loads them, so a theme can't start a network request behind your back. Import the font in the app (Fontsource or your own <code>@font-face</code>) and point <code>--font-sans</code> or <code>--font-mono</code> at it. In development the kit warns in the console when the first family a theme names has no loaded <code>@font-face</code>, which catches a missing import or a misspelt name. <Link href="/docs/typography">Typography</Link> lists every type token and what Porcelain and Dusk set for each.</p>
+        <p className="sb-p">Themes name fonts but never load them. Import the font in the app and point <code>--font-sans</code> at it. See <Link href="/docs/typography">Typography</Link> for every type token.</p>
         <Code code={FONTS} />
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Pages React doesn't render</h2>
-        <p className="sb-p">Server error pages, OAuth callback errors and other static HTML never see <code>UIProvider theme</code>. The <code>themeCss</code> Vite plugin (from <code>@pipeville/ui/vite</code>) writes the app theme into index.html and emits it as a stylesheet those pages can link. <code>appThemeCss(theme)</code> returns the same CSS for any other build step. See <Link href="/docs/theme-css">Static theme CSS</Link>.</p>
+        <p className="sb-p">Server error pages and other static HTML never see <code>UIProvider theme</code>. The <code>themeCss</code> Vite plugin writes the theme into index.html and emits it as a stylesheet to link; <code>appThemeCss(theme)</code> returns the same CSS for any other build step. See <Link href="/docs/theme-css">Static theme CSS</Link>.</p>
         <Code code={STATIC} />
       </section>
       <section className="sb-section">
@@ -238,7 +238,7 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Showcase</h2>
-        <p className="sb-p">Nine made-up apps, one component kit. Each widget is plain kit components inside a <code>ThemeScope</code> with its own <code>defineTheme</code>: no CSS, no class names. Open <b>Theme</b> under a widget to see everything it sets. Switch the site to dark to see each theme's dark side (Neon Arcade stays dark on purpose).</p>
+        <p className="sb-p">Nine made-up apps: kit components in a <code>ThemeScope</code> with their own <code>defineTheme</code>, no CSS. Open <b>Theme</b> under a widget to see what it sets, and switch the site to dark to see its dark side (Neon Arcade is always dark).</p>
         <Showcase />
       </section>
     </>
@@ -268,7 +268,7 @@ export function TokensPage() {
   return (
     <>
       <section className="sb-section">
-        <p className="sb-p">Generated from the stylesheets and components, so it is always complete: {TOKENS.length} tokens. <b>Value</b> is declared on <code>:root</code>; <b>light / dark</b> is a <code>light-dark()</code> colour; <b>default</b> is the fallback of a token that is not declared until you set it.</p>
+        <p className="sb-p">{TOKENS.length} tokens, generated from the stylesheets and components. <b>Value</b> is declared on <code>:root</code>; <b>light / dark</b> is a <code>light-dark()</code> colour; <b>default</b> is the fallback of a token that is not declared until you set it.</p>
         <Row gap={12} wrap>
           <SearchInput label="Filter tokens" placeholder="Filter by name or value" value={q} onChange={setQ} icon className="pv-grow" />
           <SegmentedControl label="Tier" value={tier} onChange={setTier} options={[{ value: 'all', label: 'All' }, { value: 'base', label: 'Base' }, { value: 'component', label: 'Component' }]} />

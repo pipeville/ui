@@ -37,7 +37,7 @@ export function FilterBar({ label: ownLabel, search, children, more, moreLabel, 
   actions?: ReactNode;
   /** ActiveFilters, under the bar. */
   active?: ReactNode;
-  /** Applied filters (useFilters `count`), shown on the folded Filters button and on More filters. */
+  /** Applied filters (useFilters `count`), shown on the folded Filters button. */
   count?: number;
   className?: string;
 }) {

@@ -1,7 +1,6 @@
 # Testing
 
-Checks come in two tiers so everyday PRs stay quick (a few minutes) and the slow, browser-based checks run
-only when they matter.
+Two tiers: quick checks on every PR, and slow, browser-based ones only when they matter.
 
 ## Fast tier: every PR and every push to main
 
