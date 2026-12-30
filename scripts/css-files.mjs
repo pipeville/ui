@@ -10,7 +10,7 @@ export function cssFiles(stylesDir, entry = 'index.css') {
     const css = readFileSync(file, 'utf8');
     const imports = [...css.matchAll(/@import\s+['"](.+?)['"]\s*;/g)].map((m) => join(dirname(file), m[1]));
     if (imports.length) imports.forEach(visit);
-    else if (relative(stylesDir, file) !== 'layers.css') out.push(relative(stylesDir, file));
+    else if (relative(stylesDir, file) !== 'layers.css') out.push(relative(stylesDir, file).replaceAll('\\', '/'));
   };
   visit(join(stylesDir, entry));
   return out;

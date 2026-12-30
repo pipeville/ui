@@ -35,6 +35,8 @@ export { InfoHint } from './components/InfoHint.js';
 export { Combobox, ComboboxField, type ComboboxProps, type ComboboxOption, type ComboboxAction } from './components/Combobox.js';
 export { MultiCombobox, MultiComboboxField, type MultiComboboxProps } from './components/MultiCombobox.js';
 export { DateInput, DateField, type DateInputProps } from './components/DateInput.js';
+export { TimeInput, TimeField, DateTimeInput, DateTimeField, type TimeInputProps, type DateTimeInputProps } from './components/TimeInput.js';
+export { parseTimeInput, parseDateTimeInput, formatDateTimeInput, toWallTime, fromWallTime, type ISOTime, type WallTime } from './clock.js';
 export { NumberInput, NumberField, type NumberInputProps } from './components/NumberInput.js';
 export type { InputProblem } from './internal/draft.js';
 export { parseNumber, type ParsedNumber } from './numbers.js';
@@ -55,7 +57,7 @@ export {
 } from './components/primitives.js';
 export { RelativeTime } from './components/RelativeTime.js';
 export { formatRelativeTime, formatDuration, type TimeValue, type RelativeTimeOptions } from './time.js';
-export { Table, TableHead, TableRow, TableLinkRow, TableExpandRow, TableGroup, TableFullRow, TableSkeleton, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns, type TablePhone } from './components/Table.js';
+export { Table, TableHead, TableRow, TableLinkRow, TableExpandRow, TableGroup, TableFullRow, TableSkeleton, TableCell, TableSelectAll, TableSelectCell, type ColumnAlign, type ColumnAligns, type TablePhone, type TableSort } from './components/Table.js';
 export { Popover, PopoverAnchor, PopoverItem, PopoverSeparator } from './components/Popover.js';
 export {
   Stat, StatGrid, Delta, StatusDot, ChartTooltip, ChartLegend, ChartEmpty, Sparkline, chartStyle, niceMax,

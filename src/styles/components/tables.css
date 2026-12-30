@@ -5,6 +5,8 @@
     --table-gap: 12px;
     --table-head-pad-y: 10px;
     --table-sticky-top: 0px;
+    --table-stack-gap: 6px;
+    --table-stack-label: 38%;
   }
   /* Zebra rows: off until a theme sets --table-stripe-bg or the table is `striped`. Zero specificity, so dim
    and hovered rows keep their own background. */
@@ -43,6 +45,61 @@
     padding-top: var(--table-head-pad-y);
     padding-bottom: var(--table-head-pad-y);
     border-bottom: 1px solid var(--table-border, var(--border));
+  }
+  /* Columns sized by content: the rows take their columns from one grid around them all. */
+  .pv-table[data-by-content],
+  .pv-table[data-by-content] > [role='rowgroup'] {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--table-gap);
+  }
+  .pv-table[data-by-content] > *,
+  .pv-table[data-by-content] > [role='rowgroup'] > * {
+    grid-column: 1 / -1;
+  }
+  .pv-table[data-by-content] > [role='rowgroup'],
+  .pv-table[data-by-content] > .pv-tr,
+  .pv-table[data-by-content] > [role='rowgroup'] > .pv-tr {
+    grid-template-columns: subgrid;
+  }
+  /* A note or a detail across the table has no say in the widths. */
+  .pv-table[data-by-content] > .pv-table-full,
+  .pv-table[data-by-content] > [role='rowgroup'] > .pv-table-full {
+    contain: inline-size;
+  }
+  .pv-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    margin: -4px -6px;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: var(--r-xs);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    vertical-align: top;
+    cursor: pointer;
+  }
+  .pv-table-sort[data-align='end'] {
+    flex-direction: row-reverse;
+  }
+  .pv-table-sort:hover,
+  .pv-table-sort[data-sorted] {
+    color: var(--table-sorted-fg, var(--text));
+  }
+  .pv-table-sort svg {
+    flex: none;
+    opacity: 0;
+  }
+  .pv-table-sort:hover svg,
+  .pv-table-sort:focus-visible svg {
+    opacity: 0.5;
+  }
+  .pv-table-sort[data-sorted] svg {
+    opacity: 1;
   }
   .pv-tr.pv-head + .pv-tr {
     border-top: 0;
@@ -148,6 +205,7 @@
     border: 0;
     border-radius: var(--r-xs);
     background: none;
+    text-align: left;
     cursor: pointer;
   }
   .pv-table-group-toggle svg {
@@ -222,6 +280,13 @@
     .pv-table[data-phone-hide] > [role='rowgroup'] > .pv-tr {
       grid-template-columns: var(--cols-phone);
     }
+    .pv-table[data-by-content][data-phone-hide] {
+      grid-template-columns: var(--cols-phone);
+    }
+    .pv-table[data-by-content][data-phone-hide] > .pv-tr,
+    .pv-table[data-by-content][data-phone-hide] > [role='rowgroup'] > .pv-tr {
+      grid-template-columns: subgrid;
+    }
     [data-phone-hide~='1'] .pv-tr > :nth-child(1):not(.pv-table-full *),
     [data-phone-hide~='2'] .pv-tr > :nth-child(2):not(.pv-table-full *),
     [data-phone-hide~='3'] .pv-tr > :nth-child(3):not(.pv-table-full *),
@@ -264,6 +329,147 @@
     .pv-table-full [data-phone-hide~='20'] .pv-tr > :nth-child(20) {
       display: none !important;
     }
+  }
+
+  /* ---------- Table stack: rows as blocks while the columns don't fit ---------- */
+  .pv-table[data-stacked],
+  .pv-table[data-stacked] > [role='rowgroup'] {
+    display: block;
+    min-width: 0;
+  }
+  .pv-table[data-stacked] > .pv-tr:not(.pv-head),
+  .pv-table[data-stacked] > [role='rowgroup'] > .pv-tr:not(.pv-head) {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--table-stack-gap);
+  }
+  /* The headings stand in front of the cells; what can be pressed in the head stays on a line on top. */
+  .pv-table[data-stacked] > .pv-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--table-gap);
+  }
+  .pv-table[data-stacked] > .pv-head:not(:has(button, input)),
+  .pv-table[data-stacked] > .pv-head > :not(:has(button, input)) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-stacked] .pv-tr > :nth-child(2) {
+    --th: var(--th2);
+    --th-pad: var(--th2-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(3) {
+    --th: var(--th3);
+    --th-pad: var(--th3-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(4) {
+    --th: var(--th4);
+    --th-pad: var(--th4-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(5) {
+    --th: var(--th5);
+    --th-pad: var(--th5-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(6) {
+    --th: var(--th6);
+    --th-pad: var(--th6-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(7) {
+    --th: var(--th7);
+    --th-pad: var(--th7-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(8) {
+    --th: var(--th8);
+    --th-pad: var(--th8-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(9) {
+    --th: var(--th9);
+    --th-pad: var(--th9-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(10) {
+    --th: var(--th10);
+    --th-pad: var(--th10-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(11) {
+    --th: var(--th11);
+    --th-pad: var(--th11-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(12) {
+    --th: var(--th12);
+    --th-pad: var(--th12-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(13) {
+    --th: var(--th13);
+    --th-pad: var(--th13-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(14) {
+    --th: var(--th14);
+    --th-pad: var(--th14-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(15) {
+    --th: var(--th15);
+    --th-pad: var(--th15-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(16) {
+    --th: var(--th16);
+    --th-pad: var(--th16-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(17) {
+    --th: var(--th17);
+    --th-pad: var(--th17-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(18) {
+    --th: var(--th18);
+    --th-pad: var(--th18-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(19) {
+    --th: var(--th19);
+    --th-pad: var(--th19-pad);
+  }
+  [data-stacked] .pv-tr > :nth-child(20) {
+    --th: var(--th20);
+    --th-pad: var(--th20-pad);
+  }
+  .pv-table[data-stacked] > .pv-tr:not(.pv-head) > *,
+  .pv-table[data-stacked] > [role='rowgroup'] > .pv-tr:not(.pv-head) > * {
+    position: relative;
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding-left: var(--th-pad, 0);
+    text-align: left !important;
+  }
+  .pv-table[data-stacked] > .pv-tr:not(.pv-head) > ::before,
+  .pv-table[data-stacked] > [role='rowgroup'] > .pv-tr:not(.pv-head) > ::before {
+    content: var(--th, none);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: calc(var(--th-pad, 0px) - 12px);
+    transform: translateY(-50%);
+    overflow: hidden;
+    color: var(--table-head-fg, var(--muted));
+    font-family: var(--font-sans);
+    font-size: var(--table-head-size, var(--text-xs));
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The arrow or the checkbox in front shares the first line with the cell that names the row. */
+  .pv-table[data-stacked] .pv-tr > [data-part='lead']:first-child {
+    grid-column: 1;
+  }
+  .pv-table[data-stacked] .pv-tr > [data-part='lead']:first-child + * {
+    --th: none;
+    --th-pad: 0;
+
+    grid-column: 2;
+  }
+  .pv-table[data-stacked] .pv-tr > :empty {
+    display: none;
   }
 
   @keyframes fade {

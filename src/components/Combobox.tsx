@@ -99,10 +99,11 @@ export function Combobox<T extends string = string>({
   const recents = typed ? [] : (recent ?? []).flatMap((r) => (typeof r === 'string' ? options.find((o) => o.value === r) ?? [] : [r]));
 
   const change = (next: string) => { setQuery(next); matches.reset(); onQuery?.(next.trim()); };
-  const toggle = (next: boolean) => {
+  /** `typing`: the first letter opened the list; it stays, and the next one goes after it. */
+  const toggle = (next: boolean, typing = false) => {
     if (next === open) return;
     setOpen(next);
-    if (next) { matches.reset(); if (query === null) { onQuery?.(''); input.current?.select(); justOpened.current = true; } } else setQuery(null);
+    if (next) { matches.reset(); if (query === null && !typing) { onQuery?.(''); input.current?.select(); justOpened.current = true; } } else setQuery(null);
   };
   const pick = (option: ComboboxOption<T>) => {
     if (option.value !== value) onChange(option.value, option);
@@ -119,7 +120,7 @@ export function Combobox<T extends string = string>({
 
   return (
     <Base.Root<string>
-      open={open} onOpenChange={toggle} disabled={disabled} filter={null} autoHighlight
+      open={open} onOpenChange={(next, details) => toggle(next, details.reason === 'input-change')} disabled={disabled} filter={null} autoHighlight
       value={value === null ? null : `option:${value}`}
       onValueChange={(key, details) => { if (key !== null && details.reason === 'item-press') { if (key === 'more') details.cancel(); run(key); } }}
       inputValue={query ?? text}

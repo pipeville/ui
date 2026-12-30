@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 
-/** Text in a DateInput or NumberInput that could not be taken. */
+/** Text in a DateInput, TimeInput, DateTimeInput or NumberInput that could not be taken. */
 export interface InputProblem {
   /** What was typed. It stays in the field. */
   text: string;
@@ -17,7 +17,7 @@ export type Parsed<V> = { value: V | null } | { problem: Omit<InputProblem, 'tex
  * Text that becomes a value when the person leaves the field or presses Enter. Until then the value is untouched;
  * text that can't be read stays in the field as a problem and never turns into a value.
  */
-export function useDraft<V extends string | number>(input: RefObject<HTMLInputElement | null>, { value, shown, editing = shown, parse, onChange, onInvalid, locked }: {
+export function useDraft<V extends string | number>(input: RefObject<HTMLInputElement | null>, { value, shown, editing = shown, parse, onChange, onType, onInvalid, locked }: {
   value: V | null;
   /** The value as the field shows it. */
   shown: string;
@@ -25,15 +25,20 @@ export function useDraft<V extends string | number>(input: RefObject<HTMLInputEl
   editing?: string;
   parse: (text: string) => Parsed<V>;
   onChange: (value: V | null) => void;
+  /** Every keystroke: the value the text stands for so far, null while it stands for none. */
+  onType?: (value: V | null) => void;
   onInvalid?: (problem: InputProblem | null) => void;
   /** Read-only or disabled. */
   locked?: boolean;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [problem, setProblem] = useState<InputProblem | null>(null);
-  // A new value from outside (another row, a reset form) replaces whatever was being typed.
+  /** What onType last reported; undefined when nothing is being typed. */
+  const [typed, setTyped] = useState<V | null>();
+  // A new value from outside (another row, a reset form) replaces whatever was being typed. An app that keeps what
+  // onType reports hands back the same value: that is no news.
   const [last, setLast] = useState(value);
-  if (value !== last) { setLast(value); setDraft(null); setProblem(null); }
+  if (value !== last) { setLast(value); if (value !== typed) { setDraft(null); setProblem(null); setTyped(undefined); } }
   const opened = useRef<string | null>(null);
   /** Focus is coming from a click, which puts the cursor where it lands. */
   const pressed = useRef(false);
@@ -62,6 +67,7 @@ export function useDraft<V extends string | number>(input: RefObject<HTMLInputEl
     if ('problem' in parsed) { setProblem({ ...parsed.problem, text: draft }); return false; }
     setDraft(null);
     setProblem(null);
+    setTyped(undefined);
     opened.current = null;
     if (parsed.value !== value) onChange(parsed.value);
     return true;
@@ -73,14 +79,19 @@ export function useDraft<V extends string | number>(input: RefObject<HTMLInputEl
     /** The text in the field, whether or not it can be read. */
     text: draft ?? shown,
     /** Replaces the text and the value: a picked day, a step. */
-    set: (next: V | null) => { setDraft(null); setProblem(null); opened.current = null; if (next !== value) onChange(next); },
+    set: (next: V | null) => { setDraft(null); setProblem(null); setTyped(undefined); opened.current = null; if (next !== value) onChange(next); },
     field: {
       value: draft ?? shown,
       onChange: (e: { target: { value: string } }) => {
         const text = e.target.value;
         setDraft(text);
         // An error goes as soon as the text is right again; it only appears on leaving.
-        if (problem && (!text.trim() || !('problem' in parse(text)))) setProblem(null);
+        const parsed: Parsed<V> = text.trim() ? parse(text) : { value: null };
+        if (problem && !('problem' in parsed)) setProblem(null);
+        if (!onType) return;
+        const now = 'problem' in parsed ? null : parsed.value;
+        setTyped(now);
+        onType(now);
       },
       onFocus: (e: FocusEvent<HTMLInputElement>) => {
         if (locked || draft !== null || editing === shown) return;

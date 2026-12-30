@@ -10,6 +10,11 @@ type NumberInputOwn = {
   value: number | null;
   /** Called when the person leaves the field or presses Enter, with null for an empty field. Never with a number they didn't write. */
   onChange: (value: number | null) => void;
+  /**
+   * Called on every keystroke with the number the text stands for so far, null while it is empty or isn't one: to turn
+   * Save on. You may keep it as `value`; the text being typed stays as it is.
+   */
+  onType?: (value: number | null) => void;
   /** Decimal places shown, and the most that can be typed. Default: what `scale` needs, else 0. */
   decimals?: number;
   min?: number;
@@ -39,7 +44,7 @@ export type NumberInputProps = NumberInputOwn & Omit<ComponentPropsWithRef<'inpu
  * marked invalid and is never turned into 0. No arrows, and the wheel doesn't change it. `className` goes on the
  * outer box, the other props and `ref` on the input.
  */
-export function NumberInput({ value, onChange, scale = 1, decimals = Math.max(0, Math.ceil(Math.log10(scale))), min, max, allowNegative = min !== undefined && min < 0, prefix, suffix, size, variant,
+export function NumberInput({ value, onChange, onType, scale = 1, decimals = Math.max(0, Math.ceil(Math.log10(scale))), min, max, allowNegative = min !== undefined && min < 0, prefix, suffix, size, variant,
   label, locale: ownLocale, onInvalid, className, style, ref, onFocus, onBlur, onKeyDown, ...rest }: NumberInputProps) {
   const m = useMessages();
   const locale = useLocale(ownLocale);
@@ -58,7 +63,7 @@ export function NumberInput({ value, onChange, scale = 1, decimals = Math.max(0,
     return { value: next };
   };
   const draft = useDraft<number>(input, {
-    value, onChange, onInvalid, parse, locked: rest.readOnly || rest.disabled,
+    value, onChange, onType, onInvalid, parse, locked: rest.readOnly || rest.disabled,
     shown: value === null ? '' : write(value, 'always'), editing: value === null ? '' : write(value, false),
   });
   return (

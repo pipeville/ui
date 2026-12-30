@@ -141,6 +141,9 @@
   /* ---------- DateInput ---------- */
   .pv-date-input > .pv-in {
     padding-right: 36px;
+  }
+  .pv-date-input > .pv-in,
+  .pv-time-input {
     font-variant-numeric: tabular-nums;
   }
   .pv-date-input-btn {

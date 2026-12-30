@@ -8,7 +8,7 @@ import { expect, it } from 'vitest';
 // reads every class name in the source, with the ones built from props (`pv-${weight}`) written out from their types.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const src = join(root, 'src');
+const src = join(root, 'src').replaceAll('\\', '/');
 const files = (dir: string, ext: RegExp) => readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => ext.test(f)).map((f) => join(dir, f));
 
 /** Classes without a rule on purpose: names to find an element by, for apps and for the kit itself. */
