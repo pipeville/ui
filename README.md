@@ -45,10 +45,10 @@ The [docs site](https://pipeville.github.io/ui/) has a page for every export, wi
 | Area | For example |
 | --- | --- |
 | App shells | `AppShell`, `SidebarShell`, `RailShell`, `TopBarShell`, `CenteredShell`, the sign-in screens |
-| View headers | `PageHeader`, `PageBar`, `SectionHeader`, `TabNav`, `Breadcrumbs` |
-| Layout and text | `Stack`, `Row`, `Grid`, `Bento`, `Toolbar`, `Text`, `Heading` |
-| Buttons and forms | `Button`, `Field` and its variants, `Combobox`, `DateInput`, `TimeInput`, `DateTimeInput`, `NumberInput`, `PeriodPicker`, `Calendar`, `FileDrop`, sliders and swatches |
-| Feedback and overlays | `Alert`, `Empty`, `useToast`, `Dialog`, `Drawer`, `SidePanel`, `FloatingPanel`, `Menu`, `Popover`, `CommandPalette` |
+| View headers | `PageHeader`, `PageBar`, `SectionHeader`, `TabNav`, `Tabs`, `Breadcrumbs` |
+| Layout and text | `Stack`, `Row`, `Grid`, `Bento`, `Toolbar`, `Text`, `Heading`, `Prose` |
+| Buttons and forms | `Button`, `Field` and its variants, `Combobox`, `DateInput`, `TimeInput`, `DateTimeInput`, `NumberInput`, `PeriodPicker`, `Calendar`, `RadioCards`, `FileDrop`, sliders and swatches |
+| Feedback and overlays | `Alert`, `Empty`, `useToast`, `Dialog`, `confirmDialog`, `Drawer`, `SidePanel`, `FloatingPanel`, `Menu`, `Popover`, `CommandPalette`, `ShortcutSheet`, `SplitPane` |
 | Lists and tables | `Table`, `Pagination`, `FilterBar` with `useFilters`, `KeyValue`, `TreeRows`, settings pages |
 | Data | `Stat`, `Meter`, `BarList`, `Heatmap`, `Timeline`, `JsonView`, `Stepper` |
 | Tiles | `TileGrid`, `Tile`, `TileGroup`, `useGridSelection` |

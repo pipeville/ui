@@ -2,13 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from './components/Toast.js';
 import { registerAnchor } from './internal/popover-registry.js';
 import { matching } from './internal/search.js';
+import { listShortcut } from './internal/shortcuts.js';
 import { useUI } from './ui-context.js';
 
 /**
  * A keyboard shortcut on the whole page. Plain keys ("n") are ignored while typing in a field and when a
- * modifier is held; `mod: true` wants ⌘ (Mac) or Ctrl and works everywhere.
+ * modifier is held; `mod: true` wants ⌘ (Mac) or Ctrl and works everywhere. With a `label` ShortcutSheet lists it, under `group`.
  */
-export function useHotkey(key: string, fn: (e: KeyboardEvent) => void, { mod = false, enabled = true }: { mod?: boolean; enabled?: boolean } = {}) {
+export function useHotkey(key: string, fn: (e: KeyboardEvent) => void, { mod = false, enabled = true, label, group }: { mod?: boolean; enabled?: boolean; label?: string; group?: string } = {}) {
   const cb = useRef(fn);
   useEffect(() => { cb.current = fn; });
   useEffect(() => {
@@ -24,6 +25,7 @@ export function useHotkey(key: string, fn: (e: KeyboardEvent) => void, { mod = f
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [key, mod, enabled]);
+  useEffect(() => (enabled && label ? listShortcut({ key, mod, label, group }) : undefined), [key, mod, enabled, label, group]);
 }
 
 /** The current time, re-read every `ms`, so relative times ("12s ago") stay current. */

@@ -189,4 +189,8 @@
     background: var(--icon-btn-hover-bg, var(--surface-3));
     color: var(--icon-btn-hover-fg, var(--text));
   }
+  .pv-icon-btn[aria-pressed='true'] {
+    background: var(--icon-btn-pressed-bg, var(--accent-soft));
+    color: var(--icon-btn-pressed-fg, var(--accent));
+  }
 }

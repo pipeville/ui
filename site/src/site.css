@@ -178,6 +178,9 @@ li code {
   background-image: radial-gradient(var(--stage-dot) 1px, transparent 1px);
   background-size: 16px 16px;
 }
+.sb-stage > :has(> .pv-split) {
+  width: 100%;
+}
 .sb-example-bar {
   display: flex;
   justify-content: space-between;

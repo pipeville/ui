@@ -215,7 +215,7 @@ export const data: DocPage[] = [
         ['feedback', '{ success?, error? }', '—', "Toasts: `success` text (or (result, ...args) => text), `error: true` for the error message or text of your own. E.g. useAction(api.remove, { success: 'Deleted', error: true })."],
       ] },
       { name: 'cx(...classes)', rows: [['classes', '(string | false | null | undefined)[]', '', 'Joins the truthy ones into a class name.']] },
-      { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', '']] },
+      { name: 'useHotkey(key, fn, opts?)', rows: [['key', 'string', '—', "E.g. 'k' or '/'. Ignored while typing in a field."], ['opts.mod', 'boolean', 'false', 'Needs ⌘ / Ctrl.'], ['opts.enabled', 'boolean', 'true', ''], ['opts.label', 'string', '—', 'What it does: ShortcutSheet lists it.'], ['opts.group', 'string', '—', 'Its heading there.']] },
       { name: 'useNow(ms?)', rows: [['ms', 'number', '10000', 'Re-renders on this interval and returns Date.now(); for “3 min ago” labels.']] },
       { name: 'usePopover()', rows: [['returns', '{ open, setOpen, anchor }', '', 'See Popover.']] },
       { name: 'downloadFile(filename, content, type?)', rows: [['content', 'string | Blob', '', 'Saves it from the browser under this name. `type` is the MIME type of text, plain text by default.']] },

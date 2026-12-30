@@ -16,7 +16,7 @@ const cases: [string, ComponentType<Record<string, unknown>>, Record<string, unk
   ['Eyebrow', { children: 'x' }], ['ContextPill', { children: 'x' }], ['OptionButton', {}], ['RowTitle', { title: 't' }],
   ['SettingRow', { title: 't' }], ['PickList', { children: 'x' }], ['PickItem', {}], ['Kbd', { children: 'K' }],
   ['Text', { children: 'x' }], ['TextLink', { href: '/x', children: 'x' }], ['ExternalLink', { href: 'https://x.dev', children: 'x' }],
-  ['Glyph', { children: 'x' }], ['Meta', {}], ['Heading', { children: 'x' }],
+  ['Glyph', { children: 'x' }], ['Meta', {}], ['Heading', { children: 'x' }], ['Prose', {}], ['SplitPane', { start: 'x', end: 'x' }],
   ['Stack', {}], ['Row', {}], ['Spacer', {}], ['Grid', {}], ['Columns', {}], ['Column', {}], ['Toolbar', { children: 'x' }],
   ['Bento', { children: 'x' }], ['BentoCell', { children: 'x' }],
   ['Button', { children: 'x' }], ['ButtonLink', { href: '/x', children: 'x' }], ['IconButton', { label: 'x', children: 'x' }],

@@ -156,6 +156,22 @@
     padding: 12px var(--drawer-pad-x);
     border-top: 1px solid var(--divider);
   }
+  /* ShortcutSheet */
+  .pv-shortcuts dl {
+    margin: 6px 0 0;
+  }
+  .pv-shortcuts dl > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 0;
+    font-size: var(--text-sm);
+  }
+  .pv-shortcuts dd {
+    flex: none;
+    margin: 0;
+  }
   @keyframes drawer-in {
     from {
       transform: translateX(24px);

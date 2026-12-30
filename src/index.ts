@@ -22,7 +22,7 @@ export { Button, ButtonLink, IconButton, CopyButton, buttonClass, type ButtonPro
 
 // Layout and text
 export { Stack, Row, Spacer, Grid, Columns, Column, Toolbar, ToolbarSeparator, Bento, BentoCell, type Gap, type FlexAlign, type FlexJustify } from './components/layout.js';
-export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text.js';
+export { Text, TextLink, ExternalLink, Glyph, Meta, Heading, Prose, type TextProps, type TextSize, type TextTone, type TextWeight, type HeadingSize } from './components/text.js';
 
 // UI kit
 export { Spinner } from './components/Spinner.js';
@@ -45,6 +45,8 @@ export { periodOf, periodRange, periodUnit, shiftPeriod, formatPeriod, type Peri
 export { FileButton, FileDrop, formatFileSize, type FileDropProps, type FileRejection } from './components/files.js';
 export { Stepper, type Step, type StepState } from './components/Stepper.js';
 export { Dialog, ConfirmDialog } from './components/Dialog.js';
+export { confirmDialog, promptDialog, type ConfirmOptions, type PromptOptions } from './components/ask.js';
+export { ShortcutSheet, type ShortcutItem } from './components/ShortcutSheet.js';
 export { FormDialog, type FormDialogState } from './components/FormDialog.js';
 export { Drawer } from './components/Drawer.js';
 export type { BeforeClose, InitialFocus } from './internal/Modal.js';
@@ -69,6 +71,7 @@ export {
   type ISODate, type DateRange, type DatePreset,
 } from './dates.js';
 export { SegmentedControl, type SegmentOption } from './components/SegmentedControl.js';
+export { RadioCards, type RadioCardOption } from './components/RadioCards.js';
 export {
   FilterBar, FilterSearch, FilterSelect, FilterSegment, FilterToggle, FilterDateRange, FilterTokens, AddFilter, ActiveFilters, FilterEmpty, filterChips, SavedViews,
   type FilterOption, type AddFilterField, type FilterChip,
@@ -77,6 +80,7 @@ export {
   useFilters, filter, urlFilterStore, memoryFilterStore, resolveRange, rangeValue, filterRangePresets, useSavedViews, localViewStore,
   type FilterField, type FilterSchema, type FilterValues, type FilterStore, type Filters, type ActiveFilter, type RangePreset, type SavedView, type ViewStore, type SavedViews as SavedViewsState,
 } from './filters.js';
+export { Tabs, type TabItem } from './components/Tabs.js';
 export { TabNav, Pagination, LoadMore, PrevNext, pageWindow, type TabNavItem, type TabNavLinkProps } from './components/nav.js';
 export { DigitsInput, CodeInput } from './components/CodeInput.js';
 export { Tooltip } from './components/Tooltip.js';
@@ -100,7 +104,7 @@ export { AppShell, AppSignIn, AppSignedOut, AppNotFound, SignInButton, useApp, u
 export { Swatch, Meter, MeterStat, meterTone, BarList, StackedBar, StatusBars, Heatmap, type MeterTone, type BarListItem, type StackedBarPart, type StatusBarsItem } from './components/bars.js';
 export { TileGrid, Tile, TileGroup, TileGridSpacer, useTileColumns, TileMosaic, TileSizeSwitch, useTileSize, type TileSize, type TileAspect, type TileGridDrag, type TileDragRender } from './components/Tile.js';
 export { Slider, SliderRow, ControlRow, ChoiceChips, ColorWell, SwatchPicker, type ChoiceOption, type SwatchOption } from './components/controls.js';
-export { SidePanel, SidePanelLayout, FloatingPanel, PanelSection, type SidePanelMode } from './components/panels.js';
+export { SidePanel, SidePanelLayout, FloatingPanel, PanelSection, SplitPane, type SidePanelMode } from './components/panels.js';
 export { useGridSelection, SelectionBar, type GridSelection, type GridSelectionOptions } from './components/selection.js';
 export { Timeline, TimelineItem, TimelineDay, type TimelineTone } from './components/Timeline.js';
 export { JsonView, humanKey } from './components/JsonView.js';

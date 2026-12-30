@@ -7,6 +7,7 @@
     --side-panel-z: 40;
     --floating-panel-z: 45;
     --floating-panel-max-height: 76vh;
+    --split-bar-width: 9px;
   }
   .pv-side-panel {
     position: fixed;
@@ -201,6 +202,58 @@
   }
   .pv-panel-section-body[hidden] {
     display: none;
+  }
+  /* SplitPane */
+  .pv-split {
+    container-type: inline-size;
+    /* A box that shrinks to its content would leave a container no width at all. */
+    contain-intrinsic-inline-size: 240px;
+    width: 100%;
+    height: 100%;
+  }
+  .pv-split-panes {
+    display: flex;
+    height: 100%;
+  }
+  .pv-split-panes > [data-part='start'],
+  .pv-split-panes > [data-part='end'] {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: auto;
+  }
+  .pv-split-panes > [data-sized] {
+    flex: 0 1 var(--split-size);
+  }
+  .pv-split-bar {
+    position: relative;
+    flex: none;
+    width: var(--split-bar-width);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .pv-split-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 0.5px);
+    background: var(--split-bar-color, var(--border));
+  }
+  .pv-split-bar:is(:hover, :focus-visible, [data-dragging])::before {
+    inset: 0 calc(50% - 1.5px);
+    background: var(--split-bar-active, var(--accent));
+  }
+  /* No room for two: one under the other. */
+  @container (width < 560px) {
+    .pv-split-panes {
+      flex-direction: column;
+      height: auto;
+    }
+    .pv-split-panes > [data-part='start'],
+    .pv-split-panes > [data-part='end'] {
+      flex: none;
+    }
+    .pv-split-bar {
+      display: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .pv-panel-section-chev {

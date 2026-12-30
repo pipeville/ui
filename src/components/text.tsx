@@ -104,3 +104,11 @@ export function Heading({ level = 2, size, mono, className, ...rest }: Component
   const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
   return <Tag className={cx('pv-heading', `pv-heading-${size ?? defaultSize[level]}`, mono && 'pv-heading-mono', className)} {...rest} />;
 }
+
+/**
+ * Written text with the kit's look for plain elements: headings, lists, quotes, code, tables, pictures. For an article,
+ * a note from a database, or as the class of a rich text editor's own element (`pv-prose`). Set `--prose-size` for its size.
+ */
+export function Prose({ className, ...rest }: ComponentPropsWithRef<'div'>) {
+  return <div {...rest} className={cx('pv-prose', className)} data-pv="prose" />;
+}

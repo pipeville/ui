@@ -1,11 +1,12 @@
-import { isValidElement, useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactElement, type ReactNode } from 'react';
+import { isValidElement, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cx, useMessages } from '../ui-context.js';
 import type { RootProps } from '../internal/props.js';
 import { useThemeScope } from '../theming.js';
 import { IconButton } from './Button.js';
 import { IChevronDown, IExpand, IPanelRight, IX } from '../icons.js';
-import { useStoredFlag } from '../internal/storage.js';
+import { useScrollTabStop } from '../internal/scroll.js';
+import { readStored, useStoredFlag, writeStored } from '../internal/storage.js';
 
 export type SidePanelMode = 'side' | 'full';
 
@@ -204,5 +205,72 @@ export function PanelSection({ title, aside, summary, defaultOpen, open, onOpenC
       </div>
       <div className="pv-panel-section-body" id={`${id}-b`} data-part="body" hidden={!isOpen}>{children}</div>
     </section>
+  );
+}
+
+type SplitPaneOwn = {
+  start: ReactNode;
+  end: ReactNode;
+  /** The part that keeps its width; the other takes the rest. Default start. */
+  sized?: 'start' | 'end';
+  /** Its width at first, and after a double click on the bar, in px. Default 280. */
+  defaultSize?: number;
+  /** Its narrowest, in px. Default 160. */
+  min?: number;
+  /** Its widest, in px. Default 640. */
+  max?: number;
+  /** Keeps the width in localStorage under this key. */
+  remember?: string;
+  /** Called when the bar is let go, and on every press of an arrow key. */
+  onResize?: (size: number) => void;
+  /** Accessible name of the bar. Default "Resize". */
+  label?: string;
+};
+/**
+ * Two parts side by side with a bar between them to drag: a list and its preview, a tree and a file. The arrow keys, Home
+ * and End move the bar too, and a double click puts it back. Under 560px the parts stand one under the other. It is as
+ * high as its parent.
+ */
+export function SplitPane({ start, end, sized = 'start', defaultSize = 280, min = 160, max = 640, remember, onResize, label, className, style, ...rest }: SplitPaneOwn & Omit<RootProps<'div', SplitPaneOwn>, 'children'>) {
+  const m = useMessages();
+  const id = useId();
+  const key = remember ? `pv-split:${remember}` : undefined;
+  const clamp = (n: number) => Math.round(Math.min(max, Math.max(min, n)));
+  const [stored, setSize] = useState(() => Number(key && readStored(key)) || defaultSize);
+  const size = clamp(stored);
+  const [startRef, startTab] = useScrollTabStop();
+  const [endRef, endTab] = useScrollTabStop();
+  const [from, setFrom] = useState<{ x: number; size: number } | null>(null);
+  const save = (next: number) => { setSize(next); if (key) writeStored(key, String(next)); onResize?.(next); };
+  const towards = sized === 'start' ? 1 : -1;
+  const press = (e: RPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    // Captured, so the drag goes on over an iframe.
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    // What was drawn may be less than what was asked for, when the room is short.
+    const drawn = e.currentTarget.parentElement?.querySelector(':scope > [data-sized]')?.getBoundingClientRect().width;
+    setFrom({ x: e.clientX, size: drawn || size });
+  };
+  const keys = (e: RKeyboardEvent) => {
+    const step = e.shiftKey ? 64 : 16;
+    const next = { ArrowLeft: size - step * towards, ArrowRight: size + step * towards, Home: min, End: max }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    save(clamp(next));
+  };
+  return (
+    <div {...rest} className={cx('pv-split', className)} style={{ '--split-size': `${size}px`, ...style } as CSSProperties} data-pv="split-pane">
+      <div className="pv-split-panes">
+        <div id={`${id}-start`} ref={startRef} tabIndex={startTab} data-part="start" data-sized={sized === 'start' ? '' : undefined}>{start}</div>
+        {/* eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- a separator that can be moved is a control (ARIA window splitter) */}
+        <div role="separator" aria-orientation="vertical" aria-label={label ?? m.resizePane} aria-controls={`${id}-${sized}`} aria-valuenow={size} aria-valuemin={min} aria-valuemax={max}
+          // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- as above
+          tabIndex={0} className="pv-split-bar" data-part="bar" data-dragging={from ? '' : undefined}
+          onPointerDown={press} onPointerMove={(e) => { if (from) setSize(clamp(from.size + (e.clientX - from.x) * towards)); }}
+          onPointerUp={() => { if (from) { setFrom(null); save(size); } }} onPointerCancel={() => setFrom(null)}
+          onDoubleClick={() => save(clamp(defaultSize))} onKeyDown={keys} />
+        <div id={`${id}-end`} ref={endRef} tabIndex={endTab} data-part="end" data-sized={sized === 'end' ? '' : undefined}>{end}</div>
+      </div>
+    </div>
   );
 }

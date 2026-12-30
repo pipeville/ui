@@ -260,6 +260,7 @@ export type ComponentTokenName =
   | '--side-panel-z'
   | '--floating-panel-z'
   | '--floating-panel-max-height'
+  | '--split-bar-width'
   | '--panel-section-pad'
   | '--panel-section-gap'
   | '--panel-section-indent'
@@ -354,6 +355,8 @@ export type ComponentTokenName =
   | '--input-disabled-bg'
   | '--input-disabled-fg'
   | '--control-size-sm'
+  | '--textarea-rows'
+  | '--textarea-max-rows'
   | '--select-arrow-color'
   | '--check-accent'
   | '--btn-height'
@@ -390,6 +393,8 @@ export type ComponentTokenName =
   | '--icon-btn-fg'
   | '--icon-btn-hover-bg'
   | '--icon-btn-hover-fg'
+  | '--icon-btn-pressed-bg'
+  | '--icon-btn-pressed-fg'
   | '--alert-radius'
   | '--alert-pad'
   | '--info-soft'
@@ -608,6 +613,21 @@ export type ComponentTokenName =
   | '--heading-md-size'
   | '--heading-sm-size'
   | '--heading-xs-size'
+  | '--prose-size'
+  | '--prose-leading'
+  | '--prose-gap'
+  | '--prose-quote-border'
+  | '--prose-quote-color'
+  | '--prose-code-bg'
+  | '--radio-card-gap'
+  | '--radio-card-pad'
+  | '--radio-card-border'
+  | '--radio-card-radius'
+  | '--radio-card-bg'
+  | '--radio-card-hover-bg'
+  | '--radio-card-selected-border'
+  | '--radio-card-selected-bg'
+  | '--tab-panel-pad'
   | '--cal-preset-width'
   | '--cal-month-gap'
   | '--cal-gap'
@@ -699,6 +719,8 @@ export type ComponentTokenName =
   | '--floating-panel-bg'
   | '--panel-section-border'
   | '--panel-section-title-size'
+  | '--split-bar-color'
+  | '--split-bar-active'
   | '--sortable-row-radius'
   | '--sortable-row-bg'
   | '--sortable-row-hover-bg'
@@ -834,10 +856,10 @@ export interface ComponentTokenGroups {
   label: 'gap' | 'font' | 'transform' | 'tracking' | 'size' | 'weight' | 'color';
   field: 'error-size' | 'error-color';
   input: 'pad-x' | 'ring-width' | 'height' | 'border' | 'radius' | 'bg' | 'fg' | 'size' | 'placeholder' | 'focus-border' | 'focus-ring' | 'invalid-border' | 'invalid-ring' | 'disabled-bg' | 'disabled-fg' | 'cell-height' | 'affix-color';
-  textarea: 'min-height' | 'pad-y';
+  textarea: 'min-height' | 'pad-y' | 'rows' | 'max-rows';
   check: 'size' | 'accent';
   btn: 'pad-x' | 'gap' | 'disabled-opacity' | 'primary-hover-opacity' | 'secondary-pad-x' | 'danger-pad-x' | 'danger-fg' | 'danger-hover-opacity' | 'success-fg' | 'success-hover-opacity' | 'height' | 'radius' | 'size' | 'weight' | 'font' | 'transform' | 'tracking' | 'shadow' | 'border-width' | 'primary-border' | 'primary-bg' | 'primary-fg' | 'secondary-border' | 'secondary-bg' | 'secondary-fg' | 'secondary-hover-bg' | 'secondary-hover-border' | 'danger-bg' | 'success-bg' | 'destructive-fg' | 'destructive-border' | 'destructive-hover-bg' | 'ghost-fg' | 'ghost-size' | 'ghost-hover-fg' | 'link-fg' | 'link-hover-fg' | 'xl-radius';
-  'icon-btn': 'size' | 'radius' | 'fg' | 'hover-bg' | 'hover-fg';
+  'icon-btn': 'size' | 'radius' | 'fg' | 'hover-bg' | 'hover-fg' | 'pressed-bg' | 'pressed-fg';
   chip: 'pad' | 'font' | 'size' | 'fg' | 'bg' | 'border' | 'radius';
   pill: 'pad' | 'size' | 'weight' | 'radius' | 'ok-fg' | 'ok-bg' | 'admin-fg' | 'admin-bg' | 'off-fg' | 'off-bg' | 'warn-fg' | 'warn-bg' | 'bad-fg' | 'bad-bg' | 'info-fg' | 'info-bg';
   avatar: 'size' | 'size-lg' | 'size-sm' | 'radius' | 'bg' | 'fg' | 'dark-bg' | 'dark-fg';
@@ -870,6 +892,7 @@ export interface ComponentTokenGroups {
   choice: 'pad' | 'gap' | 'border' | 'bg' | 'color' | 'on-border' | 'on-bg' | 'on-color';
   side: 'panel-width' | 'panel-head-height' | 'panel-pad' | 'panel-z' | 'width' | 'width-wide' | 'pad' | 'gap' | 'panel-border' | 'panel-bg' | 'panel-shadow' | 'bg' | 'border';
   floating: 'panel-z' | 'panel-max-height' | 'panel-border' | 'panel-bg';
+  split: 'bar-width' | 'bar-color' | 'bar-active';
   sortable: 'gap' | 'row-pad' | 'row-gap' | 'line-width' | 'row-radius' | 'row-bg' | 'row-hover-bg' | 'placeholder-opacity' | 'line-color' | 'lift-bg' | 'lift-shadow' | 'handle-color';
   tooltip: 'pad' | 'max-width' | 'bg' | 'fg' | 'radius' | 'size' | 'shadow';
   fbar: 'gap' | 'search-width' | 'pad' | 'bg' | 'radius';
@@ -903,6 +926,9 @@ export interface ComponentTokenGroups {
   status: 'bars-hatch' | 'bars-ok' | 'bars-bad' | 'bars-warn' | 'bars-off' | 'bars-accent' | 'bars-info' | 'bars-gap' | 'bars-height' | 'bars-lg-height' | 'bars-radius';
   load: 'more-pad';
   heading: 'font' | 'weight' | 'style' | 'tracking' | 'transform' | 'leading' | 'color' | 'xl-size' | 'lg-size' | 'md-size' | 'sm-size' | 'xs-size';
+  prose: 'size' | 'leading' | 'gap' | 'quote-border' | 'quote-color' | 'code-bg';
+  radio: 'card-gap' | 'card-pad' | 'card-border' | 'card-radius' | 'card-bg' | 'card-hover-bg' | 'card-selected-border' | 'card-selected-bg';
+  tab: 'panel-pad';
   cal: 'preset-width' | 'month-gap' | 'gap' | 'cell' | 'weekday-color' | 'range-bg' | 'radius' | 'day-color' | 'outside-color' | 'outside-visibility' | 'day-hover-bg' | 'range-fg' | 'today-color' | 'selected-bg' | 'selected-fg';
   prefix: 'chars';
   suffix: 'chars';
@@ -1155,6 +1181,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--side-panel-z", "tier": "component", "group": "side", "value": "40" },
   { "name": "--floating-panel-z", "tier": "component", "group": "floating", "value": "45" },
   { "name": "--floating-panel-max-height", "tier": "component", "group": "floating", "value": "76vh" },
+  { "name": "--split-bar-width", "tier": "component", "group": "split", "value": "9px" },
   { "name": "--panel-section-pad", "tier": "component", "group": "panel", "value": "10px 0" },
   { "name": "--panel-section-gap", "tier": "component", "group": "panel", "value": "10px" },
   { "name": "--panel-section-indent", "tier": "component", "group": "panel", "value": "22px" },
@@ -1249,6 +1276,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--input-disabled-bg", "tier": "component", "group": "input", "fallback": "var(--surface-sunk)" },
   { "name": "--input-disabled-fg", "tier": "component", "group": "input", "fallback": "var(--muted)" },
   { "name": "--control-size-sm", "tier": "component", "group": "control", "fallback": "var(--text-sm)" },
+  { "name": "--textarea-rows", "tier": "component", "group": "textarea", "fallback": "2" },
+  { "name": "--textarea-max-rows", "tier": "component", "group": "textarea", "fallback": "999" },
   { "name": "--select-arrow-color", "tier": "component", "group": "select", "fallback": "var(--muted)" },
   { "name": "--check-accent", "tier": "component", "group": "check", "fallback": "var(--primary-bg)" },
   { "name": "--btn-height", "tier": "component", "group": "btn", "fallback": "var(--control-height)" },
@@ -1285,6 +1314,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--icon-btn-fg", "tier": "component", "group": "icon-btn", "fallback": "var(--muted)" },
   { "name": "--icon-btn-hover-bg", "tier": "component", "group": "icon-btn", "fallback": "var(--surface-3)" },
   { "name": "--icon-btn-hover-fg", "tier": "component", "group": "icon-btn", "fallback": "var(--text)" },
+  { "name": "--icon-btn-pressed-bg", "tier": "component", "group": "icon-btn", "fallback": "var(--accent-soft)" },
+  { "name": "--icon-btn-pressed-fg", "tier": "component", "group": "icon-btn", "fallback": "var(--accent)" },
   { "name": "--alert-radius", "tier": "component", "group": "alert", "fallback": "var(--r-md)" },
   { "name": "--alert-pad", "tier": "component", "group": "alert", "fallback": "10px 12px" },
   { "name": "--info-soft", "tier": "component", "group": "info", "fallback": "var(--accent-tint)" },
@@ -1503,6 +1534,21 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--heading-md-size", "tier": "component", "group": "heading", "fallback": "20px" },
   { "name": "--heading-sm-size", "tier": "component", "group": "heading", "fallback": "var(--text-md)" },
   { "name": "--heading-xs-size", "tier": "component", "group": "heading", "fallback": "var(--text-base)" },
+  { "name": "--prose-size", "tier": "component", "group": "prose", "fallback": "var(--text-md)" },
+  { "name": "--prose-leading", "tier": "component", "group": "prose", "fallback": "1.6" },
+  { "name": "--prose-gap", "tier": "component", "group": "prose", "fallback": "0.9em" },
+  { "name": "--prose-quote-border", "tier": "component", "group": "prose", "fallback": "var(--border-strong)" },
+  { "name": "--prose-quote-color", "tier": "component", "group": "prose", "fallback": "var(--text-2)" },
+  { "name": "--prose-code-bg", "tier": "component", "group": "prose", "fallback": "var(--surface-3)" },
+  { "name": "--radio-card-gap", "tier": "component", "group": "radio", "fallback": "10px" },
+  { "name": "--radio-card-pad", "tier": "component", "group": "radio", "fallback": "12px 14px" },
+  { "name": "--radio-card-border", "tier": "component", "group": "radio", "fallback": "var(--border-strong)" },
+  { "name": "--radio-card-radius", "tier": "component", "group": "radio", "fallback": "var(--r-lg)" },
+  { "name": "--radio-card-bg", "tier": "component", "group": "radio", "fallback": "var(--surface)" },
+  { "name": "--radio-card-hover-bg", "tier": "component", "group": "radio", "fallback": "var(--surface-2)" },
+  { "name": "--radio-card-selected-border", "tier": "component", "group": "radio", "fallback": "var(--accent)" },
+  { "name": "--radio-card-selected-bg", "tier": "component", "group": "radio", "fallback": "var(--accent-tint)" },
+  { "name": "--tab-panel-pad", "tier": "component", "group": "tab", "fallback": "16px" },
   { "name": "--cal-preset-width", "tier": "component", "group": "cal", "fallback": "140px" },
   { "name": "--cal-month-gap", "tier": "component", "group": "cal", "fallback": "24px" },
   { "name": "--cal-gap", "tier": "component", "group": "cal", "fallback": "2px" },
@@ -1594,6 +1640,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--floating-panel-bg", "tier": "component", "group": "floating", "fallback": "var(--surface)" },
   { "name": "--panel-section-border", "tier": "component", "group": "panel", "fallback": "var(--divider)" },
   { "name": "--panel-section-title-size", "tier": "component", "group": "panel", "fallback": "var(--text-sm)" },
+  { "name": "--split-bar-color", "tier": "component", "group": "split", "fallback": "var(--border)" },
+  { "name": "--split-bar-active", "tier": "component", "group": "split", "fallback": "var(--accent)" },
   { "name": "--sortable-row-radius", "tier": "component", "group": "sortable", "fallback": "var(--r-md)" },
   { "name": "--sortable-row-bg", "tier": "component", "group": "sortable", "fallback": "transparent" },
   { "name": "--sortable-row-hover-bg", "tier": "component", "group": "sortable", "fallback": "var(--surface-3)" },
