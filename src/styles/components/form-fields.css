@@ -62,6 +62,24 @@
     width: calc(100% + 18px);
     margin-inline: -9px;
   }
+  /* In a stacked row it ends with the cell, and numbers start where the other cells do. */
+  [data-stacked] [role='cell'] > :is(.pv-in-cell, :has(> .pv-in-cell)) {
+    width: calc(100% + 9px);
+    margin-right: 0;
+  }
+  [data-stacked] .pv-in.pv-number.pv-in-cell {
+    text-align: left;
+  }
+  [data-stacked] .pv-affix-start:has(+ .pv-in-cell) {
+    left: 9px;
+  }
+  [data-stacked] .pv-affix-start + .pv-in.pv-number.pv-in-cell {
+    padding-left: calc(12px + var(--prefix-chars, 0) * 1ch);
+  }
+  /* The unit stays near its number. */
+  [data-stacked] [role='cell'] > .pv-affix-input:has(> .pv-affix-end) {
+    width: 10em;
+  }
 
   /* ---------- SwitchField ---------- */
   .pv-switch-field {
