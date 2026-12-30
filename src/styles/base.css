@@ -31,6 +31,12 @@
     color: var(--accent);
     text-decoration: none;
   }
+  /* For themes whose links are the colour of the text: underlines links that no component styles. */
+  :where(a:not([class])) {
+    text-decoration: var(--link-decoration, none);
+    text-decoration-color: var(--link-underline, currentcolor);
+    text-underline-offset: 3px;
+  }
   a:hover {
     color: var(--accent-hover);
   }

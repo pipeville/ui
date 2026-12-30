@@ -129,7 +129,7 @@ describe('built-in themes', () => {
     expect(Object.keys(dusk.vars).filter((k) => !known.has(k))).toEqual([]);
     expect(dusk.scheme).toBeUndefined();
     expect(dusk.vars['--font-sans']).toContain('Manrope');
-    expect(dusk.vars['--accent']).toBe('light-dark(#6A52E0, #B9A7FF)');
+    expect(dusk.vars['--accent']).toBe('light-dark(#2A2A2E, #E6E6E9)');
   });
 
   it('Porcelain resets every token Dusk changes to the kit default', async () => {

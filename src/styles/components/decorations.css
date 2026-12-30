@@ -45,7 +45,7 @@
     border-radius: var(--r-lg);
     color: var(--text);
     font-size: var(--text-base);
-    background: var(--surface);
+    background: var(--alt-bg, var(--surface));
     cursor: pointer;
     text-align: left;
     width: 100%;

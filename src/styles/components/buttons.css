@@ -111,6 +111,9 @@
   .pv-btn-link {
     padding: 0;
     color: var(--btn-link-fg, var(--accent));
+    text-decoration: var(--link-decoration, none);
+    text-decoration-color: var(--link-underline, currentcolor);
+    text-underline-offset: 3px;
   }
   .pv-btn-link:hover {
     color: var(--btn-link-hover-fg, var(--accent-hover));

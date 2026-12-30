@@ -164,7 +164,7 @@ export function TypographyPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Type in a theme</h2>
-        <p className="sb-p">A theme can change the face, the weights and how headings are set. Manrope reads lighter than Inter, so Dusk also raises both weight tokens and sets headings tighter.</p>
+        <p className="sb-p">A theme can change the face, the weights and how headings are set. Dusk keeps every weight at 500 or below, and sets headings larger and tighter.</p>
         <UI.Table label="Type tokens in Porcelain and Dusk" columns="minmax(160px, 1fr) minmax(200px, 1.4fr) minmax(130px, 1fr) minmax(130px, 1fr)">
           <UI.TableHead columns={['Token', 'Sets', 'Porcelain', 'Dusk']} />
           {TYPE_KNOBS.map((k) => (

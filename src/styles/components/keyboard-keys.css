@@ -7,10 +7,10 @@
     min-width: 20px;
     height: 20px;
     padding: 0 5px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--kbd-border, var(--border-strong));
     border-bottom-width: 2px;
     border-radius: var(--r-xs);
-    background: var(--surface);
+    background: var(--kbd-bg, var(--surface));
     color: var(--muted);
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
