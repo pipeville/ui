@@ -156,6 +156,8 @@ export type ComponentTokenName =
   | '--table-gap'
   | '--table-head-pad-y'
   | '--table-sticky-top'
+  | '--table-stack-gap'
+  | '--table-stack-label'
   | '--selection-bar-bottom'
   | '--dialog-backdrop'
   | '--dialog-offset'
@@ -474,6 +476,7 @@ export type ComponentTokenName =
   | '--table-head-bg'
   | '--table-head-size'
   | '--table-head-fg'
+  | '--table-sorted-fg'
   | '--table-selected-bg'
   | '--table-total-bg'
   | '--table-total-weight'
@@ -483,6 +486,8 @@ export type ComponentTokenName =
   | '--table-group-pad-y'
   | '--table-group-bg'
   | '--table-group-fg'
+  | '--th-pad'
+  | '--th'
   | '--selection-bar-border'
   | '--selection-bar-radius'
   | '--selection-bar-bg'
@@ -620,8 +625,8 @@ export type ComponentTokenName =
   | '--cal-selected-fg'
   | '--form-grid-min'
   | '--input-cell-height'
-  | '--switch-field-gap'
   | '--prefix-chars'
+  | '--switch-field-gap'
   | '--suffix-chars'
   | '--input-affix-color'
   | '--info-hint-color'
@@ -842,7 +847,7 @@ export interface ComponentTokenGroups {
   empty: 'pad' | 'icon-size' | 'color' | 'icon-bg' | 'sm-pad' | 'lg-pad' | 'lg-icon-size';
   seg: 'pad' | 'gap' | 'radius' | 'item-pad' | 'item-radius' | 'bg' | 'size' | 'item-color' | 'selected-bg' | 'selected-shadow' | 'selected-weight' | 'selected-color' | 'count-color' | 'sm-pad' | 'sm-radius' | 'sm-size' | 'sm-item-pad' | 'sm-item-radius';
   switch: 'width' | 'height' | 'thumb' | 'inset' | 'thumb-bg' | 'track-bg' | 'on-bg' | 'thumb-on-bg' | 'focus' | 'field-gap';
-  table: 'row-pad' | 'gap' | 'head-pad-y' | 'sticky-top' | 'stripe-bg' | 'striped-bg' | 'border' | 'radius' | 'bg' | 'divider' | 'size' | 'head-bg' | 'head-size' | 'head-fg' | 'selected-bg' | 'total-bg' | 'total-weight' | 'dim-fg' | 'dim-bg' | 'detail-bg' | 'group-pad-y' | 'group-bg' | 'group-fg' | 'row-hover-bg';
+  table: 'row-pad' | 'gap' | 'head-pad-y' | 'sticky-top' | 'stack-gap' | 'stack-label' | 'stripe-bg' | 'striped-bg' | 'border' | 'radius' | 'bg' | 'divider' | 'size' | 'head-bg' | 'head-size' | 'head-fg' | 'sorted-fg' | 'selected-bg' | 'total-bg' | 'total-weight' | 'dim-fg' | 'dim-bg' | 'detail-bg' | 'group-pad-y' | 'group-bg' | 'group-fg' | 'row-hover-bg';
   selection: 'bar-bottom' | 'bar-border' | 'bar-radius' | 'bar-bg' | 'bar-shadow';
   dialog: 'backdrop' | 'offset' | 'edge' | 'width' | 'width-wide' | 'max-height' | 'pad-x' | 'head-pad-top' | 'head-gap' | 'body-pad-y' | 'body-gap' | 'foot-pad-top' | 'foot-pad-bottom' | 'foot-gap' | 'title-size' | 'enter' | 'backdrop-enter' | 'desc-color' | 'bg' | 'border' | 'radius' | 'shadow' | 'title-weight';
   drawer: 'width' | 'head-height' | 'pad-x' | 'enter' | 'title-size';
@@ -887,6 +892,7 @@ export interface ComponentTokenGroups {
   info: 'soft' | 'border' | '' | 'hint-color' | 'hint-width';
   'section-head': 'pad' | 'divider' | 'bare-pad' | 'bare-divider';
   focus: 'width' | 'color' | 'offset';
+  th: 'pad' | '';
   file: 'drop-pad' | 'drop-border' | 'drop-radius' | 'drop-bg';
   step: 'line' | 'current-bg' | 'current-fg' | 'gap';
   eyebrow: 'font' | 'size' | 'color' | 'transform' | 'tracking' | 'weight';
@@ -1045,6 +1051,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--table-gap", "tier": "component", "group": "table", "value": "12px" },
   { "name": "--table-head-pad-y", "tier": "component", "group": "table", "value": "10px" },
   { "name": "--table-sticky-top", "tier": "component", "group": "table", "value": "0px" },
+  { "name": "--table-stack-gap", "tier": "component", "group": "table", "value": "6px" },
+  { "name": "--table-stack-label", "tier": "component", "group": "table", "value": "38%" },
   { "name": "--selection-bar-bottom", "tier": "component", "group": "selection", "value": "12px" },
   { "name": "--dialog-backdrop", "tier": "component", "group": "dialog", "value": "rgba(17, 17, 19, 0.36)" },
   { "name": "--dialog-offset", "tier": "component", "group": "dialog", "value": "12vh" },
@@ -1363,6 +1371,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--table-head-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--table-head-size", "tier": "component", "group": "table", "fallback": "var(--text-xs)" },
   { "name": "--table-head-fg", "tier": "component", "group": "table", "fallback": "var(--muted)" },
+  { "name": "--table-sorted-fg", "tier": "component", "group": "table", "fallback": "var(--text)" },
   { "name": "--table-selected-bg", "tier": "component", "group": "table", "fallback": "var(--accent-tint)" },
   { "name": "--table-total-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--table-total-weight", "tier": "component", "group": "table", "fallback": "var(--weight-semibold)" },
@@ -1372,6 +1381,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--table-group-pad-y", "tier": "component", "group": "table", "fallback": "8px" },
   { "name": "--table-group-bg", "tier": "component", "group": "table", "fallback": "var(--surface-2)" },
   { "name": "--table-group-fg", "tier": "component", "group": "table", "fallback": "var(--text)" },
+  { "name": "--th-pad", "tier": "component", "group": "th", "fallback": "0" },
+  { "name": "--th", "tier": "component", "group": "th", "fallback": "none" },
   { "name": "--selection-bar-border", "tier": "component", "group": "selection", "fallback": "var(--border)" },
   { "name": "--selection-bar-radius", "tier": "component", "group": "selection", "fallback": "var(--r-2xl)" },
   { "name": "--selection-bar-bg", "tier": "component", "group": "selection", "fallback": "var(--surface)" },
@@ -1509,8 +1520,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--cal-selected-fg", "tier": "component", "group": "cal", "fallback": "light-dark(#fff, var(--primary-fg))" },
   { "name": "--form-grid-min", "tier": "component", "group": "form", "fallback": "180px" },
   { "name": "--input-cell-height", "tier": "component", "group": "input", "fallback": "30px" },
-  { "name": "--switch-field-gap", "tier": "component", "group": "switch", "fallback": "10px" },
   { "name": "--prefix-chars", "tier": "component", "group": "prefix", "fallback": "0" },
+  { "name": "--switch-field-gap", "tier": "component", "group": "switch", "fallback": "10px" },
   { "name": "--suffix-chars", "tier": "component", "group": "suffix", "fallback": "0" },
   { "name": "--input-affix-color", "tier": "component", "group": "input", "fallback": "var(--muted)" },
   { "name": "--info-hint-color", "tier": "component", "group": "info", "fallback": "var(--muted)" },

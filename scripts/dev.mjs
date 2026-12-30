@@ -1,11 +1,11 @@
 // Watch build for local linking: tsc --watch for the TypeScript, plus re-copying src/styles on change.
-import { spawn } from 'node:child_process';
-import { cpSync, watch } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { watch } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const src = fileURLToPath(new URL('../src/styles', import.meta.url));
-const out = fileURLToPath(new URL('../dist/styles', import.meta.url));
-const copy = () => cpSync(src, out, { recursive: true });
+const script = fileURLToPath(new URL('./copy-styles.mjs', import.meta.url));
+const copy = () => execFileSync(process.execPath, [script], { stdio: 'inherit' });
 
 copy();
 let timer;

@@ -38,6 +38,10 @@
       "types": "./dist/theme-entry.d.ts",
       "import": "./dist/theme-entry.js"
     },
+    "./auth-css": {
+      "types": "./dist/auth-css.d.ts",
+      "import": "./dist/auth-css.js"
+    },
     "./vite": {
       "types": "./dist/vite.d.ts",
       "import": "./dist/vite.js"

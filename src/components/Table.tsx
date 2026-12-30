@@ -1,12 +1,13 @@
 import { createContext, useContext, useId, useMemo, useState, type ComponentPropsWithRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
-import { IChevronRight } from '../icons.js';
+import { IArrowDown, IArrowUp, IChevronRight } from '../icons.js';
 import { useScrollTabStop } from '../internal/scroll.js';
+import { useStacked } from '../internal/stack.js';
 import { cx, UILink, useMessages } from '../ui-context.js';
 import { Skeleton } from './feedback.js';
 import { Checkbox } from './form.js';
 import type { GridSelection } from './selection.js';
 import { textClass, type TextSize, type TextStyle } from './text.js';
-import type { RootProps } from '../internal/props.js';
+import { useMergedRefs, type RootProps } from '../internal/props.js';
 
 /** The columns of a grid-template-columns value, one by one: its parts outside parentheses, with repeat(n, …) written out. */
 export function splitColumns(template: string): string[] {
@@ -20,6 +21,10 @@ export function splitColumns(template: string): string[] {
 const ColumnsContext = createContext<number | null>(null);
 /** @internal */
 export const useTableColumns = () => useContext(ColumnsContext);
+/** The Table's own `align`, for what its head draws beside a heading. */
+const AlignContext = createContext<ColumnAligns | undefined>(undefined);
+/** A column sized by its content: its rows have to share one grid to agree on the width. */
+const BY_CONTENT = /\b(?:auto|max-content|min-content|fit-content)\b/;
 
 /** How a Table changes on a phone (up to 640px wide). */
 export interface TablePhone {
@@ -32,7 +37,10 @@ export interface TablePhone {
 }
 
 type TableOwn = {
-  label: string; columns: string; minWidth?: number; bare?: boolean;
+  label: string;
+  /** A grid-template-columns value. `auto`, `max-content` and `fit-content(200px)` size a column by its widest cell over all rows. */
+  columns: string;
+  minWidth?: number; bare?: boolean;
   /** Zebra rows (`--table-striped-bg`). A theme can stripe every table with `--table-stripe-bg` instead. */
   striped?: boolean;
   /** Rows nest (TreeRows): the table becomes a treegrid, so their levels and open state reach assistive tech. */
@@ -46,6 +54,12 @@ type TableOwn = {
    * row's own page or its `detail` shows too: nothing else tells the reader that there was more.
    */
   phone?: TablePhone;
+  /**
+   * Stacks the cells of each row while the columns don't fit the frame: the first on a line of its own, the others under
+   * it with their headings in front. Keeps every column, also with inputs in the cells. `minWidth` says when flexible
+   * columns are too narrow.
+   */
+  stack?: boolean;
   children: ReactNode;
 };
 /**
@@ -54,9 +68,11 @@ type TableOwn = {
  * frame (border, radius, background) for a table that sits inside a Card.
  * `className`, `ref` and the other root props go on the table element itself (inside its scrolling frame).
  */
-export function Table({ label, columns, minWidth, bare, striped, tree, align, stickyHead, phone, className, style, children, ...rest }: TableOwn & RootProps<'div', TableOwn>) {
+export function Table({ label, columns, minWidth, bare, striped, tree, align, stickyHead, phone, stack = false, className, style, children, ...rest }: TableOwn & RootProps<'div', TableOwn>) {
   // A table wider than its frame scrolls sideways: the frame becomes a named tab stop so the keyboard can scroll it.
-  const [setFrame, frameTab] = useScrollTabStop();
+  const [setScroller, frameTab] = useScrollTabStop();
+  const [setStackFrame, stacked] = useStacked(stack);
+  const setFrame = useMergedRefs<HTMLDivElement>(setScroller, setStackFrame);
   const template = useMemo(() => splitColumns(columns), [columns]);
   const count = Math.max(1, template.length);
   const vars = {
@@ -69,7 +85,10 @@ export function Table({ label, columns, minWidth, bare, striped, tree, align, st
   return (
     <div className={cx('pv-table-wrap', bare && 'pv-table-bare', striped && 'pv-table-striped', stickyHead && 'pv-table-sticky')} data-fits={frameTab !== 0 ? '' : undefined} ref={setFrame} tabIndex={frameTab}
       role={frameTab === 0 ? 'region' : undefined} aria-label={frameTab === 0 ? label : undefined}>
-      <div role={tree ? 'treegrid' : 'table'} aria-label={label} data-align-end={columnsAt(align, 'end')} data-align-center={columnsAt(align, 'center')} data-phone-hide={phone?.hide.map((i) => i + 1).join(' ')} {...rest} className={cx('pv-table', className)} style={{ ...vars, ...style } as CSSProperties}><ColumnsContext.Provider value={count}>{children}</ColumnsContext.Provider></div>
+      <div role={tree ? 'treegrid' : 'table'} aria-label={label} data-align-end={columnsAt(align, 'end')} data-align-center={columnsAt(align, 'center')} data-phone-hide={phone?.hide.map((i) => i + 1).join(' ')}
+        data-by-content={BY_CONTENT.test(columns) ? '' : undefined} data-stacked={stacked ? '' : undefined} {...rest} className={cx('pv-table', className)} style={{ ...vars, ...style } as CSSProperties}>
+        <ColumnsContext.Provider value={count}><AlignContext.Provider value={align}>{children}</AlignContext.Provider></ColumnsContext.Provider>
+      </div>
     </div>
   );
 }
@@ -82,16 +101,41 @@ const columnsAt = (align: ColumnAligns | undefined, side: ColumnAlign) =>
   (align && Object.entries(align).filter(([, a]) => a === side).map(([i]) => Number(i) + 1).join(' ')) || undefined;
 const alignClass = (a?: ColumnAlign) => (a === 'end' ? 'pv-text-right' : a === 'center' ? 'pv-text-center' : undefined);
 
-type TableHeadOwn = { columns: ReactNode[]; align?: ColumnAligns };
+/** The column a table is sorted by (its index) and which way. */
+export interface TableSort { column: number; direction: 'asc' | 'desc' }
+
+type TableHeadOwn = {
+  columns: ReactNode[]; align?: ColumnAligns;
+  /** The columns that can be sorted, by index: their headings become buttons. */
+  sortable?: readonly number[];
+  /** How the rows are sorted now; null when they are in their own order. */
+  sort?: TableSort | null;
+  /** A press on a heading asks for ascending, then descending, then null. Sort the rows yourself, here or on the server. */
+  onSortChange?: (sort: TableSort | null) => void;
+};
 /**
  * Header row: one column header per entry (an empty string for icon columns). `align` lines up
  * headers with their cells, by column index: `{ 3: 'end' }` right-aligns the fourth header
  * (an array of alignments works too). To align the cells as well, set `align` on the Table instead.
  */
-export function TableHead({ columns, align, className, ...rest }: TableHeadOwn & RootProps<'div', TableHeadOwn>) {
+export function TableHead({ columns, align, sortable, sort, onSortChange, className, ...rest }: TableHeadOwn & RootProps<'div', TableHeadOwn>) {
+  const tableAlign = useContext(AlignContext);
+  const heading = (label: ReactNode, i: number) => {
+    if (!sortable?.includes(i)) return <span key={i} role="columnheader" className={alignClass(align?.[i])}>{label}</span>;
+    const now = sort?.column === i ? sort.direction : null;
+    const next: TableSort | null = now === null ? { column: i, direction: 'asc' } : now === 'asc' ? { column: i, direction: 'desc' } : null;
+    const Arrow = now === 'desc' ? IArrowDown : IArrowUp;
+    return (
+      <span key={i} role="columnheader" className={alignClass(align?.[i])} aria-sort={now ? (now === 'asc' ? 'ascending' : 'descending') : undefined}>
+        <button type="button" className="pv-table-sort" data-part="sort" data-align={align?.[i] ?? tableAlign?.[i]} data-sorted={now ?? undefined} onClick={() => onSortChange?.(next)}>
+          {label}<Arrow size={12} />
+        </button>
+      </span>
+    );
+  };
   return (
     <div role="row" {...rest} className={cx('pv-tr pv-head', className)}>
-      {columns.map((c, i) => <span key={i} role="columnheader" className={alignClass(align?.[i])}>{c}</span>)}
+      {columns.map(heading)}
     </div>
   );
 }
@@ -193,7 +237,7 @@ export function TableExpandRow({ detail, label, defaultOpen = false, open, onOpe
     <>
       {/* The arrow is the Tab stop; the row itself only takes clicks. */}
       <TableRow data-pv="table-expand-row" data-state={shown ? 'open' : 'closed'} {...rest} onClick={toggle} tabIndex={-1}>
-        <span role="cell" className="pv-table-expand">
+        <span role="cell" className="pv-table-expand" data-part="lead">
           <button type="button" className="pv-tree-toggle" aria-expanded={shown} aria-controls={shown ? id : undefined} aria-label={m.detailsOf(label)} onClick={toggle}><IChevronRight size={14} /></button>
         </span>
         {children}
@@ -263,7 +307,7 @@ type SelectCellOwn = {
 export function TableSelectCell({ selection, id, label, disabled, className, ...rest }: SelectCellOwn & RootProps<'span', SelectCellOwn>) {
   const m = useMessages();
   return (
-    <span role="cell" {...rest} className={className}>
+    <span role="cell" data-part="lead" {...rest} className={className}>
       <Checkbox hideLabel className="pv-table-select" checked={selection.has(id)} disabled={disabled}
         onChange={(e) => selection.toggle(id, (e.nativeEvent as unknown as MouseEvent).shiftKey)}>{m.selectItem(label)}</Checkbox>
     </span>

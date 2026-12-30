@@ -29,6 +29,8 @@ export type CalendarProps = CalendarBase & {
   /** Accessible name of the calendar, e.g. "Deadline". */
   label?: string;
   className?: string;
+  /** The day it opens on while nothing is chosen, e.g. the period being worked in. Default: today. */
+  openOn?: ISODate;
   /** Under the months: a Clear button, a note. */
   footer?: ReactNode;
 } & (
@@ -53,10 +55,11 @@ export function Calendar(props: CalendarProps) {
   const today = props.today ?? todayISO();
   const range = props.mode === 'range';
   const selected: ISODate | null = range ? (props.value?.start ?? null) : props.value;
+  const first = clampDate(selected ?? props.openOn ?? today, min, max);
 
   // The first visible month, the day that has keyboard focus, and a range's first pick.
-  const [view, setView] = useState(() => startOfMonth(clampDate(selected ?? today, min, max)));
-  const [focus, setFocus] = useState(() => clampDate(selected ?? today, min, max));
+  const [view, setView] = useState(() => startOfMonth(first));
+  const [focus, setFocus] = useState(first);
   const [anchor, setAnchor] = useState<ISODate | null>(null);
   const [hover, setHover] = useState<ISODate | null>(null);
   const grid = useRef<HTMLDivElement>(null);

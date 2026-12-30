@@ -215,10 +215,10 @@ describe('DateInput', () => {
     render(<Polish><Host /></Polish>);
     const user = userEvent.setup();
     await user.type(screen.getByLabelText('Data'), '1.11.2026{Enter}');
-    expect(screen.getByText('Najwcześniejsza data to 01.12.2026')).toBeTruthy();
+    expect(screen.getByText('Wpisz 01.12.2026 lub później')).toBeTruthy();
     await user.clear(screen.getByLabelText('Data'));
     await user.type(screen.getByLabelText('Data'), '1.1.2027{Enter}');
-    expect(screen.getByText('Najpóźniejsza data to 31.12.2026')).toBeTruthy();
+    expect(screen.getByText('Wpisz 31.12.2026 lub wcześniej')).toBeTruthy();
   });
 });
 

@@ -68,6 +68,8 @@ const controls: [string, Record<string, unknown>][] = [
   ['SearchInput', { label: 'x', value: '', onChange: () => {} }],
   ['NumberInput', { label: 'x', value: 1, onChange: () => {} }],
   ['DateInput', { label: 'x', value: null, onChange: () => {} }],
+  ['TimeInput', { label: 'x', value: null, onChange: () => {} }],
+  ['DateTimeInput', { label: 'x', value: null, onChange: () => {} }],
   ['Field', { label: 'x' }],
 ];
 

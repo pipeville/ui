@@ -47,14 +47,14 @@ The [docs site](https://pipeville.github.io/ui/) has a page for every export, wi
 | App shells | `AppShell`, `SidebarShell`, `RailShell`, `TopBarShell`, `CenteredShell`, the sign-in screens |
 | View headers | `PageHeader`, `PageBar`, `SectionHeader`, `TabNav`, `Breadcrumbs` |
 | Layout and text | `Stack`, `Row`, `Grid`, `Bento`, `Toolbar`, `Text`, `Heading` |
-| Buttons and forms | `Button`, `Field` and its variants, `Combobox`, `DateInput`, `NumberInput`, `PeriodPicker`, `Calendar`, `FileDrop`, sliders and swatches |
+| Buttons and forms | `Button`, `Field` and its variants, `Combobox`, `DateInput`, `TimeInput`, `DateTimeInput`, `NumberInput`, `PeriodPicker`, `Calendar`, `FileDrop`, sliders and swatches |
 | Feedback and overlays | `Alert`, `Empty`, `useToast`, `Dialog`, `Drawer`, `SidePanel`, `FloatingPanel`, `Menu`, `Popover`, `CommandPalette` |
 | Lists and tables | `Table`, `Pagination`, `FilterBar` with `useFilters`, `KeyValue`, `TreeRows`, settings pages |
 | Data | `Stat`, `Meter`, `BarList`, `Heatmap`, `Timeline`, `JsonView`, `Stepper` |
 | Tiles | `TileGrid`, `Tile`, `TileGroup`, `useGridSelection` |
 | Theming | `defineTheme`, `ThemeScope`, `porcelain`, `dusk`, `TOKENS` |
 | Hooks | `useAction`, `useSearch`, `useHotkey`, `useNow` |
-| Own entry points | `/charts` (bar, line, area, pie), `/board`, `/dnd` (tile drag and drop, `SortableList`), `/locales`, `/theme` (theming without React), `/vite` (static theme CSS) |
+| Own entry points | `/charts` (bar, line, area, pie), `/board`, `/dnd` (tile drag and drop, `SortableList`), `/locales`, `/theme` (theming without React), `/auth-css` (sign-in pages a server renders), `/vite` (static theme CSS) |
 
 The CSS classes behind the components are public too (all start with `pv-`), for markup no component covers. Prefer the
 components: a view should need neither inline styles nor raw class names for layout and text.

@@ -115,7 +115,12 @@ export const en = {
   dayPattern: 'DD',
   monthPattern: 'MM',
   yearPattern: 'YYYY',
+  /** The placeholder of a time on the 24-hour clock. */
+  timePattern: 'HH:MM',
   invalidDate: 'Enter a date',
+  invalidTime: 'Enter a time, like 17:30',
+  invalidDateTime: 'Enter a date and a time',
+  /** Also for a time, and a date with a time. */
   dateTooEarly: (min: string) => `Enter ${min} or later`,
   dateTooLate: (max: string) => `Enter ${max} or earlier`,
   today: 'Today',
