@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Card, IconButton, Prose, Row, Stack, ToolbarSeparator } from '@pipeville/ui';
 
-const MARKS = [['bold', 'Bold', 'B'], ['italic', 'Italic', 'I'], ['heading', 'Heading', 'H2'], ['quote', 'Quote', '“”']] as const;
+const MARKS = [['bold', 'Bold', 'B'], ['italic', 'Italic', 'I'], ['heading', 'H2 heading', 'H2'], ['quote', 'Quote', '“”']] as const;
 
 export default function Example() {
   const [on, setOn] = useState<string[]>(['heading']);

@@ -206,6 +206,9 @@
   /* SplitPane */
   .pv-split {
     container-type: inline-size;
+    /* A box that shrinks to its content would leave a container no width at all. */
+    contain-intrinsic-inline-size: 240px;
+    width: 100%;
     height: 100%;
   }
   .pv-split-panes {

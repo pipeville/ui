@@ -5,6 +5,7 @@ import type { RootProps } from '../internal/props.js';
 import { useThemeScope } from '../theming.js';
 import { IconButton } from './Button.js';
 import { IChevronDown, IExpand, IPanelRight, IX } from '../icons.js';
+import { useScrollTabStop } from '../internal/scroll.js';
 import { readStored, useStoredFlag, writeStored } from '../internal/storage.js';
 
 export type SidePanelMode = 'side' | 'full';
@@ -237,6 +238,8 @@ export function SplitPane({ start, end, sized = 'start', defaultSize = 280, min 
   const clamp = (n: number) => Math.round(Math.min(max, Math.max(min, n)));
   const [stored, setSize] = useState(() => Number(key && readStored(key)) || defaultSize);
   const size = clamp(stored);
+  const [startRef, startTab] = useScrollTabStop();
+  const [endRef, endTab] = useScrollTabStop();
   const [from, setFrom] = useState<{ x: number; size: number } | null>(null);
   const save = (next: number) => { setSize(next); if (key) writeStored(key, String(next)); onResize?.(next); };
   const towards = sized === 'start' ? 1 : -1;
@@ -258,7 +261,7 @@ export function SplitPane({ start, end, sized = 'start', defaultSize = 280, min 
   return (
     <div {...rest} className={cx('pv-split', className)} style={{ '--split-size': `${size}px`, ...style } as CSSProperties} data-pv="split-pane">
       <div className="pv-split-panes">
-        <div id={`${id}-start`} data-part="start" data-sized={sized === 'start' ? '' : undefined}>{start}</div>
+        <div id={`${id}-start`} ref={startRef} tabIndex={startTab} data-part="start" data-sized={sized === 'start' ? '' : undefined}>{start}</div>
         {/* eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- a separator that can be moved is a control (ARIA window splitter) */}
         <div role="separator" aria-orientation="vertical" aria-label={label ?? m.resizePane} aria-controls={`${id}-${sized}`} aria-valuenow={size} aria-valuemin={min} aria-valuemax={max}
           // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- as above
@@ -266,7 +269,7 @@ export function SplitPane({ start, end, sized = 'start', defaultSize = 280, min 
           onPointerDown={press} onPointerMove={(e) => { if (from) setSize(clamp(from.size + (e.clientX - from.x) * towards)); }}
           onPointerUp={() => { if (from) { setFrom(null); save(size); } }} onPointerCancel={() => setFrom(null)}
           onDoubleClick={() => save(clamp(defaultSize))} onKeyDown={keys} />
-        <div id={`${id}-end`} data-part="end" data-sized={sized === 'end' ? '' : undefined}>{end}</div>
+        <div id={`${id}-end`} ref={endRef} tabIndex={endTab} data-part="end" data-sized={sized === 'end' ? '' : undefined}>{end}</div>
       </div>
     </div>
   );
