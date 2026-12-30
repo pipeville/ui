@@ -64,12 +64,13 @@ export function ButtonLink({ inline, variant = inline ? 'link' : 'primary', size
  * Square, borderless icon button. `label` is required: it becomes the accessible name and tooltip.
  * With `href` it is a link (through the app's link component), e.g. the "open" chevron at the end of a row; the
  * other props and `ref` then go on the <a>. A link can't be disabled, so with `disabled` it is drawn as a button.
+ * `pressed` makes it a toggle (bold, a list in a text editor's toolbar): it stays tinted while on.
  */
-export function IconButton({ label, href, className, children, type = 'button', title, ...rest }: ComponentPropsWithRef<'button'> & { label: string; href?: string; children: ReactNode }) {
+export function IconButton({ label, href, pressed, className, children, type = 'button', title, ...rest }: ComponentPropsWithRef<'button'> & { label: string; href?: string; pressed?: boolean; children: ReactNode }) {
   const own = { className: cx('pv-icon-btn', className), 'data-pv': 'icon-button', 'aria-label': label, title: title ?? label };
   if (href && !rest.disabled) return <UILink href={href} {...own} {...(rest as ComponentPropsWithRef<'a'>)}>{children}</UILink>;
   return (
-    <button type={type} {...own} {...rest}>
+    <button type={type} aria-pressed={pressed} {...own} {...rest}>
       {children}
     </button>
   );

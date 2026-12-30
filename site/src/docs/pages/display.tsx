@@ -163,6 +163,13 @@ export const display: DocPage[] = [
       ['size', "'sm' | 'md' | 'lg'", "'md'", '24 / 30 / 48px avatar. sm puts name and detail on one line.'],
       ['suffix', 'ReactNode', '—', 'Muted text after the name ("· you").'], ['href', 'string', '—', 'Links the block.'], ['grow', 'boolean', 'false', 'Takes the free space in a row.'], ['className', 'string', '—', ''],
     ] }] },
+  { slug: 'prose', title: 'Prose', group: 'Display', imports: ['Prose'],
+    summary: 'Written text made of plain elements: headings, lists, quotes, code, tables, pictures. Its class, `pv-prose`, also dresses the editable element of a rich text editor.',
+    examples: [{ id: 'text/ProseExample', title: 'An editor’s toolbar and text', description: 'The toolbar is a Row of IconButtons with `pressed`. The editor itself (TipTap, Lexical) is the app’s.' }],
+    props: [
+      { name: 'Prose', rows: [['…rest', 'HTMLAttributes', '—', 'On the <div>.']] },
+      { name: 'Tokens', rows: [['--prose-size, --prose-leading, --prose-gap, --prose-quote-border, --prose-quote-color, --prose-code-bg', 'CSS', '--text-md, 1.6, 0.9em, --border-strong, --text-2, --surface-3', '']] },
+    ] },
   { slug: 'text', title: 'Text, TextLink, Glyph, Heading & Meta', group: 'Display', imports: ['Text', 'TextLink', 'ExternalLink', 'Glyph', 'Heading', 'Meta'],
     summary: 'Type without inline styles. TextLink is a link that reads as text, Heading an h1–h4 whose look is separate from its level, Meta the faint mono line under a list.',
     examples: [

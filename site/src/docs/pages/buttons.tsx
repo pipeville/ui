@@ -51,6 +51,7 @@ export const buttons: DocPage[] = [
     props: [{ name: 'IconButton', rows: [
       ['label', 'string', '—', 'Required. aria-label, and the title unless `title` is given.'],
       ['href', 'string', '—', 'Renders a link instead, through UIProvider’s link (the "open" chevron at the end of a row).'],
+      ['pressed', 'boolean', '—', 'Makes it a toggle that stays tinted while on. Tokens: --icon-btn-pressed-bg, --icon-btn-pressed-fg.'],
       ['children', 'ReactNode', '—', 'Required. The icon.'],
       ['…rest', 'ButtonHTMLAttributes', '—', 'Passed to the <button>, or to the <a> with `href`. A disabled link is drawn as a button.'],
     ] }] },

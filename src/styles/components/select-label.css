@@ -120,12 +120,25 @@
     gap: 6px;
     align-items: baseline;
   }
+  button.pv-tab-nav-item {
+    border-width: 0 0 2px;
+    background: none;
+    cursor: pointer;
+  }
   .pv-tab-nav-item:hover {
     color: var(--text);
   }
-  .pv-tab-nav-item[aria-current='page'] {
+  .pv-tab-nav-item[aria-current='page'],
+  .pv-tab-nav-item[aria-selected='true'] {
     color: var(--text);
     border-bottom-color: var(--accent);
+  }
+  .pv-tab-nav-item[data-disabled] {
+    color: var(--faint);
+    cursor: default;
+  }
+  .pv-tab-panel {
+    padding-top: var(--tab-panel-pad, 16px);
   }
   .pv-tab-nav-item .pv-n {
     font-family: var(--font-mono);

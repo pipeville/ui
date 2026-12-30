@@ -23,9 +23,14 @@ export const en = {
   removeItem: (name: string) => `Remove ${name}`,
   add: 'Add',
   value: 'Value',
+  /** The bar between the two parts of a SplitPane. */
+  resizePane: 'Resize',
   search: 'Search',
   searchPlaceholder: 'Search…',
   searchIn: (name: string) => `Search ${name.toLowerCase()}`,
+  /** ShortcutSheet's title. */
+  keyboardShortcuts: 'Keyboard shortcuts',
+  showShortcuts: 'Show the shortcuts',
   noMatches: 'No matches',
   noMatchesFor: (query: string) => `No matches for ${query}`,
   selectedCount: (count: number, format: Format) => `${format(count)} selected`,

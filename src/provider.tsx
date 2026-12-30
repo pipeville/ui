@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { ToastProvider } from './components/Toast.js';
+import { AskHost } from './internal/ask-host.js';
 import { mergeMessages, type UIMessages } from './messages.js';
 import { ThemeStyle, type PipevilleTheme } from './theming.js';
 import { defaultErrorMessage, PlainLink, UICtx, type UIConfig } from './ui-context.js';
@@ -26,7 +27,7 @@ export function UIProvider({ app, link, errorMessage, errorDetails, fieldErrors,
   return (
     <UICtx.Provider value={value}>
       {theme && <ThemeStyle theme={theme} />}
-      <ToastProvider>{children}</ToastProvider>
+      <ToastProvider>{children}<AskHost /></ToastProvider>
     </UICtx.Provider>
   );
 }

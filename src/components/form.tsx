@@ -1,4 +1,4 @@
-import { type ComponentPropsWithRef, createContext, type CSSProperties, type ReactNode, type Ref, useContext, useEffect, useId, useRef } from 'react';
+import { type ComponentPropsWithRef, createContext, type CSSProperties, type ReactNode, type Ref, useContext, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { ISearch } from '../icons.js';
 import { useMergedRefs, type RootProps } from '../internal/props.js';
 import { useStoredFlag } from '../internal/storage.js';
@@ -327,7 +327,23 @@ export function CopyField({ value, copyLabel, mono = true, onFocus, ...rest }: C
   );
 }
 
-/** Multi-line text input in the kit's input style. `mono` for keys, JSON and other machine text. */
-export function Textarea({ mono, invalid, className, ...rest }: ComponentPropsWithRef<'textarea'> & { mono?: boolean; invalid?: boolean }) {
-  return <textarea className={cx('pv-in', mono && 'pv-mono', className)} aria-invalid={invalid || undefined} {...rest} />;
+/**
+ * Multi-line text input in the kit's input style. `mono` for keys, JSON and other machine text. `grow` makes it as high
+ * as its text, from `rows` up to `maxRows`; then it scrolls.
+ */
+export function Textarea({ mono, invalid, grow, maxRows, rows, className, style, onInput, ref, ...rest }: ComponentPropsWithRef<'textarea'> & { mono?: boolean; invalid?: boolean; grow?: boolean; maxRows?: number }) {
+  const own = useRef<HTMLTextAreaElement>(null);
+  const refs = useMergedRefs<HTMLTextAreaElement>(own, ref);
+  useLayoutEffect(() => { if (grow && own.current) fitText(own.current); }, [grow, maxRows, rest.value]);
+  const sizes = grow ? { '--textarea-rows': rows, '--textarea-max-rows': maxRows, ...style } as CSSProperties : style;
+  return (
+    <textarea className={cx('pv-in', mono && 'pv-mono', grow && 'pv-in-grow', className)} aria-invalid={invalid || undefined} {...rest} ref={refs} rows={rows} style={sizes}
+      onInput={(e) => { if (grow) fitText(e.currentTarget); onInput?.(e); }} />
+  );
+}
+/** `field-sizing: content` for the browsers without it. */
+function fitText(el: HTMLTextAreaElement) {
+  if (typeof CSS === 'undefined' || !CSS.supports || CSS.supports('field-sizing', 'content')) return;
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
 }

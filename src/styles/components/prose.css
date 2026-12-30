@@ -1,0 +1,101 @@
+@layer pipeville.prose {
+  /* ---------- Prose: written text (an article, a note, what a rich text editor holds) ---------- */
+  .pv-prose {
+    font-size: var(--prose-size, var(--text-md));
+    line-height: var(--prose-leading, 1.6);
+    overflow-wrap: anywhere;
+  }
+  .pv-prose > :first-child {
+    margin-top: 0;
+  }
+  .pv-prose > :last-child {
+    margin-bottom: 0;
+  }
+  .pv-prose :is(p, ul, ol, blockquote, pre, table, figure, hr) {
+    margin: 0 0 var(--prose-gap, 0.9em);
+  }
+  .pv-prose :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.5em 0 0.5em;
+    font-family: var(--heading-font, var(--font-display, inherit));
+    font-weight: var(--heading-weight, var(--weight-semibold));
+    line-height: var(--heading-leading, 1.25);
+    letter-spacing: var(--heading-tracking, -0.01em);
+    color: var(--heading-color, var(--text));
+  }
+  .pv-prose h1 {
+    font-size: 1.7em;
+  }
+  .pv-prose h2 {
+    font-size: 1.35em;
+  }
+  .pv-prose h3 {
+    font-size: 1.15em;
+  }
+  .pv-prose :is(h4, h5, h6) {
+    font-size: 1em;
+  }
+  .pv-prose :is(ul, ol) {
+    padding-left: 1.5em;
+  }
+  .pv-prose li + li,
+  .pv-prose li > :is(ul, ol) {
+    margin-top: 0.3em;
+  }
+  .pv-prose li > :is(p, ul, ol):last-child {
+    margin-bottom: 0;
+  }
+  .pv-prose blockquote {
+    padding-left: 1em;
+    border-left: 3px solid var(--prose-quote-border, var(--border-strong));
+    color: var(--prose-quote-color, var(--text-2));
+  }
+  .pv-prose blockquote > :last-child {
+    margin-bottom: 0;
+  }
+  .pv-prose code {
+    padding: 0.15em 0.35em;
+    border-radius: var(--r-xs);
+    background: var(--prose-code-bg, var(--surface-3));
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+  }
+  .pv-prose pre {
+    padding: 12px 14px;
+    overflow-x: auto;
+    border-radius: var(--r-md);
+    background: var(--prose-code-bg, var(--surface-3));
+    line-height: 1.5;
+  }
+  .pv-prose pre code {
+    padding: 0;
+    background: none;
+  }
+  .pv-prose hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .pv-prose img {
+    height: auto;
+    border-radius: var(--r-md);
+  }
+  .pv-prose figcaption {
+    margin-top: 0.4em;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .pv-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93em;
+  }
+  .pv-prose :is(th, td) {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .pv-prose th {
+    background: var(--surface-2);
+    font-weight: var(--weight-medium);
+  }
+}

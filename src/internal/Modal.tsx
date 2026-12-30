@@ -1,6 +1,7 @@
 import { Dialog as Base } from '@base-ui/react/dialog';
 import { useCallback, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { cx } from '../ui-context.js';
+import { AskHost } from './ask-host.js';
 import { LayerContext } from './layer.js';
 import { useThemeScope } from '../theming.js';
 
@@ -71,7 +72,10 @@ export function Modal({ onClose, beforeClose, initialFocus, label, labelledBy, d
           <Base.Popup ref={ref} className={cx('pv-dialog', className)} style={style} data-pv={part} aria-label={label}
             aria-labelledby={label ? undefined : labelledBy} aria-describedby={describedBy}
             initialFocus={() => findFocus(el.current, initialFocus) ?? true}>
-            <LayerContext.Provider value={popup}>{typeof children === 'function' ? children(close) : children}</LayerContext.Provider>
+            <LayerContext.Provider value={popup}>
+              {typeof children === 'function' ? children(close) : children}
+              <AskHost modal />
+            </LayerContext.Provider>
           </Base.Popup>
         </Base.Viewport>
       </Base.Portal>

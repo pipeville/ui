@@ -95,6 +95,14 @@
     line-height: 1.5;
     resize: vertical;
   }
+  textarea.pv-in-grow {
+    --textarea-frame: calc(2 * var(--textarea-pad-y) + 2px);
+
+    field-sizing: content;
+    min-height: calc(var(--textarea-rows, 2) * 1lh + var(--textarea-frame));
+    max-height: calc(var(--textarea-max-rows, 999) * 1lh + var(--textarea-frame));
+    resize: none;
+  }
   textarea.pv-in.pv-mono,
   .pv-in.pv-mono {
     font-family: var(--font-mono);
