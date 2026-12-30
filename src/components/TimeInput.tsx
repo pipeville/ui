@@ -183,7 +183,7 @@ export function DateTimeInput({ value, onChange, timeZone, defaultTime = '09:00'
       <Base.Root open={open} onOpenChange={setOpen} modal={false}>
         <Base.Trigger type="button" className="pv-date-input-btn" data-part="trigger" disabled={locked} aria-label={m.openCalendar}><ICalendar size={15} /></Base.Trigger>
         <PopupLayer anchor={box} className="pv-popover-calendar" data-pv="date-popover" aria-label={label ?? m.calendar} finalFocus={input} focusOn={CURRENT_DAY}>
-          <Calendar value={at && parseISODate(at.date) ? at.date : null} min={toWallTime(min, timeZone)?.date} max={toWallTime(max, timeZone)?.date} weekStartsOn={weekStartsOn} locale={locale} today={today} label={label}
+          <Calendar value={at && parseISODate(at.date) ? at.date : null} min={toWallTime(min, timeZone)?.date} max={toWallTime(max, timeZone)?.date} weekStartsOn={weekStartsOn} locale={locale} today={today} openOn={referenceDate} label={label}
             presets={presets === true ? datePresets : presets} onChange={pick}
             footer={clearable && at ? <CalendarClear onClear={() => { draft.set(null); setOpen(false); }} /> : undefined} />
         </PopupLayer>

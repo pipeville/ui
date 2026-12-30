@@ -14,7 +14,7 @@ type DateInputOwn = {
   value: ISODate | null;
   /** Called when the person leaves the field, presses Enter or picks a day, with null for an empty field. */
   onChange: (value: ISODate | null) => void;
-  /** Gives a date typed without a year its year: the period being worked in. Default: today. */
+  /** Gives a date typed without a year its year, and the calendar its month while the field is empty: the period being worked in. Default: today. */
   referenceDate?: ISODate;
   min?: ISODate;
   max?: ISODate;
@@ -83,7 +83,7 @@ export function DateInput({ value, onChange, today = todayISO(), referenceDate =
       <Base.Root open={open} onOpenChange={setOpen} modal={false}>
         <Base.Trigger type="button" className="pv-date-input-btn" data-part="trigger" disabled={locked} aria-label={m.openCalendar}><ICalendar size={15} /></Base.Trigger>
         <PopupLayer anchor={box} className="pv-popover-calendar" data-pv="date-popover" aria-label={label ?? m.calendar} finalFocus={input} focusOn={CURRENT_DAY}>
-          <Calendar value={valid} min={min} max={max} weekStartsOn={weekStartsOn} locale={locale} today={today} label={label} presets={presets === true ? datePresets : presets}
+          <Calendar value={valid} min={min} max={max} weekStartsOn={weekStartsOn} locale={locale} today={today} openOn={referenceDate} label={label} presets={presets === true ? datePresets : presets}
             onChange={(d) => { draft.set(d); setOpen(false); }}
             footer={clearable && valid ? <CalendarClear onClear={() => { draft.set(null); setOpen(false); }} /> : undefined} />
         </PopupLayer>

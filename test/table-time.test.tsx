@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  Combobox, DateTimeField, DateTimeInput, NumberInput, Table, TableCell, TableExpandRow, TableHead, TableRow, TimeField, TimeInput,
+  Combobox, DateInput, DateTimeField, DateTimeInput, NumberInput, Table, TableCell, TableExpandRow, TableHead, TableRow, TimeField, TimeInput,
   type DateTimeInputProps, type TableSort, type TimeInputProps,
 } from '../src/index.js';
 
@@ -233,4 +233,13 @@ describe('Combobox', () => {
     expect(input.value).toBe('orl');
     expect(onQuery.mock.calls.map(([q]) => q as string)).toEqual(['o', 'or', 'orl']);
   });
+});
+
+it('the calendar of an empty field opens on the reference date', async () => {
+  render(<><DateInput label="Day" value={null} onChange={() => {}} today="2026-12-30" referenceDate="2027-05-14" /><DateTimeInput label="Start" value={null} onChange={() => {}} referenceDate="2027-05-14" /></>);
+  for (const button of screen.getAllByRole('button', { name: 'Open calendar' })) {
+    await userEvent.click(button);
+    expect(document.querySelector('[data-date="2027-05-14"]')!.getAttribute('tabindex')).toBe('0');
+    await userEvent.keyboard('{Escape}');
+  }
 });
