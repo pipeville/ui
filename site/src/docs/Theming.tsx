@@ -172,7 +172,7 @@ export function ThemingPage() {
       </section>
       <section className="sb-section">
         <h2 className="sb-h2">Built-in themes: Porcelain and Dusk</h2>
-        <p className="sb-p">Both come in light and dark. <b>Porcelain</b>, the default, has quiet neutrals, a blue accent, Inter and hairline borders. <b>Dusk</b> has indigo and lavender with coral alerts, Manrope, pill-shaped controls, and shadows instead of borders.</p>
+        <p className="sb-p">Both come in light and dark. <b>Porcelain</b>, the default, has quiet neutrals, a blue accent, Inter and hairline borders. <b>Dusk</b> is the airy one: monochrome with an ink accent, Manrope in lighter weights, round controls, more room, and tone and soft shadows instead of borders.</p>
         <p className="sb-p">Use one as it is, or start your own from it with <code>extends</code>. <code>porcelain</code> resets every token Dusk changes, so it works inside a Dusk app too. <code>themes</code> holds both by name, for pickers. The switch at the top of the sidebar changes this whole site.</p>
         <div className="sb-theme-pair">
           <ThemeScope theme={porcelain}><Sample /></ThemeScope>

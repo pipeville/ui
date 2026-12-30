@@ -331,6 +331,8 @@ export type ComponentTokenName =
   | '--page-bar-z'
   | '--brand-mark-bg'
   | '--brand-mark-fg'
+  | '--brand-tag-bg'
+  | '--brand-tag-border'
   | '--label-font'
   | '--label-transform'
   | '--label-tracking'
@@ -385,6 +387,8 @@ export type ComponentTokenName =
   | '--btn-ghost-size'
   | '--btn-ghost-hover-fg'
   | '--btn-link-fg'
+  | '--link-decoration'
+  | '--link-underline'
   | '--btn-link-hover-fg'
   | '--control-size-lg'
   | '--control-size-xl'
@@ -400,6 +404,7 @@ export type ComponentTokenName =
   | '--info-soft'
   | '--info-border'
   | '--info'
+  | '--warn-border'
   | '--chip-font'
   | '--chip-size'
   | '--chip-fg'
@@ -464,6 +469,8 @@ export type ComponentTokenName =
   | '--seg-sm-size'
   | '--seg-sm-item-pad'
   | '--seg-sm-item-radius'
+  | '--kbd-border'
+  | '--kbd-bg'
   | '--switch-track-bg'
   | '--switch-on-bg'
   | '--switch-thumb-on-bg'
@@ -501,7 +508,10 @@ export type ComponentTokenName =
   | '--file-drop-border'
   | '--file-drop-radius'
   | '--file-drop-bg'
+  | '--file-bg'
   | '--step-line'
+  | '--step-mark-border'
+  | '--step-mark-bg'
   | '--step-current-bg'
   | '--step-current-fg'
   | '--step-gap'
@@ -524,6 +534,10 @@ export type ComponentTokenName =
   | '--eyebrow-transform'
   | '--eyebrow-tracking'
   | '--eyebrow-weight'
+  | '--alt-bg'
+  | '--card-body-pad'
+  | '--code-input-border'
+  | '--code-input-bg'
   | '--stat-cols'
   | '--stats-bg'
   | '--stats-border-width'
@@ -863,7 +877,7 @@ export interface ComponentTokenGroups {
   chip: 'pad' | 'font' | 'size' | 'fg' | 'bg' | 'border' | 'radius';
   pill: 'pad' | 'size' | 'weight' | 'radius' | 'ok-fg' | 'ok-bg' | 'admin-fg' | 'admin-bg' | 'off-fg' | 'off-bg' | 'warn-fg' | 'warn-bg' | 'bad-fg' | 'bad-bg' | 'info-fg' | 'info-bg';
   avatar: 'size' | 'size-lg' | 'size-sm' | 'radius' | 'bg' | 'fg' | 'dark-bg' | 'dark-fg';
-  card: 'pad-x' | 'pad-x-lg' | 'head-pad-y' | 'head-pad-y-lg' | 'row-pad-y' | 'row-pad-y-lg' | 'row-gap' | 'bg' | 'border-width' | 'border' | 'radius' | 'shadow' | 'radius-lg' | 'divider' | 'title-size' | 'title-weight' | 'title-size-lg' | 'foot-bg';
+  card: 'pad-x' | 'pad-x-lg' | 'head-pad-y' | 'head-pad-y-lg' | 'row-pad-y' | 'row-pad-y-lg' | 'row-gap' | 'bg' | 'border-width' | 'border' | 'radius' | 'shadow' | 'radius-lg' | 'divider' | 'title-size' | 'title-weight' | 'title-size-lg' | 'foot-bg' | 'body-pad';
   kv: 'key-width' | 'key-color';
   panel: 'pad' | 'section-pad' | 'section-gap' | 'section-indent' | 'bg' | 'border' | 'radius' | 'section-border' | 'section-title-size';
   empty: 'pad' | 'icon-size' | 'color' | 'icon-bg' | 'sm-pad' | 'lg-pad' | 'lg-icon-size';
@@ -908,17 +922,22 @@ export interface ComponentTokenGroups {
   main: 'pad' | 'pad-mobile' | 'gap';
   rail: 'width' | 'pad' | 'gap' | 'brand-gap' | 'item-width' | 'item-pad-y' | 'icon-item-size' | 'caption-size' | 'main-pad' | 'main-pad-mobile' | 'bar-height' | 'bar-caption-size' | 'bg' | 'border' | 'item-radius' | 'item-fg' | 'caption-weight' | 'item-hover-fg' | 'item-hover-bg' | 'item-active-fg' | 'item-active-bg' | 'badge-bg' | 'badge-fg' | 'item-drop-border' | 'item-drop-bg' | 'main-gap' | 'bar-bg' | 'sheet-radius' | 'sheet-enter';
   menu: 'width' | 'pad' | 'item-pad' | 'item-gap' | 'z' | 'bg' | 'border' | 'radius' | 'shadow' | 'item-radius' | 'item-color' | 'item-size' | 'item-hover-bg' | 'danger-color' | 'danger-hover-bg' | 'sep-color' | 'check-size' | 'check-color' | 'checked-weight';
-  brand: 'mark-bg' | 'mark-fg';
+  brand: 'mark-bg' | 'mark-fg' | 'tag-bg' | 'tag-border';
   hint: 'size' | 'color';
   select: 'arrow-color';
+  link: 'decoration' | 'underline';
   alert: 'radius' | 'pad';
   info: 'soft' | 'border' | '' | 'hint-color' | 'hint-width';
+  warn: 'border';
   'section-head': 'pad' | 'divider' | 'bare-pad' | 'bare-divider';
+  kbd: 'border' | 'bg';
   focus: 'width' | 'color' | 'offset';
   th: 'pad' | '';
-  file: 'drop-pad' | 'drop-border' | 'drop-radius' | 'drop-bg';
-  step: 'line' | 'current-bg' | 'current-fg' | 'gap';
+  file: 'drop-pad' | 'drop-border' | 'drop-radius' | 'drop-bg' | 'bg';
+  step: 'line' | 'mark-border' | 'mark-bg' | 'current-bg' | 'current-fg' | 'gap';
   eyebrow: 'font' | 'size' | 'color' | 'transform' | 'tracking' | 'weight';
+  alt: 'bg';
+  code: 'input-border' | 'input-bg';
   stat: 'cols' | 'label-font' | 'label-transform' | 'label-tracking' | 'label-size' | 'label-color' | 'value-font' | 'value-weight' | 'value-tracking' | 'value-color' | 'highlight-bg' | 'highlight-radius' | 'highlight-fg' | 'highlight-muted';
   stats: 'bg' | 'border-width' | 'border' | 'radius' | 'shadow';
   font: 'display';
@@ -1252,6 +1271,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--page-bar-z", "tier": "component", "group": "page", "value": "20" },
   { "name": "--brand-mark-bg", "tier": "component", "group": "brand", "fallback": "var(--accent)" },
   { "name": "--brand-mark-fg", "tier": "component", "group": "brand", "fallback": "var(--primary-fg)" },
+  { "name": "--brand-tag-bg", "tier": "component", "group": "brand", "fallback": "transparent" },
+  { "name": "--brand-tag-border", "tier": "component", "group": "brand", "fallback": "var(--border-strong)" },
   { "name": "--label-font", "tier": "component", "group": "label", "fallback": "inherit" },
   { "name": "--label-transform", "tier": "component", "group": "label", "fallback": "none" },
   { "name": "--label-tracking", "tier": "component", "group": "label", "fallback": "normal" },
@@ -1306,6 +1327,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--btn-ghost-size", "tier": "component", "group": "btn", "fallback": "var(--text-sm)" },
   { "name": "--btn-ghost-hover-fg", "tier": "component", "group": "btn", "fallback": "var(--text)" },
   { "name": "--btn-link-fg", "tier": "component", "group": "btn", "fallback": "var(--accent)" },
+  { "name": "--link-decoration", "tier": "component", "group": "link", "fallback": "none" },
+  { "name": "--link-underline", "tier": "component", "group": "link", "fallback": "currentcolor" },
   { "name": "--btn-link-hover-fg", "tier": "component", "group": "btn", "fallback": "var(--accent-hover)" },
   { "name": "--control-size-lg", "tier": "component", "group": "control", "fallback": "var(--text-md)" },
   { "name": "--control-size-xl", "tier": "component", "group": "control", "fallback": "var(--text-md)" },
@@ -1321,6 +1344,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--info-soft", "tier": "component", "group": "info", "fallback": "var(--accent-tint)" },
   { "name": "--info-border", "tier": "component", "group": "info", "fallback": "var(--accent-border)" },
   { "name": "--info", "tier": "component", "group": "info", "fallback": "var(--accent-hover)" },
+  { "name": "--warn-border", "tier": "component", "group": "warn", "fallback": "color-mix(in srgb, var(--warn) 30%, transparent)" },
   { "name": "--chip-font", "tier": "component", "group": "chip", "fallback": "var(--font-mono)" },
   { "name": "--chip-size", "tier": "component", "group": "chip", "fallback": "var(--text-xs)" },
   { "name": "--chip-fg", "tier": "component", "group": "chip", "fallback": "var(--text)" },
@@ -1385,6 +1409,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--seg-sm-size", "tier": "component", "group": "seg", "fallback": "var(--text-xs)" },
   { "name": "--seg-sm-item-pad", "tier": "component", "group": "seg", "fallback": "3px 9px" },
   { "name": "--seg-sm-item-radius", "tier": "component", "group": "seg", "fallback": "6px" },
+  { "name": "--kbd-border", "tier": "component", "group": "kbd", "fallback": "var(--border-strong)" },
+  { "name": "--kbd-bg", "tier": "component", "group": "kbd", "fallback": "var(--surface)" },
   { "name": "--switch-track-bg", "tier": "component", "group": "switch", "fallback": "var(--border-strong)" },
   { "name": "--switch-on-bg", "tier": "component", "group": "switch", "fallback": "var(--primary-bg)" },
   { "name": "--switch-thumb-on-bg", "tier": "component", "group": "switch", "fallback": "var(--primary-fg)" },
@@ -1422,7 +1448,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--file-drop-border", "tier": "component", "group": "file", "fallback": "var(--border-strong)" },
   { "name": "--file-drop-radius", "tier": "component", "group": "file", "fallback": "var(--r-lg)" },
   { "name": "--file-drop-bg", "tier": "component", "group": "file", "fallback": "var(--surface)" },
+  { "name": "--file-bg", "tier": "component", "group": "file", "fallback": "var(--surface)" },
   { "name": "--step-line", "tier": "component", "group": "step", "fallback": "var(--border)" },
+  { "name": "--step-mark-border", "tier": "component", "group": "step", "fallback": "var(--border-strong)" },
+  { "name": "--step-mark-bg", "tier": "component", "group": "step", "fallback": "var(--surface)" },
   { "name": "--step-current-bg", "tier": "component", "group": "step", "fallback": "var(--primary-bg)" },
   { "name": "--step-current-fg", "tier": "component", "group": "step", "fallback": "var(--primary-fg)" },
   { "name": "--step-gap", "tier": "component", "group": "step", "fallback": "28px" },
@@ -1445,6 +1474,10 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--eyebrow-transform", "tier": "component", "group": "eyebrow", "fallback": "uppercase" },
   { "name": "--eyebrow-tracking", "tier": "component", "group": "eyebrow", "fallback": "0.06em" },
   { "name": "--eyebrow-weight", "tier": "component", "group": "eyebrow", "fallback": "var(--weight-medium)" },
+  { "name": "--alt-bg", "tier": "component", "group": "alt", "fallback": "var(--surface)" },
+  { "name": "--card-body-pad", "tier": "component", "group": "card", "fallback": "20px 24px" },
+  { "name": "--code-input-border", "tier": "component", "group": "code", "fallback": "var(--border-strong)" },
+  { "name": "--code-input-bg", "tier": "component", "group": "code", "fallback": "var(--surface)" },
   { "name": "--stat-cols", "tier": "component", "group": "stat", "fallback": "4" },
   { "name": "--stats-bg", "tier": "component", "group": "stats", "fallback": "var(--card-bg, var(--surface))" },
   { "name": "--stats-border-width", "tier": "component", "group": "stats", "fallback": "var(--card-border-width, 1px)" },

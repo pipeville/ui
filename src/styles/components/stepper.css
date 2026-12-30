@@ -30,9 +30,9 @@
     width: 24px;
     height: 24px;
     margin-top: 2px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--step-mark-border, var(--border-strong));
     border-radius: 50%;
-    background: var(--surface);
+    background: var(--step-mark-bg, var(--surface));
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
     font-variant-numeric: tabular-nums;

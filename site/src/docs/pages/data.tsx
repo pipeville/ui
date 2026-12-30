@@ -92,7 +92,7 @@ export const data: DocPage[] = [
         ['timeTicks(from, to, count?)', '(number, number, number) => number[]', '', 'Round local times (every 15 min, 3 h, a day …) for about `count` (6) ticks; what the time charts put on the x axis.'],
       ] },
       { name: 'Tokens', rows: [
-        ['--series-1 … --series-6', 'CSS', 'blue, orange, aqua, amber, pink, green', 'Series colours in order, checked for colour-blind separation. Dusk starts with violet.'],
+        ['--series-1 … --series-6', 'CSS', 'blue, orange, aqua, amber, pink, green', 'Series colours in order, checked for colour-blind separation. Dusk starts with ink, then muted hues.'],
         ['--chart-bar-radius, --chart-bar-gap', 'CSS', '4px, 12', 'Bar corner radius; % of each slot left empty.'],
         ['--chart-line-width, --chart-fill-top, --chart-fill-bottom, --chart-fill-stack', 'CSS', '2px, 0.22, 0, 0.4', 'Line width, the area gradient, and the even fill of stacked areas.'],
         ['--chart-stack-gap, --chart-gap-color', 'CSS', '2px, card background', 'Gap between stacked segments and slices.'],
