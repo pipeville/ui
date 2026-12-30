@@ -625,8 +625,8 @@ export type ComponentTokenName =
   | '--cal-selected-fg'
   | '--form-grid-min'
   | '--input-cell-height'
-  | '--switch-field-gap'
   | '--prefix-chars'
+  | '--switch-field-gap'
   | '--suffix-chars'
   | '--input-affix-color'
   | '--info-hint-color'
@@ -1520,8 +1520,8 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--cal-selected-fg", "tier": "component", "group": "cal", "fallback": "light-dark(#fff, var(--primary-fg))" },
   { "name": "--form-grid-min", "tier": "component", "group": "form", "fallback": "180px" },
   { "name": "--input-cell-height", "tier": "component", "group": "input", "fallback": "30px" },
-  { "name": "--switch-field-gap", "tier": "component", "group": "switch", "fallback": "10px" },
   { "name": "--prefix-chars", "tier": "component", "group": "prefix", "fallback": "0" },
+  { "name": "--switch-field-gap", "tier": "component", "group": "switch", "fallback": "10px" },
   { "name": "--suffix-chars", "tier": "component", "group": "suffix", "fallback": "0" },
   { "name": "--input-affix-color", "tier": "component", "group": "input", "fallback": "var(--muted)" },
   { "name": "--info-hint-color", "tier": "component", "group": "info", "fallback": "var(--muted)" },
