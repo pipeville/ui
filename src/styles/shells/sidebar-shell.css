@@ -41,6 +41,10 @@
     position: sticky;
     top: 0;
     height: 100vh;
+    height: 100dvh;
+  }
+  .pv-side > * {
+    flex: none;
   }
   .pv-side .pv-brand {
     padding: 0 6px;
@@ -65,10 +69,33 @@
     flex: 1;
     text-align: left;
   }
-  .pv-navs {
+  /* The list scrolls between the search and the bottom. It bleeds into the sidebar's padding so that rings and active bars aren't cut. */
+  .pv-side > .pv-navs {
     display: flex;
+    flex: 0 1 auto;
     flex-direction: column;
     gap: 2px;
+    min-height: 0;
+    margin: -4px calc(-1 * var(--side-bleed));
+    padding: 4px var(--side-bleed);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pv-navs > *,
+  .pv-nav-group > *,
+  .pv-nav-group-items > * {
+    flex: none;
+  }
+  /* Too short for a list between fixed ends (a phone on its side): the whole sidebar scrolls. */
+  @media (max-height: 400px) {
+    .pv-side {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .pv-side > .pv-navs {
+      flex: none;
+      overflow-y: visible;
+    }
   }
   .pv-nav {
     display: flex;
@@ -265,17 +292,13 @@
     font-size: var(--text-xs);
     color: var(--faint);
   }
-  /* Wide variant (docs): a roomier sidebar whose long, grouped list scrolls on its own, with denser entries. */
+  /* Wide variant (docs): a roomier sidebar for a long, grouped list, with denser entries. */
   .pv-admin-wide .pv-side {
     width: var(--side-width-wide);
     padding: 20px 16px;
   }
   .pv-admin-wide .pv-side .pv-navs {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    margin: 0 -8px;
-    padding: 0 8px 8px;
+    padding-bottom: 8px;
     gap: 1px;
   }
   .pv-admin-wide .pv-nav {
@@ -334,6 +357,7 @@
   .pv-admin-top .pv-side {
     top: var(--admin-topbar-height);
     height: calc(100vh - var(--admin-topbar-height));
+    height: calc(100dvh - var(--admin-topbar-height));
   }
 
   .pv-mobile-bar {

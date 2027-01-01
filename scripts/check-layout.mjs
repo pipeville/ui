@@ -2,8 +2,8 @@
 //
 // 1. No example makes the page scroll sideways. What is too wide must scroll in its own frame.
 // 2. The tooltip of every StatusBars bar stays on the screen, with its text inside it.
-//
-// It also checks that a tall dialog fits an iPhone's screen, with its footer in reach.
+// 3. A sidebar menu taller than the screen scrolls, and everything in the sidebar can be reached.
+// 4. A tall dialog fits an iPhone's screen, with its footer in reach.
 //
 // Run `npm run site:build` first. `--example=<group>/<Name>` checks one example.
 import { chromium } from 'playwright';
@@ -45,6 +45,36 @@ const check = async (ids) => {
 };
 // Two pages side by side; each takes every other example.
 await Promise.all([0, 1].map((k) => check(examples.filter((_, i) => i % 2 === k))));
+
+const checkSidebar = async (width, height) => {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+  await page.goto(`${base}#/frame/example/shells/LongNav`);
+  if (width <= 900) await page.locator('.pv-mobile-bar button').first().click();
+  await page.locator('.pv-side').waitFor();
+  const found = await page.evaluate(() => {
+    const out = [];
+    const doc = globalThis.document;
+    const inView = (el) => {
+      const box = el.getBoundingClientRect();
+      return box.top >= -1 && box.bottom <= globalThis.innerHeight + 1 && el.contains(doc.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+    };
+    const ends = ['.pv-side-search', '.pv-side-foot button'].map((c) => doc.querySelector(c));
+    const short = globalThis.innerHeight <= 400;
+    if (ends[0].offsetHeight < 34) out.push('the search is squashed');
+    if (!short && !ends.every(inView)) out.push('the search or the account menu is off the screen');
+    const items = [...doc.querySelectorAll('.pv-side .pv-nav')];
+    if (items.some((el) => el.offsetHeight < 30)) out.push('the entries are squashed');
+    items.at(-1).scrollIntoView({ block: 'nearest' });
+    if (!inView(items.at(-1))) out.push('the last entry is out of reach');
+    if (!short && !ends.every(inView)) out.push('the search or the account menu scrolls away');
+    ends[1].scrollIntoView({ block: 'nearest' });
+    if (!inView(ends[1])) out.push('the account menu is out of reach');
+    return out;
+  });
+  for (const p of found) problems.push(`shells/LongNav at ${width}x${height}: ${p}`);
+  await page.close();
+};
+if (examples.includes('shells/LongNav')) for (const size of [[390, 660], [1280, 500], [740, 340]]) await checkSidebar(...size);
 
 // On iOS, vh counts the area behind the browser's toolbars. Chromium has none: give the vh tokens the values they'd have there.
 const checkDialog = async (width, height, vh) => {
