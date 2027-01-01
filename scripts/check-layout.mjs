@@ -3,6 +3,7 @@
 // 1. No example makes the page scroll sideways. What is too wide must scroll in its own frame.
 // 2. The tooltip of every StatusBars bar stays on the screen, with its text inside it.
 // 3. A sidebar menu taller than the screen scrolls, and everything in the sidebar can be reached.
+// 4. A tall dialog fits an iPhone's screen, with its footer in reach.
 //
 // Run `npm run site:build` first. `--example=<group>/<Name>` checks one example.
 import { chromium } from 'playwright';
@@ -74,6 +75,27 @@ const checkSidebar = async (width, height) => {
   await page.close();
 };
 if (examples.includes('shells/LongNav')) for (const size of [[390, 660], [1280, 500], [740, 340]]) await checkSidebar(...size);
+
+// On iOS, vh counts the area behind the browser's toolbars. Chromium has none: give the vh tokens the values they'd have there.
+const checkDialog = async (width, height, vh) => {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+  await page.goto(`${base}#/frame/example/overlay/FormDialogExample`);
+  await page.addStyleTag({ content: `:root { --dialog-offset: ${vh * 0.12}px; --dialog-max-height: ${vh * 0.8}px; }` });
+  await page.locator('button').first().click();
+  await page.locator('.pv-dialog-foot').waitFor();
+  const found = await page.evaluate(() => {
+    const doc = globalThis.document;
+    const body = doc.querySelector('.pv-dialog-body');
+    body.append(Object.assign(doc.createElement('div'), { style: 'flex: none; height: 1500px' }));
+    const out = [];
+    if (doc.querySelector('.pv-dialog-foot').getBoundingClientRect().bottom > globalThis.innerHeight) out.push('the footer is off the screen');
+    if (body.clientHeight < 60 || body.scrollHeight <= body.clientHeight) out.push('the body does not scroll');
+    return out;
+  });
+  for (const p of found) problems.push(`A tall dialog at ${width}x${height}: ${p}`);
+  await page.close();
+};
+if (examples.includes('overlay/FormDialogExample')) for (const size of [[390, 660, 745], [740, 330, 390]]) await checkDialog(...size);
 await browser.close();
 close();
 

@@ -88,6 +88,14 @@
   .pv-in.pv-md {
     height: var(--control-height-md);
   }
+  /* iOS only: its native date and time inputs outgrow their column and put the value at the top. */
+  @supports (-webkit-touch-callout: none) {
+    .pv-in:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']) {
+      display: flex;
+      align-items: center;
+      appearance: none;
+    }
+  }
   textarea.pv-in {
     height: auto;
     min-height: var(--textarea-min-height);

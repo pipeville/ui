@@ -44,6 +44,7 @@ when a style loses to a less specific one in a later file. Each stylesheet is it
 that can happen without either file looking wrong. Move the two rules into one file to fix it.
 `npm run test:layout` follows: at 390px no example may make the page scroll sideways, and the StatusBars tooltips
 must stay on the screen with their text inside. A sidebar menu taller than the screen must scroll, with the account menu in reach.
+A tall dialog must fit an iPhone's screen, with its footer in reach.
 
 It runs only:
 
