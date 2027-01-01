@@ -35,7 +35,7 @@ jobs:
           registry-url: https://registry.npmjs.org
       # Trusted publishing needs npm 11.5.1+.
       - run: npm install -g npm@^11.21.0 && npm ci
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
           title: Release
           commit: Release
