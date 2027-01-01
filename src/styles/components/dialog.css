@@ -46,7 +46,8 @@
     box-shadow: var(--dialog-shadow, var(--shadow-pop));
     display: flex;
     flex-direction: column;
-    max-height: var(--dialog-max-height);
+    /* On iOS, vh also counts what the browser's toolbars cover; the viewport box doesn't. */
+    max-height: min(var(--dialog-max-height), 100%);
     animation: var(--dialog-enter);
     outline: none;
   }

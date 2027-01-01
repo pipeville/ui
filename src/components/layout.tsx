@@ -45,16 +45,17 @@ type SpacerOwn = object;
 export const Spacer = ({ className, ...rest }: SpacerOwn & RootProps<'span', SpacerOwn>) => <span {...rest} className={cx('pv-grow', className)} aria-hidden="true" />;
 
 /**
- * Equal-width grid. `columns` is a count (equal columns) or any grid-template-columns value.
- * Counted grids fold into one column under 640px unless `keep` is set.
+ * Grid with equal columns (`columns` is a count) or any grid-template-columns value.
+ * It folds into one column under 640px unless `keep` is set; auto-fit and auto-fill columns wrap by themselves instead.
  */
 export function Grid({ columns = 2, gap = 12, keep, align, className, style, ...rest }: ComponentPropsWithRef<'div'> & {
   columns?: number | string; gap?: Gap; keep?: boolean; align?: FlexAlign;
 }) {
   const cols = typeof columns === 'number' ? `repeat(${columns}, minmax(0, 1fr))` : columns;
+  const fold = !keep && !/auto-fi[lt]/.test(cols);
   return (
     <div
-      className={cx('pv-grid', `pv-gap-${gap}`, typeof columns === 'number' && !keep && 'pv-grid-fold', align && alignClass[align], className)}
+      className={cx('pv-grid', `pv-gap-${gap}`, fold && 'pv-grid-fold', align && alignClass[align], className)}
       style={{ gridTemplateColumns: cols, ...style } as CSSProperties}
       {...rest}
     />

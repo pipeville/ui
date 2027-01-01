@@ -21,7 +21,7 @@ export const layout: DocPage[] = [
       { id: 'layout/ColumnsExample', title: 'Columns', description: 'Side by side when there is room; the side column drops under the main one when narrow.' },
     ],
     props: [
-      { name: 'Grid', rows: [['columns', 'number | string', '2', 'A count of equal columns, or a grid-template-columns value.'], ['gap', 'Gap', '12', ''], ['keep', 'boolean', 'false', 'Don’t fold under 640px.'], ['align', 'FlexAlign', '—', 'align-items.'], ['…rest', 'HTMLAttributes', '—', '']] },
+      { name: 'Grid', rows: [['columns', 'number | string', '2', 'A count of equal columns, or a grid-template-columns value.'], ['gap', 'Gap', '12', ''], ['keep', 'boolean', 'false', 'Don’t fold under 640px. auto-fit and auto-fill columns never fold: they wrap by themselves.'], ['align', 'FlexAlign', '—', 'align-items.'], ['…rest', 'HTMLAttributes', '—', '']] },
       { name: 'Columns / Column', rows: [['side', 'boolean', 'false', 'Column only: the narrow side column.'], ['…rest', 'HTMLAttributes', '—', '']] },
     ] },
   { slug: 'bento', title: 'Bento', group: 'Layout', imports: ['Bento', 'BentoCell'],

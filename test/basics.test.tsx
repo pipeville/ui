@@ -486,6 +486,15 @@ describe('data', () => {
     expect(document.querySelectorAll('.pv-meter[aria-hidden="true"]').length).toBe(1);
   });
 
+  it('Grid folds on phones, also with custom columns, unless `keep` is set or the columns wrap by themselves', () => {
+    const folds = (grid: React.ReactElement) => render(grid).container.firstElementChild!.classList.contains('pv-grid-fold');
+    expect(folds(<Grid />)).toBe(true);
+    expect(folds(<Grid columns="2fr 1fr" />)).toBe(true);
+    expect(folds(<Grid columns="2fr 1fr" keep />)).toBe(false);
+    expect(folds(<Grid columns="repeat(auto-fit, minmax(200px, 1fr))" />)).toBe(false);
+    expect(folds(<Grid columns="repeat(auto-fill, minmax(200px, 1fr))" />)).toBe(false);
+  });
+
   it('StatusDot is hidden unless labelled; Stat and StatGrid lay out', () => {
     render(<>
       <StatusDot tone="ok" live size="lg" />
