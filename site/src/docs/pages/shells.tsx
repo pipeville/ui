@@ -39,6 +39,7 @@ export const shells: DocPage[] = [
     examples: [
       { id: 'shells/Sidebar', title: 'SidebarShell', frame: 640 },
       { id: 'shells/SidebarNav', title: 'Groups, counts, an active bar', description: 'Collapsible NavGroups remember whether they are open. The active bar, count badges and disabled look are nav tokens (--nav-active-bar-*, --nav-count-*, --nav-disabled-opacity); this example sets them with a theme.', frame: 560 },
+      { id: 'shells/LongNav', title: 'A long menu', description: 'When the entries don’t fit, the list scrolls; the brand, the search and the account menu stay. On a window under 400px high the whole sidebar scrolls. The list reaches --side-bleed into the sidebar’s padding: keep it no larger than the sides of --side-pad.', frame: 480 },
       { id: 'shells/TopSide', title: 'Top bar above the sidebar', description: '`layout="top-side"`: the brand moves into a full-width top bar with `topBar` on its right. Top bar tokens are --admin-topbar-height, --admin-topbar-pad-x and the --topbar-* colours.', frame: 520 },
       { id: 'shells/DarkChrome', title: 'Dark bar and sidebar', description: '`chrome="dark"`: both are dark in either scheme, the page is not. `topBarStart` sits next to the brand. The Registers group is open because one of its pages is `active`.', frame: 520 },
     ],
@@ -53,7 +54,7 @@ export const shells: DocPage[] = [
         ['searchHint', 'ReactNode', '⌘K / Ctrl K', ''],
         ['closeKey', 'unknown', '—', 'The drawer closes when this changes: pass the pathname.'],
         ['label', 'string', "'Main'", 'Accessible name of the <nav>.'],
-        ['wide', 'boolean', 'false', 'Docs variant: a 280px sidebar whose navigation scrolls on its own, with denser entries.'],
+        ['wide', 'boolean', 'false', 'Docs variant: a 280px sidebar with denser entries.'],
         ['layout', "'side' | 'top-side'", "'side'", 'top-side: a full-width top bar with the brand, the sidebar below it.'],
         ['chrome', "'dark'", '—', 'The bar and the sidebar in the dark scheme, whatever the page is in.'],
         ['topBarStart', 'ReactNode', '—', 'Next to the brand in the top bar, e.g. which company this is (top-side layout).'],

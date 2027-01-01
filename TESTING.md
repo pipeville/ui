@@ -43,7 +43,7 @@ It starts with `npm run test:cascade`, which opens every example at a desktop an
 when a style loses to a less specific one in a later file. Each stylesheet is its own cascade layer, so
 that can happen without either file looking wrong. Move the two rules into one file to fix it.
 `npm run test:layout` follows: at 390px no example may make the page scroll sideways, and the StatusBars tooltips
-must stay on the screen with their text inside.
+must stay on the screen with their text inside. A sidebar menu taller than the screen must scroll, with the account menu in reach.
 
 It runs only:
 

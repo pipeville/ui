@@ -295,6 +295,7 @@ export type ComponentTokenName =
   | '--side-width-wide'
   | '--side-pad'
   | '--side-gap'
+  | '--side-bleed'
   | '--nav-height'
   | '--nav-height-dense'
   | '--nav-pad-x'
@@ -904,7 +905,7 @@ export interface ComponentTokenGroups {
   tile: 'min-s' | 'min-m' | 'min-l' | 'gap-s' | 'gap-m' | 'gap-l' | 'pad' | 'body-pad' | 'check-inset' | 'intrinsic-height' | 'menu-bg' | 'menu-fg' | 'menu-hover-bg' | 'group-gap' | 'group-title-size' | 'radius' | 'bg' | 'fg' | 'hover-bg' | 'selected-bg' | 'selected-border' | 'focus-border' | 'aspect' | 'media-radius' | 'media-bg' | 'media-fit' | 'title-size' | 'title-weight' | 'meta-fg' | 'check-border' | 'check-bg' | 'check-fg' | 'placeholder-opacity' | 'lift-bg' | 'lift-shadow' | 'stack-count-bg' | 'stack-count-fg' | 'stack-rotate';
   slider: 'gap' | 'track-height' | 'thumb-size' | 'box-width' | 'box-height' | 'fill' | 'track' | 'thumb' | 'box-border' | 'box-bg';
   choice: 'pad' | 'gap' | 'border' | 'bg' | 'color' | 'on-border' | 'on-bg' | 'on-color';
-  side: 'panel-width' | 'panel-head-height' | 'panel-pad' | 'panel-z' | 'width' | 'width-wide' | 'pad' | 'gap' | 'panel-border' | 'panel-bg' | 'panel-shadow' | 'bg' | 'border';
+  side: 'panel-width' | 'panel-head-height' | 'panel-pad' | 'panel-z' | 'width' | 'width-wide' | 'pad' | 'gap' | 'bleed' | 'panel-border' | 'panel-bg' | 'panel-shadow' | 'bg' | 'border';
   floating: 'panel-z' | 'panel-max-height' | 'panel-border' | 'panel-bg';
   split: 'bar-width' | 'bar-color' | 'bar-active';
   sortable: 'gap' | 'row-pad' | 'row-gap' | 'line-width' | 'row-radius' | 'row-bg' | 'row-hover-bg' | 'placeholder-opacity' | 'line-color' | 'lift-bg' | 'lift-shadow' | 'handle-color';
@@ -1235,6 +1236,7 @@ export const TOKENS: readonly TokenInfo[] = [
   { "name": "--side-width-wide", "tier": "component", "group": "side", "value": "280px" },
   { "name": "--side-pad", "tier": "component", "group": "side", "value": "20px 14px" },
   { "name": "--side-gap", "tier": "component", "group": "side", "value": "18px" },
+  { "name": "--side-bleed", "tier": "component", "group": "side", "value": "14px" },
   { "name": "--nav-height", "tier": "component", "group": "nav", "value": "34px" },
   { "name": "--nav-height-dense", "tier": "component", "group": "nav", "value": "30px" },
   { "name": "--nav-pad-x", "tier": "component", "group": "nav", "value": "10px" },
